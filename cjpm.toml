@@ -1,0 +1,19 @@
+[dependencies]
+
+[package]
+  vendor = "Raozijun"
+  cjc-version = "0.57.3"
+  compile-option = "--cfg \"RGF_LANG=zh-cn\" -Woff unused --debug-macro -g -O0"
+  description = "RGF Cangjie SDK Implementation"
+  version = "1.0.1"
+  link-option = "-L ./libs -l user32 -l imm32"
+  name = "rgf"
+  output-type = "static"
+  override-compile-option = ""
+  src-dir = "src"
+  target-dir = "target"
+  [package.package-configuration]
+
+[profile]
+  [profile.customized-option]
+    rgfCfg = "--cfg \"RGF_LANG=zh-cn\""

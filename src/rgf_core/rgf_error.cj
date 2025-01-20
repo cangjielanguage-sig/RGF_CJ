@@ -1,0 +1,63 @@
+/**
+ * Copyright 2025 RaoZiJun
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+package rgf.rgf_core
+
+// ---------------------------------------------------------------------------------------------------- Error Info
+//底层对象未初始化或已经释放！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfErrorCpluapluaObjNotExist:String = "\n[RGF]>> The underlying object is either not initialized or has already been released!"
+@When[RGF_LANG == "zh-cn"]
+public const rgfErrorCpluapluaObjNotExist:String = "\n[RGF]>> 底层对象未初始化或已经释放！"
+
+//访问未创建的窗口类！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfErrorWinUncreated:String = "\n[RGF]>> Accessing uncreated window classes!"
+@When[RGF_LANG == "zh-cn"]
+public const rgfErrorWinUncreated:String = "\n[RGF]>> 访问未创建的窗口类！"
+
+//这是一条'调试程序'告警消息，不影响'正式程序'执行！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfWarningNote:String = "\n[RGF]>> (This is a 'debug exe' warning message and does not affect 'release exe' execution!)"
+@When[RGF_LANG == "zh-cn"]
+public const rgfWarningNote:String = "\n[RGF]>> (这是一条'调试程序'告警消息，不影响'正式程序'执行！)"
+
+//这是一条'调试程序'消息，不影响'正式程序'执行！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfMessageNote:String = "\n[RGF]>> (This is a 'debug exe' message and does not affect 'release exe' execution!)"
+@When[RGF_LANG == "zh-cn"]
+public const rgfMessageNote:String = "\n[RGF]>> (这是一条'调试程序'消息，不影响'正式程序'执行！)"
+
+
+//When rendering asynchronously, please ensure the class instance is validated.
+//异步调用渲染时，请对类实例进行有效性验证！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfWarnValidRdObj:String = "\n When rendering asynchronously, please ensure the class instance is validated!"
+@When[RGF_LANG == "zh-cn"]
+public const rgfWarnValidRdObj:String = "\n 异步调用渲染时，请对类实例进行有效性验证！"
+
+//When rendering asynchronously, please ensure the class instance is validated.
+//异步调用渲染时，请对类实例进行有效性验证！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfNegativeReinter:String = "\n We are currently conducting a numerical reinterpretation related to negative values!"
+@When[RGF_LANG == "zh-cn"]
+public const rgfNegativeReinter:String = "\n 当前正在进行负值相关的数值重解释！"
