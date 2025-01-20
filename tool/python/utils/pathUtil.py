@@ -1,6 +1,7 @@
 import os
 import glob
 import shutil
+import subprocess
 
 DIR_BUILD = "build"
 DIR_REPORT = "report"
@@ -128,3 +129,18 @@ def file_read_all(path):
 def file_write_all(str,path):
     with open(path, 'w',encoding='utf-8') as file:
         file.write(str)
+
+"""
+    @brief 判断是否存在bat，若存在则执行
+    @param str 字符串
+    @param path 文件路径
+"""
+def execute_bat_if_exists(path):
+    # 检查文件是否存在
+    if os.path.isfile(path):
+        # 使用 subprocess.Popen 来执行 .bat 文件
+        # shell=True 表示通过系统 shell 执行命令
+        process = subprocess.Popen(path, shell=True)
+        
+        # 等待进程结束并获取返回码
+        return process.wait()

@@ -1,13 +1,14 @@
 package rgfTest
 import std.unittest.*
 import std.unittest.testmacro.*
-import rgf.rgf_core.{ RgfWinContext,RgfContext,rgfRegisterWinClass,rgfUnregisterWinClass,RgfSubstrate,rgfMain }
+import rgf.rgf_core.{ RgfWinContext,RgfContext,rgfRegisterWinClass,rgfUnregisterWinClass,RgfSubstrate,rgfMain,rgfSetCurrentDirectoryToModule }
 import std.core.sleep
 
 
 
 @Test
 func TestCall(): Int64 {
+    rgfSetCurrentDirectoryToModule()
     let mainWin:RgfWinTest = RgfWinTest()
     let winClass:RgfWinContext = RgfWinContext()
     rgfMain(

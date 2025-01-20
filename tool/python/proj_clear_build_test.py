@@ -176,7 +176,9 @@ else:
 # 编译项目
 def test_target_proj(path):
     log.output(lang_data[9] + " {")
+    projpath.execute_bat_if_exists(f"{path}\\initDependency.bat")
     retv = projcjpm.cjpm_test_proj_print(path)
+    projpath.execute_bat_if_exists(f"{path}\\clearDependency.bat")
     log.output("}")
     return retv
 # 选中项标志

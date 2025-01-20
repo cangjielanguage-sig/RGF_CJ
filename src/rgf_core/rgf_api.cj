@@ -104,7 +104,9 @@ foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Floa
  */
 public func rgfTweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:rgfTween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,rgfTween.e2Num(curveType)) } }
 
-
+@CallingConv[STDCALL]
+foreign func rApiSetCurrentDirectoryToExe():Unit;
+public func rgfSetCurrentDirectoryToModule():Unit{ unsafe{ rApiSetCurrentDirectoryToExe() } }
 
 
 @CallingConv[STDCALL]
