@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.1-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.57.3-yellow" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-blue" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Computer_Graphics-8A2BE2" style="display: inline-block;" />
 </p>
@@ -73,23 +73,7 @@
  ├─src/ ----------------------------------------# 源码目录
  │  ├┈rgf.cj
  │  └─rgf_core/ --------------------------------# RGF库核心
- │     ├┈rfgdw.cj ------------------------------# RGF 文本
- │     ├┈rgf.cj --------------------------------# RGF 主体
- │     ├┈rgfapi.cj -----------------------------# RGF C++侧接口
- │     ├┈rgfenum.cj ----------------------------# RGF 枚举
- │     ├┈rgferror.cj ---------------------------# RGF 错误信息
- │     ├┈rgfstruct.cj --------------------------# RGF 结构体
- │     ├┈rgftype.cj ----------------------------# RGF 类型
- │     ├┈rgfutils.cj ---------------------------# RGF 工具
  │     └─win_def/ ------------------------------# Windows平台接口封装
- │        ├┈hconsoleapi.cj
- │        ├┈hlibloaderapi.cj
- │        ├┈hwincon.cj
- │        ├┈hwindef.cj
- │        ├┈hwinimm.cj
- │        ├┈hwinnt.cj
- │        ├┈hwinuser.cj
- │        └┈wintype.cj
  └─test/ ---------------------------------------# 测试相关源码
 ```
 
