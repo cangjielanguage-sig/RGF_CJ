@@ -1,6 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
-
+echo ... clearDependency.bat ...
 REM 获取当前目录
 set "current_dir=%~dp0"
 
