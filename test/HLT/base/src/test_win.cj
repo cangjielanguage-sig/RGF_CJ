@@ -36,18 +36,12 @@ public open class RgfWinTest <: RgfBase{
     ):RgfHwnd{
         // 创建窗口
         return super.createWin(
-            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwExStyle,dwStyle,token,substrate:substrate,layered:layered,bgMod:RgfBackGroundMod.CoverNotDraw,drawInterval:0,
+            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwExStyle,dwStyle,token,substrate:substrate,layered:layered,bgMod:RgfBackGroundMod.CoverNotDraw,drawInterval:10,
             paintCallBack: Option<(RgfRect) -> Unit>.None,
             cDevResCallBack: Option<() -> Bool>.None,
             dDevResCallBack: Option<() -> Bool>.None,
             safeReleaseCallBack: Option<() -> Unit>.None
         ) 
-    }
-    // 销毁窗口
-    public open func destroyWin(){
-        super.destroyWin();
-        //无需手动从集散中心释放，其会和deinitialization一样自动被执行
-        //unregisterFromCenter();
     }
 
 
