@@ -265,10 +265,16 @@ public open class RgfCore <: ToString {
     private    var autoRefresh:Option<Timer> = Option<Timer>.None
     // 安全释放内容（本部分在窗口销毁后调用，适合用于释放C++内部类或者其它需要确保释放的资源）
     // 本方法被执行时，C++底层对象已经被释放
-    private    var safeReleaseFun:Option<()->Unit> = Option<()->Unit>.None
-    private    var paintFun:Option<(RgfRect)->Unit> = Option<(RgfRect)->Unit>.None
-    private    var cDevResFun:Option<()->Bool> = Option<()->Bool>.None
-    private    var dDevResFun:Option<()->Bool> = Option<()->Bool>.None
+    private    var callbackBeforeCreate:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackRendererCreated:Option<(cSfc:RgfRenderer)->Unit> = Option<(cSfc:RgfRenderer)->Unit>.None
+    private    var callbackCreateDeviceResources:Option<()->Bool> = Option<()->Bool>.None
+    private    var callbackOnPaint:Option<(wRect:RgfRect)->Unit> = Option<(wRect:RgfRect)->Unit>.None
+    private    var callbackDestroyDeviceResources:Option<()->Bool> = Option<()->Bool>.None
+    private    var callbackRendererDestroyed:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackBeforeDestroy:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackDestroyed:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackCreated:Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit> = Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit>.None
+
     public init (){
         basePtr = CPointer()
         basePackage = CPointer()
@@ -276,22 +282,12 @@ public open class RgfCore <: ToString {
         gfState = GFState.NotInitialized
     }
     // 初始化
-    internal func initialize(
-        paintCallBack!:Option<(RgfRect)->Unit> = Option<(RgfRect)->Unit>.None,
-        cDevResCallBack!:Option<()->Bool> = Option<()->Bool>.None,
-        dDevResCallBack!:Option<()->Bool> = Option<()->Bool>.None,
-        safeReleaseCallBack!:Option<()->Unit> = Option<()->Unit>.None
-    ):Bool{
+    internal func initialize():Bool{
         if(gfState == GFState.NotInitialized){
             // 以下开始初始化
             basePtr = unsafe { LibC.malloc<GFBase>() }
             basePackage = CPointer<Unit>()
             unsafe{ basePtr.write(GFBase(this)) }
-            
-            safeReleaseFun = safeReleaseCallBack;
-            paintFun = paintCallBack
-            cDevResFun = cDevResCallBack
-            dDevResFun = dDevResCallBack
             
             basePackage = unsafe { 
                 rApiGfClassCreate(
@@ -331,9 +327,8 @@ public open class RgfCore <: ToString {
                         if(objOpt.isSome()){
                             let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
-                                var retv:Bool = obj.createDeviceResources()
-                                if(retv && obj.cDevResFun.isSome()){ retv = obj.cDevResFun.getOrThrow()() }
-                                return retv
+                                // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
+                                return obj.createDeviceResources() && (obj.callbackCreateDeviceResources?() ?? true)
                             }
                         }
                         return false;
@@ -345,9 +340,8 @@ public open class RgfCore <: ToString {
                         if(objOpt.isSome()){
                             let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
-                                var retv:Bool = true;
-                                if(obj.dDevResFun.isSome()){ retv = obj.dDevResFun.getOrThrow()() }
-                                return retv && obj.destroyDeviceResources()
+                                // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
+                                return (obj.callbackDestroyDeviceResources?() ?? true) && obj.destroyDeviceResources()
                             }
                         }
                         return false;
@@ -361,7 +355,7 @@ public open class RgfCore <: ToString {
                             if(obj.allowRendering.load()/*渲染条件满足*/){
                                 let tmp:RgfRect = RgfRect(wRect.left,wRect.top,wRect.right,wRect.bottom)
                                 obj.onPaint(tmp)
-                                if(obj.paintFun.isSome()){ obj.paintFun.getOrThrow()(tmp) }
+                                obj.callbackOnPaint?(tmp)
                             }
                         }
                     },
@@ -376,6 +370,7 @@ public open class RgfCore <: ToString {
                                 mainWinHwnd = hwnd
                             }
                             obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
+                            obj.callbackCreated?(hwnd.toUIntNative(),x,y,nWidth,nHeight)
                             // 就绪后开始定时渲染
                             if(obj.refreshInterval > 0 && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
@@ -393,6 +388,7 @@ public open class RgfCore <: ToString {
                             obj.rgfRenderer.objPtr = cSfc
                             // 调用事件
                             obj.rendererCreated(obj.rgfRenderer);
+                            obj.callbackRendererCreated?(obj.rgfRenderer);
                             // 表面允许渲染
                             obj.allowRendering.store(true);
                         }
@@ -412,6 +408,7 @@ public open class RgfCore <: ToString {
                             obj.allowRendering.store(false);
                             // 调用事件
                             obj.rendererDestroyed();
+                            obj.callbackRendererDestroyed?();
                             // 内部渲染表面清除
                             obj.rgfRenderer.release()
                         }
@@ -423,6 +420,7 @@ public open class RgfCore <: ToString {
                         if(objOpt.isSome()){
                             let obj:RgfCore = objOpt.getOrThrow()
                             obj.beforeCreate();
+                            obj.callbackBeforeCreate?();
                         }
                     },
                     // 窗口销毁前
@@ -432,6 +430,7 @@ public open class RgfCore <: ToString {
                         if(objOpt.isSome()){
                             let obj:RgfCore = objOpt.getOrThrow()
                             obj.beforeDestroy();
+                            obj.callbackBeforeDestroy?();
                         }
                     },
                     // 窗口已销毁
@@ -447,8 +446,8 @@ public open class RgfCore <: ToString {
                             }
                             // 此处自动释放C++类是安全的
                             obj.deinitialization()
-                            if(obj.safeReleaseFun.isSome()){ obj.safeReleaseFun.getOrThrow()() }
                             obj.destroyed();
+                            obj.callbackDestroyed?()
                         }
                     },
                 )
@@ -591,18 +590,9 @@ public open class RgfCore <: ToString {
 		substrate!:RgfSubstrate,
         layered!:Bool,
         bgMod!:RgfBackGroundMod, 
-        drawInterval!:UInt32,
-        paintCallBack!:Option<(RgfRect)->Unit>,
-        cDevResCallBack!:Option<()->Bool>,
-        dDevResCallBack!:Option<()->Bool>,
-        safeReleaseCallBack!:Option<()->Unit>
+        drawInterval!:UInt32
     ):RgfHwnd{
-        if(initialize(
-            paintCallBack:paintCallBack,
-            cDevResCallBack:cDevResCallBack,
-            dDevResCallBack:dDevResCallBack,
-            safeReleaseCallBack:safeReleaseCallBack
-        )){
+        if(initialize()){
             if(rgfWinSetMainWin(this,!haveMainWin)){ 
                 if(!haveMainWin){
                     haveMainWin = true
@@ -649,6 +639,19 @@ public open class RgfCore <: ToString {
     public open func beforeDestroy():Unit{}
     // 窗口已销毁
     public open func destroyed():Unit{}
+
+    // ---- 以下为lambda事件回调注册
+
+    public func listenBeforeCreate(callback:()->Unit){callbackBeforeCreate = callback}
+    public func listenRendererCreated(callback:(cSfc:RgfRenderer)->Unit){callbackRendererCreated = callback}
+    public func listenCreateDeviceResources(callback:()->Bool){callbackCreateDeviceResources = callback}
+    public func listenOnPaint(callback:(wRect:RgfRect)->Unit){callbackOnPaint = callback}
+    public func listenDestroyDeviceResources(callback:()->Bool){callbackDestroyDeviceResources = callback}
+    public func listenRendererDestroyed(callback:()->Unit){callbackRendererDestroyed = callback}
+    public func listenBeforeDestroy(callback:()->Unit){callbackBeforeDestroy = callback}
+    public func listenDestroyed(callback:()->Unit){callbackDestroyed = callback}
+    public func listenCreated(callback:(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit){callbackCreated = callback}
+    // wndProc 不设立lambda回调，以确保控件的实现中始终以类继承的形式扩展
 
     // 调用渲染
     @When[debug]
