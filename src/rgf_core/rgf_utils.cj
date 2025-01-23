@@ -122,41 +122,41 @@ internal func rgfWinSetMainWin(rgfWin:RgfCore,isMainWin:Bool):Bool{
 // ---------- 以下为公开方法
 
 /**
- *  @brief RgfHwnd 转 Win Hwnd
- *  @param rgfHwnd  Rgf窗口句柄
- *  @return windows Hwnd窗口句柄
- */
+*  @brief RgfHwnd 转 Win Hwnd
+*  @param rgfHwnd  Rgf窗口句柄
+*  @return windows Hwnd窗口句柄
+*/
 public func rgfUtilRgfHwndToHwnd(rgfHwnd:RgfHwnd):HWND{
     return HWND(rgfUll2Ptr(rgfHwnd))
 }
 /**
- *  @brief RgfHdc 转 Win HDC
- *  @param rgfHwnd  RgfHdc设备上下文
- *  @return windows HDC设备上下文
- */
+*  @brief RgfHdc 转 Win HDC
+*  @param rgfHwnd  RgfHdc设备上下文
+*  @return windows HDC设备上下文
+*/
 public func rgfUtilRgfHdcToHdc(rgfHdc:RgfHdc):HDC{
     return HDC(rgfUll2Ptr(rgfHdc))
 }
 /**
- *  @brief 通过句柄获取窗口类
- *  @param rgfHwnd  Rgf窗口句柄
- *  @return 对应句柄的窗口类
- */
+*  @brief 通过句柄获取窗口类
+*  @param rgfHwnd  Rgf窗口句柄
+*  @return 对应句柄的窗口类
+*/
 public func rgfGetRgfClass(rgfHwnd:RgfHwnd):Option<RgfCore>{
     gfClassFromHandlePermanent(rgfHwnd)
 }
 /**
- *  @brief 获取全局上下文
- *  @return RgfContext
- */
+*  @brief 获取全局上下文
+*  @return RgfContext
+*/
 public func rgfGetContext():Option<RgfContext>{
     return context
 }
 
 /**
- *  @brief 获取鼠标光标在桌面坐标系下的位置
- *  @return RgfPoint
- */
+*  @brief 获取鼠标光标在桌面坐标系下的位置
+*  @return RgfPoint
+*/
 public func rgfGetCursorPos():RgfPoint{
     let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
     var retv:Option<RgfPoint> = Option<RgfPoint>.None
@@ -172,11 +172,11 @@ public func rgfGetCursorPos():RgfPoint{
 }
 
 /**
- *  @brief 获取点所在的显示器工作区宽高
- *  @param x  桌面坐标系下的X轴值
- *  @param Y  桌面坐标系下的Y轴值
- *  @return RgfRect
- */
+*  @brief 获取点所在的显示器工作区宽高
+*  @param x  桌面坐标系下的X轴值
+*  @param Y  桌面坐标系下的Y轴值
+*  @return RgfRect
+*/
 public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
     let rectPtr:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
     unsafe{ rectPtr.write(RgfRect(x,y,0,0).toStruct()) }
@@ -215,10 +215,10 @@ public func rgfGetMonitorFromPoint(pos:RgfFPoint):RgfRect{
 }
 
 /**
- *  @brief 判断窗口是否为主窗口
- *  @param rgfWin  窗口类
- *  @return 是否为主窗口
- */
+*  @brief 判断窗口是否为主窗口
+*  @param rgfWin  窗口类
+*  @return 是否为主窗口
+*/
 public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
     if(rgfWin.gfState >= GFState.Initialized){
         return unsafe { rApiGfClassGetMainWin(rgfWin.basePackage); }
@@ -226,26 +226,27 @@ public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
     return false
 }
 /**
- *  @brief 判断窗口是否为主窗口
- *  @param rgfWinHwnd  窗口句柄
- *  @return 是否为主窗口
- */
-public func rgfWinIsMainWin(rgfWinHwnd:RgfHwnd):Bool{
-    return haveMainWin && rgfWinHwnd == mainWinHwnd.toUIntNative()
+*  @brief 判断窗口是否为主窗口
+*  @param hWnd      窗口句柄
+*  @return 是否为主窗口
+*/
+public func rgfWinIsMainWin(hWnd:RgfHwnd):Bool{
+    return haveMainWin && hWnd == mainWinHwnd.toUIntNative()
 }
 /**
- *  @brief 判断窗口是否为主窗口
- *  @param rgfWin  窗口接口
- *  @return 是否为主窗口
- */
+*  @brief 判断窗口是否为主窗口
+*  @param rgfWin  窗口接口
+*  @return 是否为主窗口
+*/
 public func rgfWinIsMainWin(rgfWin:RgfBaseMethod):Bool{
-    return haveMainWin && rgfWin.hWnd == mainWinHwnd.toUIntNative()
+    return rgfWinIsMainWin(rgfWin.hWnd)
 }
-
-// ---- 以下方法在窗口类中也存在
-
-// 设置窗口Icon图标
-public func rgfWinSetIcon(rgfWinHwnd:RgfHwnd,iconPath:String):Unit{
+/**
+*  @brief 设置窗口Icon图标
+*  @param hWnd      窗口句柄
+*  @param iconPath    图标路径
+*/
+public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
     let path:LPWSTR = unsafe{ rgfStrToWcharStr(iconPath) }
     let hIcon:HICON = unsafe{ HICON(
             winLoadImageW(
@@ -260,7 +261,7 @@ public func rgfWinSetIcon(rgfWinHwnd:RgfHwnd,iconPath:String):Unit{
     unsafe{ 
         rApiReleaseWcharStr(path)
         if(!hIcon.isNull()){
-            let hwnd:HWND = HWND(rgfUll2Ptr(rgfWinHwnd))
+            let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
             // 设置大图标
             winSendMessageW(hwnd, WM_SETICON, UInt64(ICON_BIG), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
             // 设置小图标
@@ -268,160 +269,178 @@ public func rgfWinSetIcon(rgfWinHwnd:RgfHwnd,iconPath:String):Unit{
         }
     }
 }
+/**
+*  @brief 设置窗口Icon图标
+*  @param rgfWin    窗口类
+*  @param iconPath    图标路径
+*/
 public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
     if(rgfWin.gfState >= GFState.Created){
         rgfWinSetIcon(rgfWin.getHwnd(),iconPath)
     }
     throw Exception(rgfErrorWinUncreated)
 }
-// 捕获/释放鼠标
-public func rgfCaptureMouse(rgfWinHwnd:RgfHwnd):Bool{ 
+/**
+*  @brief 设置窗口Icon图标
+*  @param rgfWin    窗口接口
+*  @param iconPath    图标路径
+*/
+public func rgfWinSetIcon(rgfWin:RgfBaseMethod,iconPath:String):Unit{
+    rgfWinSetIcon(rgfWin.hWnd,iconPath)
+}
+
+
+// ---- 以下方法在窗口类中也存在
+
+
+/**
+*  @brief 捕获鼠标
+*  @param hWnd      窗口句柄
+*  @return 是否成功
+*/
+public func rgfCaptureMouse(hWnd:RgfHwnd):Bool{ 
     let ChWnd:HWND  = unsafe { winGetCapture() };
-    let hwnd:HWND = rgfUtilRgfHwndToHwnd(rgfWinHwnd)
+    let hwnd:HWND = rgfUtilRgfHwndToHwnd(hWnd)
     if (ChWnd.toUIntNative() != hwnd.toUIntNative()) {
         return unsafe{ winSetCapture(hwnd) } 
     }
     return false
 }
-public func rgfCaptureMouse(rgfWin:RgfCore):Bool{ 
-    if(rgfWin.gfState >= GFState.Created){
-        let ChWnd:HWND  = unsafe { winGetCapture() };
-        let hwnd:HWND = unsafe { rApiGfClassGetHWND(rgfWin.basePackage) }
-        if (ChWnd.toUIntNative() != hwnd.toUIntNative()) {
-            return unsafe{ winSetCapture(hwnd) } 
-        }
-        return false
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-public func rgfReleaseMouse(rgfWinHwnd:RgfHwnd):Bool{ 
+/**
+*  @brief 释放鼠标
+*  @param hWnd      窗口句柄
+*  @return 是否成功
+*/
+public func rgfReleaseMouse(hWnd:RgfHwnd):Bool{ 
     let ChWnd:HWND  = unsafe { winGetCapture() };
-    let hwnd:HWND = rgfUtilRgfHwndToHwnd(rgfWinHwnd)
+    let hwnd:HWND = rgfUtilRgfHwndToHwnd(hWnd)
     if (ChWnd.toUIntNative() == hwnd.toUIntNative()) {
         return unsafe{ winReleaseCapture(hwnd) } 
     }
     return false
 }
-public func rgfReleaseMouse(rgfWin:RgfCore):Bool{ 
-    if(rgfWin.gfState >= GFState.Created){
-        let ChWnd:HWND  = unsafe { winGetCapture() };
-        let hwnd:HWND = unsafe { rApiGfClassGetHWND(rgfWin.basePackage) }
-        if (ChWnd.toUIntNative() == hwnd.toUIntNative()) {
-            return unsafe{ winReleaseCapture(hwnd) } 
-        }
-        return false
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 设置/获取焦点
+/**
+*  @brief 设置窗口获得焦点
+*  @param hWnd      窗口句柄
+*  @return 原持有焦点的窗口句柄
+*/
 public func rgfSetFocus(hWnd:RgfHwnd):RgfHwnd{ 
     unsafe{ winSetFocus(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
 }
-public func rgfSetFocus(rgfWin:RgfCore):RgfHwnd{ 
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe{ winSetFocus(unsafe { rApiGfClassGetHWND(rgfWin.basePackage) }).toUIntNative() } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
+/**
+*  @brief 获取当前持有焦点的窗口
+*  @return 窗口句柄
+*/
 public func rgfGetFocus():RgfHwnd{ 
     unsafe{ winGetFocus().toUIntNative() } 
 }
-// 激活窗口
+/**
+*  @brief 设置窗口激活
+*  @param hWnd      窗口句柄
+*  @return 原激活窗口句柄
+*/
 public func rgfSetActiveWindow(hWnd:RgfHwnd):RgfHwnd{ 
     unsafe{ winSetActiveWindow(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
 }
-public func rgfSetActiveWindow(rgfWin:RgfCore):RgfHwnd{ 
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe{ winSetActiveWindow(unsafe { rApiGfClassGetHWND(rgfWin.basePackage) }).toUIntNative() } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 设置/获取窗口是否可用
-public func rgfEnableWindow(hWnd:RgfHwnd,bEnable:Bool):Bool{ 
-    unsafe{ winEnableWindow(rgfUtilRgfHwndToHwnd(hWnd),bEnable) } 
-}
-public func rgfEnableWindow(rgfWin:RgfCore,bEnable:Bool):Bool{ 
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe{ winEnableWindow(unsafe { rApiGfClassGetHWND(rgfWin.basePackage) },bEnable) } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-public func rgfIsWindowEnabled(hWnd:RgfHwnd):Bool{ 
-    unsafe{ winIsWindowEnabled(rgfUtilRgfHwndToHwnd(hWnd)) } 
-}
-public func rgfIsWindowEnabled(rgfWin:RgfCore):Bool{ 
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe{ winIsWindowEnabled(unsafe { rApiGfClassGetHWND(rgfWin.basePackage) }) } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 移动窗口
-public func rgfMoveWindow(hWnd:RgfHwnd,x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool{
-    return winMoveWindow(rgfUtilRgfHwndToHwnd(hWnd),x,y,nWidth,nHeight,true);
-}
-public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfRect):Bool{
-    return rgfMoveWindow(hWnd,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
-}
-public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfFRect):Bool{
-    return rgfMoveWindow(hWnd,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
-}
-public func rgfMoveWindow(rgfWin:RgfCore,x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool{
-    if(rgfWin.gfState >= GFState.Created){
-        return winMoveWindow(unsafe { rApiGfClassGetHWND(rgfWin.basePackage) },x,y,nWidth,nHeight,true);
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-public func rgfMoveWindow(rgfWin:RgfCore,rect: RgfRect):Bool{
-    return rgfMoveWindow(rgfWin,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
-}
-public func rgfMoveWindow(rgfWin:RgfCore,rect: RgfFRect):Bool{
-    return rgfMoveWindow(rgfWin,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
-}
-// 设置显示/隐藏窗口
-public func rgfShowWindow(hWnd:RgfHwnd,show:Bool):Bool{
-    return unsafe{ winShowWindow(rgfUtilRgfHwndToHwnd(hWnd),if(show){ SW_SHOWNORMAL }else{ SW_HIDE }) } 
-}
-public func rgfShowWindow(rgfWin:RgfCore,show:Bool):Bool{
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe{ winShowWindow(unsafe { rApiGfClassGetHWND (rgfWin.basePackage) },if(show){ SW_SHOWNORMAL }else{ SW_HIDE }) } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 获取/设置父窗口
-public func rgfGetParent(hWnd:RgfHwnd):RgfHwnd{ 
-    return unsafe{ winGetParent(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
-}
-public func rgfGetParent(rgfWin:RgfCore):RgfHwnd{ 
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe{ winGetParent(unsafe { rApiGfClassGetHWND (rgfWin.basePackage) }).toUIntNative() } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-    
-}
-public func rgfSetParent(hWndChild:RgfHwnd,hWndNewParent:RgfHwnd):RgfHwnd{ 
-    return unsafe{ winSetParent(rgfUtilRgfHwndToHwnd(hWndChild),rgfUtilRgfHwndToHwnd(hWndNewParent)).toUIntNative() } 
-}
-public func rgfSetParent(hWndChild:RgfCore,hWndNewParent:RgfCore):RgfHwnd{ 
-    if(hWndChild.gfState >= GFState.Created && hWndNewParent.gfState >= GFState.Created){
-        return unsafe{ winSetParent(unsafe { rApiGfClassGetHWND (hWndChild.basePackage) },unsafe { rApiGfClassGetHWND (hWndNewParent.basePackage) }).toUIntNative() } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 是否为指定窗口的子窗口
-public func rgfIsChild(hWndParent:RgfHwnd,hWnd:RgfHwnd):Bool{ 
-    return unsafe{ winIsChild(rgfUtilRgfHwndToHwnd(hWndParent),rgfUtilRgfHwndToHwnd(hWnd)) } 
-}
-public func rgfIsChild(hWndParent:RgfCore,hWnd:RgfCore):Bool{ 
-    if(hWndParent.gfState >= GFState.Created && hWnd.gfState >= GFState.Created){
-        return unsafe{ winIsChild(unsafe { rApiGfClassGetHWND (hWndParent.basePackage) },unsafe { rApiGfClassGetHWND (hWnd.basePackage) }) } 
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 获取激活的窗口
+/**
+*  @brief 获取当前激活的窗口句柄
+*  @return 窗口句柄
+*/
 public func rgfGetActiveWindow():RgfHwnd{ 
     return unsafe{ winGetActiveWindow().toUIntNative() } 
 }
-// 获取客户区矩形
+/**
+*  @brief 设置窗口是否可用
+*  @param hWnd      窗口句柄
+*  @param bEnable 是否可用
+*/
+public func rgfEnableWindow(hWnd:RgfHwnd,bEnable:Bool):Bool{ 
+    unsafe{ winEnableWindow(rgfUtilRgfHwndToHwnd(hWnd),bEnable) } 
+}
+/**
+*  @brief 获取窗口是否可用
+*  @return 是否可用
+*/
+public func rgfIsWindowEnabled(hWnd:RgfHwnd):Bool{ 
+    unsafe{ winIsWindowEnabled(rgfUtilRgfHwndToHwnd(hWnd)) } 
+}
+/**
+*  @brief 移动窗口
+*  @param hWnd      窗口句柄
+*  @param x         左边
+*  @param y         顶边
+*  @param nWidth    宽度
+*  @param nHeight   高度
+*  @return 是否成功
+*/
+public func rgfMoveWindow(hWnd:RgfHwnd,x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool{
+    return winMoveWindow(rgfUtilRgfHwndToHwnd(hWnd),x,y,nWidth,nHeight,true);
+}
+/**
+*  @brief 移动窗口
+*  @param hWnd      窗口句柄
+*  @param rect 矩形
+*  @return 是否成功
+*/
+public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfRect):Bool{
+    return rgfMoveWindow(hWnd,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
+}
+/**
+*  @brief 移动窗口
+*  @param hWnd      窗口句柄
+*  @param rect 浮点矩形
+*  @return 是否成功
+*/
+public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfFRect):Bool{
+    return rgfMoveWindow(hWnd,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
+}
+/**
+*  @brief 设置窗口是否显示
+*  @param hWnd      窗口句柄
+*  @param show 是否显示
+*/
+public func rgfShowWindow(hWnd:RgfHwnd,show:Bool):Bool{
+    return unsafe{ winShowWindow(rgfUtilRgfHwndToHwnd(hWnd),if(show){ SW_SHOWNORMAL }else{ SW_HIDE }) } 
+}
+/**
+*  @brief 获取窗口是否显示
+*  @param hWnd      窗口句柄
+*  @return 是否显示
+*/
+public func rgfIsShowWindow(hWnd:RgfHwnd):Bool{
+    return unsafe{ winIsWindowVisible(rgfUtilRgfHwndToHwnd(hWnd)) } 
+}
+/**
+*  @brief 获取当前窗口的父窗口
+*  @param hWnd      窗口句柄
+*  @return 父窗口句柄
+*/
+public func rgfGetParent(hWnd:RgfHwnd):RgfHwnd{ 
+    return unsafe{ winGetParent(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
+}
+/**
+*  @brief 为窗口设置新父窗口
+*  @param hWndChild      窗口句柄
+*  @param hWndNewParent 父窗口句柄
+*  @return 原父窗口句柄，失败则为 0
+*/
+public func rgfSetParent(hWndChild:RgfHwnd,hWndNewParent:RgfHwnd):RgfHwnd{ 
+    return unsafe{ winSetParent(rgfUtilRgfHwndToHwnd(hWndChild),rgfUtilRgfHwndToHwnd(hWndNewParent)).toUIntNative() } 
+}
+/**
+*  @brief 判断当前窗口是否为指定窗口的子窗口
+*  @param hWndParent 父窗口句柄
+*  @param hWnd 窗口句柄
+*  @return 是否为子窗口
+*/
+public func rgfIsChild(hWndParent:RgfHwnd,hWnd:RgfHwnd):Bool{ 
+    return unsafe{ winIsChild(rgfUtilRgfHwndToHwnd(hWndParent),rgfUtilRgfHwndToHwnd(hWnd)) } 
+}
+/**
+*  @brief 获取客户区矩形
+*  @param hWnd      窗口句柄
+*  @return RgfRect
+*/
 public func rgfGetClientRect(hWnd:RgfHwnd):RgfRect{ 
     let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
     let retv:Bool = winGetClientRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
@@ -433,21 +452,11 @@ public func rgfGetClientRect(hWnd:RgfHwnd):RgfRect{
         throw WinException(winGetLastError())
     }
 }
-public func rgfGetClientRect(rgfWin:RgfCore):RgfRect{ 
-    if(rgfWin.gfState >= GFState.Created){
-        let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
-        let retv:Bool = winGetClientRect(unsafe { rApiGfClassGetHWND (rgfWin.basePackage) },lpRect)
-        let retRect:RECT = unsafe{ lpRect.read() }
-        unsafe{ LibC.free<RECT>(lpRect) }
-        if(retv){
-            return RgfRect.toClass(retRect)
-        }else{
-            throw WinException(winGetLastError())
-        }
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 获取窗口矩形
+/**
+*  @brief 获取窗口矩形
+*  @param hWnd      窗口句柄
+*  @return RgfRect
+*/
 public func rgfGetWindowRect(hWnd:RgfHwnd):Option<RgfRect>{
     let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
     let retv:Bool = winGetWindowRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
@@ -459,21 +468,12 @@ public func rgfGetWindowRect(hWnd:RgfHwnd):Option<RgfRect>{
         return Option<RgfRect>.None
     }
 }
-public func rgfGetWindowRect(rgfWin:RgfCore):Option<RgfRect>{
-    if(rgfWin.gfState >= GFState.Created){
-        let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
-        let retv:Bool = winGetWindowRect(unsafe { rApiGfClassGetHWND (rgfWin.basePackage) },lpRect)
-        let retRect:RECT = unsafe{ lpRect.read() }
-        unsafe{ LibC.free<RECT>(lpRect) }
-        if(retv){
-            return RgfRect.toClass(retRect)
-        }else{
-            return Option<RgfRect>.None
-        }
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 鼠标悬停
+/**
+*  @brief 设置监听鼠标悬停
+*  @param hWnd      窗口句柄
+*  @param hoverTime 悬停触发时间
+*  @return 是否成功
+*/
 public func rgfMouseHover(hWnd:RgfHwnd,hoverTime: UInt32):Bool{
     // 悬停时间为0则取消悬停
     let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
@@ -492,28 +492,13 @@ public func rgfMouseHover(hWnd:RgfHwnd,hoverTime: UInt32):Bool{
     unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
     return retv
 }
-public func rgfMouseHover(rgfWin:RgfCore,hoverTime: UInt32):Bool{
-    if(rgfWin.gfState >= GFState.Created){
-        // 悬停时间为0则取消悬停
-        let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
-        var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
-        tmpObj.hwndTrack = unsafe { rApiGfClassGetHWND(rgfWin.basePackage) }
-        if(hoverTime == 0){
-            tmpObj.dwFlags = TME_CANCEL | TME_HOVER
-            tmpObj.dwHoverTime = HOVER_DEFAULT
-        }else{
-            tmpObj.dwFlags = TME_HOVER
-            tmpObj.dwHoverTime = hoverTime
-        }
-        tmpObj.cbSize = 24
-        unsafe{ tmp.write(tmpObj) }
-        let retv = winTrackMouseEvent(tmp)
-        unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
-        return retv
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 坐标转换
+/**
+*  @brief 客户区转屏幕
+*  将当前客户区坐标转换为屏幕坐标
+*  @param hWnd      窗口句柄
+*  @param point 点
+*  @return 转换后点
+*/
 public func rgfClientToScreen(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
     let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
     let ptr = unsafe{ LibC.malloc<POINT>() }
@@ -525,20 +510,13 @@ public func rgfClientToScreen(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{
     unsafe{ LibC.free(ptr) }
     return retvPt
 }
-public func rgfClientToScreen(rgfWin:RgfCore,point:RgfPoint):Option<RgfPoint>{ 
-    if(rgfWin.gfState >= GFState.Created){
-        let hwnd = unsafe { rApiGfClassGetHWND (rgfWin.basePackage) }
-        let ptr = unsafe{ LibC.malloc<POINT>() }
-        unsafe{ ptr.write(point.toStruct()) }
-        var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
-        if(winClientToScreen(hwnd,ptr)){
-            retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
-        }
-        unsafe{ LibC.free(ptr) }
-        return retvPt
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
+/**
+*  @brief 屏幕转客户区
+*  将当前屏幕坐标转换为客户区坐标
+*  @param hWnd      窗口句柄
+*  @param point 点
+*  @return 转换后点
+*/
 public func rgfScreenToClient(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
     let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
     let ptr = unsafe{ LibC.malloc<POINT>() }
@@ -550,38 +528,22 @@ public func rgfScreenToClient(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{
     unsafe{ LibC.free(ptr) }
     return retvPt
 }
-public func rgfScreenToClient(rgfWin:RgfCore,point:RgfPoint):Option<RgfPoint>{ 
-    if(rgfWin.gfState >= GFState.Created){
-        let hwnd = unsafe { rApiGfClassGetHWND (rgfWin.basePackage) }
-        let ptr = unsafe{ LibC.malloc<POINT>() }
-        unsafe{ ptr.write(point.toStruct()) }
-        var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
-        if(winScreenToClient(hwnd,ptr)){
-            retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
-        }
-        unsafe{ LibC.free(ptr) }
-        return retvPt
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-// 获取/释放窗口DC
+/**
+*  @brief 获取窗口DC
+*  @param hWnd      窗口句柄
+*  @return 窗口DC
+*  @attention 凡是获取的窗口DC都一定要通过 hdcRelease 释放
+*/
 public func rgfHdcAcquire(hWnd:RgfHwnd):RgfHdc{
     return unsafe { winGetWindowDC (rgfUtilRgfHwndToHwnd(hWnd)) }.toUIntNative()
 }
-public func rgfHdcAcquire(rgfWin:RgfCore):RgfHdc{
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe { winGetWindowDC (unsafe { rApiGfClassGetHWND (rgfWin.basePackage) }) }.toUIntNative()
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
+/**
+*  @brief 释放窗口DC
+*  @param hWnd      窗口句柄
+*  @param 窗口DC
+*/
 public func rgfHdcRelease(hWnd:RgfHwnd,hdc:RgfHdc):Int32{
     return unsafe { winReleaseDC (rgfUtilRgfHwndToHwnd(hWnd),rgfUtilRgfHdcToHdc(hdc)) }
-}
-public func rgfHdcRelease(rgfWin:RgfCore,hdc:RgfHdc):Int32{
-    if(rgfWin.gfState >= GFState.Created){
-        return unsafe { winReleaseDC (unsafe { rApiGfClassGetHWND (rgfWin.basePackage) },rgfUtilRgfHdcToHdc(hdc)) }
-    }
-    throw Exception(rgfErrorWinUncreated)
 }
 
 
@@ -590,12 +552,21 @@ public func rgfHdcRelease(rgfWin:RgfCore,hdc:RgfHdc):Int32{
 
 public class RgfRectUtils {
     private init(){}
-
+    /**
+    *  @brief 转文本
+    *  @return 格式化文本对象
+    *  本方法将内部内容转换为格式化字符串
+    */
     public static func toString<T>(rect:RgfRect){
         return "{L:" + rect.left.toString() + ",T:" + rect.top.toString() + ",R:" + rect.right.toString() + ",B:" + rect.bottom.toString() + "}"
     }
 
-    // 检查两个矩形是否相交
+    /**
+    *  @brief 检查两个矩形是否相交
+    *  @param rect1 矩形
+    *  @param rect2 矩形
+    *  @return 返回相交部分
+    */
     public static func intersect(rect1:RgfRect, rect2:RgfRect):Option<RgfRect> {
         var result:RgfRect = RgfRect(
             max(rect1.left, rect2.left),
@@ -611,7 +582,12 @@ public class RgfRectUtils {
         }
     }
 
-    // 检查两个矩形是否并肩，即横向时顶底一致，纵向时左右一致
+    /**
+    *  @brief 检查两个矩形是否并肩，即横向时顶底一致，纵向时左右一致
+    *  @param rect1 矩形
+    *  @param rect2 矩形
+    *  @return 0 无; 1;横向并列 2;总向并列
+    */
     public static func abreast(rect1:RgfRect, rect2:RgfRect):Int8{
         if(rect1.top == rect2.top && rect1.bottom == rect2.bottom){
             return 1//横向并列
@@ -621,7 +597,13 @@ public class RgfRectUtils {
         return 0
     }
 
-    // 计算两个RECT相减后的剩余区域矩形集合
+    /**
+    *  @brief 计算两个RECT相减后的剩余区域矩形集合
+    *  @param rect1 矩形
+    *  @param rect2 矩形
+    *  @param haveIntersect 若已有相交部分则传入
+    *  @return 返回减去后的矩形数组
+    */
     public static func subtract(rect1:RgfRect, rect2:RgfRect, haveIntersect!:Option<RgfRect> = Option<RgfRect>.None): Array<RgfRect>{
         let result:ArrayList<RgfRect> = ArrayList<RgfRect>()
     
@@ -707,7 +689,13 @@ public class RgfRectUtils {
         return result.toArray();
     }
 
-    // 计算两个RECT相加的结果
+    /**
+    *  @brief 计算两个RECT相加的结果
+    *  @param rect1 矩形
+    *  @param rect2 矩形
+    *  @param haveIntersect 若已有相交部分则传入
+    *  @return 成功则返回相加后的矩形
+    */
     public static func addition(rect1:RgfRect, rect2:RgfRect, haveAbreast!:Option<Int8> = Option<Int8>.None):Option<RgfRect>{
         if(let Some(abreast) <- if(haveAbreast.isNone()){ abreast(rect1, rect2) }else{ haveAbreast }){
             if(abreast == 1 && min(rect1.right,rect2.right) > max(rect1.left,rect2.left)){//横向并列
@@ -731,7 +719,11 @@ public class RgfRectUtils {
         return Option<RgfRect>.None
     }
 
-    // 计算多个矩形的外接矩形
+    /**
+    *  @brief 计算所有矩形的外接矩形
+    *  @param arr 矩形数组
+    *  @return 成功则返回相加后的矩形
+    */
     public static func bounding(arr:Array<RgfRect>):Option<RgfRect>{
         if(arr.size < 0){ return Option<RgfRect>.None  }
         var left:Int32 = Int32.Max
@@ -748,8 +740,13 @@ public class RgfRectUtils {
         return result
     }
 
-    // 判断一个点是否在矩形内（包括边界情况）
-    public static func posInRect(rect:RgfRect,pos:RgfPoint){
+    /**
+    *  @brief 判断一个点是否在矩形内（包括边界情况）
+    *  @param rect 矩形数组
+    *  @param pos  坐标点
+    *  @return 是否存在
+    */
+    public static func posInRect(rect:RgfRect,pos:RgfPoint):Bool{
         if(
             pos.x >= rect.left && pos.x <= rect.right &&
             pos.y >= rect.top && pos.y <= rect.bottom
@@ -765,7 +762,13 @@ public class RgfRectUtils {
 public class RgfColorUtils {
     private init(){}
 
-    // 色彩线性差值 t=[0,1]
+    /**
+    *  @brief  色彩线性差值
+    *  @param color1 色彩1
+    *  @param color2 色彩2
+    *  @param t      步值 [0,1]
+    *  @return 插值后的浮点色彩值
+    */
     public static func lerp(color1:RgfFColor, color2:RgfFColor, t:Float32):RgfFColor {
         // 确保 t 在 [0, 1] 范围内
         let tmpv = min(max(t, 0.0), 1.0);

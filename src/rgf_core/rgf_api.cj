@@ -26,11 +26,11 @@ import rgf.rgf_core.win_def.*
 @CallingConv[STDCALL]
 foreign func rApiCharStrToWcharStr (content:CString):LPWSTR;
 /**
- *  @brief 将Cangjie字符串转换为C宽字符串(含编码转换)
- *  @param str 仓颉字符串
- *  @return 宽字符串指针
- *  @note 本函数创建的字符串需要使用  rgfReleaseWcharStr() 方法释放
- */
+*  @brief 将Cangjie字符串转换为C宽字符串(含编码转换)
+*  @param str 仓颉字符串
+*  @return 宽字符串指针
+*  @note 本函数创建的字符串需要使用  rgfReleaseWcharStr() 方法释放
+*/
 public func rgfStrToWcharStr (str: String):LPWSTR{
     let tmp:CString = unsafe{ LibC.mallocCString(str) }
     let wchar:LPCWSTR = unsafe{ rApiCharStrToWcharStr(tmp) }
@@ -41,10 +41,10 @@ public func rgfStrToWcharStr (str: String):LPWSTR{
 @CallingConv[STDCALL]
 foreign func rApiWcharStrToCharStr (content:LPWSTR):CString;
 /**
- *  @brief 将C宽字符串转换为Cangjie字符串(含编码转换)
- *  @param str 宽字符串指针
- *  @return 仓颉字符串
- */
+*  @brief 将C宽字符串转换为Cangjie字符串(含编码转换)
+*  @param str 宽字符串指针
+*  @return 仓颉字符串
+*/
 public func rgfWcharStrToCharStr (str: LPWSTR):String{
     let char:CString = unsafe{ rApiWcharStrToCharStr(str) }
     let wchar:String = char.toString()
@@ -55,90 +55,90 @@ public func rgfWcharStrToCharStr (str: LPWSTR):String{
 @CallingConv[STDCALL]
 foreign func rApiFree (cPtr:CPointer<Unit>):Unit;
 /**
- *  @brief 释放宽字符串
- *  本函数用于释放 rgfStrToWcharStr 函数申请的内存空间
- *  @param cPtr 宽字符串指针
- */
+*  @brief 释放宽字符串
+*  本函数用于释放 rgfStrToWcharStr 函数申请的内存空间
+*  @param cPtr 宽字符串指针
+*/
 public func rgfFree (cPtr:CPointer<Unit>):Unit{ unsafe{ rApiFree(cPtr) } }
 internal func rApiReleaseWcharStr(cPtr:LPWSTR):Unit{ unsafe{ rgfFree(CPointer<Unit>(cPtr)) } }
 @CallingConv[STDCALL]
 foreign func rApiWcharslen(wcharPtr:LPWSTR):UInt32
 /**
- *  @brief 获取C宽字符串长度
- *  @return 字符串长度（宽字符数）
- */
+*  @brief 获取C宽字符串长度
+*  @return 字符串长度（宽字符数）
+*/
 public func rgfWcharslen(wcharPtr:LPWSTR):UInt32{ unsafe{ rApiWcharslen(wcharPtr) } }
 
 @CallingConv[STDCALL]
 @FastNative
 foreign func rApiUll2Ptr(ptrVal:UIntNative):CPointer<Unit>
 /**
- *  @brief 将无符号数值转换为C侧指针
- *  本函数用于明确指针地址值时，将地址恢复为指针
- *  @param ptrVal 指针地址
- *  @return 指针
- */
+*  @brief 将无符号数值转换为C侧指针
+*  本函数用于明确指针地址值时，将地址恢复为指针
+*  @param ptrVal 指针地址
+*  @return 指针
+*/
 public func rgfUll2Ptr(ptrVal:UIntNative):CPointer<Unit>{ unsafe{ rApiUll2Ptr(ptrVal) } }
 
 @CallingConv[STDCALL]
 @FastNative
 foreign func rApill2Ptr(ptrVal:IntNative):CPointer<Unit>
 /**
- *  @brief 将有符号数值转换为C侧指针
- *  本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
- *  @param ptrVal 指针地址
- *  @return 指针
- */
+*  @brief 将有符号数值转换为C侧指针
+*  本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
+*  @param ptrVal 指针地址
+*  @return 指针
+*/
 public func rgfll2Ptr(ptrVal:IntNative):CPointer<Unit>{ unsafe{ rApill2Ptr(ptrVal) } }
 
 @CallingConv[STDCALL]
 foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Float32, CurveType:UInt8):Float32;
 /**
- *  @brief RGF缓动函数
- *  本函数用于将线性运动转为非线性运动
- *  @param percentage  百分比(0.~1.)
- *  @param startValue  起始值
- *  @param targetValue 目标值
- *  @param curveType   缓动函数类型
- *  @return 指针
- */
+*  @brief RGF缓动函数
+*  本函数用于将线性运动转为非线性运动
+*  @param percentage  百分比(0.~1.)
+*  @param startValue  起始值
+*  @param targetValue 目标值
+*  @param curveType   缓动函数类型
+*  @return 指针
+*/
 public func rgfTweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:rgfTween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,rgfTween.e2Num(curveType)) } }
 
 @CallingConv[STDCALL]
 foreign func rApiSetCurrentDirectoryToExe():Unit;
 /**
- *  @brief 模块当前路径配置
- *  本函数将当前程序的存储路径作为相对路径的起始点
- */
+*  @brief 模块当前路径配置
+*  本函数将当前程序的存储路径作为相对路径的起始点
+*/
 public func rgfSetCurrentDirectoryToModule():Unit{ unsafe{ rApiSetCurrentDirectoryToExe() } }
 
 
 @CallingConv[STDCALL]
 foreign func rApiInitialize ():RgfContextPtr;
 /**
- *  @brief RGF绘制库全局初始化
- *  @return Token RGF全局上下文
- *  本函数创建的上下文环境需要使用 rgfDestroy() 方法释放
- */
+*  @brief RGF绘制库全局初始化
+*  @return Token RGF全局上下文
+*  本函数创建的上下文环境需要使用 rgfDestroy() 方法释放
+*/
 public func rgfInitialize():RgfContextPtr{ unsafe{ rApiInitialize() } };
 @CallingConv[STDCALL]
 foreign func rApiDestroy (token:RgfContextPtr):Bool;
 /**
- *  @brief RGF绘制库全局释放
- *  @param token RGF库全局上下文
- *  @return 是否成功释放
- */
+*  @brief RGF绘制库全局释放
+*  @param token RGF库全局上下文
+*  @return 是否成功释放
+*/
 public func rgfDestroy (token:RgfContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
 @CallingConv[STDCALL]
 foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBackground:INT, style:UINT):RgfWinCtxt;
 /**
- *  @brief RGF绘制库封装的窗口类注册方法
- *  @param className        窗口类名
- *  @param hInstance        程序实例
- *  @param hbrBackground    窗口背景画刷
- *  @param style            窗口风格
- *  @note 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
- */
+*  @brief RGF绘制库封装的窗口类注册方法
+*  @param className        窗口类名
+*  @param hInstance        程序实例
+*  @param hbrBackground    窗口背景画刷
+*  @param style            窗口风格
+*  @note 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
+*/
 public func rgfRegisterWinClass (ctxt:RgfWinContext,className:String, hInstance:RgfContext, hbrBackground:INT, style:UINT):Unit{ 
     let str:LPWSTR = unsafe{ rgfStrToWcharStr(className) }
     ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,hInstance.hInst,hbrBackground,style) } 
@@ -149,11 +149,11 @@ public func rgfRegisterWinClass (ctxt:RgfWinContext,className:String, hInstance:
 @CallingConv[STDCALL]
 foreign func rApiUnregisterWinClass (winClass:RgfWinCtxt):Bool;
 /**
- *  @brief RGF绘制库封装的窗口类注销方法
- *  @param className        窗口类名
- *  @param hInstance        程序实例
- *  @note 凡注册的窗口类都应该由本方法注销
- */
+*  @brief RGF绘制库封装的窗口类注销方法
+*  @param className        窗口类名
+*  @param hInstance        程序实例
+*  @note 凡注册的窗口类都应该由本方法注销
+*/
 public func rgfUnregisterWinClass (ctxt:RgfWinContext):Bool{ return unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } }
 
 // 以下为 类 相关函数

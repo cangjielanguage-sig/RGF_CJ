@@ -272,7 +272,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: ToSt
     /**
     *  @brief 转文本
     *  @return 格式化文本对象
-    *  本方法将内部内容转换为格式化字符串，主要用于调试
+    *  本方法将内部内容转换为格式化字符串
     */
     public override open func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -850,7 +850,7 @@ public open class RgfCore <: ToString {
     /**
     *  @brief 转文本
     *  @return 格式化文本对象
-    *  本方法将内部内容转换为格式化字符串，主要用于调试
+    *  本方法将内部内容转换为格式化字符串
     */
     public override open func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -921,7 +921,7 @@ public interface RgfBaseMethod {
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
     func isChild(parent:RgfBaseMethod):Bool{ 
-        return unsafe{ winIsChild(rgfUtilRgfHwndToHwnd(hWnd),rgfUtilRgfHwndToHwnd(parent.hWnd)) } 
+        return isChild(parent.hWnd)
     }
     /**
     *  @brief 判断当前窗口是否为指定窗口的子窗口
@@ -961,7 +961,7 @@ public interface RgfBaseMethod {
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
     func setParent(parent:RgfBaseMethod):RgfHwnd{ 
-        return unsafe{ winSetParent(rgfUtilRgfHwndToHwnd(hWnd),unsafe { rgfUtilRgfHwndToHwnd (parent.hWnd) }).toUIntNative() } 
+        return setParent(parent.hWnd)
     }
     /**
     *  @brief 为窗口设置新父窗口
@@ -1092,7 +1092,7 @@ public interface RgfBaseMethod {
     }
     /**
     *  @brief 设置窗口是否显示
-    *  @param enable 是否显示
+    *  @param show 是否显示
     *  @exception 若请求时窗口未创建，则抛出异常
     */
     func show(show:Bool):Unit{
@@ -1214,11 +1214,11 @@ public open class RgfBase <: RgfCore & RgfBaseMethod {
 // ---------------------------------------------------------------------------------------------------- 入口封装
 
 /**
- *  @brief RGF库主入口函数
- *  @param create 用于创建窗口相关资源
- *  @param destroy 用于释放窗口相关资源
- *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
- */
+*  @brief RGF库主入口函数
+*  @param create 用于创建窗口相关资源
+*  @param destroy 用于释放窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
 public func rgfMain(
     create:(context:RgfContext)->Unit,
     destroy:(context:RgfContext)->Unit
