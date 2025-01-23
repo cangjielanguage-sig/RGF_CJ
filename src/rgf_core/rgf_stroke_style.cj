@@ -54,7 +54,7 @@ public open class StrokeStyle <: RgfSfcSubObjBase{
     }
 
     /**
-    *  @brief 获取开始点线条帽样式
+    *  @brief 获取开始线条帽样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
@@ -63,7 +63,7 @@ public open class StrokeStyle <: RgfSfcSubObjBase{
         return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetStartCap(objPtr) })
     }
     /**
-    *  @brief 获取结束点线条帽样式
+    *  @brief 获取结束线条帽样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
