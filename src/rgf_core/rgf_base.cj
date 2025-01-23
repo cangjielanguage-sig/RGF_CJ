@@ -208,7 +208,34 @@ internal enum RgfSfcSubObjType {
         }
     }
 }
-sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: ToString{
+public interface IObjLink{
+    /**
+    *  @brief 有效性验证
+    *  @return 是否有效
+    */
+    func isValid():Bool
+    /**
+    *  @brief 对象释放
+    *  @return 是否释放成功
+    */
+    func release():Bool
+    /**
+    *  @brief 底层内部对象获取接口
+    *  @param vtype   获取ID
+    *  @return 返回底层内部对象
+    *  @attention 在不了解内部构造的前请勿轻易使用
+    */
+    func get(vType:Int32):Option<Any>
+    /**
+    *  @brief 底层内部对象设置接口
+    *  @param vAny    传入的底层内部对象
+    *  @param vtype   获取ID
+    *  @return 是否设置成功
+    *  @attention 在不了解内部构造的前请勿轻易使用
+    */
+    func set(vAny:Any,vType:Int32):Bool
+}
+sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: IObjLink & ToString{
     internal var objPtr:CPointer<Unit>;
     internal var objType:RgfSfcSubObjType;
     init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType) {

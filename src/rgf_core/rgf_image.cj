@@ -37,22 +37,47 @@ public open class Image <: RgfSfcSubObjBase{
             Int32(getWidth()),Int32(getHeight())
         )
     }
+    /**
+    *  @brief 获取图像矩形
+    *  @return 矩形
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getRect():RgfRect{
         return RgfRect.toClass(getRectInner())
     }
 
+    /**
+    *  @brief 获取图像宽度
+    *  @return 宽度
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public open func getWidth ():Float32{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiImgClassGetWidth(objPtr) }
     }
+    /**
+    *  @brief 获取图像高度
+    *  @return 高度
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public open func getHeight ():Float32{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiImgClassGetHeight(objPtr) }
     }
+    /**
+    *  @brief 获取图像横向DPI
+    *  @return DPI
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public open func getDpiX ():Float32{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiImgClassGetDpiX(objPtr) }
     }
+    /**
+    *  @brief 获取图像纵向DPI
+    *  @return DPI
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public open func getDpiY ():Float32{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiImgClassGetDpiY(objPtr) }

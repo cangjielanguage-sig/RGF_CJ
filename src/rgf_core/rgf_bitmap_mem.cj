@@ -29,16 +29,25 @@ public open class MemBitmap <: RgfSfcSubObjBase{
             rApiMemBmpClassCreate()
         },RgfSfcSubObjType.MemBitmap)
     }
+    /**
+    *  @brief 从文件加载位图
+    *  @param uri   文件路径
+    */
     public init(uri:String){
         super(CPointer<Unit>(),RgfSfcSubObjType.MemBitmap)
         objPtr = unsafe{ rApiMemBmpClassCreate() }
         let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
-        let tmp:Bool = unsafe{ rApiMemBmpClassLoadFromFile(objPtr,uriPtr) }
+        unsafe{ rApiMemBmpClassLoadFromFile(objPtr,uriPtr) }
         unsafe{
             rApiReleaseWcharStr(uriPtr)
         }
     }
-    // 从文件加载
+    /**
+    *  @brief 从文件加载位图
+    *  @param uri   文件路径
+    *  @return 是否加载成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func loadFromFile (uri:String):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
@@ -48,6 +57,11 @@ public open class MemBitmap <: RgfSfcSubObjBase{
         }
         return tmp;
     }
+    /**
+    *  @brief 从屏幕截取图像作为位图
+    *  @return 是否加载成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func loadFromScreen ():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMemBmpClassLoadFromScreen(objPtr) }

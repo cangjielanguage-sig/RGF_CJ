@@ -29,6 +29,11 @@ public open class LinearGradientBrush <: Brush{
     internal init(oPtr:CPointer<Unit>){
         super(oPtr,)
     }
+    /**
+    *  @brief 转文本
+    *  @return 格式化文本对象
+    *  本方法将内部内容转换为格式化字符串
+    */
     public override open func toString():String{
         // 未被单独列举释放的子类需要覆盖 toString 以满足类型输出
         let builder:StringBuilder = StringBuilder();
@@ -37,11 +42,20 @@ public open class LinearGradientBrush <: Brush{
         builder.append(",\"type\":\"LinearGradientBrush\"}");
         return builder.toString()
     }
-
+    /**
+    *  @brief 是否启用伽马校正
+    *  @return 是否启用
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getGammaCorrection ():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiLinGdtBrhClassGetGammaCorrection(objPtr) }
     }
+    /**
+    *  @brief 获取矩形
+    *  @return 矩形
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getRectangle ():RgfFRect{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiLinGdtBrhClassGetRectangle(objPtr) }.toClass()

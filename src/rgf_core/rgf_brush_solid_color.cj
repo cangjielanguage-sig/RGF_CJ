@@ -38,14 +38,34 @@ public open class SolidColorBrush <: Brush{
         return builder.toString()
     }
 
+    /**
+    *  @brief 获取画刷颜色
+    *  @return 颜色
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getColor ():RgfFColor{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiSolidBrhClassGetColor(objPtr) }.toClass()
     }
+    /**
+    *  @brief 设置画刷颜色
+    *  @param r 0.0~1.0 红色
+    *  @param g 0.0~1.0 绿色
+    *  @param b 0.0~1.0 蓝色
+    *  @param a 0.0~1.0 透明度
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func setColor (r:Float32 , g:Float32, b:Float32, a:Float32):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiSolidBrhClassSetColor(objPtr,r,g,b,a) }
     }
+    /**
+    *  @brief 设置画刷颜色
+    *  @param color 颜色值
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func setColor (color:RgfFColor):Bool{
         setColor(color.r,color.g,color.b,color.a);
     }

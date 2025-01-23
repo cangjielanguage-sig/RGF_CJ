@@ -53,40 +53,85 @@ public open class StrokeStyle <: RgfSfcSubObjBase{
         return true
     }
 
+    /**
+    *  @brief 获取开始点线条帽样式
+    *  @return 线条帽样式
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getStartCap ():RgfCapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetStartCap(objPtr) })
     }
-    public func getEndCap (sstyClass:RgfStrokeStyle):RgfCapStyle{
+    /**
+    *  @brief 获取结束点线条帽样式
+    *  @return 线条帽样式
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getEndCap ():RgfCapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetEndCap(objPtr) })
     }
-    public func getDashCap (sstyClass:RgfStrokeStyle):RgfCapStyle{
+    /**
+    *  @brief 获取虚线条帽样式
+    *  @return 线条帽样式
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getDashCap ():RgfCapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetDashCap(objPtr) })
     }
-    public func getDashStyle (sstyClass:RgfStrokeStyle):RgfDashStyle{
+    /**
+    *  @brief 获取虚线样式
+    *  @return 线条帽样式
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getDashStyle ():RgfDashStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return RgfDashStyle.num2e(unsafe{ rApiSstyClassGetDashStyle(objPtr) })
     }
-    public func getLineJoin (sstyClass:RgfStrokeStyle):RgfLineJoin{
+    /**
+    *  @brief 获取线条联接样式
+    *  @return 联接样式
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getLineJoin ():RgfLineJoin{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return RgfLineJoin.num2e(unsafe{ rApiSstyClassGetLineJoin(objPtr) })
     }
-    public func getDashOffset (sstyClass:RgfStrokeStyle):Float32{
+    /**
+    *  @brief 获取虚线偏移量
+    *  @return 偏移量
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getDashOffset ():Float32{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiSstyClassGetDashOffset(objPtr) }
     }
-    public func getMiterLimit (sstyClass:RgfStrokeStyle):Float32{
+    /**
+    *  @brief 获取斜接长度
+    *  @return 长度
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getMiterLimit ():Float32{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiSstyClassGetMiterLimit(objPtr) }
     }
+    /**
+    *  @brief 获取虚线段定义数组
+    *  @return 数组
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getDashes():Array<Float32>{
         let arrTmp:Array<Float32> = Array<Float32>(dashesArraySize,{i=>
             unsafe{ dashesArray.read(i) }
         });
         return arrTmp
     }
+    /**
+    *  @brief 获取虚线段段数
+    *  @return 虚线段数组长度
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
     public func getDashesCount():Int64{
         return dashesArraySize
     }

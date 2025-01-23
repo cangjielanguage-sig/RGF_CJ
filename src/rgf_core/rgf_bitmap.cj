@@ -29,6 +29,11 @@ public open class Bitmap <: Image{
     internal init(oPtr:CPointer<Unit>){
         super(oPtr)
     }
+    /**
+    *  @brief 转文本
+    *  @return 格式化文本对象
+    *  本方法将内部内容转换为格式化字符串
+    */
     public override open func toString():String{
         // 未被单独列举释放的子类需要覆盖 toString 以满足类型输出
         let builder:StringBuilder = StringBuilder();
