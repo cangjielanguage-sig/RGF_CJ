@@ -3,7 +3,7 @@
 [package]
   vendor = "Raozijun"
   cjc-version = "0.57.3"
-  compile-option = "--cfg \"RGF_LANG=zh-cn\" -Woff unused  -g -O0"
+  compile-option = "--cfg \"RGF_LANG=zh-cn\" -Woff unused --debug-macro -g -O0"
   description = "RGF Cangjie SDK Implementation"
   version = "1.0.1"
   link-option = "-L ./libs -l user32 -l imm32"
