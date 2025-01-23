@@ -23,6 +23,11 @@
 macro package rgf.rgf_core.macros
 import std.ast.*
 
+let FLAG_SKIP:String = "skip"
+
+let FUNC_NAME_SKIP:String = "skip"
+let FUNC_NAME_LIFECYCLE:String = "lifeCycle"
+
 public macro lifeCycle(input: Tokens): Tokens {
     // 获取一个 Decl 声明节点
     let decl = parseDecl(input)
@@ -43,30 +48,42 @@ public macro lifeCycle(input: Tokens): Tokens {
                 }
             }()
         })
+        // 获取需要跳过的内层宏
+        let skipMsg = getChildMessages(FUNC_NAME_SKIP)
+        for (m in skipMsg) {
+            let identName = m.getString(FLAG_SKIP)
+            resIndependent.removeIf({e:String=> return e == identName })
+        }
+        // 开始实现自动释放
         let registerFuncs:ArrayList<RegisterFunc> = ArrayList<RegisterFunc>()
-        // 向销毁设备相关资源函数内添加释放代码
-        registerFuncs.append(RegisterFunc(
-            "destroyDeviceResources",
-            quote(public func destroyDeviceResources():Bool{ return true; }),
-            {block:Block=>
-                for(e in resDependent){
-                    block.nodes.prepend(parseExpr(
-                        quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
-                    ))
+        if(resDependent.size > 0){
+            // 向销毁设备相关资源函数内添加释放代码
+            registerFuncs.append(RegisterFunc(
+                "destroyDeviceResources",
+                quote(public func destroyDeviceResources():Bool{ return true; }),
+                {block:Block=>
+                    for(e in resDependent){
+                        block.nodes.prepend(parseExpr(
+                            quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
+                        ))
+                    }
                 }
-            }
-        ))
-        registerFuncs.append(RegisterFunc(
-            "destroyed",
-            quote(public func destroyed():Unit{}),
-            {block:Block=>
-                for(e in resIndependent){
-                    block.nodes.prepend(parseExpr(
-                        quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
-                    ))
+            ))
+        }
+        if(resIndependent.size > 0){
+            // 向销毁函数内添加释放设备无关资源代码
+            registerFuncs.append(RegisterFunc(
+                "destroyed",
+                quote(public func destroyed():Unit{}),
+                {block:Block=>
+                    for(e in resIndependent){
+                        block.nodes.prepend(parseExpr(
+                            quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
+                        ))
+                    }
                 }
-            }
-        ))
+            ))
+        }
 
         ensureExistFunc(classDecl.body.decls,registerFuncs)
         return classDecl.toTokens()
@@ -77,29 +94,24 @@ public macro lifeCycle(input: Tokens): Tokens {
     return input
 }
 
-/*
-@deprecated
-public macro dest(input: Tokens): Tokens {
+public macro skip(input: Tokens): Tokens {
     // 确保当前节点在外层宏中
-    assertParentContext("lifeCycle")
+    assertParentContext(FUNC_NAME_LIFECYCLE)
     // 获取一个 Decl 声明节点
     let decl = parseDecl(input)
-    // 确保获取到的是 Class 声明节点
+    // 确保获取到的是 VarDecl 声明节点
     if(let Some(varDecl) <- (decl as VarDecl)){
-        // TODO 判断类型
-        // 判断是否存在赋值语句
-        var haveAssign = true
-        if(varDecl.assign.kind != TokenKind.ASSIGN){
-            // 不存在赋值语句则自动补齐
-            varDecl.assign = Token(TokenKind.ASSIGN)
-            varDecl.expr = CallExpr(quote($(varDecl.declType)()))
+        // 为变量则获取类型名
+        var typeIdentifier = getTypeNameFromVarDecl(varDecl)
+        if(typeIdentifier != "" && isDeviceIndependentResources(typeIdentifier)){
+            // 通知外层宏跳过自动 release() 此对象
+            setItem(FLAG_SKIP, varDecl.identifier.value)
+        }else{
+            diagReport(DiagReportLevel.ERROR, input, "[RGF]>> '@Skip' can only skip device independent resources",   "Incorrect type")
         }
-        // 通知外层宏自动 release() 此对象
-        setItem("release", varDecl.identifier.value)
         return varDecl.toTokens()
     }else{
         diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Incorrect node declaration",   "Should be a var declaration")
         return Tokens()
     }
 }
-*/

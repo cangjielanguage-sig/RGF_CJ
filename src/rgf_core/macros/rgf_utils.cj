@@ -52,24 +52,29 @@ func isDeviceResources(declType:String):Bool{
         case _ => false
     }
 }
+// 从类型声明中获取类型名
+func getTypeNameFromVarDecl(varDecl:VarDecl):String{
+    if(let Some(refTp) <- (varDecl.declType as RefType)){
+        // 为自定义类型
+        return refTp.identifier.value
+    }else if(let Some(callFunc) <- (varDecl.expr as CallExpr)){
+        if(let Some(refExpr) <- (callFunc.callFunc as RefExpr)){
+            // 函数初始化携带的类型名
+            return refExpr.identifier.value
+        }
+    }
+    return ""
+}
 // 遍历所有声明节点，并且回调对应的内容
 func traverseRes(decls:ArrayList<Decl>,callback:(varDecl:VarDecl,typeName:String,resTp:ResType)->Unit){
     for (decl in decls) {
         if(let Some(varDecl) <- (decl as VarDecl)){
-            // 为变量
-            var identifier = ""
-            if(let Some(refTp) <- (varDecl.declType as RefType)){
-                // 为自定义类型
-                identifier = refTp.identifier.value
-            }else if(let Some(callFunc) <- (varDecl.expr as CallExpr)){
-                if(let Some(refExpr) <- (callFunc.callFunc as RefExpr)){
-                    identifier = refExpr.identifier.value
-                }
-            }
-            if(identifier != ""){
-                if(isDeviceResources(identifier)){
+            // 为变量则获取类型名
+            var typeIdentifier = getTypeNameFromVarDecl(varDecl)
+            if(typeIdentifier != ""){
+                if(isDeviceResources(typeIdentifier)){
                     // 设备有关成员回调
-                    callback(varDecl,identifier,ResType.Dependent)
+                    callback(varDecl,typeIdentifier,ResType.Dependent)
 
                     // 判断设备相关资源是否存在默认初始化语句，没有则追加
                     if(varDecl.assign.kind != TokenKind.ASSIGN){
@@ -77,9 +82,9 @@ func traverseRes(decls:ArrayList<Decl>,callback:(varDecl:VarDecl,typeName:String
                         varDecl.assign = Token(TokenKind.ASSIGN)
                         varDecl.expr = CallExpr(quote($(varDecl.declType)()))
                     }
-                }else if(isDeviceIndependentResources(identifier)){
+                }else if(isDeviceIndependentResources(typeIdentifier)){
                     // 设备无关成员回调
-                    callback(varDecl,identifier,ResType.Independent)
+                    callback(varDecl,typeIdentifier,ResType.Independent)
                 }
             }
         }
