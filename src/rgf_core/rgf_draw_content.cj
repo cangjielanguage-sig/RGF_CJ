@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 
-public interface DrawContent{
+public interface IDrawContent{
     // 开始绘制
     func beginDraw():Bool
     // 结束绘制

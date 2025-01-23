@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 
-public interface DrawCreater{
+public interface IDrawCreater{
     // 创建纯色画刷
     func createSolidColorBrush(r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):SolidColorBrush
     func createSolidColorBrush(color:RgfFColor, width:Float32):SolidColorBrush

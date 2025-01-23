@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 
-public open class Layer <: Image & DrawContent{
+public open class Layer <: Image & IDrawContent{
     public init(){
         super(CPointer<Unit>())
     }

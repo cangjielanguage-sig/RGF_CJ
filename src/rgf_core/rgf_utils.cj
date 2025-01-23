@@ -238,7 +238,7 @@ public func rgfWinIsMainWin(hWnd:RgfHwnd):Bool{
 *  @param rgfWin  窗口接口
 *  @return 是否为主窗口
 */
-public func rgfWinIsMainWin(rgfWin:RgfBaseMethod):Bool{
+public func rgfWinIsMainWin(rgfWin:IRgfBaseMethod):Bool{
     return rgfWinIsMainWin(rgfWin.hWnd)
 }
 /**
@@ -276,7 +276,7 @@ public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
 */
 public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
     if(rgfWin.gfState >= GFState.Created){
-        rgfWinSetIcon(rgfWin.getHwnd(),iconPath)
+        rgfWinSetIcon(rgfWin.hWnd,iconPath)
     }
     throw Exception(rgfErrorWinUncreated)
 }
@@ -285,7 +285,7 @@ public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
 *  @param rgfWin    窗口接口
 *  @param iconPath    图标路径
 */
-public func rgfWinSetIcon(rgfWin:RgfBaseMethod,iconPath:String):Unit{
+public func rgfWinSetIcon(rgfWin:IRgfBaseMethod,iconPath:String):Unit{
     rgfWinSetIcon(rgfWin.hWnd,iconPath)
 }
 

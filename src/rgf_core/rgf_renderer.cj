@@ -23,7 +23,7 @@
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
 
-sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRendererCore <: RgfSfcSubObjBase & DrawContent & DrawCreater{
+sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRendererCore <: RgfSfcSubObjBase & IDrawContent & IDrawCreater{
     internal init(){
         super(CPointer<Unit>(),RgfSfcSubObjType.Renderer)
     }

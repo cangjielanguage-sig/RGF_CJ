@@ -826,16 +826,18 @@ public open class RgfCore <: ToString {
         }
         return false
     }
-    /**
-    *  @brief 获取窗口句柄
-    *  @return 窗口句柄
-    *  @exception 若请求时窗口未创建，则抛出异常
-    */
-    public func getHwnd():RgfHwnd{ 
-        if(gfState >= GFState.Initialized){
-            return unsafe { rApiGfClassGetHWND (basePackage).toUIntNative(); }
+    public prop hWnd:RgfHwnd{
+        /**
+        *  @brief 获取窗口句柄
+        *  @return 窗口句柄
+        *  @exception 若请求时窗口未创建，则抛出异常
+        */
+        get() { 
+            if(gfState >= GFState.Initialized){
+                return unsafe { rApiGfClassGetHWND (basePackage).toUIntNative(); }
+            }
+            throw Exception(rgfErrorWinUncreated)
         }
-        throw Exception(rgfErrorWinUncreated)
     }
     /**
     *  @brief 窗口是否已经创建
@@ -855,13 +857,13 @@ public open class RgfCore <: ToString {
     public override open func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"Win\":{\"hwnd\":");
-        builder.append(getHwnd());
+        builder.append(hWnd);
         builder.append("}");
         return builder.toString()
     }
 }
 // ---------------------------------------------------------------------------------------------------- RgfBase(RGF库窗口类,携带窗口方法)
-public interface RgfBaseMethod {
+public interface IRgfBaseMethod {
     // 扩展实现 hWnd 时应该确保其中进行了窗口的有效性验证 例如：if(obj.gfState >= GFState.Created) 或 isCreated()
     prop hWnd:RgfHwnd
 
@@ -920,7 +922,7 @@ public interface RgfBaseMethod {
     *  @return 是否为子窗口
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
-    func isChild(parent:RgfBaseMethod):Bool{ 
+    func isChild(parent:IRgfBaseMethod):Bool{ 
         return isChild(parent.hWnd)
     }
     /**
@@ -960,7 +962,7 @@ public interface RgfBaseMethod {
     *  @return 原父窗口句柄，失败则为 0
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
-    func setParent(parent:RgfBaseMethod):RgfHwnd{ 
+    func setParent(parent:IRgfBaseMethod):RgfHwnd{ 
         return setParent(parent.hWnd)
     }
     /**
@@ -1203,12 +1205,7 @@ public interface RgfBaseMethod {
         return unsafe { winReleaseDC (hwnd,rgfUtilRgfHdcToHdc(hdc)) }
     }
 }
-public open class RgfBase <: RgfCore & RgfBaseMethod {
-    public prop hWnd:RgfHwnd{
-        get() { 
-            return getHwnd()
-        }
-    }
+public open class RgfBase <: RgfCore & IRgfBaseMethod {
 }
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
