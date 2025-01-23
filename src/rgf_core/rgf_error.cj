@@ -35,6 +35,12 @@ public const rgfErrorWinUncreated:String = "\n[RGF]>> Accessing uncreated window
 @When[RGF_LANG == "zh-cn"]
 public const rgfErrorWinUncreated:String = "\n[RGF]>> 访问未创建的窗口类！"
 
+//Windows Api 出现错误！错误码：
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows API encountered an error! Error code: "
+@When[RGF_LANG == "zh-cn"]
+public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows Api 出现错误！错误码: "
+
 //这是一条'调试程序'告警消息，不影响'正式程序'执行！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
 public const rgfWarningNote:String = "\n[RGF]>> (This is a 'debug exe' warning message and does not affect 'release exe' execution!)"
@@ -48,16 +54,38 @@ public const rgfMessageNote:String = "\n[RGF]>> (This is a 'debug exe' message a
 public const rgfMessageNote:String = "\n[RGF]>> (这是一条'调试程序'消息，不影响'正式程序'执行！)"
 
 
-//When rendering asynchronously, please ensure the class instance is validated.
+//When rendering asynchronously, please ensure the class instance is validated!
 //异步调用渲染时，请对类实例进行有效性验证！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
 public const rgfWarnValidRdObj:String = "\n When rendering asynchronously, please ensure the class instance is validated!"
 @When[RGF_LANG == "zh-cn"]
 public const rgfWarnValidRdObj:String = "\n 异步调用渲染时，请对类实例进行有效性验证！"
 
-//When rendering asynchronously, please ensure the class instance is validated.
-//异步调用渲染时，请对类实例进行有效性验证！
+//We are currently conducting a numerical reinterpretation related to negative values!
+//当前正在进行负值相关的数值重解释！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
 public const rgfNegativeReinter:String = "\n We are currently conducting a numerical reinterpretation related to negative values!"
 @When[RGF_LANG == "zh-cn"]
 public const rgfNegativeReinter:String = "\n 当前正在进行负值相关的数值重解释！"
+
+/**
+ *  @brief Win异常类
+ *  本异常为系统相关异常
+ */
+public open class WinException <: Exception {
+    private let errorCode:UInt32
+    public init(winErrorCode:UInt32) {
+        super(rgfErrorWindowsApi + winErrorCode.toString())
+        errorCode = winErrorCode
+    }
+    public open override func getClassName(): String {
+        return "WinException"
+    }
+    /**
+    *  @brief 获取错误码
+    *  @return 错误码 (同 winGetLastError)
+    */
+    public open func getErrorCode():UInt32 {
+        return errorCode
+    }
+}

@@ -74,9 +74,9 @@ public func rgfWcharslen(wcharPtr:LPWSTR):UInt32{ unsafe{ rApiWcharslen(wcharPtr
 foreign func rApiUll2Ptr(ptrVal:UIntNative):CPointer<Unit>
 /**
  *  @brief 将无符号数值转换为C侧指针
+ *  本函数用于明确指针地址值时，将地址恢复为指针
  *  @param ptrVal 指针地址
  *  @return 指针
- *  @note 本函数用于明确指针地址值时，将地址恢复为指针
  */
 public func rgfUll2Ptr(ptrVal:UIntNative):CPointer<Unit>{ unsafe{ rApiUll2Ptr(ptrVal) } }
 
@@ -85,9 +85,9 @@ public func rgfUll2Ptr(ptrVal:UIntNative):CPointer<Unit>{ unsafe{ rApiUll2Ptr(pt
 foreign func rApill2Ptr(ptrVal:IntNative):CPointer<Unit>
 /**
  *  @brief 将有符号数值转换为C侧指针
+ *  本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
  *  @param ptrVal 指针地址
  *  @return 指针
- *  @note 本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
  */
 public func rgfll2Ptr(ptrVal:IntNative):CPointer<Unit>{ unsafe{ rApill2Ptr(ptrVal) } }
 
@@ -95,17 +95,21 @@ public func rgfll2Ptr(ptrVal:IntNative):CPointer<Unit>{ unsafe{ rApill2Ptr(ptrVa
 foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Float32, CurveType:UInt8):Float32;
 /**
  *  @brief RGF缓动函数
+ *  本函数用于将线性运动转为非线性运动
  *  @param percentage  百分比(0.~1.)
  *  @param startValue  起始值
  *  @param targetValue 目标值
  *  @param curveType   缓动函数类型
  *  @return 指针
- *  @note 本函数用于将线性运动转为非线性运动
  */
 public func rgfTweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:rgfTween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,rgfTween.e2Num(curveType)) } }
 
 @CallingConv[STDCALL]
 foreign func rApiSetCurrentDirectoryToExe():Unit;
+/**
+ *  @brief 模块当前路径配置
+ *  本函数将当前程序的存储路径作为相对路径的起始点
+ */
 public func rgfSetCurrentDirectoryToModule():Unit{ unsafe{ rApiSetCurrentDirectoryToExe() } }
 
 
@@ -114,7 +118,7 @@ foreign func rApiInitialize ():RgfContextPtr;
 /**
  *  @brief RGF绘制库全局初始化
  *  @return Token RGF全局上下文
- *  @note 本函数创建的上下文环境需要使用 rgfDestroy() 方法释放
+ *  本函数创建的上下文环境需要使用 rgfDestroy() 方法释放
  */
 public func rgfInitialize():RgfContextPtr{ unsafe{ rApiInitialize() } };
 @CallingConv[STDCALL]
@@ -148,7 +152,7 @@ foreign func rApiUnregisterWinClass (winClass:RgfWinCtxt):Bool;
  *  @brief RGF绘制库封装的窗口类注销方法
  *  @param className        窗口类名
  *  @param hInstance        程序实例
- *  @note 本方法与 windows api UnregisterClassW 基本类似(仅含内部错误记录方法)
+ *  @note 凡注册的窗口类都应该由本方法注销
  */
 public func rgfUnregisterWinClass (ctxt:RgfWinContext):Bool{ return unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } }
 

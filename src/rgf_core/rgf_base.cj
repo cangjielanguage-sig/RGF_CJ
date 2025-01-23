@@ -215,9 +215,17 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: ToSt
         objPtr = oPtr;  
         objType = oType;
     }
+    /**
+    *  @brief 有效性验证
+    *  @return 是否有效
+    */
     public open func isValid():Bool{
         return objPtr.isNotNull()
     }
+    /**
+    *  @brief 对象释放
+    *  @return 是否释放成功
+    */
     public open func release():Bool{
         if(isValid()){
             // 释放对象
@@ -226,22 +234,46 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: ToSt
         }
         return true
     }
-    public open func get(vtype:Int32):Option<Any>{
-        if(vtype == 0){
+    /**
+    *  @brief 底层内部对象获取接口
+    *  @param vtype   获取ID
+    *  @return 返回底层内部对象
+    *  @attention 在不了解内部构造的前请勿轻易使用
+    */
+    public open func get(vType:Int32):Option<Any>{
+        if(vType == 0){
             return objPtr
-        }else if(vtype == 1){
+        }else if(vType == 1){
             return objType
         }
         return Option<Any>.None
     }
-    public open func set(vAny:Any,vtype:Int32):Bool{
-        if(vtype == 0){
-            objPtr = vAny as CPointer<Unit> ?? CPointer<Unit>()
-        }else if(vtype == 1){
-            objType = vAny as RgfSfcSubObjType ?? RgfSfcSubObjType.Unknow
+    /**
+    *  @brief 底层内部对象设置接口
+    *  @param vAny    传入的底层内部对象
+    *  @param vtype   获取ID
+    *  @return 是否设置成功
+    *  @attention 在不了解内部构造的前请勿轻易使用
+    */
+    public open func set(vAny:Any,vType:Int32):Bool{
+        if(vType == 0){
+            if(let Some(ptr) <- (vAny as CPointer<Unit>)){
+                objPtr = ptr
+                return true
+            }
+        }else if(vType == 1){
+            if(let Some(tp) <- (vAny as RgfSfcSubObjType)){
+                objType = tp
+                return true
+            }
         }
         return false
     }
+    /**
+    *  @brief 转文本
+    *  @return 格式化文本对象
+    *  本方法将内部内容转换为格式化字符串，主要用于调试
+    */
     public override open func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"OBJ\":{\"ptr\":");
@@ -609,7 +641,24 @@ public open class RgfCore <: ToString {
         }
     }
 
-    // 创建窗口
+    /**
+    *  @brief 创建窗口
+    *  @param winCtxt       窗口类上下文
+    *  @param lpWindowName  窗口名
+    *  @param x             左边
+    *  @param y             顶边
+    *  @param nWidth        宽度
+    *  @param nHeight       高度
+    *  @param hWndParent    父窗口句柄 (0 则为桌面)
+    *  @param dwExStyle     窗口扩展风格
+    *  @param dwStyle       窗口风格
+    *  @param token         Rgf全局上下文
+    *  @param substrate     底层技术 (推荐:Direct2D)
+    *  @param layered       窗口是否半透明
+    *  @param bgMod         背景模式 (是否在擦除事件中也进行渲染，建议否)
+    *  @param drawInterval  绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)
+    *  @return 窗口句柄
+    */
     public open func createWin(
         winCtxt:RgfWinContext,lpWindowName:String,
 		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
@@ -632,7 +681,10 @@ public open class RgfCore <: ToString {
         }
         return 0
     }
-    // 销毁窗口
+    /**
+    *  @brief 销毁窗口
+    *  @note 本方法用于程序主动触发销毁，当用户关闭窗口或是父窗口被销毁时，当前窗口都会自动销毁并且释放相关资源
+    */
     public open func destroyWin(){
         destroy();
         //此处写不写deinitialization()都一样
@@ -646,45 +698,101 @@ public open class RgfCore <: ToString {
     // (渲染普通窗口组件时，为客户区左上角；渲染分层透明窗口时，为窗口区左上角)
     // (尺寸始终为渲染区的尺寸)
 
-    // 窗口已创建完成
+    /**
+    *  @brief 事件 - 窗口已创建
+    *  @param hwnd      窗口句柄
+    *  @param x         左边
+    *  @param y         顶边
+    *  @param nWidth    宽度
+    *  @param nHeight   高度
+    *  @note 当窗口创建完成后，会触发本事件
+    */
     public open func created(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32):Unit{}
-    // 窗口主过程函数
+    /**
+    *  @brief 事件 - 窗口主过程函数
+    *  @param hwnd      窗口句柄
+    *  @param uMsg      窗口消息
+    *  @param wParam    参数
+    *  @param lParam    参数
+    *  @note 当窗口开始创建的那一刻，所有窗口相关消息都会触发本事件
+    */
     public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
         return unsafe{ rApiGfClassCallProc(basePackage,rgfUtilRgfHwndToHwnd(hwnd),uMsg,wParam,lParam); }
     }
 
-    // 创建之前
+    /**
+    *  @brief 事件 - 创建之前
+    *  @note 当调用 createWin 后，本事件最先触发，但此时渲染表面尚未创建
+    */
     public open func beforeCreate():Unit{}
-    // 窗口渲染表面已创建
+    /**
+    *  @brief 事件 - 渲染表面已创建
+    *  @param cSfc      渲染表面对象 (在后续事件中通过 rgfRenderer 成员变量访问)
+    *  @note 本事件触发在渲染表面创建后，但此时设备相关资源尚未创建
+    */
     public open func rendererCreated(cSfc:RgfRenderer):Unit{ rgfRenderer.setAntialiasMode(RgfAntialiasMode.HighQuality) }
     // 创建设备/渲染相关资源
+    /**
+    *  @brief 事件 - 创建设备相关/渲染相关资源
+    *  @note 本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应确保此处创建的资源被正确释放
+    */
     public open func createDeviceResources():Bool{ return true; }
-    // 绘制窗口
+    /**
+    *  @brief 事件 - 绘制
+    *  @param wRect     需要重绘的矩形
+    *  @note 当窗口需要重新绘制时，会通过本事件传递需要重绘的部分
+    */
     public open func onPaint(wRect:RgfRect):Unit{}
-    // 销毁设备/渲染相关资源
+    /**
+    *  @brief 事件 - 销毁设备相关/渲染相关资源
+    *  @note 本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源
+    */
     public open func destroyDeviceResources():Bool{ return true; }
-    // 窗口渲染表面将释放
+    /**
+    *  @brief 事件 - 窗口渲染表面将释放
+    *  @note 本事件触发在渲染表面即将创建前，此时设备相关资源已经释放
+    */
     public open func rendererDestroyed():Unit{}
-    // 窗口销毁之前
+    /**
+    *  @brief 事件 - 窗口销毁前
+    *  @note 本事件触发在窗口即将销毁之前，此时渲染表面已经释放
+    */
     public open func beforeDestroy():Unit{}
-    // 窗口已销毁
+    /**
+    *  @brief 事件 - 窗口已销毁
+    *  @note 本事件为窗口生命周期的终结，此时窗口已被释放
+    */
     public open func destroyed():Unit{}
 
     // ---- 以下为lambda事件回调注册
 
+    /** @brief 监听式事件 - 创建之前 */
     public func listenBeforeCreate(callback:()->Bool){callbackBeforeCreate = callback}
+    /** @brief 监听式事件 - 渲染表面已创建 */
     public func listenRendererCreated(callback:(cSfc:RgfRenderer)->Bool){callbackRendererCreated = callback}
+    /** @brief 监听式事件 - 创建设备相关/渲染相关资源 */
     public func listenCreateDeviceResources(callback:()->(Bool,Bool)){callbackCreateDeviceResources = callback}
+    /** @brief 监听式事件 - 绘制 */
     public func listenOnPaint(callback:(wRect:RgfRect)->Bool){callbackOnPaint = callback}
+    /** @brief 监听式事件 - 销毁设备相关/渲染相关资源 */
     public func listenDestroyDeviceResources(callback:()->(Bool,Bool)){callbackDestroyDeviceResources = callback}
+    /** @brief 监听式事件 - 窗口渲染表面将释放 */
     public func listenRendererDestroyed(callback:()->Bool){callbackRendererDestroyed = callback}
+    /** @brief 监听式事件 - 窗口销毁前 */
     public func listenBeforeDestroy(callback:()->Bool){callbackBeforeDestroy = callback}
+    /** @brief 监听式事件 - 窗口已销毁 */
     public func listenDestroyed(callback:()->Bool){callbackDestroyed = callback}
+    /** @brief 监听式事件 - 窗口已创建 */
     public func listenCreated(callback:(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Bool){callbackCreated = callback}
+    /** @brief 监听式事件 - 窗口主过程函数 */
     public func listenWndProc(callback:(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->(Int64,Bool)){callbackWndProc = callback}
-    // wndProc 不设立lambda回调，以确保控件的实现中始终以类继承的形式扩展
 
-    // 调用渲染
+    /**
+    *  @brief 调用渲染
+    *  @param wRect     需要重绘的矩形 (留空表示全量重绘)
+    *  @return 是否成功调用
+    *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
+    */
     @When[debug]
     public func draw(wRect!:Option<RgfRect> = Option.None):Bool{
         if(gfState >= GFState.Created && allowRendering.load()){
@@ -699,6 +807,12 @@ public open class RgfCore <: ToString {
         throw Exception(rgfErrorWinUncreated + rgfWarningNote + rgfWarnValidRdObj)
         return false // 完整性补齐
     }
+    /**
+    *  @brief 调用渲染
+    *  @param wRect     需要重绘的矩形 (留空表示全量重绘)
+    *  @return 是否成功调用
+    *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当并发渲染请求过多时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
+    */
     @When[!debug]
     public func draw(wRect!:Option<RgfRect> = Option.None):Bool{
         if(gfState >= GFState.Created && allowRendering.load()){
@@ -712,18 +826,32 @@ public open class RgfCore <: ToString {
         }
         return false
     }
-    // 获取窗口句柄
+    /**
+    *  @brief 获取窗口句柄
+    *  @return 窗口句柄
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     public func getHwnd():RgfHwnd{ 
         if(gfState >= GFState.Initialized){
             return unsafe { rApiGfClassGetHWND (basePackage).toUIntNative(); }
         }
         throw Exception(rgfErrorWinUncreated)
     }
-    // 窗口是否已经创建
+    /**
+    *  @brief 窗口是否已经创建
+    *  @return 是否创建
+    */
     public func isCreated():Bool{ return gfState >= GFState.Created }
-    // 窗口是否允许渲染
+    /**
+    *  @brief 当前窗口是否允许渲染
+    *  @return 是否允许渲染
+    */
     public func isRenderingAllowed():Bool{ return allowRendering.load() }
-    // 输出类相关信息
+    /**
+    *  @brief 转文本
+    *  @return 格式化文本对象
+    *  本方法将内部内容转换为格式化字符串，主要用于调试
+    */
     public override open func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"Win\":{\"hwnd\":");
@@ -738,8 +866,13 @@ public interface RgfBaseMethod {
     prop hWnd:RgfHwnd
 
     // ---- 以下为功能函数
-    // 获取客户区矩形
-    func getClientRect():Option<RgfRect>{ 
+
+    /**
+    *  @brief 获取客户区矩形
+    *  @return RgfRect
+    *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
+    */
+    func getClientRect():RgfRect{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
         let retv:Bool = winGetClientRect(hwnd,lpRect)
@@ -748,11 +881,15 @@ public interface RgfBaseMethod {
         if(retv){
             return RgfRect.toClass(retRect)
         }else{
-            return Option<RgfRect>.None
+            throw WinException(winGetLastError())
         }
     }
-    // 获取窗口矩形
-    func getWindowRect():Option<RgfRect>{
+    /**
+    *  @brief 获取窗口矩形
+    *  @return RgfRect
+    *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
+    */
+    func getWindowRect():RgfRect{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
         let retv:Bool = winGetWindowRect(hwnd,lpRect)
@@ -761,10 +898,15 @@ public interface RgfBaseMethod {
         if(retv){
             return RgfRect.toClass(retRect)
         }else{
-            return Option<RgfRect>.None
+            throw WinException(winGetLastError())
         }
     }
-    // 是否为指定窗口的子窗口
+    /**
+    *  @brief 判断当前窗口是否为指定窗口的子窗口
+    *  @param parent 父窗口核心类
+    *  @return 是否为子窗口
+    *  @exception 若请求时窗口或父窗口未创建，则抛出异常
+    */
     func isChild(parent:RgfCore):Bool{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         if(parent.gfState >= GFState.Created){
@@ -772,18 +914,39 @@ public interface RgfBaseMethod {
         }
         throw Exception(rgfErrorWinUncreated)
     }
+    /**
+    *  @brief 判断当前窗口是否为指定窗口的子窗口
+    *  @param parent 父窗口接口
+    *  @return 是否为子窗口
+    *  @exception 若请求时窗口或父窗口未创建，则抛出异常
+    */
     func isChild(parent:RgfBaseMethod):Bool{ 
         return unsafe{ winIsChild(rgfUtilRgfHwndToHwnd(hWnd),rgfUtilRgfHwndToHwnd(parent.hWnd)) } 
     }
+    /**
+    *  @brief 判断当前窗口是否为指定窗口的子窗口
+    *  @param parent 父窗口句柄
+    *  @return 是否为子窗口
+    *  @exception 若请求时窗口或父窗口未创建，则抛出异常
+    */
     func isChild(parent:RgfHwnd):Bool{ 
         return unsafe{ winIsChild(rgfUtilRgfHwndToHwnd(hWnd),rgfUtilRgfHwndToHwnd(parent)) } 
     }
-    // 获取窗口父窗口
+    /**
+    *  @brief 获取当前窗口的父窗口
+    *  @return 父窗口句柄
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func getParent():RgfHwnd{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe{ winGetParent(hwnd).toUIntNative() } 
     }
-    // 设置窗口新父窗口
+    /**
+    *  @brief 为窗口设置新父窗口
+    *  @param parent 父窗口类
+    *  @return 原父窗口句柄，失败则为 0
+    *  @exception 若请求时窗口或父窗口未创建，则抛出异常
+    */
     func setParent(parent:RgfCore):RgfHwnd{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         if(parent.gfState >= GFState.Created){
@@ -791,23 +954,45 @@ public interface RgfBaseMethod {
         }
         throw Exception(rgfErrorWinUncreated)
     }
+    /**
+    *  @brief 为窗口设置新父窗口
+    *  @param parent 父窗口接口
+    *  @return 原父窗口句柄，失败则为 0
+    *  @exception 若请求时窗口或父窗口未创建，则抛出异常
+    */
     func setParent(parent:RgfBaseMethod):RgfHwnd{ 
         return unsafe{ winSetParent(rgfUtilRgfHwndToHwnd(hWnd),unsafe { rgfUtilRgfHwndToHwnd (parent.hWnd) }).toUIntNative() } 
     }
+    /**
+    *  @brief 为窗口设置新父窗口
+    *  @param parent 父窗口句柄
+    *  @return 原父窗口句柄，失败则为 0
+    *  @exception 若请求时窗口或父窗口未创建，则抛出异常
+    */
     func setParent(parent:RgfHwnd):RgfHwnd{ 
         return unsafe{ winSetParent(rgfUtilRgfHwndToHwnd(hWnd),unsafe { rgfUtilRgfHwndToHwnd (parent) }).toUIntNative() } 
     }
-    // 设置窗口获得焦点
+    /**
+    *  @brief 设置窗口获得焦点
+    *  @return 原持有焦点的窗口句柄
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func setFocus():RgfHwnd{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe{ winSetFocus(hwnd).toUIntNative() } 
     }
-    // 获取获得焦点的窗口
-    func getFocus():RgfHwnd{ 
-        let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
+    /**
+    *  @brief 获取当前持有焦点的窗口
+    *  @return 窗口句柄
+    */
+    func getFocus():RgfHwnd{
         return unsafe{ winGetFocus().toUIntNative() } 
     }
-    // 鼠标捕获
+    /**
+    *  @brief 捕获鼠标
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func mouseCapture():Bool{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let ChWnd:HWND  = unsafe { winGetCapture() };
@@ -816,7 +1001,11 @@ public interface RgfBaseMethod {
         }
         return false
     }
-    // 鼠标释放
+    /**
+    *  @brief 释放鼠标
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func mouseRelease():Bool{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let ChWnd:HWND  = unsafe { winGetCapture() };
@@ -825,7 +1014,12 @@ public interface RgfBaseMethod {
         }
         return false
     }
-    // 鼠标悬停
+    /**
+    *  @brief 设置监听鼠标悬停
+    *  @param hoverTime 悬停触发时间
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func mouseHover(hoverTime: UInt32):Bool{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         // 悬停时间为0则取消悬停
@@ -845,16 +1039,28 @@ public interface RgfBaseMethod {
         unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
         return retv
     }
-    // 设置窗口激活
+    /**
+    *  @brief 设置窗口激活
+    *  @return 原激活窗口句柄
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func setActiveWindow():RgfHwnd{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe{ winSetActiveWindow(hwnd).toUIntNative() } 
     }
-    // 获取激活的窗口
+    /**
+    *  @brief 获取当前激活的窗口句柄
+    *  @return 窗口句柄
+    */
     func getActiveWindow():RgfHwnd{
         return unsafe{ winGetActiveWindow().toUIntNative() } 
     }
-    // 设置窗口激活
+    /**
+    *  @brief 设置窗口置顶
+    *  @param top 是否置顶
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func setWindowTop(top:Bool):Bool{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe{ 
@@ -866,39 +1072,81 @@ public interface RgfBaseMethod {
             ) 
         } 
     }
-    // 设置窗口是否可用
+    /**
+    *  @brief 设置窗口是否可用
+    *  @param enable 是否可用
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func enable(enable:Bool):Unit{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         unsafe{ winEnableWindow(hwnd,enable) } 
     }
-    // 获取窗口是否可用
+    /**
+    *  @brief 获取窗口是否可用
+    *  @return 是否可用
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func isEnable():Bool{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe{ winIsWindowEnabled(hwnd) } 
     }
-    // 设置窗口是否显示
+    /**
+    *  @brief 设置窗口是否显示
+    *  @param enable 是否显示
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func show(show:Bool):Unit{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         unsafe{ winShowWindow(hwnd,if(show){ SW_SHOWNORMAL }else{ SW_HIDE }) } 
     }
-    // 获取窗口是否显示
+    /**
+    *  @brief 获取窗口是否显示
+    *  @return 是否显示
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func isShow():Bool{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe{ winIsWindowVisible(hwnd) } 
     }
-    // 移动窗口
+    /**
+    *  @brief 移动窗口
+    *  @param x         左边
+    *  @param y         顶边
+    *  @param nWidth    宽度
+    *  @param nHeight   高度
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return winMoveWindow(hwnd,x,y,nWidth,nHeight,true);
     }
+    /**
+    *  @brief 移动窗口
+    *  @param rect 矩形
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func move(rect: RgfRect):Bool{
         return move(rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
     }
+    /**
+    *  @brief 移动窗口
+    *  @param rect 浮点矩形
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func move(rect: RgfFRect):Bool{
         return move(Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
     }
-    // 坐标转换
-    func clientToScreen(point:RgfPoint):Option<RgfPoint>{ 
+    /**
+    *  @brief 客户区转屏幕
+    *  将当前客户区坐标转换为屏幕坐标
+    *  @param point 点
+    *  @return 转换后点
+    *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
+    */
+    func clientToScreen(point:RgfPoint):RgfPoint{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let ptr = unsafe{ LibC.malloc<POINT>() }
         unsafe{ ptr.write(point.toStruct()) }
@@ -907,9 +1155,20 @@ public interface RgfBaseMethod {
             retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
         }
         unsafe{ LibC.free(ptr) }
-        return retvPt
+        if(retvPt.isSome()){
+            return retvPt.getOrThrow()
+        }else{
+            throw WinException(winGetLastError())
+        }
     }
-    func screenToClient(point:RgfPoint):Option<RgfPoint>{ 
+    /**
+    *  @brief 屏幕转客户区
+    *  将当前屏幕坐标转换为客户区坐标
+    *  @param point 点
+    *  @return 转换后点
+    *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
+    */
+    func screenToClient(point:RgfPoint):RgfPoint{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let ptr = unsafe{ LibC.malloc<POINT>() }
         unsafe{ ptr.write(point.toStruct()) }
@@ -918,13 +1177,27 @@ public interface RgfBaseMethod {
             retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
         }
         unsafe{ LibC.free(ptr) }
-        return retvPt
+        if(retvPt.isSome()){
+            return retvPt.getOrThrow()
+        }else{
+            throw WinException(winGetLastError())
+        }
     }
-    // 获取/释放窗口DC
+    /**
+    *  @brief 获取窗口DC
+    *  @return 窗口DC
+    *  @attention 凡是获取的窗口DC都一定要通过 hdcRelease 释放
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func hdcAcquire():RgfHdc{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe { winGetWindowDC (hwnd) }.toUIntNative()
     }
+    /**
+    *  @brief 释放窗口DC
+    *  @param 窗口DC
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     func hdcRelease(hdc:RgfHdc):Int32{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         return unsafe { winReleaseDC (hwnd,rgfUtilRgfHdcToHdc(hdc)) }

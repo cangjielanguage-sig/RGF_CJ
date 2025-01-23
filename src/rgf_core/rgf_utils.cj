@@ -157,14 +157,18 @@ public func rgfGetContext():Option<RgfContext>{
  *  @brief 获取鼠标光标在桌面坐标系下的位置
  *  @return RgfPoint
  */
-public func rgfGetCursorPos():Option<RgfPoint>{
+public func rgfGetCursorPos():RgfPoint{
     let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
     var retv:Option<RgfPoint> = Option<RgfPoint>.None
     if(winGetCursorPos(pos)){
         retv = RgfPoint.toClass(unsafe{ pos.read() })
     }
     unsafe{ LibC.free<POINT>(pos) }
-    return retv
+    if(retv.isSome()){
+        return retv.getOrThrow()
+    }else{
+        throw WinException(winGetLastError())
+    }
 }
 
 /**
@@ -173,7 +177,7 @@ public func rgfGetCursorPos():Option<RgfPoint>{
  *  @param Y  桌面坐标系下的Y轴值
  *  @return RgfRect
  */
-public func rgfGetMonitorFromPoint(x:Int32,y:Int32):Option<RgfRect>{
+public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
     let rectPtr:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
     unsafe{ rectPtr.write(RgfRect(x,y,0,0).toStruct()) }
     var retv:Option<RgfRect> = Option<RgfRect>.None
@@ -197,13 +201,45 @@ public func rgfGetMonitorFromPoint(x:Int32,y:Int32):Option<RgfRect>{
         retv = RgfRect.toClass(unsafe{ rectPtr.read() })
     }
     unsafe{ LibC.free<RECT>(rectPtr) }
-    return retv
+    if(retv.isSome()){
+        return retv.getOrThrow()
+    }else{
+        throw WinException(winGetLastError())
+    }
 }
-public func rgfGetMonitorFromPoint(pos:RgfPoint):Option<RgfRect>{
+public func rgfGetMonitorFromPoint(pos:RgfPoint):RgfRect{
     return rgfGetMonitorFromPoint(pos.x,pos.y)
 }
-public func rgfGetMonitorFromPoint(pos:RgfFPoint):Option<RgfRect>{
+public func rgfGetMonitorFromPoint(pos:RgfFPoint):RgfRect{
     return rgfGetMonitorFromPoint(Int32(pos.x),Int32(pos.y))
+}
+
+/**
+ *  @brief 判断窗口是否为主窗口
+ *  @param rgfWin  窗口类
+ *  @return 是否为主窗口
+ */
+public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
+    if(rgfWin.gfState >= GFState.Initialized){
+        return unsafe { rApiGfClassGetMainWin(rgfWin.basePackage); }
+    }
+    return false
+}
+/**
+ *  @brief 判断窗口是否为主窗口
+ *  @param rgfWinHwnd  窗口句柄
+ *  @return 是否为主窗口
+ */
+public func rgfWinIsMainWin(rgfWinHwnd:RgfHwnd):Bool{
+    return haveMainWin && rgfWinHwnd == mainWinHwnd.toUIntNative()
+}
+/**
+ *  @brief 判断窗口是否为主窗口
+ *  @param rgfWin  窗口接口
+ *  @return 是否为主窗口
+ */
+public func rgfWinIsMainWin(rgfWin:RgfBaseMethod):Bool{
+    return haveMainWin && rgfWin.hWnd == mainWinHwnd.toUIntNative()
 }
 
 // ---- 以下方法在窗口类中也存在
@@ -386,7 +422,7 @@ public func rgfGetActiveWindow():RgfHwnd{
     return unsafe{ winGetActiveWindow().toUIntNative() } 
 }
 // 获取客户区矩形
-public func rgfGetClientRect(hWnd:RgfHwnd):Option<RgfRect>{ 
+public func rgfGetClientRect(hWnd:RgfHwnd):RgfRect{ 
     let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
     let retv:Bool = winGetClientRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
     let retRect:RECT = unsafe{ lpRect.read() }
@@ -394,10 +430,10 @@ public func rgfGetClientRect(hWnd:RgfHwnd):Option<RgfRect>{
     if(retv){
         return RgfRect.toClass(retRect)
     }else{
-        return Option<RgfRect>.None
+        throw WinException(winGetLastError())
     }
 }
-public func rgfGetClientRect(rgfWin:RgfCore):Option<RgfRect>{ 
+public func rgfGetClientRect(rgfWin:RgfCore):RgfRect{ 
     if(rgfWin.gfState >= GFState.Created){
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
         let retv:Bool = winGetClientRect(unsafe { rApiGfClassGetHWND (rgfWin.basePackage) },lpRect)
@@ -406,7 +442,7 @@ public func rgfGetClientRect(rgfWin:RgfCore):Option<RgfRect>{
         if(retv){
             return RgfRect.toClass(retRect)
         }else{
-            return Option<RgfRect>.None
+            throw WinException(winGetLastError())
         }
     }
     throw Exception(rgfErrorWinUncreated)
@@ -476,13 +512,6 @@ public func rgfMouseHover(rgfWin:RgfCore,hoverTime: UInt32):Bool{
         return retv
     }
     throw Exception(rgfErrorWinUncreated)
-}
-// 窗口是否为主窗口
-public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
-    if(rgfWin.gfState >= GFState.Initialized){
-        return unsafe { rApiGfClassGetMainWin(rgfWin.basePackage); }
-    }
-    return false
 }
 // 坐标转换
 public func rgfClientToScreen(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
