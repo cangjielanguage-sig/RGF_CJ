@@ -1,4 +1,6 @@
+<link rel="stylesheet" type="text/css" href="./doc/assets/css/styles.css">
 <div align="center">
+<img alt="" src="./doc/assets/Logo_D_64.png" class="color-changing"/>
 <h1>RGF_CJ</h1>
 </div>
 
