@@ -22,6 +22,7 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
+import std.collection.HashMap
 
 // 判断是否为设备无关资源
 func isDeviceIndependentResources(declType:String):Bool{
@@ -109,4 +110,24 @@ func ensureExistFunc(decls:ArrayList<Decl>,list:ArrayList<RegisterFunc>){
         decls.append(function)
     }
     list.clear()
+}
+// 尝试将值分析为16进制值
+func parse16(hex:String):Option<UInt64>{
+    var result:UInt64 = 0;
+    let hexDigitMap:HashMap<Rune, UInt64> = HashMap<Rune, UInt64>([
+        (r"0", 0), (r"1", 1), (r"2", 2),(r"3", 3), (r"4", 4), (r"5", 5),(r"6", 6), (r"7", 7), (r"8", 8),
+        (r"9", 9), (r"A", 10), (r"B", 11),(r"C", 12), (r"D", 13), (r"E", 14),(r"F", 15),
+        (r"a", 10), (r"b", 11),(r"c", 12), (r"d", 13), (r"e", 14),(r"f", 15)
+    ])
+    
+    for(e in hex.toRuneArray()){
+        let digit:Option<UInt64> = hexDigitMap.get(e)
+        if (!digit.isNone()) {
+            // 将当前字符转换为对应的数值，并累加到结果中
+            result = result * 16 + digit.getOrThrow();
+        } else {
+            return Option<UInt64>.None;
+        }
+    }
+    return result;
 }

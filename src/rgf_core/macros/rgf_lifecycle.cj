@@ -28,6 +28,10 @@ let FLAG_SKIP:String = "skip"
 let FUNC_NAME_SKIP:String = "skip"
 let FUNC_NAME_LIFECYCLE:String = "lifeCycle"
 
+/**
+*  @brief 生命周期
+*  本宏 @lifeCycle 会自动管理类内的设备相关资源生命周期，自动释放类内成员
+*/
 public macro lifeCycle(input: Tokens): Tokens {
     // 获取一个 Decl 声明节点
     let decl = parseDecl(input)
@@ -94,6 +98,10 @@ public macro lifeCycle(input: Tokens): Tokens {
     return input
 }
 
+/**
+*  @brief 跳过
+*  本宏 @skip 会将标记的设备无关资源从自动释放中剔除，使得生命周期自动管理跳过释放指定的资源
+*/
 public macro skip(input: Tokens): Tokens {
     // 确保当前节点在外层宏中
     assertParentContext(FUNC_NAME_LIFECYCLE)
@@ -114,4 +122,70 @@ public macro skip(input: Tokens): Tokens {
         diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Incorrect node declaration",   "Should be a var declaration")
         return Tokens()
     }
+}
+
+/**
+*  @brief 替换 - 色彩字面量
+*  本宏 @abbr 会将关联的内容中 "#FFF" "#FFFF" "#FFFFFF" "#FFFFFFFF" 替换为 RgfFColor 对象
+*/
+public macro abbr(input: Tokens): Tokens {
+    let tmp = Tokens()
+    for(e in input){
+        if(e.kind == TokenKind.STRING_LITERAL){
+            var strLen = e.value.size
+            if(strLen > 0 && e.value[0..=0] == '#'){
+                let tmpStr = e.value[1..strLen]
+                strLen--
+                var r:Option<Float32> = Option<Float32>.None
+                var g:Option<Float32> = Option<Float32>.None
+                var b:Option<Float32> = Option<Float32>.None
+                var a:Option<Float32> = Option<Float32>.None
+                if(strLen == 3){
+                    //#FFF
+                    r = if(let Some(val) <- parse16(tmpStr[0..1])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                    g = if(let Some(val) <- parse16(tmpStr[1..2])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                    b = if(let Some(val) <- parse16(tmpStr[2..3])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                    a = 1.0
+                }else if(strLen == 4){
+                    //#FFFF
+                    r = if(let Some(val) <- parse16(tmpStr[0..1])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                    g = if(let Some(val) <- parse16(tmpStr[1..2])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                    b = if(let Some(val) <- parse16(tmpStr[2..3])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                    a = if(let Some(val) <- parse16(tmpStr[3..4])){ Float32(val) / 15.0 }else{ Option<Float32>.None }
+                }else if(strLen == 6){
+                    //#FFFFFF
+                    r = if(let Some(val) <- parse16(tmpStr[0..2])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                    g = if(let Some(val) <- parse16(tmpStr[2..4])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                    b = if(let Some(val) <- parse16(tmpStr[4..6])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                    a = 1.0
+                }else if(strLen == 8){
+                    //#FFFFFFFF
+                    r = if(let Some(val) <- parse16(tmpStr[0..2])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                    g = if(let Some(val) <- parse16(tmpStr[2..4])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                    b = if(let Some(val) <- parse16(tmpStr[4..6])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                    a = if(let Some(val) <- parse16(tmpStr[6..8])){ Float32(val) / 255.0 }else{ Option<Float32>.None }
+                }else{
+                    tmp.append(e)
+                    continue
+                }
+                if(r.isSome() && g.isSome() && b.isSome() && a.isSome()){
+                    tmp.append(quote(
+                    RgfFColor(
+                        $(Token(TokenKind.FLOAT_LITERAL,r.getOrThrow().toString() + "f32")),
+                        $(Token(TokenKind.FLOAT_LITERAL,g.getOrThrow().toString() + "f32")),
+                        $(Token(TokenKind.FLOAT_LITERAL,b.getOrThrow().toString() + "f32")),
+                        $(Token(TokenKind.FLOAT_LITERAL,a.getOrThrow().toString() + "f32"))
+                    )
+                    ))
+                    continue
+                }else{
+                    tmp.append(e)
+                    continue
+                }
+            }
+        }else{
+            tmp.append(e)
+        }
+    }
+    return tmp
 }

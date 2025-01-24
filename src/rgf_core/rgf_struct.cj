@@ -347,6 +347,10 @@ public struct RgfPctColor <: ToString{
         this.color = color
         this.percentage = percentage
     }
+    const public init(r:Float32 , g:Float32, b:Float32, a:Float32, percentage:Float32) { 
+        this.color = RgfFColor(r,g,b,a)
+        this.percentage = percentage
+    }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"pctColor\":{\"pct\":");
