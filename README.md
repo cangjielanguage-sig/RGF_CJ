@@ -1,8 +1,5 @@
 <div align="center">
-<iframe src="./doc/assets/logo.html" width="64px" height="64px"></iframe>
-</div>
-
-<div align="center">
+<img alt="" src="./doc/assets/Logo_D_64.png" style="display: inline-block;"/>
 <h1>RGF_CJ</h1>
 </div>
 
