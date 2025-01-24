@@ -1,4 +1,24 @@
-<link rel="stylesheet" href="./doc/assets/css/styles.css">
+<style>
+.color-changing {
+    /* 确保图片大小适合显示 */
+    width: 48px;
+    height: auto;
+    display: inline-block;
+
+    /* 应用动画 */
+    animation: hueRotate 5s infinite linear;
+}
+
+/* 定义关键帧动画 */
+@keyframes hueRotate {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+</style>
 <div align="center">
 <img alt="" src="./doc/assets/Logo_D_64.png" class="color-changing"/>
 <h1>RGF_CJ</h1>
