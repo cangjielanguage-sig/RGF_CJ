@@ -1,5 +1,7 @@
-<div align="center">
+<div align="center" style="background: linear-gradient(45deg, #ff7e5f, #feb47b);filter: blur(0.2px) hue-rotate(354deg);border-radius: 8px;">
 <img alt="" src="./doc/assets/Logo_D_64.png" style="display: inline-block;"/>
+</div>
+<div align="center">
 <h1>RGF_CJ</h1>
 </div>
 
