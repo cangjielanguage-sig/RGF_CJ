@@ -1,5 +1,5 @@
 <div align="center">
-<img alt="" src="./doc/assets/Logo_L_64.png" style="display: inline-block;background: linear-gradient(45deg, #ff7e5f, #feb47b);f"/>
+<img alt="" src="./doc/assets/Logo_D_64.png" style="display: inline-block;"/>
 <h1>RGF_CJ</h1>
 </div>
 
