@@ -27,6 +27,7 @@ import std.ast.*
 func isDeviceIndependentResources(declType:String):Bool{
     match(declType){
         case "MemBitmap" => true
+        case "RgfBindRenderer" => true
         case _ => false
     }
 }
@@ -42,7 +43,6 @@ func isDeviceResources(declType:String):Bool{
         case "Layer" => true
         case "Matrix" => true
         case "Path" => true
-        case "RgfBindRenderer" => true
         case "RgfRenderer" => true
         case "StrokeStyle" => true
         case "TextCore" => true

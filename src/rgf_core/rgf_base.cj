@@ -679,7 +679,7 @@ public open class RgfCore <: ToString {
     *  @param hWndParent    父窗口句柄 (0 则为桌面)
     *  @param dwExStyle     窗口扩展风格
     *  @param dwStyle       窗口风格
-    *  @param token         Rgf全局上下文
+    *  @param token         Rgf全局上下文(令牌)
     *  @param substrate     底层技术 (推荐:Direct2D)
     *  @param layered       窗口是否半透明
     *  @param bgMod         背景模式 (是否在擦除事件中也进行渲染，建议否)
@@ -819,6 +819,7 @@ public open class RgfCore <: ToString {
     *  @param wRect     需要重绘的矩形 (留空表示全量重绘)
     *  @return 是否成功调用
     *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
+    *  @exception 若请求时底层对象未创建，则抛出异常
     */
     @When[debug]
     public func draw(wRect!:Option<RgfRect> = Option.None):Bool{

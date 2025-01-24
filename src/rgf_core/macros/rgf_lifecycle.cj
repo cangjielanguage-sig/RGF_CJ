@@ -73,8 +73,8 @@ public macro lifeCycle(input: Tokens): Tokens {
         if(resIndependent.size > 0){
             // 向销毁函数内添加释放设备无关资源代码
             registerFuncs.append(RegisterFunc(
-                "destroyed",
-                quote(public func destroyed():Unit{}),
+                "beforeDestroy",
+                quote(public func beforeDestroy():Unit{}),
                 {block:Block=>
                     for(e in resIndependent){
                         block.nodes.prepend(parseExpr(
