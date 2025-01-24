@@ -81,7 +81,7 @@ public macro lifeCycle(input: Tokens): Tokens {
                 quote(public func beforeDestroy():Unit{}),
                 {block:Block=>
                     for(e in resIndependent){
-                        block.nodes.prepend(parseExpr(
+                        block.nodes.append(parseExpr(
                             quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
                         ))
                     }
