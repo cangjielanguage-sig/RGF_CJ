@@ -6,7 +6,9 @@ import rgf.rgf_core.macros.*
 import std.time.{ DateTime }
 import std.collection.{ArrayList}
 
-@lifeCycle public open class RgfWinTest <: RgfBase{
+@abbr
+@lifeCycle 
+public open class RgfWinTest <: RgfBase{
     /*使用了 @lifeCycle 后，设备相关资源无需再手动构造*/
     private let brush:SolidColorBrush/* = SolidColorBrush()*/
     public init (){
@@ -30,7 +32,7 @@ import std.collection.{ArrayList}
     // 创建设备/渲染相关资源
     public override open func createDeviceResources():Bool{
         // 创建一个纯色画刷
-        rgfRenderer.createSolidColorBrush(brush,RgfFColor(),1.0)
+        rgfRenderer.createSolidColorBrush(brush,"#808080"/*字符串色彩值在@abbr宏内自动转换为RgfFColor*/,1.0)
         return true;
     }
     // 绘制窗口
