@@ -99,7 +99,7 @@
 >链接项目库：-l:libRgf.dll<br/>
 >指定子系统：-subsystem windows
 
-*(注‘ 若采用静态链接库，则至少应确保程序链接列举的所有库`-l:librgfc.a -l stdc++ -l dbghelp -l gcc -l user32 -l imm32 -l gdi32 -l ole32 -l gdiplus -l dwrite -l d3d10_1 -l dxgi -l d2d1 -l windowscodecs -l msimg32"`)*
+*(注‘ 若采用静态链接库，则至少应确保程序链接列举的所有库`-l:librgfc.a -l stdc++ -l gcc -l user32 -l imm32 -l gdi32 -l ole32 -l gdiplus -l dwrite -l d3d10_1 -l dxgi -l d2d1 -l windowscodecs -l msimg32"`)*
 
 4. 配置异常抛出语言 *(注' 可跳过，默认英文)*
 
