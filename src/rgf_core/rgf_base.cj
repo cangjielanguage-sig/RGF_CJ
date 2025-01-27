@@ -1238,6 +1238,42 @@ public open class RgfBase <: RgfCore & IRgfBaseMethod {
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
 
+internal var rgfCallBackCreate:Option<(context:RgfContext)->Unit> = Option<(context:RgfContext)->Unit>.None
+internal var rgfCallBackDestroy:Option<(context:RgfContext)->Unit> = Option<(context:RgfContext)->Unit>.None
+
+@C
+internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
+    // 获取程序模块句柄
+    let hInst:HINSTANCE = winGetModuleHandleW(LPCWSTR());
+    // 消息缓存对象
+    let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
+    // 初始化RGF绘制库(由全局初始化自动机接管)
+    //let contextPtr:RgfContextPtr = rgfInitialize()
+    // 创建上下文对象
+    context = RgfContext(initAutomaton.contextPtr,hInst)
+    // --------------------------- 窗口相关资源创建{
+    rgfCallBackCreate?(context.getOrThrow());
+    // --------------------------- }
+    while(haveMainWin && winGetMessageW(msg,HWND(),0,0)){
+        if(!winIsDialogMessageW(mainWinHwnd,msg)){
+            //转换键盘消息
+            winTranslateMessage(msg);
+            //将消息分发给窗口过程函数处理
+            winDispatchMessageW(msg);
+        }
+    }
+    // --------------------------- 窗口相关资源销毁{
+    rgfCallBackDestroy?(context.getOrThrow());
+    // --------------------------- }
+    unsafe{ 
+        // 销毁前方创建的消息资源
+        LibC.free<MSG>(msg)
+    }
+    // 关闭初始化的资源(由全局初始化自动机接管)
+    //rgfDestroy(contextPtr);
+    return 0
+}
+
 /**
 *  @brief RGF库主入口函数
 *  @param create 用于创建窗口相关资源
@@ -1249,33 +1285,38 @@ public func rgfMain(
     destroy:(context:RgfContext)->Unit
 ):Unit{
     // 设置控制台为 UTF-8 输出模式，允许显示中文
-    winSetConsoleOutputCP(CP_UTF8)
-    // 获取程序模块句柄
-    let hInst:HINSTANCE = winGetModuleHandleW(LPCWSTR());
-    // 消息缓存对象
-    let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
-    // 初始化RGF绘制库(由全局初始化自动机接管)
-    //let contextPtr:RgfContextPtr = rgfInitialize()
-    // 创建上下文对象
-    context = RgfContext(initAutomaton.contextPtr,hInst)
-    // --------------------------- 窗口相关资源创建{
-    create(context.getOrThrow());
-    // --------------------------- }
-    while(haveMainWin && winGetMessageW(msg,HWND(),0,0)){
-        if(!winIsDialogMessageW(mainWinHwnd,msg)){
-            //转换键盘消息
-            winTranslateMessage(msg);
-            //将消息分发给窗口过程函数处理
-            winDispatchMessageW(msg);
+    // 本部分交由开发者自己决定
+    //winSetConsoleOutputCP(CP_UTF8)
+
+    // 开始建立 UI 线程
+    if(rgfCallBackCreate.isNone() && rgfCallBackDestroy.isNone()){
+        rgfCallBackCreate = create
+        rgfCallBackDestroy = destroy
+
+        // 创建专属于UI的UI线程
+        let uiThread:HANDLE = winCreateThread(
+            CPointer<SECURITY_ATTRIBUTES>(),
+            0,
+            rgfMainInner,
+            CPointer<Unit>(),
+            0,
+            CPointer<UInt32>()
+        )
+
+        if (uiThread.toUIntNative() != 0) {
+            // 等待线程结束
+            winWaitForSingleObject(uiThread, INFINITE);
+            // 关闭句柄
+            winCloseHandle(uiThread);
+            // 清理全局依赖
+            rgfCallBackCreate = Option<(context:RgfContext)->Unit>.None
+            rgfCallBackDestroy = Option<(context:RgfContext)->Unit>.None
+        } else {
+            // 创建线程失败
+            throw WinException(winGetLastError())
         }
+    }else{
+        // 主UI线程已被初始化
+        throw Exception(rgfErrorMainUiThreadinited)
     }
-    // --------------------------- 窗口相关资源销毁{
-    destroy(context.getOrThrow());
-    // --------------------------- }
-    unsafe{ 
-        // 销毁前方创建的消息资源
-        LibC.free<MSG>(msg)
-    }
-    // 关闭初始化的资源(由全局初始化自动机接管)
-    //rgfDestroy(contextPtr);
 }

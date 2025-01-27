@@ -35,6 +35,12 @@ public const rgfErrorWinUncreated:String = "\n[RGF]>> Accessing uncreated window
 @When[RGF_LANG == "zh-cn"]
 public const rgfErrorWinUncreated:String = "\n[RGF]>> 访问未创建的窗口类！"
 
+//“RGF”的主UI线程已被初始化！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfErrorMainUiThreadinited:String = "\n[RGF]>> The main UI thread of 'RGF' has been initialized!"
+@When[RGF_LANG == "zh-cn"]
+public const rgfErrorMainUiThreadinited:String = "\n[RGF]>> “RGF”的主UI线程已被初始化！"
+
 //Windows Api 出现错误！错误码：
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
 public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows API encountered an error! Error code: "

@@ -39,6 +39,7 @@ public type ULONG_PTR = UInt64
 public type DWORD_PTR = UInt64
 public type BYTE = UInt8
 public type WORD = UInt16
+public type LPDWORD = CPointer<DWORD>
 public type LPCWSTR = CPointer<WCHAR>
 public type LPCTSTR = CPointer<WCHAR>
 public type LPCSTR = CPointer<CHAR>
