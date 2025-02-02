@@ -273,9 +273,6 @@ foreign func rApiDctClassCreateBitmapFromMemory (dctClass:RgfDct, pMemBmp:RgfMem
 foreign func rApiDctClassCreateBitmapBrush (dctClass:RgfDct, img:RgfImage):RgfBitmapBrh;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreatePath (dctClass:RgfDct):RgfPath;
-//废弃设备相关矩阵，改用设备无关矩阵
-//@CallingConv[STDCALL]
-//foreign func rApiDctClassCreateMatrix (dctClass:RgfDct, m11:Float32, m12:Float32, m21:Float32, m22:Float32, dx:Float32, dy:Float32):RgfMatrix;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateLayer (dctClass:RgfDct, Width:INT, Height:INT):RgfLayer;
 @CallingConv[STDCALL]

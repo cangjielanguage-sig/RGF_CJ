@@ -264,36 +264,6 @@ public interface IDrawCreater{
     
     
     
-    /** 
-    *  @deprecated 废弃，改用设备无关矩阵
-    *  @brief 创建变换矩阵
-    *  @param m11  1行1列值
-    *  @param m12  1行2列值
-    *  @param m21  2行1列值
-    *  @param m22  2行2列值
-    *  @param dx   3行1列值
-    *  @param dy   3行2列值
-    *  @return 返回对象
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    */
-    //func createMatrix (m11!:Float32, m12!:Float32, m21!:Float32, m22!:Float32, dx!:Float32, dy!:Float32):Matrix
-    /** 
-    *  @deprecated 废弃，改用设备无关矩阵
-    *  @brief 创建变换矩阵
-    *  @param ref  对象引用
-    *  @param m11  1行1列值
-    *  @param m12  1行2列值
-    *  @param m21  2行1列值
-    *  @param m22  2行2列值
-    *  @param dx   3行1列值
-    *  @param dy   3行2列值
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
-    */
-    //func createMatrix (ref:Matrix,m11!:Float32, m12!:Float32, m21!:Float32, m22!:Float32, dx!:Float32, dy!:Float32):Unit
-    
-    
-    
     /**
     *  @brief 创建图层
     *  @param width  宽度

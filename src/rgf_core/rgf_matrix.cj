@@ -23,6 +23,15 @@
 package rgf.rgf_core
 
 public open class Matrix <: RgfSfcSubObjBase{
+    /** 
+    *  @brief 创建变换矩阵
+    *  @param m11  1行1列值
+    *  @param m12  1行2列值
+    *  @param m21  2行1列值
+    *  @param m22  2行2列值
+    *  @param dx   3行1列值
+    *  @param dy   3行2列值
+    */
     public init(m11!:Float32 = 1.0, m12!:Float32 = 0.0, m21!:Float32 = 0.0, m22!:Float32 = 1.0, dx!:Float32 = 0.0, dy!:Float32 = 0.0){
         super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },RgfSfcSubObjType.Matrix)
     }
