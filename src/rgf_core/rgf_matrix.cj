@@ -23,11 +23,8 @@
 package rgf.rgf_core
 
 public open class Matrix <: RgfSfcSubObjBase{
-    public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.Matrix)
-    }
-    internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.Matrix)
+    public init(m11!:Float32 = 1.0, m12!:Float32 = 0.0, m21!:Float32 = 0.0, m22!:Float32 = 1.0, dx!:Float32 = 0.0, dy!:Float32 = 0.0){
+        super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },RgfSfcSubObjType.Matrix)
     }
     
     /**

@@ -746,6 +746,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
         ref.release()
         ref.objPtr = unsafe{ rApiDctClassCreatePath(objPtr) }
     }
+    /* 废弃，专用设备无关矩阵
     // 创建变换矩阵
     public func createMatrix (m11!:Float32 = 1.0, m12!:Float32 = 0.0, m21!:Float32 = 0.0, m22!:Float32 = 1.0, dx!:Float32 = 0.0, dy!:Float32 = 0.0):Matrix{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
@@ -756,6 +757,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
         ref.release();
         ref.objPtr = unsafe{ rApiDctClassCreateMatrix(objPtr,m11,m12,m21,m22,dx,dy) }
     }
+    */
     // 创建图层
     public func createLayer (width:Int32, height:Int32):Layer{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }

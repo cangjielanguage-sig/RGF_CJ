@@ -29,6 +29,7 @@ func isDeviceIndependentResources(declType:String):Bool{
     match(declType){
         case "MemBitmap" => true
         case "RgfBindRenderer" => true
+        case "Matrix" => true
         case _ => false
     }
 }
@@ -42,7 +43,6 @@ func isDeviceResources(declType:String):Bool{
         case "Brush" => true
         case "Image" => true
         case "Layer" => true
-        case "Matrix" => true
         case "Path" => true
         case "RgfRenderer" => true
         case "StrokeStyle" => true
