@@ -293,6 +293,12 @@ public open class RgfBindRenderer <: RgfRendererCore {
         return retv;
     }
 
+
+    public prop rgfRenderer:RgfRendererCore{
+        get() { 
+            return this
+        }
+    }
     // ---- 以下为事件方法
 
     // 创建设备/渲染相关资源
