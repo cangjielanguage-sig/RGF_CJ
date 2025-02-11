@@ -441,6 +441,24 @@ public struct tagMSG {
 public type MSG = tagMSG
 public type LPMSG = CPointer<tagMSG>
 
+@C
+public struct tagCREATESTRUCTA {
+    public var lpCreateParams:LPVOID = LPVOID();
+    public var hInstance:HINSTANCE = HINSTANCE();
+    public var hMenu:HMENU = HMENU();
+    public var hwndParent:HWND = HWND();
+    public var cy:INT = 0;
+    public var cx:INT = 0;
+    public var y:INT = 0;
+    public var x:INT = 0;
+    public var style:LONG = 0;
+    public var lpszName:LPCTSTR = LPCTSTR();
+    public var lpszClass:LPCTSTR = LPCTSTR();
+    public var dwExStyle:DWORD = 0;
+};
+public type CREATESTRUCTA = tagCREATESTRUCTA
+public type LPCREATESTRUCTA = CPointer<tagCREATESTRUCTA>
+
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){
         return -Int32(l & 0x7fff)

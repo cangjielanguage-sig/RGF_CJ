@@ -1233,7 +1233,15 @@ public interface IRgfBaseMethod {
         return unsafe { winReleaseDC (hwnd,rgfUtilRgfHdcToHdc(hdc)) }
     }
 }
-public open class RgfBase <: RgfCore & IRgfBaseMethod {
+public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
+    /*public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
+        let retv:(Int64,Bool) = callEvent(hwnd,uMsg,wParam,lParam)
+        if(retv[1]){
+            return retv[0]
+        }else{
+            return unsafe{ rApiGfClassCallProc(basePackage,rgfUtilRgfHwndToHwnd(hwnd),uMsg,wParam,lParam); }
+        }
+    }*/
 }
 
 // ---------------------------------------------------------------------------------------------------- 入口封装

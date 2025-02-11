@@ -113,8 +113,16 @@ public func MAKELONG(a:UInt32, b:UInt32):UInt32{
 public func LOWORD(l:UInt64):UInt16{
     UInt16(UInt64(l) & 0xffff)
 }
+@OverflowWrapping
+public func LOWORD(l:Int64):Int32{
+    Int32(l & 0xffff)
+}
 public func HIWORD(l:UInt64):UInt16{
     UInt16((UInt64(l) >> 16) & 0xffff)
+}
+@OverflowWrapping
+public func HIWORD(l:Int64):Int32{
+    Int32((l >> 16) & 0xffff)
 }
 public func LOBYTE(w:UInt32):UInt8{
     UInt8(UInt64(w) & 0xff)
