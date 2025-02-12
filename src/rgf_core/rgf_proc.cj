@@ -554,7 +554,22 @@ public open class RgfEvGetMinMaxInfo <: RgfEvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
-
+public open class RgfEvNextDlgCtl <: RgfEvCore{
+    // 接收焦点的控件关联的句柄
+    public let hwnd:?RgfHwnd
+    // 允许Tab切换的下一个或上一个控件是否接收焦点
+    public let next:?Bool
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0028 /*WM_NEXTDLGCTL*/,wParam,lParam)
+        if(LOWORD(rgfUtilRedefBit(lParam)) != 0){
+            hwnd = UIntNative(wParam)
+            next = None
+        }else{
+            hwnd = None
+            next = wParam != 0
+        }
+    }
+}
 
 public interface IEventMethod{
     /**
@@ -718,6 +733,11 @@ public interface IEventMethod{
                 }
                 return (Int64(0),eObj.isOverride)
             }
+            case 0x0028 /*NEXTDLGCTL*/ =>{=>
+                let eObj:RgfEvNextDlgCtl = RgfEvNextDlgCtl(wParam,lParam)
+                OnNextDlgCtl(eObj)
+                return (Int64(0),eObj.isOverride)
+            }
             
             case _ =>{=>
                 return (0,false)
@@ -732,7 +752,8 @@ public interface IEventMethod{
     //0x0014 WM_ERASEBKGND 由窗口类接管
     //0x000F WM_PAINT      由窗口类接管
     //0x0012 WM_QUIT       不经过窗口处理过程
-
+    //0x0026 WM_PAINTICON  在现代的 Windows 编程实践中，WM_PAINTICON 已经很少使用了，通常它被 WM_PAINT 消息结合其他方法来替代实现图标的绘制
+    //0x0024 WM_ICONERASEBKGND 这消息的使用已经大大减少，并且在现代Windows应用程序开发中很少见到，因为有更有效的绘图和更新机制
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Int32{
@@ -856,6 +877,9 @@ public interface IEventMethod{
     }
     // 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
     func OnGetMinMaxInfo(e:RgfEvGetMinMaxInfo):Unit{
+        e.isOverride = false
+    }
+    func OnNextDlgCtl(e:RgfEvNextDlgCtl):Unit{
         e.isOverride = false
     }
 }
