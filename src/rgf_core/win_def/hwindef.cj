@@ -113,78 +113,12 @@ public func MAKELONG(a:UInt32, b:UInt32):UInt32{
 public func LOWORD(l:UInt64):UInt16{
     UInt16(UInt64(l) & 0xffff)
 }
-@OverflowWrapping
-public func LOWORD(l:Int64):Int32{
-    Int32(l & 0xffff)
-}
 public func HIWORD(l:UInt64):UInt16{
     UInt16((UInt64(l) >> 16) & 0xffff)
-}
-@OverflowWrapping
-public func HIWORD(l:Int64):Int32{
-    Int32((l >> 16) & 0xffff)
 }
 public func LOBYTE(w:UInt32):UInt8{
     UInt8(UInt64(w) & 0xff)
 }
 public func HIBYTE(w:UInt32):UInt8{
     UInt8((UInt64(w) >> 8) & 0xff)
-}
-
-// 以下为适配的工具方法
-
-public func winUtilInt64InterToUInt64(v:Int64):UInt64{
-    if(v < 0){
-        return UInt64(!(-v - 1) & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) +
-            0b10000000_00000000_00000000_00000000_00000000_00000000_00000000_00000000
-    }
-    return UInt64(v)
-}
-public func winUtilUInt64InterToInt64(v:UInt64):Int64{
-    if(v > UInt64(Int64.Max)){
-        return -Int64((!v & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) + 1)
-    }
-    return Int64(v)
-}
-
-public func winUtilInt32InterToUInt32(v:Int32):UInt32{
-    if(v < 0){
-        return UInt32(!(-v - 1) & 0b01111111_11111111_11111111_11111111) +
-            0b10000000_00000000_00000000_00000000
-    }
-    return UInt32(v)
-}
-public func winUtilUInt32InterToInt32(v:UInt32):Int32{
-    if(v > UInt32(Int32.Max)){
-        return -Int32((!v & 0b01111111_11111111_11111111_11111111) + 1)
-    }
-    return Int32(v)
-}
-
-public func winUtilInt16InterToUInt16(v:Int16):UInt16{
-    if(v < 0){
-        return UInt16(!(-v - 1) & 0b01111111_11111111) +
-            0b10000000_00000000
-    }
-    return UInt16(v)
-}
-public func winUtilUInt16InterToInt16(v:UInt16):Int16{
-    if(v > UInt16(Int16.Max)){
-        return -Int16((!v & 0b01111111_11111111) + 1)
-    }
-    return Int16(v)
-}
-
-public func winUtilInt8InterToUInt8(v:Int8):UInt8{
-    if(v < 0){
-        return UInt8(!(-v - 1) & 0b01111111) +
-            0b10000000
-    }
-    return UInt8(v)
-}
-public func winUtilUInt8InterToInt8(v:UInt8):Int8{
-    if(v > UInt8(Int8.Max)){
-        return -Int8((!v & 0b01111111) + 1)
-    }
-    return Int8(v)
 }

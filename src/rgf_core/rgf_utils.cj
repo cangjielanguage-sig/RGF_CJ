@@ -22,12 +22,16 @@
  */
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
+import std.binary.*
+
 import std.collection.{ArrayList}
 /*
     约定：方法名始终以 rgf 开头
-    方法主要作用于或主要相关于窗口时，方法名+Win
-    方法主要作用于或主要相关于系统时，方法名+Sys
-    辅助相关方法名 + Util
+    方法主要作用于或主要相关于窗口时，rgfWin+方法名
+    方法主要作用于或主要相关于系统时，rgfSys+方法名
+    方法主要作用于或主要相关于辅助时，rgfUtil+方法名
+    定义辅助类时，Rgf + 辅助相关名 + Utils
+    其余遵守仓颉命名规范
 */
 
 // ---------- 以下为内部方法
@@ -38,6 +42,7 @@ internal func refTagRECT2FRect(c:RECT):RgfFRect{
 internal func refFRect2TagREC(c:RgfFRect):RECT{
     return RECT(Int32(c.left),Int32(c.top),Int32(c.right),Int32(c.bottom))
 }
+
 // 仓颉平台数值安全转UInt64(适用于 32/64平台)
 // ! 将内存数据按照内存bit解释为另一种格式，符号位自动转换，自动进行原码、反码、补码转换
 @When[debug]
@@ -110,6 +115,72 @@ internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
     }
     return UIntNative(i64)
 }
+
+/**
+*  @brief 从内存比特层面重解释数据值(类似C++的联合体类型)
+*  @param T1 需要重解释的值
+*  @return T2 重新解释后的值
+*/
+public func rgfUtilRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType,T2 <: LittleEndianOrder<T2> & CType{
+    let minSize = Int64(max(sizeOf<T1>(),sizeOf<T2>()))
+    let buffer: Array<Byte> = Array<Byte>(minSize,repeat:0)
+    v.writeLittleEndian(buffer)
+    return T2.readLittleEndian(buffer)
+}
+/*
+public func rgfUtilInt64InterToUInt64(v:Int64):UInt64{
+    if(v < 0){
+        return UInt64(!(-v - 1) & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) +
+            0b10000000_00000000_00000000_00000000_00000000_00000000_00000000_00000000
+    }
+    return UInt64(v)
+}
+public func rgfUtilUInt64InterToInt64(v:UInt64):Int64{
+    if(v > UInt64(Int64.Max)){
+        return -Int64((!v & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) + 1)
+    }
+    return Int64(v)
+}
+public func rgfUtilInt32InterToUInt32(v:Int32):UInt32{
+    if(v < 0){
+        return UInt32(!(-v - 1) & 0b01111111_11111111_11111111_11111111) +
+            0b10000000_00000000_00000000_00000000
+    }
+    return UInt32(v)
+}
+public func rgfUtilUInt32InterToInt32(v:UInt32):Int32{
+    if(v > UInt32(Int32.Max)){
+        return -Int32((!v & 0b01111111_11111111_11111111_11111111) + 1)
+    }
+    return Int32(v)
+}
+public func rgfUtilInt16InterToUInt16(v:Int16):UInt16{
+    if(v < 0){
+        return UInt16(!(-v - 1) & 0b01111111_11111111) +
+            0b10000000_00000000
+    }
+    return UInt16(v)
+}
+public func rgfUtilUInt16InterToInt16(v:UInt16):Int16{
+    if(v > UInt16(Int16.Max)){
+        return -Int16((!v & 0b01111111_11111111) + 1)
+    }
+    return Int16(v)
+}
+public func rgfUtilInt8InterToUInt8(v:Int8):UInt8{
+    if(v < 0){
+        return UInt8(!(-v - 1) & 0b01111111) +
+            0b10000000
+    }
+    return UInt8(v)
+}
+public func rgfUtilUInt8InterToInt8(v:UInt8):Int8{
+    if(v > UInt8(Int8.Max)){
+        return -Int8((!v & 0b01111111) + 1)
+    }
+    return Int8(v)
+}
+*/
 // 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
 internal func rgfWinSetMainWin(rgfWin:RgfCore,isMainWin:Bool):Bool{
     if(rgfWin.gfState >= GFState.Initialized){

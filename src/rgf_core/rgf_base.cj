@@ -362,6 +362,9 @@ public open class RgfCore <: ToString {
                             if(uMsg == 0x0081/*WM_NCCREATE*/){
                                 // 更新类状态为创建完成
                                 obj.gfState = GFState.Created
+                            }else if(uMsg == 0x000B /*WM_SETREDRAW*/){
+                                // 响应事件设置的可否渲染状态
+                                obj.allowRendering.store(wParam != 0);
                             }
                             // 注册的监听事件优先与类自身，满足扩展修订类的需求
                             let preRet:(Int64,Bool) = obj.callbackWndProc?(hwnd.toUIntNative(), uMsg, wParam, lParam) ?? (0,true);
@@ -1233,15 +1236,14 @@ public interface IRgfBaseMethod {
         return unsafe { winReleaseDC (hwnd,rgfUtilRgfHdcToHdc(hdc)) }
     }
 }
-public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
-    /*public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
-        let retv:(Int64,Bool) = callEvent(hwnd,uMsg,wParam,lParam)
-        if(retv[1]){
-            return retv[0]
+public open class RgfBase <: RgfCore & IRgfBaseMethod & IEventMethod {
+    public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
+        if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
+            return retv
         }else{
             return unsafe{ rApiGfClassCallProc(basePackage,rgfUtilRgfHwndToHwnd(hwnd),uMsg,wParam,lParam); }
         }
-    }*/
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
