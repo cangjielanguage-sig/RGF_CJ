@@ -1236,14 +1236,14 @@ public interface IRgfBaseMethod {
         return unsafe { winReleaseDC (hwnd,rgfUtilRgfHdcToHdc(hdc)) }
     }
 }
-public open class RgfBase <: RgfCore & IRgfBaseMethod & IEventMethod {
-    public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
+public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
+    /*public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
         if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
             return retv
         }else{
             return unsafe{ rApiGfClassCallProc(basePackage,rgfUtilRgfHwndToHwnd(hwnd),uMsg,wParam,lParam); }
         }
-    }
+    }*/
 }
 
 // ---------------------------------------------------------------------------------------------------- 入口封装

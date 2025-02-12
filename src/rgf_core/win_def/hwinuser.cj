@@ -458,6 +458,17 @@ public struct tagCREATESTRUCTA {
 };
 public type CREATESTRUCTA = tagCREATESTRUCTA
 public type LPCREATESTRUCTA = CPointer<tagCREATESTRUCTA>
+@C
+public struct tagMINMAXINFO {
+    public var ptReserved:POINT = POINT();
+    public var ptMaxSize:POINT = POINT();
+    public var ptMaxPosition:POINT = POINT();
+    public var ptMinTrackSize:POINT = POINT();
+    public var ptMaxTrackSize:POINT = POINT();
+}
+public type MINMAXINFO = tagMINMAXINFO
+public type PMINMAXINFO = CPointer<tagMINMAXINFO>
+public type LPMINMAXINFO = CPointer<tagMINMAXINFO>
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){

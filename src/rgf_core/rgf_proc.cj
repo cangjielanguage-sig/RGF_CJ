@@ -352,6 +352,7 @@ public open class RgfEvSettingChange <: RgfEvCore{
     // 要检索或设置的系统范围参数，本值参考 
     // https://learn.microsoft.com/zh-cn/windows/win32/api/winuser/nf-winuser-systemparametersinfoa
     // https://learn.microsoft.com/zh-cn/windows/win32/winmsg/wm-settingchange
+    // TODO 如果闲得慌可以把这里的常量封装为枚举
     public let flags:UInt64
     public let section:String
     @OverflowWrapping
@@ -469,6 +470,34 @@ public enum RgfEmHitTest{
         return e2Num(this) != e2Num(right);
     }
 }
+public enum RgfEmMouseActivate{
+    | Activate //激活窗口，并且不丢弃鼠标消息。
+    | ActivateAndEat //激活窗口，并丢弃鼠标消息。
+    | NoActivate //不激活窗口，并且不丢弃鼠标消息。
+    | NoActivateAndEat //不激活窗口，但丢弃鼠标消息。
+    internal const static func e2Num(tk:RgfEmMouseActivate):UInt8{
+        return match (tk) {
+            case Activate => 1u8
+            case ActivateAndEat => 2u8
+            case NoActivate => 3u8
+            case NoActivateAndEat => 4u8
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmMouseActivate{
+        return match (num) {
+            case 1u8 => Activate
+            case 2u8 => ActivateAndEat
+            case 3u8 => NoActivate
+            case _ => NoActivateAndEat
+        }
+    }
+    public operator func ==(right:RgfEmMouseActivate):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMouseActivate):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
 public open class RgfEvSetCursor <: RgfEvCore{
     // 包含光标的窗口的句柄
     public let hwnd:RgfHwnd
@@ -481,6 +510,48 @@ public open class RgfEvSetCursor <: RgfEvCore{
         hwnd = UIntNative(wParam)
         hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
         msMessage = rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam)))
+    }
+}
+public open class RgfEvMouseActivate <: RgfEvCore{
+    // 包含光标的窗口的句柄
+    public let parentHwnd:RgfHwnd
+    // 光标位置的命中测试结果
+    public let hitTest:RgfEmHitTest
+    // 触发此事件的鼠标窗口消息
+    public let msMessage:Int32
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0020 /*WM_SETCURSOR*/,wParam,lParam)
+        parentHwnd = UIntNative(wParam)
+        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
+        msMessage = rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam)))
+    }
+}
+public open class RgfEvGetMinMaxInfo <: RgfEvCore{
+    public var ptReserved:RgfPoint;
+    public var ptMaxSize:RgfPoint;
+    public var ptMaxPosition:RgfPoint;
+    public var ptMinTrackSize:RgfPoint;
+    public var ptMaxTrackSize:RgfPoint;
+
+    internal let ptr:CPointer<MINMAXINFO>;
+    internal var Obj:MINMAXINFO;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0024 /*WM_GETMINMAXINFO*/,wParam,lParam)
+        ptr = CPointer<MINMAXINFO>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+        ptReserved = RgfPoint.toClass(Obj.ptReserved)
+        ptMaxSize = RgfPoint.toClass(Obj.ptMaxSize)
+        ptMaxPosition = RgfPoint.toClass(Obj.ptMaxPosition)
+        ptMinTrackSize = RgfPoint.toClass(Obj.ptMinTrackSize)
+        ptMaxTrackSize = RgfPoint.toClass(Obj.ptMaxTrackSize)
+    }
+    internal func postProcess(){
+        Obj.ptReserved = ptReserved.toStruct()
+        Obj.ptMaxSize = ptMaxSize.toStruct()
+        Obj.ptMaxPosition = ptMaxPosition.toStruct()
+        Obj.ptMinTrackSize = ptMinTrackSize.toStruct()
+        Obj.ptMaxTrackSize = ptMaxTrackSize.toStruct()
+        unsafe{ ptr.write(Obj) }
     }
 }
 
@@ -548,8 +619,11 @@ public interface IEventMethod{
             }
             case 0x000D /*WM_GETTEXT*/ =>{=>
                 let eObj:RgfEvGetText = RgfEvGetText(wParam,lParam)
-                let retv:Int64 = eObj.postProcess(OnGetText(eObj))
-                return (Int64(retv),eObj.isOverride)
+                var retv:Int64 = OnGetText(eObj)
+                if(eObj.isOverride){
+                    retv = eObj.postProcess(retv)
+                }
+                return (retv,eObj.isOverride)
             }
             case 0x000E /*WM_GETTEXTLENGTH*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x000E,wParam,lParam)
@@ -606,19 +680,42 @@ public interface IEventMethod{
                 OnFontChange(eObj)
                 return (Int64(0),eObj.isOverride)
             }
-            case 0x001E /*WM_TIMECHANGE*/=>{=>
+            case 0x001E /*WM_TIMECHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001E,wParam,lParam)
                 OnTimeChange(eObj)
                 return (Int64(0),eObj.isOverride)
             }
-            case 0x001F /*WM_CANCELMODE*/=>{=>
+            case 0x001F /*WM_CANCELMODE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001F,wParam,lParam)
                 OnCancelMode(eObj)
                 return (Int64(0),eObj.isOverride)
             }
-            case 0x0020 /*WM_SETCURSOR*/=>{=>
+            case 0x0020 /*WM_SETCURSOR*/ =>{=>
                 let eObj:RgfEvSetCursor = RgfEvSetCursor(wParam,lParam)
                 OnSetCursor(eObj)
+                return (Int64(0),eObj.isOverride)
+            }
+            case 0x0021 /*WM_MOUSEACTIVATE*/ =>{=>
+                let eObj:RgfEvMouseActivate = RgfEvMouseActivate(wParam,lParam)
+                let retv:UInt8 = RgfEmMouseActivate.e2Num(OnMouseActivate(eObj))
+                return (Int64(retv),eObj.isOverride)
+            }
+            case 0x0022 /*WM_CHILDACTIVATE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0022,wParam,lParam)
+                OnChildActivate(eObj)
+                return (Int64(0),eObj.isOverride)
+            }
+            case 0x0023 /*WM_QUEUESYNC*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0023,wParam,lParam)
+                OnQueueSync(eObj)
+                return (Int64(0),eObj.isOverride)
+            }
+            case 0x0024 /*WM_GETMINMAXINFO*/ =>{=>
+                let eObj:RgfEvGetMinMaxInfo = RgfEvGetMinMaxInfo(wParam,lParam)
+                OnGetMinMaxInfo(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
                 return (Int64(0),eObj.isOverride)
             }
             
@@ -740,8 +837,25 @@ public interface IEventMethod{
     func OnCancelMode(e:RgfEvCore):Unit{
         e.isOverride = false
     }
-    // 
+    // 未捕获鼠标输入并且鼠标光标在窗口内移动
     func OnSetCursor(e:RgfEvSetCursor):Unit{
+        e.isOverride = false
+    }
+    // 鼠标激活窗口
+    func OnMouseActivate(e:RgfEvMouseActivate):RgfEmMouseActivate{
+        e.isOverride = false
+        return RgfEmMouseActivate.Activate
+    }
+    // 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
+    func OnChildActivate(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 由基于计算机的训练 (CBT) 应用程序发送触发
+    func OnQueueSync(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
+    func OnGetMinMaxInfo(e:RgfEvGetMinMaxInfo):Unit{
         e.isOverride = false
     }
 }
