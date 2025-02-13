@@ -865,6 +865,11 @@ public const IDCLOSE:UInt32 = 8
 public const IDHELP:UInt32 = 9
 public const IDTRYAGAIN:UInt32 = 10
 public const IDCONTINUE:UInt32 = 11
+
+public const NFR_ANSI:UInt32 = 1
+public const NFR_UNICODE:UInt32 = 2
+public const NF_QUERY:UInt32 = 3
+public const NF_REQUERY:UInt32 = 4
 */
 
 @C

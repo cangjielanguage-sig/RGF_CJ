@@ -2315,6 +2315,66 @@ public open class RgfEvHelp <: RgfEvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+public enum RgfEmNfCommand{
+    | Unknow
+    | Query
+    | ReQuery
+    internal const static func e2Num(tk:RgfEmNfCommand):UInt8{
+        return match (tk) {
+            case Unknow => 0
+            case Query => 3
+            case ReQuery => 4
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmNfCommand{
+        return match (num) {
+            case 3 => Query
+            case 4 => ReQuery
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmNfCommand):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmNfCommand):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public enum RgfEmNotifyRtv{
+    | Error
+    | Ansi
+    | Unicode
+    internal const static func e2Num(tk:RgfEmNotifyRtv):UInt8{
+        return match (tk) {
+            case Error => 0
+            case Ansi => 1
+            case Unicode => 2
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmNotifyRtv{
+        return match (num) {
+            case 1 => Ansi
+            case 2 => Unicode
+            case _ => Error
+        }
+    }
+    public operator func ==(right:RgfEmNotifyRtv):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmNotifyRtv):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvNotifyFormat <: RgfEvCore{
+    public let hwnd:RgfHwnd
+    public let command:RgfEmNfCommand
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0055 /*WM_NOTIFYFORMAT*/, wParam,lParam)
+        hwnd = UIntNative(wParam)
+        command = RgfEmNfCommand.num2e(rgfUtilRedefBit(lParam))
+    }
+}
 
 public interface IEventMethod{
     /**
@@ -2602,6 +2662,12 @@ public interface IEventMethod{
                 OnHelp(eObj)
                 return (1,eObj.isOverride)
             }
+            case 0x0055 /*WM_NOTIFYFORMAT*/ =>{=>
+                let eObj:RgfEvNotifyFormat = RgfEvNotifyFormat(wParam,lParam)
+                let retv:Int64 = Int64(RgfEmNotifyRtv.e2Num(OnNotifyFormat(eObj)))
+                return (retv,eObj.isOverride)
+            }
+            
             
 
             case _ =>{=>
@@ -2623,6 +2689,7 @@ public interface IEventMethod{
     //0x0044 WM_COMMNOTIFY 在Win32中，WM_COMMNOTIFY消息已经取消，系统不会产生该消息
     //0x0048 WM_POWER 消息已过时。 它仅用于与基于 16 位 Windows 的应用程序兼容
     //0x004B WM_CANCELJOURNAL Win11 起，本消息不再受支持
+    //0x0054 WM_USERCHANGED 自 Windows Vista 起，不支持此消息
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Int32{
@@ -2867,5 +2934,10 @@ public interface IEventMethod{
     // 用户按下 F1 打开帮助
     func OnHelp(e:RgfEvHelp):Unit{
         e.isOverride = false
+    }
+    // 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
+    func OnNotifyFormat(e:RgfEvNotifyFormat):RgfEmNotifyRtv{
+        e.isOverride = false
+        return RgfEmNotifyRtv.Unicode
     }
 }
