@@ -951,6 +951,20 @@ public struct tagDELETEITEMSTRUCT {
 public type DELETEITEMSTRUCT = tagDELETEITEMSTRUCT
 public type PDELETEITEMSTRUCT = CPointer<tagDELETEITEMSTRUCT>
 public type LPDELETEITEMSTRUCT = CPointer<tagDELETEITEMSTRUCT>
+@C
+public struct tagCOMPAREITEMSTRUCT {
+    public var CtlType:UINT = 0;
+    public var CtlID:UINT = 0;
+    public var hwndItem:HWND = HWND();
+    public var itemID1:UINT = 0;
+    public var itemData1:ULONG_PTR = 0;
+    public var itemID2:UINT = 0;
+    public var itemData2:ULONG_PTR = 0;
+    public var dwLocaleId:DWORD = 0;
+}
+public type COMPAREITEMSTRUCT = tagCOMPAREITEMSTRUCT
+public type PCOMPAREITEMSTRUCT = CPointer<tagCOMPAREITEMSTRUCT>
+public type LPCOMPAREITEMSTRUCT = CPointer<tagCOMPAREITEMSTRUCT>
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){

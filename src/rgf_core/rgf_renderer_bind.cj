@@ -22,8 +22,6 @@
  */
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
-// 设备上下文
-public type RgfHdc = UIntNative
 public open class RgfBindRenderer <: RgfRendererCore {
     private var reCreate = false
     private var callbackCreateDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None

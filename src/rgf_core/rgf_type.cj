@@ -23,7 +23,10 @@
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
 
+// 窗口句柄
 public type RgfHwnd = UIntNative
+// 设备上下文
+public type RgfHdc = UIntNative
 type RgfContextPtr = CPointer<Unit>
 type CContext = CPointer<Unit>
 public type RgfWinCtxt = CPointer<Unit>

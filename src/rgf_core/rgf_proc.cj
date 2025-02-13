@@ -2021,7 +2021,101 @@ public open class RgfEvVKeyToItem <: RgfEvCore{
         listBox = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
     }
 }
+public open class RgfEvSetFont <: RgfEvCore{
+    public let font:?CPointer<Unit>
+    public let redraw:Bool
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0030 /*WM_SETFONT*/,wParam,lParam)
+        if(wParam != 0){
+            font = rgfUll2Ptr(UIntNative(wParam))
+        }else{
+            font = None
+        }
+        redraw = LOWORD(rgfUtilRedefBit(lParam)) != 0
+    }
+}
+public open class RgfEvSetHotKey <: RgfEvCore{
+    public let key:RgfEmKey;
+    public let alt:Bool; // Alt 键 是否按下
+    public let control:Bool; // Ctrl 键 是否按下
+    public let ext:Bool; // 扩展 键 是否按下
+    public let shift:Bool; // Shift 键 是否按下
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0032 /*WM_SETHOTKEY*/,wParam,lParam)
+        // 出于传递考虑，阻止 wParam 传递为 NULL ( “将 wParam 设置为 NULL 会删除与窗口关联的热键。” )
+        key = RgfEmKey.num2e(rgfUtilRedefBit(LOWORD(wParam)))
+        let tmpVal = HIWORD(wParam)
+        alt = (tmpVal & 0x04) != 0
+        control = (tmpVal & 0x02) != 0
+        ext = (tmpVal & 0x08) != 0
+        shift = (tmpVal & 0x01) != 0
+    }
+}
+public enum RgfEmCompare{
+    |Less
+    |Equal
+    |Greater
+    internal const static func e2Num(tk:RgfEmCompare):Int8{
+        return match (tk) {
+            case Less => -1
+            case Equal => 0
+            case Greater => 1
+        }
+    }
+    internal const static func num2e(num:Int8):RgfEmCompare{
+        return match (num) {
+            case -1 => Less
+            case 1 => Greater
+            case _ => Equal
+        }
+    }
+    public operator func ==(right:RgfEmCompare):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmCompare):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvCompareItem <: RgfEvCore{
+    public let id:UInt64;
+    public var ctlType:UINT;
+    public var ctlID:UINT;
+    public let hwndItem:RgfHwnd;
+    public var itemID1:UINT;
+    public var itemData1:ULONG_PTR;
+    public var itemID2:UINT;
+    public var itemData2:ULONG_PTR;
+    public var dwLocaleId:DWORD;
 
+    internal let ptr:CPointer<COMPAREITEMSTRUCT>;
+    internal var Obj:COMPAREITEMSTRUCT;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0039 /*WM_COMPAREITEM*/,wParam,lParam)
+        ptr = CPointer<COMPAREITEMSTRUCT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        id = wParam
+
+        ctlType = Obj.CtlType
+        ctlID = Obj.CtlID
+        hwndItem = Obj.hwndItem.toUIntNative()
+        itemID1 = Obj.itemID1
+        itemData1 = Obj.itemData1
+        itemID2 = Obj.itemID2
+        itemData2 = Obj.itemData2
+        dwLocaleId = Obj.dwLocaleId
+    }
+    internal func postProcess(){
+        Obj.CtlType = ctlType
+        Obj.CtlID = ctlID
+        Obj.itemID1 = itemID1
+        Obj.itemData1 = itemData1
+        Obj.itemID2 = itemID2
+        Obj.itemData2 = itemData2
+        Obj.dwLocaleId = dwLocaleId
+        unsafe{ ptr.write(Obj) }
+    }
+}
 
 
 public interface IEventMethod{
@@ -2215,9 +2309,42 @@ public interface IEventMethod{
                 }
                 return (if(retv){1}else{0},eObj.isOverride)
             }
-            case 0x002E /*OnVKeyToItem*/ =>{=>
+            case 0x002E /*WM_VKEYTOITEM*/ =>{=>
                 let eObj:RgfEvVKeyToItem = RgfEvVKeyToItem(wParam,lParam)
                 let retv = OnVKeyToItem(eObj)
+                return (retv,eObj.isOverride)
+            }
+            case 0x0030 /*WM_SETFONT*/ =>{=>
+                let eObj:RgfEvSetFont = RgfEvSetFont(wParam,lParam)
+                OnSetFont(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0031 /*WM_GETFONT*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0031,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnGetFont(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0032 /*WM_SETHOTKEY*/ =>{=>
+                let eObj:RgfEvSetHotKey = RgfEvSetHotKey(wParam,lParam)
+                let retv = OnSetHotKey(eObj)
+                return (retv,eObj.isOverride)
+            }
+            case 0x0033 /*WM_GETHOTKEY*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0033,wParam,lParam)
+                let retv = OnGetHotKey(eObj)
+                return (retv,eObj.isOverride)
+            }
+            case 0x0037 /*WM_QUERYDRAGICON*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0037,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnQueryDragIcon(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0039 /*WM_COMPAREITEM*/ =>{=>
+                let eObj:RgfEvCompareItem = RgfEvCompareItem(wParam,lParam)
+                let retv:Int64 = Int64(RgfEmCompare.e2Num(OnCompareItem(eObj)))
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
                 return (retv,eObj.isOverride)
             }
             
@@ -2235,8 +2362,8 @@ public interface IEventMethod{
     //0x000F WM_PAINT      由窗口类接管
     //0x0012 WM_QUIT       不经过窗口处理过程
     //0x0026 WM_PAINTICON  在现代的 Windows 编程实践中，WM_PAINTICON 已经很少使用了，通常它被 WM_PAINT 消息结合其他方法来替代实现图标的绘制
-    //0x0024 WM_ICONERASEBKGND 这消息的使用已经大大减少，并且在现代Windows应用程序开发中很少见到，因为有更有效的绘图和更新机制
-    //0x002A WM_SPOOLERSTATUS Windows XP 后不支持WM_SPOOLERSTATUS消息。若要收到打印队列状态更改的通知，可以使用 FindFirstPrinterChangeNotification 和 FindNextPrinterChangeNotification
+    //0x0024 WM_ICONERASEBKGND 其使用已经大大减少，并且在现代Windows应用程序开发中很少见到，因为有更有效的绘图和更新机制
+    //0x002A WM_SPOOLERSTATUS 在 Windows XP 后不支持WM_SPOOLERSTATUS消息。若要收到打印队列状态更改的通知，可以使用 FindFirstPrinterChangeNotification 和 FindNextPrinterChangeNotification
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Int32{
@@ -2390,5 +2517,52 @@ public interface IEventMethod{
     func OnVKeyToItem(e:RgfEvVKeyToItem):Int64{
         e.isOverride = false
         return 0
+    }
+    // 设置控件在绘制文本时要使用的字体
+    func OnSetFont(e:RgfEvSetFont):Unit{
+        e.isOverride = false
+    }
+    // 获取控件在绘制文本时要使用的字体
+    func OnGetFont(e:RgfEvCore):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    /**
+     * 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
+     * 返回值 -1 函数不成功;热键无效。
+     * 返回值 0 函数不成功;窗口无效。
+     * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
+     * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
+    */
+    func OnSetHotKey(e:RgfEvSetHotKey):Int64{
+        e.isOverride = false
+        return 1
+    }
+    /**
+     * 发送确定与窗口关联的热键
+     * 返回值 -1 函数不成功;热键无效。
+     * 返回值 0 函数不成功;窗口无效。
+     * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
+     * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
+    */
+    func OnGetHotKey(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 1
+    }
+    /**
+     * 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。 
+     * 应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标
+     * 应用程序应返回光标或图标的句柄，系统将在用户拖动图标时显示该光标或图标。 
+     * 该光标或图标必须与显示驱动程序的分辨率兼容。 
+     * 如果应用程序返回 NULL，则系统将显示默认游标
+    */ 
+    func OnQueryDragIcon(e:RgfEvCore):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
+    func OnCompareItem(e:RgfEvCompareItem):RgfEmCompare{
+        e.isOverride = false
+        return RgfEmCompare.Equal
     }
 }
