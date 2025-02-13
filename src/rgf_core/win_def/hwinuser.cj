@@ -853,6 +853,18 @@ public const SPI_GETCARETTIMEOUT:UInt32 = 0x2022
 public const SPI_SETCARETTIMEOUT:UInt32 = 0x2023
 public const SPI_GETHANDEDNESS:UInt32 = 0x2024
 public const SPI_SETHANDEDNESS:UInt32 = 0x2025
+
+public const IDOK:UInt32 = 1
+public const IDCANCEL:UInt32 = 2
+public const IDABORT:UInt32 = 3
+public const IDRETRY:UInt32 = 4
+public const IDIGNORE:UInt32 = 5
+public const IDYES:UInt32 = 6
+public const IDNO:UInt32 = 7
+public const IDCLOSE:UInt32 = 8
+public const IDHELP:UInt32 = 9
+public const IDTRYAGAIN:UInt32 = 10
+public const IDCONTINUE:UInt32 = 11
 */
 
 @C
@@ -965,6 +977,38 @@ public struct tagCOMPAREITEMSTRUCT {
 public type COMPAREITEMSTRUCT = tagCOMPAREITEMSTRUCT
 public type PCOMPAREITEMSTRUCT = CPointer<tagCOMPAREITEMSTRUCT>
 public type LPCOMPAREITEMSTRUCT = CPointer<tagCOMPAREITEMSTRUCT>
+@C
+public struct tagWINDOWPOS {
+    public var hwnd:HWND = HWND();
+    public var hwndInsertAfter:HWND = HWND();
+    public var x:INT = 0;
+    public var y:INT = 0;
+    public var cx:INT = 0;
+    public var cy:INT = 0;
+    public var flags:UINT = 0;
+}
+public type WINDOWPOS = tagWINDOWPOS
+public type LPWINDOWPOS = CPointer<tagWINDOWPOS>
+public type PWINDOWPOS = CPointer<tagWINDOWPOS>
+@C
+public struct tagCOPYDATASTRUCT {
+    public var dwData:ULONG_PTR = 0;
+    public var cbData:DWORD = 0;
+    public var lpData:PVOID = PVOID();
+}
+public type COPYDATASTRUCT = tagCOPYDATASTRUCT
+public type PCOPYDATASTRUCT = CPointer<tagCOPYDATASTRUCT>
+@C
+public struct tagHELPINFO {
+    public var cbSize:UINT = 0;
+    public var iContextType:INT = 0;
+    public var iCtrlId:INT = 0;
+    public var hItemHandle:HANDLE = HANDLE();
+    public var dwContextId:DWORD_PTR = 0;
+    public var MousePos:POINT = POINT();
+}
+public type HELPINFO = tagHELPINFO
+public type LPHELPINFO = CPointer<tagHELPINFO>
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){

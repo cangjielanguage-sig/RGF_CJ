@@ -2116,7 +2116,205 @@ public open class RgfEvCompareItem <: RgfEvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+public open class RgfEvGetObject <: RgfEvCore{
+    // 相关标志
+    public let flags:UInt64
+    // 对象标识
+    public let objId:Int64;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x003D /*WM_GETOBJECT*/,wParam,lParam)
+        flags = wParam
+        objId = lParam
+    }
+}
+public open class RgfEvCompacting <: RgfEvCore{
+    // Cpu在压缩内上的占比
+    public let cpuRate:Float32
+    public let cpuTime:UInt32
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0041 /*WM_COMPACTING*/,wParam,lParam)
+        cpuRate = Float32(wParam) / Float32(0xFFFF)
+        cpuTime = UInt32(wParam)
+    }
+}
+public open class RgfEvWindowPosChange <: RgfEvCore{
+    public let hwnd:RgfHwnd;
+    public let hwndInsertAfter:RgfHwnd;
+    public var x:Int32;
+    public var y:Int32;
+    public var cx:Int32;
+    public var cy:Int32;
+    public var flags:UInt32;
 
+    internal let ptr:CPointer<WINDOWPOS>;
+    internal var Obj:WINDOWPOS;
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        ptr = CPointer<WINDOWPOS>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        hwnd = Obj.hwnd.toUIntNative()
+        hwndInsertAfter = Obj.hwndInsertAfter.toUIntNative()
+        x = Obj.x
+        y = Obj.y
+        cx = Obj.cx
+        cy = Obj.cy
+        flags = Obj.flags
+    }
+    internal func postProcess(){
+        Obj.x = x
+        Obj.y = y
+        Obj.cx = cx
+        Obj.cy = cy
+        Obj.flags = flags
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public open class RgfEvCopyData <: RgfEvCore{
+    public let srcHwnd:RgfHwnd;
+
+    public var dwData:UInt64;
+    public var cbData:UInt32;
+    public var lpData:CPointer<Unit>;
+
+    internal let ptr:CPointer<COPYDATASTRUCT>;
+    internal var Obj:COPYDATASTRUCT;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x004A /*WM_COPYDATA*/, wParam,lParam)
+        ptr = CPointer<COPYDATASTRUCT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        srcHwnd = UIntNative(wParam)
+        dwData = Obj.dwData
+        cbData = Obj.cbData
+        lpData = Obj.lpData
+    }
+    internal func postProcess(){
+        Obj.dwData = dwData
+        Obj.cbData = cbData
+        Obj.lpData = lpData
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public open class RgfEvInputLangChangeRequest <: RgfEvCore{
+    public let flags:UInt32
+    public let localeId:UInt32
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0050 /*WM_INPUTLANGCHANGEREQUEST*/, wParam,lParam)
+        flags = UInt32(wParam)
+        localeId = UInt32(lParam)
+    }
+}
+public open class RgfEvInputLangChange <: RgfEvCore{
+    public let charSet:UInt32
+    public let primaryLangId:UInt16
+    public let subLangId:UInt16
+    public let devHandle:UInt16
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0051 /*WM_INPUTLANGCHANGE*/, wParam,lParam)
+        charSet = UInt32(wParam)
+        primaryLangId = UInt16(lParam & 0b11_11111111)
+        subLangId = UInt16((lParam >> 10) & 0b111111)
+        devHandle = HIWORD(rgfUtilRedefBit(lParam))
+    }
+}
+public enum RgfEmActionId{
+    | Unknow
+    | Ok
+    | Cancel
+    | Abort
+    | Retry
+    | Ignore
+    | Yes
+    | No
+    | Close
+    | Help
+    | TryAgain
+    | Continue
+    internal const static func e2Num(tk:RgfEmActionId):UInt8{
+        return match (tk) {
+            case Unknow => 0
+            case Ok => 1
+            case Cancel => 2
+            case Abort => 3
+            case Retry => 4
+            case Ignore => 5
+            case Yes => 6
+            case No => 7
+            case Close => 8
+            case Help => 9
+            case TryAgain => 10
+            case Continue => 11
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmActionId{
+        return match (num) {
+            case 1 => Ok
+            case 2 => Cancel
+            case 3 => Abort
+            case 4 => Retry
+            case 5 => Ignore
+            case 6 => Yes
+            case 7 => No
+            case 8 => Close
+            case 9 => Help
+            case 10 => TryAgain
+            case 11 => Continue
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmActionId):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmActionId):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvTCard <: RgfEvCore{
+    public let actionId:RgfEmActionId
+    public let actionData:UInt32
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0052 /*WM_TCARD*/, wParam,lParam)
+        actionId = RgfEmActionId.num2e(UInt8(wParam))
+        actionData = UInt32(lParam)
+    }
+}
+public open class RgfEvHelp <: RgfEvCore{
+    public var size:UInt32;
+    public var contextType:Int32;
+    public var ctrlId:Int32;
+    public var itemHandle:CPointer<Unit>;
+    public var contextId:UInt64;
+    public var mousePos:RgfPoint;
+
+    internal let ptr:CPointer<HELPINFO>;
+    internal var Obj:HELPINFO;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0053 /*WM_HELP*/, wParam,lParam)
+        ptr = CPointer<HELPINFO>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        size = Obj.cbSize
+        contextType = Obj.iContextType
+        ctrlId = Obj.iCtrlId
+        itemHandle = Obj.hItemHandle
+        contextId = Obj.dwContextId
+        mousePos = RgfPoint.toClass(Obj.MousePos)
+    }
+    internal func postProcess(){
+        Obj.cbSize = size
+        Obj.iContextType = contextType
+        Obj.iCtrlId = ctrlId
+        Obj.hItemHandle = itemHandle
+        Obj.dwContextId = contextId
+        Obj.MousePos = mousePos.toStruct()
+        unsafe{ ptr.write(Obj) }
+    }
+}
 
 public interface IEventMethod{
     /**
@@ -2347,7 +2545,65 @@ public interface IEventMethod{
                 }
                 return (retv,eObj.isOverride)
             }
+            case 0x003D /*WM_GETOBJECT*/ =>{=>
+                let eObj:RgfEvGetObject = RgfEvGetObject(wParam,lParam)
+                return (OnGetObject(eObj),eObj.isOverride)
+            }
+            case 0x0041 /*WM_COMPACTING*/ =>{=>
+                let eObj:RgfEvCompacting = RgfEvCompacting(wParam,lParam)
+                OnCompacting(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0046 /*WM_WINDOWPOSCHANGING*/ =>{=>
+                let eObj:RgfEvWindowPosChange = RgfEvWindowPosChange(0x0046, wParam,lParam)
+                OnWindowPosChanging(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (0,eObj.isOverride)
+            }
+            case 0x0047 /*WM_WINDOWPOSCHANGED*/ =>{=>
+                let eObj:RgfEvWindowPosChange = RgfEvWindowPosChange(0x0047, wParam,lParam)
+                OnWindowPosChanged(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (0,eObj.isOverride)
+            }
+            case 0x004A /*WM_COPYDATA*/ =>{=>
+                let eObj:RgfEvCopyData = RgfEvCopyData(wParam,lParam)
+                let retv = OnCopyData(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x004E /*WM_NOTIFY*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x004E,wParam,lParam)
+                return (OnNotify(eObj),eObj.isOverride)
+            }
+            case 0x0050 /*WM_INPUTLANGCHANGEREQUEST*/ =>{=>
+                let eObj:RgfEvInputLangChangeRequest = RgfEvInputLangChangeRequest(wParam,lParam)
+                OnInputLangChangeRequest(eObj)
+                return (0,false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
+            }
+            case 0x0051 /*WM_INPUTLANGCHANGE*/ =>{=>
+                let eObj:RgfEvInputLangChange = RgfEvInputLangChange(wParam,lParam)
+                OnInputLangChange(eObj)
+                return (if(eObj.isOverride){1}else{0},eObj.isOverride)
+            }
+            case 0x0052 /*WM_TCARD*/ =>{=>
+                let eObj:RgfEvTCard = RgfEvTCard(wParam,lParam)
+                OnTCard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0053 /*WM_HELP*/ =>{=>
+                let eObj:RgfEvHelp = RgfEvHelp(wParam,lParam)
+                OnHelp(eObj)
+                return (1,eObj.isOverride)
+            }
             
+
             case _ =>{=>
                 return (0,false)
             }
@@ -2364,6 +2620,9 @@ public interface IEventMethod{
     //0x0026 WM_PAINTICON  在现代的 Windows 编程实践中，WM_PAINTICON 已经很少使用了，通常它被 WM_PAINT 消息结合其他方法来替代实现图标的绘制
     //0x0024 WM_ICONERASEBKGND 其使用已经大大减少，并且在现代Windows应用程序开发中很少见到，因为有更有效的绘图和更新机制
     //0x002A WM_SPOOLERSTATUS 在 Windows XP 后不支持WM_SPOOLERSTATUS消息。若要收到打印队列状态更改的通知，可以使用 FindFirstPrinterChangeNotification 和 FindNextPrinterChangeNotification
+    //0x0044 WM_COMMNOTIFY 在Win32中，WM_COMMNOTIFY消息已经取消，系统不会产生该消息
+    //0x0048 WM_POWER 消息已过时。 它仅用于与基于 16 位 Windows 的应用程序兼容
+    //0x004B WM_CANCELJOURNAL Win11 起，本消息不再受支持
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Int32{
@@ -2564,5 +2823,49 @@ public interface IEventMethod{
     func OnCompareItem(e:RgfEvCompareItem):RgfEmCompare{
         e.isOverride = false
         return RgfEmCompare.Equal
+    }
+    // 请求获取对象
+    func OnGetObject(e:RgfEvGetObject):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 系统内存不足，当系统在 30 到 60 秒间隔内检测到超过 12.5% 的系统时间用于压缩内存时触发
+    func OnCompacting(e:RgfEvCompacting):Unit{
+        e.isOverride = false
+    }
+    // 即将更改大小、位置或 Z 顺序时触发
+    func OnWindowPosChanging(e:RgfEvWindowPosChange):Unit{
+        e.isOverride = false
+    }
+    // 更改大小、位置或 Z 顺序时触发
+    func OnWindowPosChanged(e:RgfEvWindowPosChange):Unit{
+        e.isOverride = false
+    }
+    // 将数据从一个应用程序复制到另一个应用程序
+    func OnCopyData(e:RgfEvCopyData):Bool{
+        e.isOverride = false
+        return true
+    }
+    // 消息通知，当事件发生或控件需要一些信息时，由公共控件发送到其父窗口
+    func OnNotify(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 当用户选择新的输入语言时触发
+    func OnInputLangChangeRequest(e:RgfEvInputLangChangeRequest):Unit{
+        //e.isOverride = false
+        // WM_INPUTLANGCHANGEREQUEST 消息具备传递属性，始终传递
+    }
+    // 更改应用程序的输入语言后触发
+    func OnInputLangChange(e:RgfEvInputLangChange):Unit{
+        e.isOverride = false
+    }
+    // 当用户单击可创作型按钮时触发
+    func OnTCard(e:RgfEvTCard):Unit{
+        e.isOverride = false
+    }
+    // 用户按下 F1 打开帮助
+    func OnHelp(e:RgfEvHelp):Unit{
+        e.isOverride = false
     }
 }

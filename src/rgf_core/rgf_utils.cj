@@ -115,7 +115,22 @@ internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
     }
     return UIntNative(i64)
 }
+// 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
+internal func rgfWinSetMainWin(rgfWin:RgfCore,isMainWin:Bool):Bool{
+    if(rgfWin.gfState >= GFState.Initialized){
+        unsafe { rApiGfClassSetMainWin(rgfWin.basePackage,isMainWin); }
+        return true
+    }
+    return false
+}
 
+// ---------- 以下为公开方法
+/**
+ * DefWindowProc 包装函数
+ */
+public func rgfDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
+    return winDefWindowProcW(rgfUtilRgfHwndToHwnd(hWnd),uMsg,wParam,lParam)
+}
 /**
 *  @brief 从内存比特层面重解释数据值(类似C++的联合体类型)
 *  @param T1 需要重解释的值
@@ -181,16 +196,7 @@ public func rgfUtilUInt8InterToInt8(v:UInt8):Int8{
     return Int8(v)
 }
 */
-// 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
-internal func rgfWinSetMainWin(rgfWin:RgfCore,isMainWin:Bool):Bool{
-    if(rgfWin.gfState >= GFState.Initialized){
-        unsafe { rApiGfClassSetMainWin(rgfWin.basePackage,isMainWin); }
-        return true
-    }
-    return false
-}
 
-// ---------- 以下为公开方法
 
 /**
 *  @brief RgfHwnd 转 Win Hwnd

@@ -25,3 +25,5 @@ package rgf.rgf_core.win_def
 public type SHORT = Int16
 public type PBYTE = CPointer<BYTE>
 public type LPBYTE = CPointer<BYTE>
+public type PVOID = CPointer<Unit>
+public type PVOID64 = CPointer<Unit>
