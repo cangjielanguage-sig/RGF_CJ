@@ -22,6 +22,9 @@
  */
 package rgf.rgf_core.win_def
 
+/*
+* 以下值仅做参考
+
 public const CP_ACP:UInt32 = 0
 public const CP_OEMCP:UInt32 = 1
 public const CP_MACCP:UInt32 = 2
@@ -29,6 +32,7 @@ public const CP_THREAD_ACP:UInt32 = 3
 public const CP_SYMBOL:UInt32 = 42
 public const CP_UTF7:UInt32 = 65000
 public const CP_UTF8:UInt32 = 65001
+*/
 
 @CallingConv[STDCALL]
 foreign func SetConsoleOutputCP (wCodePageID:UINT):Bool;

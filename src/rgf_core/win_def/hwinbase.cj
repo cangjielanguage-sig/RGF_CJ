@@ -22,5 +22,9 @@
  */
 package rgf.rgf_core.win_def
 
+/*
+* 以下值仅做参考
+
 public const IGNORE:UInt32 = 0
 public const INFINITE:UInt32 = 0xffffffff
+*/

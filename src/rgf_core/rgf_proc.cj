@@ -348,19 +348,758 @@ public open class RgfEvShow <: RgfEvCore{
         state = RgfEmShow.num2e(UInt8(lParam))
     }
 }
+public enum RgfEmSpiFlags{
+    | Unknow
+    | GetBeep
+    | SetBeep
+    | GetMouse
+    | SetMouse
+    | GetBorder
+    | SetBorder
+    | GetKeyboardSpeed
+    | SetKeyboardSpeed
+    | LangDriver
+    | IconHorizontalSpacing
+    | GetScreenSaverTimeout
+    | SetScreenSaverTimeout
+    | GetScreenSaveActive
+    | SetScreenSaveActive
+    | GetGridGranularity
+    | SetGridGranularity
+    | SetDeskWallpaper
+    | SetDeskPattern
+    | GetKeyboardDelay
+    | SetKeyboardDelay
+    | IconVerticalSpacing
+    | GetIconTitleWrap
+    | SetIconTitleWrap
+    | GetMenuDropAlignment
+    | SetMenuDropAlignment
+    | SetDoubleClickWidth
+    | SetDoubleClickHeight
+    | GetIconTitleLogFont
+    | SetDoubleClickTime
+    | SetMouseButtonSwap
+    | SetIconTitleLogFont
+    | GetFastTaskSwitch
+    | SetFastTaskSwitch
+    | SetDragFullWindows
+    | GetDragFullWindows
+    | GetNonClientMetrics
+    | SetNonClientMetrics
+    | GetMinimizedMetrics
+    | SetMinimizedMetrics
+    | GetIconMetrics
+    | SetIconMetrics
+    | SetWorkArea
+    | GetWorkArea
+    | SetPenWindows
+    | GetHighContrast
+    | SetHighContrast
+    | GetKeyboardPref
+    | SetKeyboardPref
+    | GetScreenReader
+    | SetScreenReader
+    | GetAnimation
+    | SetAnimation
+    | GetFontSmoothing
+    | SetFontSmoothing
+    | SetDragWidth
+    | SetDragHeight
+    | SetHandheld
+    | GetLowPowerTimeout
+    | GetPowerOffTimeout
+    | SetLowPowerTimeout
+    | SetPowerOffTimeout
+    | GetLowPowerActive
+    | GetPowerOffActive
+    | SetLowPowerActive
+    | SetPowerOffActive
+    | SetCursors
+    | SetIcons
+    | GetDefaultInputLang
+    | SetDefaultInputLang
+    | SetLangToggle
+    | GetWindowsExtension
+    | SetMouseTrails
+    | GetMouseTrails
+    | SetScreenSaverRunningOrScreensaverRunning
+    | GetFilterKeys
+    | SetFilterKeys
+    | GetToggleKeys
+    | SetToggleKeys
+    | GetMouseKeys
+    | SetMouseKeys
+    | GetShowSounds
+    | SetShowSounds
+    | GetStickyKeys
+    | SetStickyKeys
+    | GetAccessTimeout
+    | SetAccessTimeout
+    | GetSerialKeys
+    | SetSerialKeys
+    | GetSoundSentry
+    | SetSoundSentry
+    | GetSnapToDefButton
+    | SetSnapToDefButton
+    | GetMouseHoverWidth
+    | SetMouseHoverWidth
+    | GetMouseHoverHeight
+    | SetMouseHoverHeight
+    | GetMouseHoverTime
+    | SetMouseHoverTime
+    | GetWheelScrollLines
+    | SetWheelScrollLines
+    | GetMenuShowDelay
+    | SetMenuShowDelay
+    | GetWheelScrollChars
+    | SetWheelScrollChars
+    | GetShowImeUi
+    | SetShowImeUi
+    | GetMouseSpeed
+    | SetMouseSpeed
+    | GetScreenSaverRunning
+    | GetDeskWallpaper
+    | GetAudioDescription
+    | SetAudioDescription
+    | GetScreenSaveSecure
+    | SetScreenSaveSecure
+    | GetHungAppTimeout
+    | SetHungAppTimeout
+    | GetWaitToKillTimeout
+    | SetWaitToKillTimeout
+    | GetWaitToKillServiceTimeout
+    | SetWaitToKillServiceTimeout
+    | GetMouseDockThreshold
+    | SetMouseDockThreshold
+    | GetPenDockThreshold
+    | SetPenDockThreshold
+    | GetWinArranging
+    | SetWinArranging
+    | GetMouseDragOutThreshold
+    | SetMouseDragOutThreshold
+    | GetPenDragOutThreshold
+    | SetPenDragOutThreshold
+    | GetMouseSideMoveThreshold
+    | SetMouseSideMoveThreshold
+    | GetPenSideMoveThreshold
+    | SetPenSideMoveThreshold
+    | GetDragFromMaximize
+    | SetDragFromMaximize
+    | GetSnapSizing
+    | SetSnapSizing
+    | GetDockMoving
+    | SetDockMoving
+    | GetTouchPredictionParameters
+    | SetTouchPredictionParameters
+    | GetLogicalDpiOverride
+    | SetLogicalDpiOverride
+    | GetMouseCornerClipLength
+    | SetMouseCornerClipLength
+    | GetMenuRect
+    | SetMenuRect
+    | GetActiveWindowTracking
+    | SetActiveWindowTracking
+    | GetMenuAnimation
+    | SetMenuAnimation
+    | GetComboBoxAnimation
+    | SetComboBoxAnimation
+    | GetListBoxSmoothScrolling
+    | SetListBoxSmoothScrolling
+    | GetGradientCaptions
+    | SetGradientCaptions
+    | GetKeyboardCuesOrGetMenuUnderlines
+    | SetKeyboardCuesOrSetMenuUnderlines
+    | GetActiveWndTrkZOrder
+    | SetActiveWndTrkZOrder
+    | GetHotTracking
+    | SetHotTracking
+    | GetMenuFade
+    | SetMenuFade
+    | GetSelectionFade
+    | SetSelectionFade
+    | GetTooltipAnimation
+    | SetTooltipAnimation
+    | GetTooltipFade
+    | SetTooltipFade
+    | GetCursorShadow
+    | SetCursorShadow
+    | GetMouseSonar
+    | SetMouseSonar
+    | GetMouseClickLock
+    | SetMouseClickLock
+    | GetMouseVanish
+    | SetMouseVanish
+    | GetFlatMenu
+    | SetFlatMenu
+    | GetDropShadow
+    | SetDropShadow
+    | GetBlockSendInputResets
+    | SetBlockSendInputResets
+    | GetUiEffects
+    | SetUiEffects
+    | GetDisableOverlappedContent
+    | SetDisableOverlappedContent
+    | GetClientAreaAnimation
+    | SetClientAreaAnimation
+    | GetClearType
+    | SetClearType
+    | GetSpeechRecognition
+    | SetSpeechRecognition
+    | GetCaretBrowsing
+    | SetCaretBrowsing
+    | GetThreadLocalInputSettings
+    | SetThreadLocalInputSettings
+    | GetSystemLanguageBar
+    | SetSystemLanguageBar
+    | GetForegroundLockTimeout
+    | SetForegroundLockTimeout
+    | GetActiveWndTrkTimeout
+    | SetActiveWndTrkTimeout
+    | GetForegroundFlashCount
+    | SetForegroundFlashCount
+    | GetCaretWidth
+    | SetCaretWidth
+    | GetMouseClickLockTime
+    | SetMouseClickLockTime
+    | GetFontSmoothingType
+    | SetFontSmoothingType
+    | GetFontSmoothingContrast
+    | SetFontSmoothingContrast
+    | GetFocusBorderWidth
+    | SetFocusBorderWidth
+    | GetFocusBorderHeight
+    | SetFocusBorderHeight
+    | GetFontSmoothingOrientation
+    | SetFontSmoothingOrientation
+    | GetMinimumHitRadius
+    | SetMinimumHitRadius
+    | GetMessageDuration
+    | SetMessageDuration
+    | GetContactVisualization
+    | SetContactVisualization
+    | GetGestureVisualization
+    | SetGestureVisualization
+    | GetMouseWheelRouting
+    | SetMouseWheelRouting
+    | GetPenVisualization
+    | SetPenVisualization
+    | GetPenArbitrationType
+    | SetPenArbitrationType
+    | GetCaretTimeout
+    | SetCaretTimeout
+    | GetHandedness
+    | SetHandedness
+    internal const static func e2Num(tk:RgfEmSpiFlags):UInt16{
+        return match (tk) {
+            case Unknow => 0
+            case GetBeep => 0x0001
+            case SetBeep => 0x0002
+            case GetMouse => 0x0003
+            case SetMouse => 0x0004
+            case GetBorder => 0x0005
+            case SetBorder => 0x0006
+            case GetKeyboardSpeed => 0x000A
+            case SetKeyboardSpeed => 0x000B
+            case LangDriver => 0x000C
+            case IconHorizontalSpacing => 0x000D
+            case GetScreenSaverTimeout => 0x000E
+            case SetScreenSaverTimeout => 0x000F
+            case GetScreenSaveActive => 0x0010
+            case SetScreenSaveActive => 0x0011
+            case GetGridGranularity => 0x0012
+            case SetGridGranularity => 0x0013
+            case SetDeskWallpaper => 0x0014
+            case SetDeskPattern => 0x0015
+            case GetKeyboardDelay => 0x0016
+            case SetKeyboardDelay => 0x0017
+            case IconVerticalSpacing => 0x0018
+            case GetIconTitleWrap => 0x0019
+            case SetIconTitleWrap => 0x001A
+            case GetMenuDropAlignment => 0x001B
+            case SetMenuDropAlignment => 0x001C
+            case SetDoubleClickWidth => 0x001D
+            case SetDoubleClickHeight => 0x001E
+            case GetIconTitleLogFont => 0x001F
+            case SetDoubleClickTime => 0x0020
+            case SetMouseButtonSwap => 0x0021
+            case SetIconTitleLogFont => 0x0022
+            case GetFastTaskSwitch => 0x0023
+            case SetFastTaskSwitch => 0x0024
+            case SetDragFullWindows => 0x0025
+            case GetDragFullWindows => 0x0026
+            case GetNonClientMetrics => 0x0029
+            case SetNonClientMetrics => 0x002A
+            case GetMinimizedMetrics => 0x002B
+            case SetMinimizedMetrics => 0x002C
+            case GetIconMetrics => 0x002D
+            case SetIconMetrics => 0x002E
+            case SetWorkArea => 0x002F
+            case GetWorkArea => 0x0030
+            case SetPenWindows => 0x0031
+            case GetHighContrast => 0x0042
+            case SetHighContrast => 0x0043
+            case GetKeyboardPref => 0x0044
+            case SetKeyboardPref => 0x0045
+            case GetScreenReader => 0x0046
+            case SetScreenReader => 0x0047
+            case GetAnimation => 0x0048
+            case SetAnimation => 0x0049
+            case GetFontSmoothing => 0x004A
+            case SetFontSmoothing => 0x004B
+            case SetDragWidth => 0x004C
+            case SetDragHeight => 0x004D
+            case SetHandheld => 0x004E
+            case GetLowPowerTimeout => 0x004F
+            case GetPowerOffTimeout => 0x0050
+            case SetLowPowerTimeout => 0x0051
+            case SetPowerOffTimeout => 0x0052
+            case GetLowPowerActive => 0x0053
+            case GetPowerOffActive => 0x0054
+            case SetLowPowerActive => 0x0055
+            case SetPowerOffActive => 0x0056
+            case SetCursors => 0x0057
+            case SetIcons => 0x0058
+            case GetDefaultInputLang => 0x0059
+            case SetDefaultInputLang => 0x005A
+            case SetLangToggle => 0x005B
+            case GetWindowsExtension => 0x005C
+            case SetMouseTrails => 0x005D
+            case GetMouseTrails => 0x005E
+            case SetScreenSaverRunningOrScreensaverRunning => 0x0061
+            case GetFilterKeys => 0x0032
+            case SetFilterKeys => 0x0033
+            case GetToggleKeys => 0x0034
+            case SetToggleKeys => 0x0035
+            case GetMouseKeys => 0x0036
+            case SetMouseKeys => 0x0037
+            case GetShowSounds => 0x0038
+            case SetShowSounds => 0x0039
+            case GetStickyKeys => 0x003A
+            case SetStickyKeys => 0x003B
+            case GetAccessTimeout => 0x003C
+            case SetAccessTimeout => 0x003D
+            case GetSerialKeys => 0x003E
+            case SetSerialKeys => 0x003F
+            case GetSoundSentry => 0x0040
+            case SetSoundSentry => 0x0041
+            case GetSnapToDefButton => 0x005F
+            case SetSnapToDefButton => 0x0060
+            case GetMouseHoverWidth => 0x0062
+            case SetMouseHoverWidth => 0x0063
+            case GetMouseHoverHeight => 0x0064
+            case SetMouseHoverHeight => 0x0065
+            case GetMouseHoverTime => 0x0066
+            case SetMouseHoverTime => 0x0067
+            case GetWheelScrollLines => 0x0068
+            case SetWheelScrollLines => 0x0069
+            case GetMenuShowDelay => 0x006A
+            case SetMenuShowDelay => 0x006B
+            case GetWheelScrollChars => 0x006C
+            case SetWheelScrollChars => 0x006D
+            case GetShowImeUi => 0x006E
+            case SetShowImeUi => 0x006F
+            case GetMouseSpeed => 0x0070
+            case SetMouseSpeed => 0x0071
+            case GetScreenSaverRunning => 0x0072
+            case GetDeskWallpaper => 0x0073
+            case GetAudioDescription => 0x0074
+            case SetAudioDescription => 0x0075
+            case GetScreenSaveSecure => 0x0076
+            case SetScreenSaveSecure => 0x0077
+            case GetHungAppTimeout => 0x0078
+            case SetHungAppTimeout => 0x0079
+            case GetWaitToKillTimeout => 0x007A
+            case SetWaitToKillTimeout => 0x007B
+            case GetWaitToKillServiceTimeout => 0x007C
+            case SetWaitToKillServiceTimeout => 0x007D
+            case GetMouseDockThreshold => 0x007E
+            case SetMouseDockThreshold => 0x007F
+            case GetPenDockThreshold => 0x0080
+            case SetPenDockThreshold => 0x0081
+            case GetWinArranging => 0x0082
+            case SetWinArranging => 0x0083
+            case GetMouseDragOutThreshold => 0x0084
+            case SetMouseDragOutThreshold => 0x0085
+            case GetPenDragOutThreshold => 0x0086
+            case SetPenDragOutThreshold => 0x0087
+            case GetMouseSideMoveThreshold => 0x0088
+            case SetMouseSideMoveThreshold => 0x0089
+            case GetPenSideMoveThreshold => 0x008A
+            case SetPenSideMoveThreshold => 0x008B
+            case GetDragFromMaximize => 0x008C
+            case SetDragFromMaximize => 0x008D
+            case GetSnapSizing => 0x008E
+            case SetSnapSizing => 0x008F
+            case GetDockMoving => 0x0090
+            case SetDockMoving => 0x0091
+            case GetTouchPredictionParameters => 0x009C
+            case SetTouchPredictionParameters => 0x009D
+            case GetLogicalDpiOverride => 0x009E
+            case SetLogicalDpiOverride => 0x009F
+            case GetMouseCornerClipLength => 0x00A0
+            case SetMouseCornerClipLength => 0x00A1
+            case GetMenuRect => 0x00A2
+            case SetMenuRect => 0x00A3
+            case GetActiveWindowTracking => 0x1000
+            case SetActiveWindowTracking => 0x1001
+            case GetMenuAnimation => 0x1002
+            case SetMenuAnimation => 0x1003
+            case GetComboBoxAnimation => 0x1004
+            case SetComboBoxAnimation => 0x1005
+            case GetListBoxSmoothScrolling => 0x1006
+            case SetListBoxSmoothScrolling => 0x1007
+            case GetGradientCaptions => 0x1008
+            case SetGradientCaptions => 0x1009
+            case GetKeyboardCuesOrGetMenuUnderlines => 0x100A
+            case SetKeyboardCuesOrSetMenuUnderlines => 0x100B
+            case GetActiveWndTrkZOrder => 0x100C
+            case SetActiveWndTrkZOrder => 0x100D
+            case GetHotTracking => 0x100E
+            case SetHotTracking => 0x100F
+            case GetMenuFade => 0x1012
+            case SetMenuFade => 0x1013
+            case GetSelectionFade => 0x1014
+            case SetSelectionFade => 0x1015
+            case GetTooltipAnimation => 0x1016
+            case SetTooltipAnimation => 0x1017
+            case GetTooltipFade => 0x1018
+            case SetTooltipFade => 0x1019
+            case GetCursorShadow => 0x101A
+            case SetCursorShadow => 0x101B
+            case GetMouseSonar => 0x101C
+            case SetMouseSonar => 0x101D
+            case GetMouseClickLock => 0x101E
+            case SetMouseClickLock => 0x101F
+            case GetMouseVanish => 0x1020
+            case SetMouseVanish => 0x1021
+            case GetFlatMenu => 0x1022
+            case SetFlatMenu => 0x1023
+            case GetDropShadow => 0x1024
+            case SetDropShadow => 0x1025
+            case GetBlockSendInputResets => 0x1026
+            case SetBlockSendInputResets => 0x1027
+            case GetUiEffects => 0x103E
+            case SetUiEffects => 0x103F
+            case GetDisableOverlappedContent => 0x1040
+            case SetDisableOverlappedContent => 0x1041
+            case GetClientAreaAnimation => 0x1042
+            case SetClientAreaAnimation => 0x1043
+            case GetClearType => 0x1048
+            case SetClearType => 0x1049
+            case GetSpeechRecognition => 0x104A
+            case SetSpeechRecognition => 0x104B
+            case GetCaretBrowsing => 0x104C
+            case SetCaretBrowsing => 0x104D
+            case GetThreadLocalInputSettings => 0x104E
+            case SetThreadLocalInputSettings => 0x104F
+            case GetSystemLanguageBar => 0x1050
+            case SetSystemLanguageBar => 0x1051
+            case GetForegroundLockTimeout => 0x2000
+            case SetForegroundLockTimeout => 0x2001
+            case GetActiveWndTrkTimeout => 0x2002
+            case SetActiveWndTrkTimeout => 0x2003
+            case GetForegroundFlashCount => 0x2004
+            case SetForegroundFlashCount => 0x2005
+            case GetCaretWidth => 0x2006
+            case SetCaretWidth => 0x2007
+            case GetMouseClickLockTime => 0x2008
+            case SetMouseClickLockTime => 0x2009
+            case GetFontSmoothingType => 0x200A
+            case SetFontSmoothingType => 0x200B
+            case GetFontSmoothingContrast => 0x200C
+            case SetFontSmoothingContrast => 0x200D
+            case GetFocusBorderWidth => 0x200E
+            case SetFocusBorderWidth => 0x200F
+            case GetFocusBorderHeight => 0x2010
+            case SetFocusBorderHeight => 0x2011
+            case GetFontSmoothingOrientation => 0x2012
+            case SetFontSmoothingOrientation => 0x2013
+            case GetMinimumHitRadius => 0x2014
+            case SetMinimumHitRadius => 0x2015
+            case GetMessageDuration => 0x2016
+            case SetMessageDuration => 0x2017
+            case GetContactVisualization => 0x2018
+            case SetContactVisualization => 0x2019
+            case GetGestureVisualization => 0x201A
+            case SetGestureVisualization => 0x201B
+            case GetMouseWheelRouting => 0x201C
+            case SetMouseWheelRouting => 0x201D
+            case GetPenVisualization => 0x201E
+            case SetPenVisualization => 0x201F
+            case GetPenArbitrationType => 0x2020
+            case SetPenArbitrationType => 0x2021
+            case GetCaretTimeout => 0x2022
+            case SetCaretTimeout => 0x2023
+            case GetHandedness => 0x2024
+            case SetHandedness => 0x2025
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmSpiFlags{
+        return match (num) {
+            case 0x0001 => GetBeep
+            case 0x0002 => SetBeep
+            case 0x0003 => GetMouse
+            case 0x0004 => SetMouse
+            case 0x0005 => GetBorder
+            case 0x0006 => SetBorder
+            case 0x000A => GetKeyboardSpeed
+            case 0x000B => SetKeyboardSpeed
+            case 0x000C => LangDriver
+            case 0x000D => IconHorizontalSpacing
+            case 0x000E => GetScreenSaverTimeout
+            case 0x000F => SetScreenSaverTimeout
+            case 0x0010 => GetScreenSaveActive
+            case 0x0011 => SetScreenSaveActive
+            case 0x0012 => GetGridGranularity
+            case 0x0013 => SetGridGranularity
+            case 0x0014 => SetDeskWallpaper
+            case 0x0015 => SetDeskPattern
+            case 0x0016 => GetKeyboardDelay
+            case 0x0017 => SetKeyboardDelay
+            case 0x0018 => IconVerticalSpacing
+            case 0x0019 => GetIconTitleWrap
+            case 0x001A => SetIconTitleWrap
+            case 0x001B => GetMenuDropAlignment
+            case 0x001C => SetMenuDropAlignment
+            case 0x001D => SetDoubleClickWidth
+            case 0x001E => SetDoubleClickHeight
+            case 0x001F => GetIconTitleLogFont
+            case 0x0020 => SetDoubleClickTime
+            case 0x0021 => SetMouseButtonSwap
+            case 0x0022 => SetIconTitleLogFont
+            case 0x0023 => GetFastTaskSwitch
+            case 0x0024 => SetFastTaskSwitch
+            case 0x0025 => SetDragFullWindows
+            case 0x0026 => GetDragFullWindows
+            case 0x0029 => GetNonClientMetrics
+            case 0x002A => SetNonClientMetrics
+            case 0x002B => GetMinimizedMetrics
+            case 0x002C => SetMinimizedMetrics
+            case 0x002D => GetIconMetrics
+            case 0x002E => SetIconMetrics
+            case 0x002F => SetWorkArea
+            case 0x0030 => GetWorkArea
+            case 0x0031 => SetPenWindows
+            case 0x0042 => GetHighContrast
+            case 0x0043 => SetHighContrast
+            case 0x0044 => GetKeyboardPref
+            case 0x0045 => SetKeyboardPref
+            case 0x0046 => GetScreenReader
+            case 0x0047 => SetScreenReader
+            case 0x0048 => GetAnimation
+            case 0x0049 => SetAnimation
+            case 0x004A => GetFontSmoothing
+            case 0x004B => SetFontSmoothing
+            case 0x004C => SetDragWidth
+            case 0x004D => SetDragHeight
+            case 0x004E => SetHandheld
+            case 0x004F => GetLowPowerTimeout
+            case 0x0050 => GetPowerOffTimeout
+            case 0x0051 => SetLowPowerTimeout
+            case 0x0052 => SetPowerOffTimeout
+            case 0x0053 => GetLowPowerActive
+            case 0x0054 => GetPowerOffActive
+            case 0x0055 => SetLowPowerActive
+            case 0x0056 => SetPowerOffActive
+            case 0x0057 => SetCursors
+            case 0x0058 => SetIcons
+            case 0x0059 => GetDefaultInputLang
+            case 0x005A => SetDefaultInputLang
+            case 0x005B => SetLangToggle
+            case 0x005C => GetWindowsExtension
+            case 0x005D => SetMouseTrails
+            case 0x005E => GetMouseTrails
+            case 0x0061 => SetScreenSaverRunningOrScreensaverRunning
+            case 0x0032 => GetFilterKeys
+            case 0x0033 => SetFilterKeys
+            case 0x0034 => GetToggleKeys
+            case 0x0035 => SetToggleKeys
+            case 0x0036 => GetMouseKeys
+            case 0x0037 => SetMouseKeys
+            case 0x0038 => GetShowSounds
+            case 0x0039 => SetShowSounds
+            case 0x003A => GetStickyKeys
+            case 0x003B => SetStickyKeys
+            case 0x003C => GetAccessTimeout
+            case 0x003D => SetAccessTimeout
+            case 0x003E => GetSerialKeys
+            case 0x003F => SetSerialKeys
+            case 0x0040 => GetSoundSentry
+            case 0x0041 => SetSoundSentry
+            case 0x005F => GetSnapToDefButton
+            case 0x0060 => SetSnapToDefButton
+            case 0x0062 => GetMouseHoverWidth
+            case 0x0063 => SetMouseHoverWidth
+            case 0x0064 => GetMouseHoverHeight
+            case 0x0065 => SetMouseHoverHeight
+            case 0x0066 => GetMouseHoverTime
+            case 0x0067 => SetMouseHoverTime
+            case 0x0068 => GetWheelScrollLines
+            case 0x0069 => SetWheelScrollLines
+            case 0x006A => GetMenuShowDelay
+            case 0x006B => SetMenuShowDelay
+            case 0x006C => GetWheelScrollChars
+            case 0x006D => SetWheelScrollChars
+            case 0x006E => GetShowImeUi
+            case 0x006F => SetShowImeUi
+            case 0x0070 => GetMouseSpeed
+            case 0x0071 => SetMouseSpeed
+            case 0x0072 => GetScreenSaverRunning
+            case 0x0073 => GetDeskWallpaper
+            case 0x0074 => GetAudioDescription
+            case 0x0075 => SetAudioDescription
+            case 0x0076 => GetScreenSaveSecure
+            case 0x0077 => SetScreenSaveSecure
+            case 0x0078 => GetHungAppTimeout
+            case 0x0079 => SetHungAppTimeout
+            case 0x007A => GetWaitToKillTimeout
+            case 0x007B => SetWaitToKillTimeout
+            case 0x007C => GetWaitToKillServiceTimeout
+            case 0x007D => SetWaitToKillServiceTimeout
+            case 0x007E => GetMouseDockThreshold
+            case 0x007F => SetMouseDockThreshold
+            case 0x0080 => GetPenDockThreshold
+            case 0x0081 => SetPenDockThreshold
+            case 0x0082 => GetWinArranging
+            case 0x0083 => SetWinArranging
+            case 0x0084 => GetMouseDragOutThreshold
+            case 0x0085 => SetMouseDragOutThreshold
+            case 0x0086 => GetPenDragOutThreshold
+            case 0x0087 => SetPenDragOutThreshold
+            case 0x0088 => GetMouseSideMoveThreshold
+            case 0x0089 => SetMouseSideMoveThreshold
+            case 0x008A => GetPenSideMoveThreshold
+            case 0x008B => SetPenSideMoveThreshold
+            case 0x008C => GetDragFromMaximize
+            case 0x008D => SetDragFromMaximize
+            case 0x008E => GetSnapSizing
+            case 0x008F => SetSnapSizing
+            case 0x0090 => GetDockMoving
+            case 0x0091 => SetDockMoving
+            case 0x009C => GetTouchPredictionParameters
+            case 0x009D => SetTouchPredictionParameters
+            case 0x009E => GetLogicalDpiOverride
+            case 0x009F => SetLogicalDpiOverride
+            case 0x00A0 => GetMouseCornerClipLength
+            case 0x00A1 => SetMouseCornerClipLength
+            case 0x00A2 => GetMenuRect
+            case 0x00A3 => SetMenuRect
+            case 0x1000 => GetActiveWindowTracking
+            case 0x1001 => SetActiveWindowTracking
+            case 0x1002 => GetMenuAnimation
+            case 0x1003 => SetMenuAnimation
+            case 0x1004 => GetComboBoxAnimation
+            case 0x1005 => SetComboBoxAnimation
+            case 0x1006 => GetListBoxSmoothScrolling
+            case 0x1007 => SetListBoxSmoothScrolling
+            case 0x1008 => GetGradientCaptions
+            case 0x1009 => SetGradientCaptions
+            case 0x100A => GetKeyboardCuesOrGetMenuUnderlines
+            case 0x100B => SetKeyboardCuesOrSetMenuUnderlines
+            case 0x100C => GetActiveWndTrkZOrder
+            case 0x100D => SetActiveWndTrkZOrder
+            case 0x100E => GetHotTracking
+            case 0x100F => SetHotTracking
+            case 0x1012 => GetMenuFade
+            case 0x1013 => SetMenuFade
+            case 0x1014 => GetSelectionFade
+            case 0x1015 => SetSelectionFade
+            case 0x1016 => GetTooltipAnimation
+            case 0x1017 => SetTooltipAnimation
+            case 0x1018 => GetTooltipFade
+            case 0x1019 => SetTooltipFade
+            case 0x101A => GetCursorShadow
+            case 0x101B => SetCursorShadow
+            case 0x101C => GetMouseSonar
+            case 0x101D => SetMouseSonar
+            case 0x101E => GetMouseClickLock
+            case 0x101F => SetMouseClickLock
+            case 0x1020 => GetMouseVanish
+            case 0x1021 => SetMouseVanish
+            case 0x1022 => GetFlatMenu
+            case 0x1023 => SetFlatMenu
+            case 0x1024 => GetDropShadow
+            case 0x1025 => SetDropShadow
+            case 0x1026 => GetBlockSendInputResets
+            case 0x1027 => SetBlockSendInputResets
+            case 0x103E => GetUiEffects
+            case 0x103F => SetUiEffects
+            case 0x1040 => GetDisableOverlappedContent
+            case 0x1041 => SetDisableOverlappedContent
+            case 0x1042 => GetClientAreaAnimation
+            case 0x1043 => SetClientAreaAnimation
+            case 0x1048 => GetClearType
+            case 0x1049 => SetClearType
+            case 0x104A => GetSpeechRecognition
+            case 0x104B => SetSpeechRecognition
+            case 0x104C => GetCaretBrowsing
+            case 0x104D => SetCaretBrowsing
+            case 0x104E => GetThreadLocalInputSettings
+            case 0x104F => SetThreadLocalInputSettings
+            case 0x1050 => GetSystemLanguageBar
+            case 0x1051 => SetSystemLanguageBar
+            case 0x2000 => GetForegroundLockTimeout
+            case 0x2001 => SetForegroundLockTimeout
+            case 0x2002 => GetActiveWndTrkTimeout
+            case 0x2003 => SetActiveWndTrkTimeout
+            case 0x2004 => GetForegroundFlashCount
+            case 0x2005 => SetForegroundFlashCount
+            case 0x2006 => GetCaretWidth
+            case 0x2007 => SetCaretWidth
+            case 0x2008 => GetMouseClickLockTime
+            case 0x2009 => SetMouseClickLockTime
+            case 0x200A => GetFontSmoothingType
+            case 0x200B => SetFontSmoothingType
+            case 0x200C => GetFontSmoothingContrast
+            case 0x200D => SetFontSmoothingContrast
+            case 0x200E => GetFocusBorderWidth
+            case 0x200F => SetFocusBorderWidth
+            case 0x2010 => GetFocusBorderHeight
+            case 0x2011 => SetFocusBorderHeight
+            case 0x2012 => GetFontSmoothingOrientation
+            case 0x2013 => SetFontSmoothingOrientation
+            case 0x2014 => GetMinimumHitRadius
+            case 0x2015 => SetMinimumHitRadius
+            case 0x2016 => GetMessageDuration
+            case 0x2017 => SetMessageDuration
+            case 0x2018 => GetContactVisualization
+            case 0x2019 => SetContactVisualization
+            case 0x201A => GetGestureVisualization
+            case 0x201B => SetGestureVisualization
+            case 0x201C => GetMouseWheelRouting
+            case 0x201D => SetMouseWheelRouting
+            case 0x201E => GetPenVisualization
+            case 0x201F => SetPenVisualization
+            case 0x2020 => GetPenArbitrationType
+            case 0x2021 => SetPenArbitrationType
+            case 0x2022 => GetCaretTimeout
+            case 0x2023 => SetCaretTimeout
+            case 0x2024 => GetHandedness
+            case 0x2025 => SetHandedness
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmSpiFlags):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmSpiFlags):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
 public open class RgfEvSettingChange <: RgfEvCore{
     // 要检索或设置的系统范围参数，本值参考 
     // https://learn.microsoft.com/zh-cn/windows/win32/api/winuser/nf-winuser-systemparametersinfoa
     // https://learn.microsoft.com/zh-cn/windows/win32/winmsg/wm-settingchange
     // TODO 如果闲得慌可以把这里的常量封装为枚举
-    public let flags:UInt64
+    public let flags:RgfEmSpiFlags
     public let section:String
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x001A /*WM_SETTINGCHANGE*/,wParam,lParam)
         let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         section = rgfWcharStrToCharStr(strPtr).toString()
-        flags = wParam
+        flags = RgfEmSpiFlags.num2e(rgfUtilRedefBit(wParam))
     }
 }
 public open class RgfEvDevModeChange <: RgfEvCore{
@@ -570,6 +1309,720 @@ public open class RgfEvNextDlgCtl <: RgfEvCore{
         }
     }
 }
+public open class RgfEvDrawItem <: RgfEvCore{
+    public let id:UInt64;
+    public var ctlType:UInt32;
+    public var ctlID:UInt32;
+    public var itemID:UInt32;
+    public var itemAction:UInt32;
+    public var itemState:UInt32;
+    public let hwndItem:RgfHwnd ;
+    public let hDC:RgfHdc;
+    public var rcItem:RgfRect = RgfRect();
+    public var itemData:UInt64;
+
+    internal let ptr:CPointer<DRAWITEMSTRUCT>;
+    internal var Obj:DRAWITEMSTRUCT;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x002B /*WM_DRAWITEM*/,wParam,lParam)
+        ptr = CPointer<DRAWITEMSTRUCT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        id = wParam
+
+        ctlType = Obj.CtlType
+        ctlID = Obj.CtlID
+        itemID = Obj.itemID
+        itemAction = Obj.itemAction
+        itemState = Obj.itemState
+        hwndItem = Obj.hwndItem.toUIntNative()
+        hDC = Obj.hDC.toUIntNative()
+        rcItem = RgfRect.toClass(Obj.rcItem)
+        itemData = Obj.itemData
+    }
+    internal func postProcess(){
+        Obj.CtlType = ctlType
+        Obj.CtlID = ctlID
+        Obj.itemID = itemID
+        Obj.itemAction = itemAction
+        Obj.itemState = itemState
+        //Obj.hwndItem = rgfUtilRgfHwndToHwnd(hwndItem)
+        //Obj.hDC = rgfUtilRgfHdcToHdc(hDC)
+        Obj.rcItem = rcItem.toStruct()
+        Obj.itemData = itemData
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public open class RgfEvMeasureItem <: RgfEvCore{
+    public let id:UInt64;
+    public var ctlType:UInt32;
+    public var ctlID:UInt32;
+    public var itemID:UInt32;
+    public var itemWidth:UInt32;
+    public var itemHeight:UInt32;
+    public var itemData:UInt64 = 0;
+
+    internal let ptr:CPointer<MEASUREITEMSTRUCT>;
+    internal var Obj:MEASUREITEMSTRUCT;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x002C /*WM_MEASUREITEM*/,wParam,lParam)
+        ptr = CPointer<MEASUREITEMSTRUCT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        id = wParam
+
+        ctlType = Obj.CtlType
+        ctlID = Obj.CtlID
+        itemID = Obj.itemID
+        itemWidth = Obj.itemWidth
+        itemHeight = Obj.itemHeight
+        itemData = Obj.itemData
+    }
+    internal func postProcess(){
+        Obj.CtlType = ctlType
+        Obj.CtlID = ctlID
+        Obj.itemID = itemID
+        Obj.itemWidth = itemWidth
+        Obj.itemHeight = itemHeight
+        Obj.itemData = itemData
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public open class RgfEvDeleteItem <: RgfEvCore{
+    public let id:UInt64;
+    public var ctlType:UInt32;
+    public var ctlID:UInt32;
+    public var itemID:UInt32;
+    public let hwndItem:RgfHwnd;
+    public var itemData:UInt64;
+
+    internal let ptr:CPointer<DELETEITEMSTRUCT>;
+    internal var Obj:DELETEITEMSTRUCT;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x002D /*WM_DELETEITEM*/,wParam,lParam)
+        ptr = CPointer<DELETEITEMSTRUCT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        id = wParam
+
+        ctlType = Obj.CtlType
+        ctlID = Obj.CtlID
+        itemID = Obj.itemID
+        hwndItem = Obj.hwndItem.toUIntNative()
+        itemData = Obj.itemData
+    }
+    internal func postProcess(){
+        Obj.CtlType = ctlType
+        Obj.CtlID = ctlID
+        Obj.itemID = itemID
+        //Obj.hwndItem = rgfUtilRgfHwndToHwnd(hwndItem)
+        //Obj.hDC = rgfUtilRgfHdcToHdc(hDC)
+        Obj.itemData = itemData
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public enum RgfEmKey {
+    | Unknow
+    | LButton
+    | RButton
+    | Cancel
+    | MButton
+    | XButton1
+    | XButton2
+    | Back
+    | Tab
+    | Clear
+    | Return
+    | Shift
+    | Control
+    | Menu
+    | Pause
+    | Capital
+    | KanaOrHangeulOrHangul
+    | ImeOn
+    | Junja
+    | Final
+    | HanjaOrKanji
+    | ImeOff
+    | Escape
+    | Convert
+    | NonConvert
+    | Accept
+    | ModeChange
+    | Space
+    | Prior
+    | Next
+    | End
+    | Home
+    | Left
+    | Up
+    | Right
+    | Down
+    | Select
+    | Print
+    | Execute
+    | Snapshot
+    | Insert
+    | Delete
+    | Help
+    | LWin
+    | RWin
+    | Apps
+    | Sleep
+    | Numpad0
+    | Numpad1
+    | Numpad2
+    | Numpad3
+    | Numpad4
+    | Numpad5
+    | Numpad6
+    | Numpad7
+    | Numpad8
+    | Numpad9
+    | Multiply
+    | Add
+    | Separator
+    | Subtract
+    | Decimal
+    | Divide
+    | F1
+    | F2
+    | F3
+    | F4
+    | F5
+    | F6
+    | F7
+    | F8
+    | F9
+    | F10
+    | F11
+    | F12
+    | F13
+    | F14
+    | F15
+    | F16
+    | F17
+    | F18
+    | F19
+    | F20
+    | F21
+    | F22
+    | F23
+    | F24
+    | NavigationView
+    | NavigationMenu
+    | NavigationUp
+    | NavigationDown
+    | NavigationLeft
+    | NavigationRight
+    | NavigationAccept
+    | NavigationCancel
+    | Numlock
+    | Scroll
+    | OemNecEqualOrOemFjJisho
+    | OemFjMasshou
+    | OemFjTouroku
+    | OemFjLoya
+    | OemFjRoya
+    | LShift
+    | RShift
+    | LControl
+    | RControl
+    | LMenu
+    | RMenu
+    | BrowserBack
+    | BrowserForward
+    | BrowserRefresh
+    | BrowserStop
+    | BrowserSearch
+    | BrowserFavorites
+    | BrowserHome
+    | VolumeMute
+    | VolumeDown
+    | VolumeUp
+    | MediaNextTrack
+    | MediaPrevTrack
+    | MediaStop
+    | MediaPlayPause
+    | LaunchMail
+    | LaunchMediaSelect
+    | LaunchApp1
+    | LaunchApp2
+    | Oem1
+    | OemPlus
+    | OemComma
+    | OemMinus
+    | OemPeriod
+    | Oem2
+    | Oem3
+    | GamepadA
+    | GamepadB
+    | GamepadX
+    | GamepadY
+    | GamepadRightShoulder
+    | GamepadLeftShoulder
+    | GamepadLeftTrigger
+    | GamepadRightTrigger
+    | GamepadDpadUp
+    | GamepadDpadDown
+    | GamepadDpadLeft
+    | GamepadDpadRight
+    | GamepadMenu
+    | GamepadView
+    | GamepadLeftThumbstickButton
+    | GamepadRightThumbstickButton
+    | GamepadLeftThumbstickUp
+    | GamepadLeftThumbstickDown
+    | GamepadLeftThumbstickRight
+    | GamepadLeftThumbstickLeft
+    | GamepadRightThumbstickUp
+    | GamepadRightThumbstickDown
+    | GamepadRightThumbstickRight
+    | GamepadRightThumbstickLeft
+    | Oem4
+    | Oem5
+    | Oem6
+    | Oem7
+    | Oem8
+    | OemAx
+    | Oem102
+    | IcoHelp
+    | Ico00
+    | ProcessKey
+    | IcoClear
+    | Packet
+    | OemReset
+    | OemJump
+    | OemPa1
+    | OemPa2
+    | OemPa3
+    | OemWsctrl
+    | OemCusel
+    | OemAttn
+    | OemFinish
+    | OemCopy
+    | OemAuto
+    | OemEnlw
+    | OemBacktab
+    | Attn
+    | Crsel
+    | Exsel
+    | Ereof
+    | Play
+    | Zoom
+    | Noname
+    | Pa1
+    | OemClear
+    internal const static func e2Num(tk:RgfEmKey):UInt8{
+        return match (tk) {
+            case Unknow => 0x00
+            case LButton => 0x01
+            case RButton => 0x02
+            case Cancel => 0x03
+            case MButton => 0x04
+            case XButton1 => 0x05
+            case XButton2 => 0x06
+            case Back => 0x08
+            case Tab => 0x09
+            case Clear => 0x0C
+            case Return => 0x0D
+            case Shift => 0x10
+            case Control => 0x11
+            case Menu => 0x12
+            case Pause => 0x13
+            case Capital => 0x14
+            case KanaOrHangeulOrHangul => 0x15
+            case ImeOn => 0x16
+            case Junja => 0x17
+            case Final => 0x18
+            case HanjaOrKanji => 0x19
+            case ImeOff => 0x1A
+            case Escape => 0x1B
+            case Convert => 0x1C
+            case NonConvert => 0x1D
+            case Accept => 0x1E
+            case ModeChange => 0x1F
+            case Space => 0x20
+            case Prior => 0x21
+            case Next => 0x22
+            case End => 0x23
+            case Home => 0x24
+            case Left => 0x25
+            case Up => 0x26
+            case Right => 0x27
+            case Down => 0x28
+            case Select => 0x29
+            case Print => 0x2A
+            case Execute => 0x2B
+            case Snapshot => 0x2C
+            case Insert => 0x2D
+            case Delete => 0x2E
+            case Help => 0x2F
+            case LWin => 0x5B
+            case RWin => 0x5C
+            case Apps => 0x5D
+            case Sleep => 0x5F
+            case Numpad0 => 0x60
+            case Numpad1 => 0x61
+            case Numpad2 => 0x62
+            case Numpad3 => 0x63
+            case Numpad4 => 0x64
+            case Numpad5 => 0x65
+            case Numpad6 => 0x66
+            case Numpad7 => 0x67
+            case Numpad8 => 0x68
+            case Numpad9 => 0x69
+            case Multiply => 0x6A
+            case Add => 0x6B
+            case Separator => 0x6C
+            case Subtract => 0x6D
+            case Decimal => 0x6E
+            case Divide => 0x6F
+            case F1 => 0x70
+            case F2 => 0x71
+            case F3 => 0x72
+            case F4 => 0x73
+            case F5 => 0x74
+            case F6 => 0x75
+            case F7 => 0x76
+            case F8 => 0x77
+            case F9 => 0x78
+            case F10 => 0x79
+            case F11 => 0x7A
+            case F12 => 0x7B
+            case F13 => 0x7C
+            case F14 => 0x7D
+            case F15 => 0x7E
+            case F16 => 0x7F
+            case F17 => 0x80
+            case F18 => 0x81
+            case F19 => 0x82
+            case F20 => 0x83
+            case F21 => 0x84
+            case F22 => 0x85
+            case F23 => 0x86
+            case F24 => 0x87
+            case NavigationView => 0x88
+            case NavigationMenu => 0x89
+            case NavigationUp => 0x8A
+            case NavigationDown => 0x8B
+            case NavigationLeft => 0x8C
+            case NavigationRight => 0x8D
+            case NavigationAccept => 0x8E
+            case NavigationCancel => 0x8F
+            case Numlock => 0x90
+            case Scroll => 0x91
+            case OemNecEqualOrOemFjJisho => 0x92
+            case OemFjMasshou => 0x93
+            case OemFjTouroku => 0x94
+            case OemFjLoya => 0x95
+            case OemFjRoya => 0x96
+            case LShift => 0xA0
+            case RShift => 0xA1
+            case LControl => 0xA2
+            case RControl => 0xA3
+            case LMenu => 0xA4
+            case RMenu => 0xA5
+            case BrowserBack => 0xA6
+            case BrowserForward => 0xA7
+            case BrowserRefresh => 0xA8
+            case BrowserStop => 0xA9
+            case BrowserSearch => 0xAA
+            case BrowserFavorites => 0xAB
+            case BrowserHome => 0xAC
+            case VolumeMute => 0xAD
+            case VolumeDown => 0xAE
+            case VolumeUp => 0xAF
+            case MediaNextTrack => 0xB0
+            case MediaPrevTrack => 0xB1
+            case MediaStop => 0xB2
+            case MediaPlayPause => 0xB3
+            case LaunchMail => 0xB4
+            case LaunchMediaSelect => 0xB5
+            case LaunchApp1 => 0xB6
+            case LaunchApp2 => 0xB7
+            case Oem1 => 0xBA
+            case OemPlus => 0xBB
+            case OemComma => 0xBC
+            case OemMinus => 0xBD
+            case OemPeriod => 0xBE
+            case Oem2 => 0xBF
+            case Oem3 => 0xC0
+            case GamepadA => 0xC3
+            case GamepadB => 0xC4
+            case GamepadX => 0xC5
+            case GamepadY => 0xC6
+            case GamepadRightShoulder => 0xC7
+            case GamepadLeftShoulder => 0xC8
+            case GamepadLeftTrigger => 0xC9
+            case GamepadRightTrigger => 0xCA
+            case GamepadDpadUp => 0xCB
+            case GamepadDpadDown => 0xCC
+            case GamepadDpadLeft => 0xCD
+            case GamepadDpadRight => 0xCE
+            case GamepadMenu => 0xCF
+            case GamepadView => 0xD0
+            case GamepadLeftThumbstickButton => 0xD1
+            case GamepadRightThumbstickButton => 0xD2
+            case GamepadLeftThumbstickUp => 0xD3
+            case GamepadLeftThumbstickDown => 0xD4
+            case GamepadLeftThumbstickRight => 0xD5
+            case GamepadLeftThumbstickLeft => 0xD6
+            case GamepadRightThumbstickUp => 0xD7
+            case GamepadRightThumbstickDown => 0xD8
+            case GamepadRightThumbstickRight => 0xD9
+            case GamepadRightThumbstickLeft => 0xDA
+            case Oem4 => 0xDB
+            case Oem5 => 0xDC
+            case Oem6 => 0xDD
+            case Oem7 => 0xDE
+            case Oem8 => 0xDF
+            case OemAx => 0xE1
+            case Oem102 => 0xE2
+            case IcoHelp => 0xE3
+            case Ico00 => 0xE4
+            case ProcessKey => 0xE5
+            case IcoClear => 0xE6
+            case Packet => 0xE7
+            case OemReset => 0xE9
+            case OemJump => 0xEA
+            case OemPa1 => 0xEB
+            case OemPa2 => 0xEC
+            case OemPa3 => 0xED
+            case OemWsctrl => 0xEE
+            case OemCusel => 0xEF
+            case OemAttn => 0xF0
+            case OemFinish => 0xF1
+            case OemCopy => 0xF2
+            case OemAuto => 0xF3
+            case OemEnlw => 0xF4
+            case OemBacktab => 0xF5
+            case Attn => 0xF6
+            case Crsel => 0xF7
+            case Exsel => 0xF8
+            case Ereof => 0xF9
+            case Play => 0xFA
+            case Zoom => 0xFB
+            case Noname => 0xFC
+            case Pa1 => 0xFD
+            case OemClear => 0xFE
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmKey{
+        return match (num) {
+            case 0x01 => LButton
+            case 0x02 => RButton
+            case 0x03 => Cancel
+            case 0x04 => MButton
+            case 0x05 => XButton1
+            case 0x06 => XButton2
+            case 0x08 => Back
+            case 0x09 => Tab
+            case 0x0C => Clear
+            case 0x0D => Return
+            case 0x10 => Shift
+            case 0x11 => Control
+            case 0x12 => Menu
+            case 0x13 => Pause
+            case 0x14 => Capital
+            case 0x15 => KanaOrHangeulOrHangul
+            case 0x16 => ImeOn
+            case 0x17 => Junja
+            case 0x18 => Final
+            case 0x19 => HanjaOrKanji
+            case 0x1A => ImeOff
+            case 0x1B => Escape
+            case 0x1C => Convert
+            case 0x1D => NonConvert
+            case 0x1E => Accept
+            case 0x1F => ModeChange
+            case 0x20 => Space
+            case 0x21 => Prior
+            case 0x22 => Next
+            case 0x23 => End
+            case 0x24 => Home
+            case 0x25 => Left
+            case 0x26 => Up
+            case 0x27 => Right
+            case 0x28 => Down
+            case 0x29 => Select
+            case 0x2A => Print
+            case 0x2B => Execute
+            case 0x2C => Snapshot
+            case 0x2D => Insert
+            case 0x2E => Delete
+            case 0x2F => Help
+            case 0x5B => LWin
+            case 0x5C => RWin
+            case 0x5D => Apps
+            case 0x5F => Sleep
+            case 0x60 => Numpad0
+            case 0x61 => Numpad1
+            case 0x62 => Numpad2
+            case 0x63 => Numpad3
+            case 0x64 => Numpad4
+            case 0x65 => Numpad5
+            case 0x66 => Numpad6
+            case 0x67 => Numpad7
+            case 0x68 => Numpad8
+            case 0x69 => Numpad9
+            case 0x6A => Multiply
+            case 0x6B => Add
+            case 0x6C => Separator
+            case 0x6D => Subtract
+            case 0x6E => Decimal
+            case 0x6F => Divide
+            case 0x70 => F1
+            case 0x71 => F2
+            case 0x72 => F3
+            case 0x73 => F4
+            case 0x74 => F5
+            case 0x75 => F6
+            case 0x76 => F7
+            case 0x77 => F8
+            case 0x78 => F9
+            case 0x79 => F10
+            case 0x7A => F11
+            case 0x7B => F12
+            case 0x7C => F13
+            case 0x7D => F14
+            case 0x7E => F15
+            case 0x7F => F16
+            case 0x80 => F17
+            case 0x81 => F18
+            case 0x82 => F19
+            case 0x83 => F20
+            case 0x84 => F21
+            case 0x85 => F22
+            case 0x86 => F23
+            case 0x87 => F24
+            case 0x88 => NavigationView
+            case 0x89 => NavigationMenu
+            case 0x8A => NavigationUp
+            case 0x8B => NavigationDown
+            case 0x8C => NavigationLeft
+            case 0x8D => NavigationRight
+            case 0x8E => NavigationAccept
+            case 0x8F => NavigationCancel
+            case 0x90 => Numlock
+            case 0x91 => Scroll
+            case 0x92 => OemNecEqualOrOemFjJisho
+            case 0x93 => OemFjMasshou
+            case 0x94 => OemFjTouroku
+            case 0x95 => OemFjLoya
+            case 0x96 => OemFjRoya
+            case 0xA0 => LShift
+            case 0xA1 => RShift
+            case 0xA2 => LControl
+            case 0xA3 => RControl
+            case 0xA4 => LMenu
+            case 0xA5 => RMenu
+            case 0xA6 => BrowserBack
+            case 0xA7 => BrowserForward
+            case 0xA8 => BrowserRefresh
+            case 0xA9 => BrowserStop
+            case 0xAA => BrowserSearch
+            case 0xAB => BrowserFavorites
+            case 0xAC => BrowserHome
+            case 0xAD => VolumeMute
+            case 0xAE => VolumeDown
+            case 0xAF => VolumeUp
+            case 0xB0 => MediaNextTrack
+            case 0xB1 => MediaPrevTrack
+            case 0xB2 => MediaStop
+            case 0xB3 => MediaPlayPause
+            case 0xB4 => LaunchMail
+            case 0xB5 => LaunchMediaSelect
+            case 0xB6 => LaunchApp1
+            case 0xB7 => LaunchApp2
+            case 0xBA => Oem1
+            case 0xBB => OemPlus
+            case 0xBC => OemComma
+            case 0xBD => OemMinus
+            case 0xBE => OemPeriod
+            case 0xBF => Oem2
+            case 0xC0 => Oem3
+            case 0xC3 => GamepadA
+            case 0xC4 => GamepadB
+            case 0xC5 => GamepadX
+            case 0xC6 => GamepadY
+            case 0xC7 => GamepadRightShoulder
+            case 0xC8 => GamepadLeftShoulder
+            case 0xC9 => GamepadLeftTrigger
+            case 0xCA => GamepadRightTrigger
+            case 0xCB => GamepadDpadUp
+            case 0xCC => GamepadDpadDown
+            case 0xCD => GamepadDpadLeft
+            case 0xCE => GamepadDpadRight
+            case 0xCF => GamepadMenu
+            case 0xD0 => GamepadView
+            case 0xD1 => GamepadLeftThumbstickButton
+            case 0xD2 => GamepadRightThumbstickButton
+            case 0xD3 => GamepadLeftThumbstickUp
+            case 0xD4 => GamepadLeftThumbstickDown
+            case 0xD5 => GamepadLeftThumbstickRight
+            case 0xD6 => GamepadLeftThumbstickLeft
+            case 0xD7 => GamepadRightThumbstickUp
+            case 0xD8 => GamepadRightThumbstickDown
+            case 0xD9 => GamepadRightThumbstickRight
+            case 0xDA => GamepadRightThumbstickLeft
+            case 0xDB => Oem4
+            case 0xDC => Oem5
+            case 0xDD => Oem6
+            case 0xDE => Oem7
+            case 0xDF => Oem8
+            case 0xE1 => OemAx
+            case 0xE2 => Oem102
+            case 0xE3 => IcoHelp
+            case 0xE4 => Ico00
+            case 0xE5 => ProcessKey
+            case 0xE6 => IcoClear
+            case 0xE7 => Packet
+            case 0xE9 => OemReset
+            case 0xEA => OemJump
+            case 0xEB => OemPa1
+            case 0xEC => OemPa2
+            case 0xED => OemPa3
+            case 0xEE => OemWsctrl
+            case 0xEF => OemCusel
+            case 0xF0 => OemAttn
+            case 0xF1 => OemFinish
+            case 0xF2 => OemCopy
+            case 0xF3 => OemAuto
+            case 0xF4 => OemEnlw
+            case 0xF5 => OemBacktab
+            case 0xF6 => Attn
+            case 0xF7 => Crsel
+            case 0xF8 => Exsel
+            case 0xF9 => Ereof
+            case 0xFA => Play
+            case 0xFB => Zoom
+            case 0xFC => Noname
+            case 0xFD => Pa1
+            case 0xFE => OemClear
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmKey):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmKey):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvVKeyToItem <: RgfEvCore{
+    public let key:RgfEmKey;
+    public let listBox:RgfHwnd;
+    public let index:UInt32;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x002E /*WM_VKEYTOITEM*/,wParam,lParam)
+        key =RgfEmKey.num2e(rgfUtilRedefBit(LOWORD(wParam)))
+        index = rgfUtilRedefBit(HIWORD(wParam))
+        listBox = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
+    }
+}
+
+
 
 public interface IEventMethod{
     /**
@@ -733,10 +2186,39 @@ public interface IEventMethod{
                 }
                 return (Int64(0),eObj.isOverride)
             }
-            case 0x0028 /*NEXTDLGCTL*/ =>{=>
+            case 0x0028 /*WM_NEXTDLGCTL*/ =>{=>
                 let eObj:RgfEvNextDlgCtl = RgfEvNextDlgCtl(wParam,lParam)
                 OnNextDlgCtl(eObj)
                 return (Int64(0),eObj.isOverride)
+            }
+            case 0x002B /*WM_DRAWITEM*/ =>{=>
+                let eObj:RgfEvDrawItem = RgfEvDrawItem(wParam,lParam)
+                let retv = OnDrawItem(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x002C /*WM_MEASUREITEM*/ =>{=>
+                let eObj:RgfEvMeasureItem = RgfEvMeasureItem(wParam,lParam)
+                let retv = OnMeasureItem(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x002D /*WM_DELETEITEM*/ =>{=>
+                let eObj:RgfEvDeleteItem = RgfEvDeleteItem(wParam,lParam)
+                let retv = OnDeleteItem(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x002E /*OnVKeyToItem*/ =>{=>
+                let eObj:RgfEvVKeyToItem = RgfEvVKeyToItem(wParam,lParam)
+                let retv = OnVKeyToItem(eObj)
+                return (retv,eObj.isOverride)
             }
             
             case _ =>{=>
@@ -754,6 +2236,7 @@ public interface IEventMethod{
     //0x0012 WM_QUIT       不经过窗口处理过程
     //0x0026 WM_PAINTICON  在现代的 Windows 编程实践中，WM_PAINTICON 已经很少使用了，通常它被 WM_PAINT 消息结合其他方法来替代实现图标的绘制
     //0x0024 WM_ICONERASEBKGND 这消息的使用已经大大减少，并且在现代Windows应用程序开发中很少见到，因为有更有效的绘图和更新机制
+    //0x002A WM_SPOOLERSTATUS Windows XP 后不支持WM_SPOOLERSTATUS消息。若要收到打印队列状态更改的通知，可以使用 FindFirstPrinterChangeNotification 和 FindNextPrinterChangeNotification
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Int32{
@@ -879,7 +2362,33 @@ public interface IEventMethod{
     func OnGetMinMaxInfo(e:RgfEvGetMinMaxInfo):Unit{
         e.isOverride = false
     }
+    // 发送到对话框过程，以将键盘焦点设置为对话框中的其他控件
     func OnNextDlgCtl(e:RgfEvNextDlgCtl):Unit{
         e.isOverride = false
+    }
+    // 当按钮、组合框、列表框或菜单的可视方面发生更改时，发送到所有者绘制的按钮、组合框、列表框或菜单的父窗口
+    func OnDrawItem(e:RgfEvDrawItem):Bool{
+        e.isOverride = false
+        return true
+    }
+    // 通知系统所有者绘制的控件或菜单项的尺寸。 这允许系统正确处理用户与控件的交互
+    func OnMeasureItem(e:RgfEvMeasureItem):Bool{
+        e.isOverride = false
+        return true
+    }
+    // 框架调用此成员函数来告知所有者绘制列表框或组合框的所有者该列表框或组合框已销毁，或者项已经被销毁
+    func OnDeleteItem(e:RgfEvDeleteItem):Bool{
+        e.isOverride = false
+        return true
+    }
+    /**
+     * 列表框发送给其所有者，以响应 KeyDown 事件
+     * 返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。
+     * 返回值 -1 表示列表框应执行默认操作来响应击键。
+     * 不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作
+    */
+    func OnVKeyToItem(e:RgfEvVKeyToItem):Int64{
+        e.isOverride = false
+        return 0
     }
 }

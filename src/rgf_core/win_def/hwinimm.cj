@@ -22,22 +22,8 @@
  */
 package rgf.rgf_core.win_def
 
-public type HIMC = CPointer<UNUSED>
-@C
-public struct tagCOMPOSITIONFORM{
-    public var dwStyle:DWORD;
-    public var ptCurrentPos:POINT;
-    public var rcArea:RECT;
-    public init() {
-        dwStyle = 0;
-        ptCurrentPos = POINT();
-        rcArea = RECT();
-    }
-}
-public type COMPOSITIONFORM = tagCOMPOSITIONFORM
-public type PCOMPOSITIONFORM = CPointer<tagCOMPOSITIONFORM>
-public type NPCOMPOSITIONFORM = CPointer<tagCOMPOSITIONFORM>
-public type LPCOMPOSITIONFORM = CPointer<tagCOMPOSITIONFORM>
+/*
+* 以下值仅做参考
 
 public const  CFS_DEFAULT:UInt32 = 0x0000
 public const  CFS_RECT:UInt32 =  0x0001
@@ -58,7 +44,24 @@ public const GCS_RESULTREADSTR:UInt32 = 0x0200
 public const GCS_RESULTREADCLAUSE:UInt32 = 0x0400
 public const GCS_RESULTSTR:UInt32 = 0x0800
 public const GCS_RESULTCLAUSE:UInt32 = 0x1000
+*/
 
+public type HIMC = CPointer<UNUSED>
+@C
+public struct tagCOMPOSITIONFORM{
+    public var dwStyle:DWORD;
+    public var ptCurrentPos:POINT;
+    public var rcArea:RECT;
+    public init() {
+        dwStyle = 0;
+        ptCurrentPos = POINT();
+        rcArea = RECT();
+    }
+}
+public type COMPOSITIONFORM = tagCOMPOSITIONFORM
+public type PCOMPOSITIONFORM = CPointer<tagCOMPOSITIONFORM>
+public type NPCOMPOSITIONFORM = CPointer<tagCOMPOSITIONFORM>
+public type LPCOMPOSITIONFORM = CPointer<tagCOMPOSITIONFORM>
 
 @CallingConv[STDCALL]
 foreign func ImmGetContext(hWnd:HWND):HIMC

@@ -1060,10 +1060,10 @@ public interface IRgfBaseMethod {
         var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
         tmpObj.hwndTrack = hwnd
         if(hoverTime == 0){
-            tmpObj.dwFlags = TME_CANCEL | TME_HOVER
-            tmpObj.dwHoverTime = HOVER_DEFAULT
+            tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000001/*TME_HOVER*/
+            tmpObj.dwHoverTime = 0xFFFFFFFF/*HOVER_DEFAULT*/
         }else{
-            tmpObj.dwFlags = TME_HOVER
+            tmpObj.dwFlags = 0x00000001/*TME_HOVER*/
             tmpObj.dwHoverTime = hoverTime
         }
         tmpObj.cbSize = 24
@@ -1101,7 +1101,7 @@ public interface IRgfBaseMethod {
                 hwnd,
                 if(top){ HWND(rgfll2Ptr(-1)) }else{ HWND(rgfll2Ptr(-2)) },
                 0,0,0,0,
-                SWP_NOMOVE | SWP_NOSIZE
+                0x0002/*SWP_NOMOVE*/ | 0x0001/*SWP_NOSIZE*/
             ) 
         } 
     }
@@ -1130,7 +1130,7 @@ public interface IRgfBaseMethod {
     */
     func show(show:Bool):Unit{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
-        unsafe{ winShowWindow(hwnd,if(show){ SW_SHOWNORMAL }else{ SW_HIDE }) } 
+        unsafe{ winShowWindow(hwnd,if(show){ 1/*SW_SHOWNORMAL*/ }else{ 0/*SW_HIDE*/ }) } 
     }
     /**
     *  @brief 获取窗口是否显示
@@ -1315,7 +1315,7 @@ public func rgfMain(
 
         if (uiThread.toUIntNative() != 0) {
             // 等待线程结束
-            winWaitForSingleObject(uiThread, INFINITE);
+            winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
             // 关闭句柄
             winCloseHandle(uiThread);
             // 清理全局依赖

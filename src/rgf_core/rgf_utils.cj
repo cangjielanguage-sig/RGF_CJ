@@ -323,9 +323,11 @@ public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
             winLoadImageW(
                 CPointer<UNUSED>(),
                 path,
-                IMAGE_ICON,
+                1/*IMAGE_ICON*/,
                 0,0,
-                LR_LOADFROMFILE | LR_DEFAULTSIZE | LR_SHARED
+                0x0010/*LR_LOADFROMFILE*/ | 
+                0x0040/*LR_DEFAULTSIZE*/ | 
+                0x8000/*LR_SHARED*/
             )
         ) 
     }
@@ -334,9 +336,9 @@ public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
         if(!hIcon.isNull()){
             let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
             // 设置大图标
-            winSendMessageW(hwnd, WM_SETICON, UInt64(ICON_BIG), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
+            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
             // 设置小图标
-            winSendMessageW(hwnd, WM_SETICON, UInt64(ICON_SMALL), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
+            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
         }
     }
 }
@@ -471,7 +473,7 @@ public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfFRect):Bool{
 *  @param show 是否显示
 */
 public func rgfShowWindow(hWnd:RgfHwnd,show:Bool):Bool{
-    return unsafe{ winShowWindow(rgfUtilRgfHwndToHwnd(hWnd),if(show){ SW_SHOWNORMAL }else{ SW_HIDE }) } 
+    return unsafe{ winShowWindow(rgfUtilRgfHwndToHwnd(hWnd),if(show){ 1/*SW_SHOWNORMAL*/ }else{ 0/*SW_HIDE*/ }) } 
 }
 /**
 *  @brief 获取窗口是否显示
@@ -551,10 +553,10 @@ public func rgfMouseHover(hWnd:RgfHwnd,hoverTime: UInt32):Bool{
     var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
     tmpObj.hwndTrack = rgfUtilRgfHwndToHwnd(hWnd)
     if(hoverTime == 0){
-        tmpObj.dwFlags = TME_CANCEL | TME_HOVER
-        tmpObj.dwHoverTime = HOVER_DEFAULT
+        tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000001/*TME_HOVER*/
+        tmpObj.dwHoverTime = 0xFFFFFFFF/*HOVER_DEFAULT*/
     }else{
-        tmpObj.dwFlags = TME_HOVER
+        tmpObj.dwFlags = 0x00000001/*TME_HOVER*/
         tmpObj.dwHoverTime = hoverTime
     }
     tmpObj.cbSize = 24
