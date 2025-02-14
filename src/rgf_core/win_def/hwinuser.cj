@@ -870,6 +870,9 @@ public const NFR_ANSI:UInt32 = 1
 public const NFR_UNICODE:UInt32 = 2
 public const NF_QUERY:UInt32 = 3
 public const NF_REQUERY:UInt32 = 4
+
+public const GIDC_ARRIVAL:UInt32 = 1
+public const GIDC_REMOVAL:UInt32 = 2
 */
 
 @C
@@ -900,6 +903,8 @@ public struct tagMSG {
     public var pt:POINT = POINT();
 }
 public type MSG = tagMSG
+public type PMSG = CPointer<tagMSG>
+public type NPMSG = CPointer<tagMSG>
 public type LPMSG = CPointer<tagMSG>
 
 @C
@@ -1014,6 +1019,20 @@ public struct tagHELPINFO {
 }
 public type HELPINFO = tagHELPINFO
 public type LPHELPINFO = CPointer<tagHELPINFO>
+@C
+public struct tagSTYLESTRUCT {
+    public var styleOld:DWORD = 0;
+    public var styleNew:DWORD = 0;
+}
+public type STYLESTRUCT = tagSTYLESTRUCT
+public type LPSTYLESTRUCT = CPointer<tagSTYLESTRUCT>
+@C
+public struct tagNCCALCSIZE_PARAMS {
+    public var rgrc:VArray<RECT,$3> = [RECT(),RECT(),RECT()];
+    public var lppos:PWINDOWPOS = PWINDOWPOS();
+}
+public type NCCALCSIZE_PARAMS = tagNCCALCSIZE_PARAMS
+public type LPNCCALCSIZE_PARAMS = CPointer<tagNCCALCSIZE_PARAMS>
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){
@@ -1272,3 +1291,7 @@ public func winEnumDisplayMonitors(hdc:HDC,lprcClip:LPCRECT,lpfnEnum:CFunc<(HMON
 @CallingConv[STDCALL]
 foreign func PtInRect(lprc:LPCRECT,pt:POINT):WINBOOL;
 public func winPtInRect(lprc:LPCRECT,pt:POINT):Bool{ unsafe{ PtInRect(lprc,pt) } != 0 }
+
+@CallingConv[STDCALL]
+foreign func GetDCEx( hWnd:HWND, hrgnClip:HRGN, flags:DWORD ):HDC;
+public func winGetDCEx(hWnd:HWND, hrgnClip:HRGN, flags:DWORD):HDC{ unsafe{ GetDCEx(hWnd,hrgnClip,flags) } }

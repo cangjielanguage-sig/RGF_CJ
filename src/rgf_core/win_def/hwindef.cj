@@ -65,7 +65,6 @@ public struct UNUSED {
 }
 public type LPVOID = CPointer<Unit>
 public type HWND = CPointer<UNUSED>
-public type HMODULE = CPointer<UNUSED>
 public type HINSTANCE = CPointer<UNUSED>
 public type HHOOK = CPointer<UNUSED>
 public type HEVENT = CPointer<UNUSED>
@@ -86,10 +85,23 @@ public type HPEN = CPointer<UNUSED>
 public type HMONITOR = CPointer<UNUSED>
 public type HWINEVENTHOOK = CPointer<UNUSED>
 public type HUMPD = CPointer<UNUSED>
+public type HFILE = INT
+public type HKEY = CPointer<UNUSED>
+public type PHKEY = CPointer<HKEY>
+public type HKL = CPointer<UNUSED>
+public type HLSURF = CPointer<UNUSED>
+public type HMETAFILE = CPointer<UNUSED>
+public type HMODULE = HINSTANCE
+public type HRGN = CPointer<UNUSED>
+public type HRSRC = CPointer<UNUSED>
+public type HSPRITE = CPointer<UNUSED>
+public type HSTR = CPointer<UNUSED>
+public type HTASK = CPointer<UNUSED>
+public type HWINSTA = CPointer<UNUSED>
 @C
 public struct tagPOINT {
-    public var x:LONG = 0;
-    public var y:LONG = 0;
+    public var x:LONG;
+    public var y:LONG;
     public init() { 
         x = 0
         y = 0
@@ -103,6 +115,22 @@ public type POINT = tagPOINT
 public type PPOINT = CPointer<tagPOINT>
 public type NPPOINT = CPointer<tagPOINT>
 public type LPPOINT = CPointer<tagPOINT>
+@C
+public struct tagPOINTS {
+    public var x:SHORT;
+    public var y:SHORT;
+    public init() { 
+        x = 0
+        y = 0
+    }
+    public init(x:SHORT,y:SHORT) {
+        this.x = x
+        this.y = y
+    }
+}
+public type POINTS = tagPOINTS
+public type PPOINTS = CPointer<tagPOINTS>
+public type LPPOINTS = CPointer<tagPOINTS>
 
 public func MAKEWORD(a:UInt32, b:UInt32):UInt32{
     UInt32(UInt16(UInt8(UInt64(a) & 0xff)) | UInt16(UInt8(UInt64(b) & 0xff)) << 8)
