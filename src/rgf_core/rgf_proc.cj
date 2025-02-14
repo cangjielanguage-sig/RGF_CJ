@@ -2692,6 +2692,62 @@ public open class RgfEvInputDeviceChange <: RgfEvCore{
         handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
     }
 }
+public enum RgfEmInput{
+    | Input
+    | InputSink
+    internal const static func e2Num(tk:RgfEmInput):UInt8{
+        return match (tk) {
+            case Input => 0
+            case InputSink => 1
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmInput{
+        return match (num) {
+            case 1 => InputSink
+            case _ => Input
+        }
+    }
+    public operator func ==(right:RgfEmInput):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmInput):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvInput <: RgfEvCore{
+    public let flag:RgfEmInput;
+    public let handle:CPointer<Unit>;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x00FF /*WM_INPUT*/, wParam,lParam)
+        flag = RgfEmInput.num2e(UInt8(wParam))
+        handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
+    }
+}
+public open class RgfEvKey <: RgfEvCore{
+    public let key:RgfEmKey;
+    public let repeatCount:UInt32;
+    public let flags:UInt32;
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg,wParam,lParam)
+        key = RgfEmKey.num2e(UInt8(wParam))
+        repeatCount = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
+        flags = UInt32(HIWORD(rgfUtilRedefBit(lParam)))
+    }
+}
+public open class RgfEvChar <: RgfEvCore{
+    public let char:UInt32;
+    public let repeatCount:UInt32;
+    public let flags:UInt32;
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg,wParam,lParam)
+        char = UInt32(wParam)
+        repeatCount = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
+        flags = UInt32(HIWORD(rgfUtilRedefBit(lParam)))
+    }
+}
 
 public interface IEventMethod{
     /**
@@ -3126,12 +3182,61 @@ public interface IEventMethod{
                 OnNcXButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x00fe /*WM_INPUT_DEVICE_CHANGE*/ =>{=>
+            case 0x00FE /*WM_INPUT_DEVICE_CHANGE*/ =>{=>
                 let eObj:RgfEvInputDeviceChange = RgfEvInputDeviceChange(wParam,lParam)
                 OnInputDeviceChange(eObj)
                 return (0,eObj.isOverride)
             }
-
+            case 0x00FF /*WM_INPUT*/ =>{=>
+                let eObj:RgfEvInput = RgfEvInput(wParam,lParam)
+                OnInput(eObj)
+                return (0,false/*eObj.isOverride*/) // <-- 此事件要求始终传递，以便执行清理
+            }
+            case 0x0100 /*WM_KEYDOWN*/ =>{=>
+                let eObj:RgfEvKey = RgfEvKey(0x0100,wParam,lParam)
+                OnKeyDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0101 /*WM_KEYUP*/ =>{=>
+                let eObj:RgfEvKey = RgfEvKey(0x0101,wParam,lParam)
+                OnKeyUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0102 /*WM_CHAR*/ =>{=>
+                let eObj:RgfEvChar = RgfEvChar(0x0102,wParam,lParam)
+                OnChar(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0103 /*WM_DEADCHAR*/ =>{=>
+                let eObj:RgfEvChar = RgfEvChar(0x0103,wParam,lParam)
+                OnDeadChar(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0104 /*WM_SYSKEYDOWN*/ =>{=>
+                let eObj:RgfEvKey = RgfEvKey(0x0104,wParam,lParam)
+                OnSysKeyDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0105 /*WM_SYSKEYUP*/ =>{=>
+                let eObj:RgfEvKey = RgfEvKey(0x0105,wParam,lParam)
+                OnSysKeyUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0106 /*WM_SYSCHAR*/ =>{=>
+                let eObj:RgfEvChar = RgfEvChar(0x0106,wParam,lParam)
+                OnSysChar(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0107 /*WM_SYSDEADCHAR*/ =>{=>
+                let eObj:RgfEvChar = RgfEvChar(0x0107,wParam,lParam)
+                OnSysDeadChar(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0109 /*WM_UNICHAR*/ =>{=>
+                let eObj:RgfEvChar = RgfEvChar(0x0109,wParam,lParam)
+                OnUniChar(eObj)
+                return (0,eObj.isOverride)
+            }
 
             case _ =>{=>
                 return (0,false)
@@ -3153,6 +3258,7 @@ public interface IEventMethod{
     //0x0048 WM_POWER 消息已过时。 它仅用于与基于 16 位 Windows 的应用程序兼容
     //0x004B WM_CANCELJOURNAL Win11 起，本消息不再受支持
     //0x0054 WM_USERCHANGED 自 Windows Vista 起，不支持此消息
+    //WM_KEYFIRST 和 WM_KEYLAST 用于类似 PeekMessage(&msg, NULL, WM_KEYFIRST, WM_KEYLAST, PM_REMOVE) 的方式获取键盘序列消息，无消息意义，仅为定界存在
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Bool{
@@ -3546,6 +3652,46 @@ public interface IEventMethod{
     }
     // 注册接收原始输入的窗口会触发此方法
     func OnInputDeviceChange(e:RgfEvInputDeviceChange):Unit{
+        e.isOverride = false
+    }
+    // 窗口正在获取原始输入
+    func OnInput(e:RgfEvInput):Unit{
+        e.isOverride = false
+    }
+    // 键按下
+    func OnKeyDown(e:RgfEvKey):Unit{
+        e.isOverride = false
+    }
+    // 键释放
+    func OnKeyUp(e:RgfEvKey):Unit{
+        e.isOverride = false
+    }
+    // 字符输入
+    func OnChar(e:RgfEvChar):Unit{
+        e.isOverride = false
+    }
+    // 死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+    func OnDeadChar(e:RgfEvChar):Unit{
+        e.isOverride = false
+    }
+    // 系统键按下（当用户释放按住 Alt 键时按下的键）
+    func OnSysKeyDown(e:RgfEvKey):Unit{
+        e.isOverride = false
+    }
+    // 系统键释放（当用户释放按住 Alt 键时按下的键）
+    func OnSysKeyUp(e:RgfEvKey):Unit{
+        e.isOverride = false
+    }
+    // 系统字符输入
+    func OnSysChar(e:RgfEvChar):Unit{
+        e.isOverride = false
+    }
+    // 系统死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+    func OnSysDeadChar(e:RgfEvChar):Unit{
+        e.isOverride = false
+    }
+    // Unicode字符输入 UTF-32
+    func OnUniChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
 }

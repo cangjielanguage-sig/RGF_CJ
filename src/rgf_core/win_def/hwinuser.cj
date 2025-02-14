@@ -167,6 +167,7 @@ public const WM_SYSKEYUP:UInt32 = 0x0105
 public const WM_SYSCHAR:UInt32 = 0x0106
 public const WM_SYSDEADCHAR:UInt32 = 0x0107
 public const WM_UNICHAR:UInt32 = 0x0109
+public const WM_KEYLAST:UInt32 = 0x0109
 public const WM_IME_STARTCOMPOSITION:UInt32 = 0x010D
 public const WM_IME_ENDCOMPOSITION:UInt32 = 0x010E
 public const WM_IME_COMPOSITION:UInt32 = 0x010F
