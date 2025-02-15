@@ -2748,6 +2748,667 @@ public open class RgfEvChar <: RgfEvCore{
         flags = UInt32(HIWORD(rgfUtilRedefBit(lParam)))
     }
 }
+public open class RgfEvImeComposition <: RgfEvCore{
+    // DBCS 字符
+    public let dbcsChar:UInt32;
+    // 以下值之一或组合
+    // GCS_COMPREADSTR                 0x0001
+    // GCS_COMPREADATTR                0x0002
+    // GCS_COMPREADCLAUSE              0x0004
+    // GCS_COMPSTR                     0x0008
+    // GCS_COMPATTR                    0x0010
+    // GCS_COMPCLAUSE                  0x0020
+    // GCS_CURSORPOS                   0x0080
+    // GCS_DELTASTART                  0x0100
+    // GCS_RESULTREADSTR               0x0200
+    // GCS_RESULTREADCLAUSE            0x0400
+    // GCS_RESULTSTR                   0x0800
+    // GCS_RESULTCLAUSE                0x1000
+    public let flags:UInt32;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x010F/*WM_IME_COMPOSITION*/,wParam,lParam)
+        dbcsChar = UInt32(wParam)
+        flags = UInt32(lParam)
+    }
+}
+public open class RgfEvInitDialog <: RgfEvCore{
+    // 控件的句柄，用于接收默认键盘焦点。 仅当对话框过程返回 TRUE 时，系统才会分配默认键盘焦点
+    public let hwnd:RgfHwnd;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0110/*WM_INITDIALOG*/,wParam,lParam)
+        hwnd = UIntNative(wParam)
+        // lParam
+        // 其他初始化数据。 在调用 CreateDialogIndirectParam、CreateDialogParam、DialogBoxIndirectParam 或用于创建对话框的 DialogBoxParam 函数时，此数据作为 lParam 参数传递给系统。 对于属性表，此参数是指向用于创建页面的 PROPSHEETPAGE 结构的指针。 如果使用任何其他对话框创建函数，则此参数为零
+    }
+}
+public enum RgfEmSysCommand{
+    | Unknow
+    | Size
+    | Move
+    | Minimize
+    | Maximize
+    | NextWindow
+    | PrevWindow
+    | Close
+    | VScroll
+    | HScroll
+    | MouseMenu
+    | KeyMenu
+    | Arrange
+    | Restore
+    | TaskList
+    | ScreenSave
+    | HotKey
+    | Default
+    | MonitorPower
+    | ContextHelp
+    | Separator
+    internal const static func e2Num(tk:RgfEmSysCommand):UInt16{
+        return match (tk) {
+            case Unknow => 0
+            case Size => 0xF000
+            case Move => 0xF010
+            case Minimize => 0xF020
+            case Maximize => 0xF030
+            case NextWindow => 0xF040
+            case PrevWindow => 0xF050
+            case Close => 0xF060
+            case VScroll => 0xF070
+            case HScroll => 0xF080
+            case MouseMenu => 0xF090
+            case KeyMenu => 0xF100
+            case Arrange => 0xF110
+            case Restore => 0xF120
+            case TaskList => 0xF130
+            case ScreenSave => 0xF140
+            case HotKey => 0xF150
+            case Default => 0xF160
+            case MonitorPower => 0xF170
+            case ContextHelp => 0xF180
+            case Separator => 0xF00F
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmSysCommand{
+        return match (num) {
+            case 0xF000 => Size
+            case 0xF010 => Move
+            case 0xF020 => Minimize
+            case 0xF030 => Maximize
+            case 0xF040 => NextWindow
+            case 0xF050 => PrevWindow
+            case 0xF060 => Close
+            case 0xF070 => VScroll
+            case 0xF080 => HScroll
+            case 0xF090 => MouseMenu
+            case 0xF100 => KeyMenu
+            case 0xF110 => Arrange
+            case 0xF120 => Restore
+            case 0xF130 => TaskList
+            case 0xF140 => ScreenSave
+            case 0xF150 => HotKey
+            case 0xF160 => Default
+            case 0xF170 => MonitorPower
+            case 0xF180 => ContextHelp
+            case 0xF00F => Separator
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmSysCommand):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmSysCommand):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvSysCommand <: RgfEvCore{
+    // 命令类型
+    public let cmd:RgfEmSysCommand;
+    // 光标位置
+    public let point:?RgfPoint;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0112/*WM_SYSCOMMAND*/,wParam,lParam)
+        cmd = RgfEmSysCommand.num2e(UInt16(wParam & 0xFFF0))
+        if(cmd == RgfEmSysCommand.MouseMenu){
+            point = RgfPoint(
+                winGetLParamX(lParam),
+                winGetLParamY(lParam)
+            )
+        }else{
+            point = None
+        }
+        // lParam
+        // 如果使用系统加速器选择命令，则此参数为 1;如果使用助记键，则此参数为 0。
+    }
+}
+public open class RgfEvTimer <: RgfEvCore{
+    // 定时器标识
+    public let idEvent:UInt32
+    // 定时器注册的函数
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0113/*WM_TIMER*/,wParam,lParam)
+        idEvent = UInt32(wParam)
+    }
+}
+public enum RgfEmScrollCode{
+    | LineUpOrLineLeft
+    | LineDownOrLineRight
+    | PageUpOrPageLeft
+    | PageDownOrPageRight
+    | ThumbPosition
+    | ThumbTrack
+    | TopOrLeft
+    | BottomOrRight
+    | EndScroll
+    internal const static func e2Num(tk:RgfEmScrollCode):UInt8{
+        return match (tk) {
+            case LineUpOrLineLeft => 0
+            case LineDownOrLineRight => 1
+            case PageUpOrPageLeft => 2
+            case PageDownOrPageRight => 3
+            case ThumbPosition => 4
+            case ThumbTrack => 5
+            case TopOrLeft => 6
+            case BottomOrRight => 7
+            case EndScroll => 8
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmScrollCode{
+        return match (num) {
+            case 1 => LineDownOrLineRight
+            case 2 => PageUpOrPageLeft
+            case 3 => PageDownOrPageRight
+            case 4 => ThumbPosition
+            case 5 => ThumbTrack
+            case 6 => TopOrLeft
+            case 7 => BottomOrRight
+            case 8 => EndScroll
+            case _ => LineUpOrLineLeft
+        }
+    }
+    public operator func ==(right:RgfEmScrollCode):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmScrollCode):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvScroll <: RgfEvCore{
+    // 滚动条代码
+    public let sbCode:RgfEmScrollCode
+    // 滚动条值
+    public let pos:?UInt32
+    // 发送源控件句柄，可能为空
+    public let hwnd:?RgfHwnd
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg,wParam,lParam)
+        sbCode = RgfEmScrollCode.num2e(UInt8(LOWORD(wParam)))
+        pos = match(sbCode){
+            case ThumbPosition => UInt32(HIWORD(wParam))
+            case ThumbTrack => UInt32(HIWORD(wParam))
+            case _ => None
+        }
+        if(lParam != 0){
+            hwnd = UIntNative(lParam)
+        }else{
+            hwnd = None
+        }
+        
+    }
+}
+public open class RgfEvInitMenu <: RgfEvCore{
+    // 要初始化的菜单的句柄
+    public let hwnd:RgfHwnd
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0116 /*WM_INITMENU*/,wParam,lParam)
+        hwnd = UIntNative(wParam)
+    }
+}
+public open class RgfEvInitMenuPopup <: RgfEvCore{
+    // 要初始化的菜单的句柄
+    public let hwnd:RgfHwnd
+    // 菜单索引
+    public let index:UInt32
+    // 是否为系统菜单
+    public let sysMenu:Bool
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0117 /*WM_INITMENUPOPUP*/,wParam,lParam)
+        hwnd = UIntNative(wParam)
+        index = UInt32(LOWORD(rgfUtilRedefBit(lParam)))
+        sysMenu = HIWORD(rgfUtilRedefBit(lParam)) != 0
+    }
+}
+/*
+public enum RgfEmMenuFlags{
+    | InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite
+    | ChangeOrHiliteOrEnd
+    | AppendOrOwnerDraw
+    | DeleteOrUseCheckBitmaps
+    | RemoveOrDefault
+    | ByPosition
+    | Separator
+    | Grayed
+    | Disabled
+    | Checked
+    | Bitmap
+    | Popup
+    | MenuBarBreak
+    | MenuBreak
+    | SysMenu
+    | HelpOrRightJustify
+    | MouseSelect
+    internal const static func e2Num(tk:RgfEmMenuFlags):UInt16{
+        return match (tk) {
+            case InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite => 0x00000000
+            case ChangeOrHiliteOrEnd => 0x00000080
+            case AppendOrOwnerDraw => 0x00000100
+            case DeleteOrUseCheckBitmaps => 0x00000200
+            case RemoveOrDefault => 0x00001000
+            case ByPosition => 0x00000400
+            case Separator => 0x00000800
+            case Grayed => 0x00000001
+            case Disabled => 0x00000002
+            case Checked => 0x00000008
+            case Bitmap => 0x00000004
+            case Popup => 0x00000010
+            case MenuBarBreak => 0x00000020
+            case MenuBreak => 0x00000040
+            case SysMenu => 0x00002000
+            case HelpOrRightJustify => 0x00004000
+            case MouseSelect => 0x00008000
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmMenuFlags{
+        return match (num) {
+            case 0x00000080 => ChangeOrHiliteOrEnd
+            case 0x00000100 => AppendOrOwnerDraw
+            case 0x00000200 => DeleteOrUseCheckBitmaps
+            case 0x00001000 => RemoveOrDefault
+            case 0x00000400 => ByPosition
+            case 0x00000800 => Separator
+            case 0x00000001 => Grayed
+            case 0x00000002 => Disabled
+            case 0x00000008 => Checked
+            case 0x00000004 => Bitmap
+            case 0x00000010 => Popup
+            case 0x00000020 => MenuBarBreak
+            case 0x00000040 => MenuBreak
+            case 0x00002000 => SysMenu
+            case 0x00004000 => HelpOrRightJustify
+            case 0x00008000 => MouseSelect
+            case _ => InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite
+        }
+    }
+    public operator func ==(right:RgfEmMenuFlags):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMenuFlags):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+*/
+public open class RgfEvMenuSelect <: RgfEvCore{
+    // 菜单索引
+    public let itemID:UInt32
+    /** 菜单标志，以下值之一或组合
+        MF_BITMAP 0x00000004 项显示位图。
+        MF_CHECKED 0x00000008 项已选中。
+        MF_DISABLED 0x00000002 项已禁用。
+        MF_GRAYED 0x00000001 项已灰显。
+        MF_HILITE 0x00000080 项已突出显示。
+        MF_MOUSESELECT 0x00008000 已使用鼠标选择项。
+        MF_OWNERDRAW 0x00000100 项是所有者绘制的项。
+        MF_POPUP 0x00000010 项打开了下拉菜单或子菜单。
+        MF_SYSMENU 0x00002000 项包含在窗口菜单中。 lParam 参数包含与消息关联的菜单的句柄。
+    */
+    public let flags:UInt32
+    // 菜单句柄
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x011F /*WM_MENUSELECT*/,wParam,lParam)
+        itemID = UInt32(LOWORD(wParam))
+        flags = UInt32(HIWORD(wParam))
+
+        handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
+    }
+}
+public open class RgfEvGesture <: RgfEvCore{
+    // 参数信息
+    public let arguments:UInt64
+    // 信息句柄
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0119 /*WM_GESTURE*/,wParam,lParam)
+        arguments = wParam
+
+        handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
+    }
+}
+public open class RgfEvGestureNotify <: RgfEvCore{
+    public var cbSize:UInt32;
+    public var dwFlags:UInt32;
+    public var hwndTarget:RgfHwnd;
+    public var ptsLocation:RgfPoint;
+    public var dwInstanceID:UInt32;
+
+    internal let ptr:CPointer<GESTURENOTIFYSTRUCT>;
+    internal var Obj:GESTURENOTIFYSTRUCT;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x011A /*WM_GESTURENOTIFY*/, wParam,lParam)
+        ptr = CPointer<GESTURENOTIFYSTRUCT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        cbSize = Obj.cbSize
+        dwFlags = Obj.dwFlags
+        hwndTarget = Obj.hwndTarget.toUIntNative()
+        ptsLocation = RgfPoint(Int32(Obj.ptsLocation.x),Int32(Obj.ptsLocation.y))
+        dwInstanceID = Obj.dwInstanceID
+    }
+    @OverflowWrapping
+    internal func postProcess(){
+        Obj.cbSize = cbSize
+        Obj.dwFlags = dwFlags
+        Obj.hwndTarget = rgfUtilRgfHwndToHwnd(hwndTarget)
+        Obj.ptsLocation.x = Int16(ptsLocation.x)
+        Obj.ptsLocation.y = Int16(ptsLocation.y)
+        Obj.dwInstanceID = dwInstanceID
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public enum RgfEmMenuCharRet{
+    | Ignore
+    | Close
+    | Execute
+    | Select
+    internal const static func e2Num(tk:RgfEmMenuCharRet):UInt8{
+        return match (tk) {
+            case Ignore => 0
+            case Close => 1
+            case Execute => 2
+            case Select => 3
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmMenuCharRet{
+        return match (num) {
+            case 2 => Close
+            case 3 => Execute
+            case 4 => Select
+            case _ => Ignore
+        }
+    }
+    public operator func ==(right:RgfEmMenuCharRet):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMenuCharRet):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvMenuChar <: RgfEvCore{
+    // 字符代码
+    public let char:UInt32
+    // 符号
+    public let flags:UInt32
+    // 菜单句柄
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x011A /*WM_GESTURENOTIFY*/, wParam,lParam)
+        char = UInt32(LOWORD(wParam))
+        flags = UInt32(HIWORD(wParam))
+
+        handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
+    }
+}
+public enum RgfEmMsgFilter{
+    | DialogBox
+    | MessageBox
+    | Menu
+    | ScrollBar
+    | NextWindow
+    internal const static func e2Num(tk:RgfEmMsgFilter):UInt8{
+        return match (tk) {
+            case DialogBox => 0
+            case MessageBox => 1
+            case Menu => 2
+            case ScrollBar => 5
+            case NextWindow => 6
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmMsgFilter{
+        return match (num) {
+            case 1 => MessageBox
+            case 2 => Menu
+            case 5 => ScrollBar
+            case 6 => NextWindow
+            case _ => DialogBox
+        }
+    }
+    public operator func ==(right:RgfEmMsgFilter):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMsgFilter):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvEnterIdle <: RgfEvCore{
+    // DialogBox 或 MessageBox
+    public let fType:RgfEmMsgFilter
+    // 进入空闲态的句柄
+    public let hwnd:RgfHwnd
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0121 /*WM_ENTERIDLE*/, wParam,lParam)
+        fType = RgfEmMsgFilter.num2e(UInt8(wParam))
+        hwnd = rgfUtilInt64SafeToUIntNative(lParam)
+    }
+}
+public open class RgfEvMenuIdx <: RgfEvCore{
+    // 菜单索引
+    public let index:UInt32
+    // 菜单句柄
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        index = UInt32(wParam)
+        handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
+    }
+}
+public enum RgfEmMenuDragRet{
+    | Continue
+    | End
+    internal const static func e2Num(tk:RgfEmMenuDragRet):UInt8{
+        return match (tk) {
+            case Continue => 0
+            case End => 1
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmMenuDragRet{
+        return match (num) {
+            case 1 => End
+            case _ => Continue
+        }
+    }
+    public operator func ==(right:RgfEmMenuDragRet):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMenuDragRet):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvMenuGetObject <: RgfEvCore{
+    public var dwFlags:UInt32;
+    public var uPos:UInt32;
+    public var hmenu:CPointer<Unit>;
+    public var riid:CPointer<Unit>;
+    public var pvObj:CPointer<Unit>;
+
+    internal let ptr:CPointer<MENUGETOBJECTINFO>;
+    internal var Obj:MENUGETOBJECTINFO;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0124 /*WM_MENUGETOBJECT*/, wParam,lParam)
+        ptr = CPointer<MENUGETOBJECTINFO>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        dwFlags = Obj.dwFlags
+        uPos = Obj.uPos
+        hmenu = CPointer<Unit>(Obj.hmenu)
+        riid = Obj.riid
+        pvObj = Obj.pvObj
+    }
+    internal func postProcess(){
+        Obj.dwFlags = dwFlags
+        Obj.uPos = uPos
+        Obj.hmenu = CPointer<UNUSED>(hmenu)
+        Obj.riid = riid
+        Obj.pvObj = pvObj
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public enum RgfEmMenuGetObjectRet{
+    | NoInterface
+    | NoError
+    internal const static func e2Num(tk:RgfEmMenuGetObjectRet):UInt8{
+        return match (tk) {
+            case NoInterface => 0x00000000
+            case NoError => 0x00000001
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmMenuGetObjectRet{
+        return match (num) {
+            case 1 => NoError
+            case _ => NoInterface
+        }
+    }
+    public operator func ==(right:RgfEmMenuGetObjectRet):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMenuGetObjectRet):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvUnInitMenuPopup <: RgfEvCore{
+    /**
+        MF_SYSMENU 0x00002000 项包含在窗口菜单中。 lParam 参数包含与消息关联的菜单的句柄。
+    */
+    public let flags:UInt32
+    // 菜单句柄
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0125 /*WM_UNINITMENUPOPUP*/,wParam,lParam)
+        flags = UInt32(HIWORD(rgfUtilRedefBit(lParam)))
+
+        handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(rgfUtilRedefBit(wParam)))
+    }
+}
+public open class RgfEvUIState <: RgfEvCore{
+    public let action:UInt32
+    public let uiElement:UInt32
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg,wParam,lParam)
+        action = UInt32(LOWORD(wParam))
+        uiElement = UInt32(HIWORD(wParam))
+    }
+}
+public open class RgfEvCtlColor <: RgfEvCore{
+    // 设备上下文
+    public let devContext:RgfHdc
+    // 相关控件句柄
+    public let hwnd:RgfHwnd
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg,wParam,lParam)
+        devContext = rgfUtilInt64SafeToUIntNative(rgfUtilRedefBit(wParam))
+        hwnd = rgfUtilInt64SafeToUIntNative(lParam)
+    }
+}
+public open class RgfEvMouse <: RgfEvCore{
+    /**
+        MK_CONTROL 0x0008 Ctrl 键已按下。
+        MK_LBUTTON 0x0001 鼠标左键已按下。
+        MK_MBUTTON 0x0010 鼠标中间按钮已按下。
+        MK_RBUTTON 0x0002 鼠标右键已按下。
+        MK_SHIFT 0x0004 SHIFT 键已按下。
+        MK_XBUTTON1 0x0020 XBUTTON1已按下。
+        MK_XBUTTON2 0x0040 XBUTTON2已按下。
+    */
+    public let keyFlags:UInt32;
+    public let point:RgfPoint;
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        keyFlags = UInt32(wParam)
+        
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+    }
+}
+public open class RgfEvXMouse <: RgfEvCore{
+    /**
+        MK_CONTROL 0x0008 Ctrl 键已按下。
+        MK_LBUTTON 0x0001 鼠标左键已按下。
+        MK_MBUTTON 0x0010 鼠标中间按钮已按下。
+        MK_RBUTTON 0x0002 鼠标右键已按下。
+        MK_SHIFT 0x0004 SHIFT 键已按下。
+        MK_XBUTTON1 0x0020 XBUTTON1已按下。
+        MK_XBUTTON2 0x0040 XBUTTON2已按下。
+    */
+    public let keyFlags:UInt32;
+    public let point:RgfPoint;
+    public let xButton:UInt32;
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        keyFlags = UInt32(LOWORD(wParam))
+        
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+        
+        xButton = rgfUtilRedefBit(HIWORD(wParam))
+    }
+}
+public open class RgfEvMouseWheel <: RgfEvCore{
+    /**
+        MK_CONTROL 0x0008 Ctrl 键已按下。
+        MK_LBUTTON 0x0001 鼠标左键已按下。
+        MK_MBUTTON 0x0010 鼠标中间按钮已按下。
+        MK_RBUTTON 0x0002 鼠标右键已按下。
+        MK_SHIFT 0x0004 SHIFT 键已按下。
+        MK_XBUTTON1 0x0020 XBUTTON1已按下。
+        MK_XBUTTON2 0x0040 XBUTTON2已按下。
+    */
+    public let keyFlags:UInt32;
+    public let point:RgfPoint;
+    public let delta:Int16;
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        keyFlags = UInt32(LOWORD(wParam))
+        
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+        
+        delta = rgfUtilRedefBit(HIWORD(wParam))
+    }
+}
 
 public interface IEventMethod{
     /**
@@ -3237,6 +3898,237 @@ public interface IEventMethod{
                 OnUniChar(eObj)
                 return (0,eObj.isOverride)
             }
+            case 0x010D /*WM_IME_STARTCOMPOSITION*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x010D,wParam,lParam)
+                OnImeStartComposition(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x010E /*WM_IME_ENDCOMPOSITION*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x010E,wParam,lParam)
+                OnImeEndComposition(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x010F /*WM_IME_COMPOSITION*/ =>{=>
+                let eObj:RgfEvImeComposition = RgfEvImeComposition(wParam,lParam)
+                OnImeComposition(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0110 /*WM_INITDIALOG*/ =>{=>
+                let eObj:RgfEvInitDialog = RgfEvInitDialog(wParam,lParam)
+                let retv = OnInitDialog(eObj)
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x0111 /*WM_COMMAND*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0111,wParam,lParam)
+                return (OnCommand(eObj),eObj.isOverride)
+            }
+            case 0x0112 /*WM_SYSCOMMAND*/ =>{=>
+                let eObj:RgfEvSysCommand = RgfEvSysCommand(wParam,lParam)
+                return (OnSysCommand(eObj),eObj.isOverride)
+            }
+            case 0x0113 /*WM_TIMER*/ =>{=>
+                let eObj:RgfEvTimer = RgfEvTimer(wParam,lParam)
+                OnTimer(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0114 /*WM_HSCROLL*/ =>{=>
+                let eObj:RgfEvScroll = RgfEvScroll(0x0114,wParam,lParam)
+                OnHScroll(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0115 /*WM_VSCROLL*/ =>{=>
+                let eObj:RgfEvScroll = RgfEvScroll(0x0115,wParam,lParam)
+                OnHScroll(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0116 /*WM_INITMENU*/ =>{=>
+                let eObj:RgfEvInitMenu = RgfEvInitMenu(wParam,lParam)
+                OnInitMenu(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0117 /*WM_INITMENUPOPUP*/ =>{=>
+                let eObj:RgfEvInitMenuPopup = RgfEvInitMenuPopup(wParam,lParam)
+                OnInitMenuPopup(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x011F /*WM_MENUSELECT*/ =>{=>
+                let eObj:RgfEvMenuSelect = RgfEvMenuSelect(wParam,lParam)
+                OnMenuSelect(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0119 /*WM_GESTURE*/ =>{=>
+                let eObj:RgfEvGesture = RgfEvGesture(wParam,lParam)
+                OnGesture(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x011A /*WM_GESTURENOTIFY*/ =>{=>
+                let eObj:RgfEvGestureNotify = RgfEvGestureNotify(wParam,lParam)
+                OnGestureNotify(eObj)
+                return (0,false/*eObj.isOverride*/) // 本消息始终应该从 DefWindowProc 返回值
+            }
+            case 0x0120 /*WM_MENUCHAR*/ =>{=>
+                let eObj:RgfEvMenuChar = RgfEvMenuChar(wParam,lParam)
+                let retv = Int64(RgfEmMenuCharRet.e2Num(OnMenuChar(eObj)))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0121 /*WM_ENTERIDLE*/ =>{=>
+                let eObj:RgfEvEnterIdle = RgfEvEnterIdle(wParam,lParam)
+                OnEnterIdle(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0122 /*WM_MENURBUTTONUP*/ =>{=>
+                let eObj:RgfEvMenuIdx = RgfEvMenuIdx(0x0122, wParam,lParam)
+                OnMenuRButtonUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0123 /*WM_MENUDRAG*/ =>{=>
+                let eObj:RgfEvMenuIdx = RgfEvMenuIdx(0x0123, wParam,lParam)
+                let retv = Int64(RgfEmMenuDragRet.e2Num(OnMenuDrag(eObj)))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0124 /*WM_MENUGETOBJECT*/ =>{=>
+                let eObj:RgfEvMenuGetObject = RgfEvMenuGetObject(wParam,lParam)
+                let retv = Int64(RgfEmMenuGetObjectRet.e2Num(OnMenuGetObject(eObj)))
+                if(eObj.isOverride){
+                    eObj.postProcess
+                }
+                return (retv,eObj.isOverride)
+            }
+            case 0x0125 /*WM_UNINITMENUPOPUP*/ =>{=>
+                let eObj:RgfEvUnInitMenuPopup = RgfEvUnInitMenuPopup(wParam,lParam)
+                OnUnInitMenuPopup(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0126 /*WM_MENUCOMMAND*/ =>{=>
+                let eObj:RgfEvMenuIdx = RgfEvMenuIdx(0x0126, wParam,lParam)
+                OnMenuCommand(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0127 /*WM_CHANGEUISTATE*/ =>{=>
+                let eObj:RgfEvUIState = RgfEvUIState(0x0127,wParam,lParam)
+                OnChangeUIState(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0128 /*WM_UPDATEUISTATE*/ =>{=>
+                let eObj:RgfEvUIState = RgfEvUIState(0x0128,wParam,lParam)
+                OnUpdateUIState(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0129 /*WM_QUERYUISTATE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0129,wParam,lParam)
+                return (OnQueryUIState(eObj),eObj.isOverride)
+            }
+            case 0x0132 /*WM_CTLCOLORMSGBOX*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0132 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorMsgBox(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0133 /*WM_CTLCOLOREDIT*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0133 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorEdit(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0134 /*WM_CTLCOLORLISTBOX*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0134 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorListBox(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0135 /*WM_CTLCOLORBTN*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0135 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorBtn(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0136 /*WM_CTLCOLORDLG*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0136 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorDlg(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0137 /*WM_CTLCOLORSCROLLBAR*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0137 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorScrollBar(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0138 /*WM_CTLCOLORSTATIC*/ =>{=>
+                let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0138 ,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorStatic(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0200 /*WM_MOUSEMOVE*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0200,wParam,lParam)
+                OnMouseMove(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0201 /*WM_LBUTTONDOWN*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0201,wParam,lParam)
+                OnLButtonDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0202 /*WM_LBUTTONUP*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0202,wParam,lParam)
+                OnLButtonUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0203 /*WM_LBUTTONDBLCLK*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0203,wParam,lParam)
+                OnLButtonDblClk(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0204 /*WM_RBUTTONDOWN*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0204,wParam,lParam)
+                OnRButtonDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0205 /*WM_RBUTTONUP*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0205,wParam,lParam)
+                OnRButtonUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0206 /*WM_RBUTTONDBLCLK*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0206,wParam,lParam)
+                OnRButtonDblClk(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0207 /*WM_MBUTTONDOWN*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0207,wParam,lParam)
+                OnMButtonDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0208 /*WM_MBUTTONUP*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0208,wParam,lParam)
+                OnMButtonUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0209 /*WM_MBUTTONDBLCLK*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x0209,wParam,lParam)
+                OnMButtonDblClk(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x020A /*WM_MOUSEWHEEL*/ =>{=>
+                let eObj:RgfEvMouseWheel = RgfEvMouseWheel(0x020A,wParam,lParam)
+                OnMouseWheel(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x020B /*WM_XBUTTONDOWN*/ =>{=>
+                let eObj:RgfEvXMouse = RgfEvXMouse(0x020B,wParam,lParam)
+                OnXButtonDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x020C /*WM_XBUTTONUP*/ =>{=>
+                let eObj:RgfEvXMouse = RgfEvXMouse(0x020C,wParam,lParam)
+                OnXButtonUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x020D /*WM_XBUTTONDBLCLK*/ =>{=>
+                let eObj:RgfEvXMouse = RgfEvXMouse(0x020D,wParam,lParam)
+                OnXButtonDblClk(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x020E /*WM_MOUSEHWHEEL*/ =>{=>
+                let eObj:RgfEvMouseWheel = RgfEvMouseWheel(0x020E,wParam,lParam)
+                OnMouseHWheel(eObj)
+                return (0,eObj.isOverride)
+            }
+
 
             case _ =>{=>
                 return (0,false)
@@ -3259,6 +4151,8 @@ public interface IEventMethod{
     //0x004B WM_CANCELJOURNAL Win11 起，本消息不再受支持
     //0x0054 WM_USERCHANGED 自 Windows Vista 起，不支持此消息
     //WM_KEYFIRST 和 WM_KEYLAST 用于类似 PeekMessage(&msg, NULL, WM_KEYFIRST, WM_KEYLAST, PM_REMOVE) 的方式获取键盘序列消息，无消息意义，仅为定界存在
+    //WM_IME_KEYLAST 类似 WM_KEYLAST
+    //WM_MOUSEFIRST 和 WM_MOUSELAST同上
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Bool{
@@ -3692,6 +4586,210 @@ public interface IEventMethod{
     }
     // Unicode字符输入 UTF-32
     func OnUniChar(e:RgfEvChar):Unit{
+        e.isOverride = false
+    }
+    // 在输入法生成组合字符串之前立即触发
+    func OnImeStartComposition(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 在输入法生成组合字符串之后触发
+    func OnImeEndComposition(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当输入法因击键而更改组合状态时触发
+    func OnImeComposition(e:RgfEvImeComposition):Unit{
+        e.isOverride = false
+    }
+    // 初始化对话框触发
+    func OnInitDialog(e:RgfEvInitDialog):Bool{
+        e.isOverride = false
+        return true
+    }
+    // 命令触发
+    func OnCommand(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 系统命令触发
+    func OnSysCommand(e:RgfEvSysCommand):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 时钟事件
+    func OnTimer(e:RgfEvTimer):Unit{
+        e.isOverride = false
+    }
+    // 水平滚动条事件
+    func OnHScroll(e:RgfEvScroll):Unit{
+        e.isOverride = false
+    }
+    // 垂直滚动条事件
+    func OnVScroll(e:RgfEvScroll):Unit{
+        e.isOverride = false
+    }
+    // 当菜单即将变为活动状态时发送
+    func OnInitMenu(e:RgfEvInitMenu):Unit{
+        e.isOverride = false
+    }
+    // 弹出菜单即将变为获得状态
+    func OnInitMenuPopup(e:RgfEvInitMenuPopup):Unit{
+        e.isOverride = false
+    }
+    // 选择菜单
+    func OnMenuSelect(e:RgfEvMenuSelect):Unit{
+        e.isOverride = false
+    }
+    // 手势触发
+    func OnGesture(e:RgfEvGesture):Unit{
+        e.isOverride = false
+    }
+    // 本消息可设置手势配置
+    func OnGestureNotify(e:RgfEvGestureNotify):Unit{
+        e.isOverride = false
+    }
+    // 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
+    func OnMenuChar(e:RgfEvMenuChar):RgfEmMenuCharRet{
+        e.isOverride = false
+        return RgfEmMenuCharRet.Ignore
+    }
+    // 对话框或消息框进入空闲状态
+    func OnEnterIdle(e:RgfEvEnterIdle):Unit{
+        e.isOverride = false
+    }
+    // 菜单上释放鼠标右键
+    func OnMenuRButtonUp(e:RgfEvMenuIdx):Unit{
+        e.isOverride = false
+    }
+    // 当用户拖动菜单项时触发
+    func OnMenuDrag(e:RgfEvMenuIdx):RgfEmMenuDragRet{
+        e.isOverride = false
+        return RgfEmMenuDragRet.Continue
+    }
+    // 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
+    func OnMenuGetObject(e:RgfEvMenuGetObject):RgfEmMenuGetObjectRet{
+        e.isOverride = false
+        return RgfEmMenuGetObjectRet.NoInterface
+    }
+    // 在下拉菜单或子菜单已销毁时触发
+    func OnUnInitMenuPopup(e:RgfEvUnInitMenuPopup):Unit{
+        e.isOverride = false
+    }
+    // 当用户从菜单进行选择时触发
+    func OnMenuCommand(e:RgfEvMenuIdx):Unit{
+        e.isOverride = false
+    }
+    // 在应更改用户界面 (UI) 状态时触发
+    func OnChangeUIState(e:RgfEvUIState):Unit{
+        e.isOverride = false
+    }
+    // 调用以更改指定窗口及其所有子窗口的用户界面 (UI) 状态
+    func OnUpdateUIState(e:RgfEvUIState):Unit{
+        e.isOverride = false
+    }
+    /**
+        调用以检索窗口的用户界面 (UI) 状态
+        如果焦点指示器和键盘快捷键可见，则返回值为 0
+        UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。
+        UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
+        UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。
+    */
+    func OnQueryUIState(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 在系统绘制消息框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorMsgBox(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 在系统绘制编辑框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorEdit(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 在系统绘制列表框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorListBox(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 在系统绘制按钮之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorBtn(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 在系统绘制对话框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorDlg(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 在系统绘制滚动条之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorScrollBar(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 在系统绘制静态控件之前发送到父窗口，用于修改色彩，返回画刷句柄
+    func OnCtlColorStatic(e:RgfEvCtlColor):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 客户区光标移动
+    func OnMouseMove(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区按下鼠标左键
+    func OnLButtonDown(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区释放鼠标左键
+    func OnLButtonUp(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区双击鼠标左键
+    func OnLButtonDblClk(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区按下鼠标右键
+    func OnRButtonDown(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区释放鼠标右键
+    func OnRButtonUp(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区双击鼠标右键
+    func OnRButtonDblClk(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区按下鼠标中键
+    func OnMButtonDown(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区释放鼠标中键
+    func OnMButtonUp(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区双击鼠标中键
+    func OnMButtonDblClk(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 当鼠标滚轮倾斜或旋转时触发
+    func OnMouseWheel(e:RgfEvMouseWheel):Unit{
+        e.isOverride = false
+    }
+    // 客户区按下鼠标X键
+    func OnXButtonDown(e:RgfEvXMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区释放鼠标X键
+    func OnXButtonUp(e:RgfEvXMouse):Unit{
+        e.isOverride = false
+    }
+    // 客户区双击鼠标X键
+    func OnXButtonDblClk(e:RgfEvXMouse):Unit{
+        e.isOverride = false
+    }
+    // 当鼠标水平滚轮倾斜或旋转时触发
+    func OnMouseHWheel(e:RgfEvMouseWheel):Unit{
         e.isOverride = false
     }
 }

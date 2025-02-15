@@ -157,7 +157,7 @@ public const WM_NCXBUTTONUP:UInt32 = 0x00AC
 public const WM_NCXBUTTONDBLCLK:UInt32 = 0x00AD
 public const WM_INPUT_DEVICE_CHANGE:UInt32 = 0x00fe
 public const WM_INPUT:UInt32 = 0x00FF
-public const WM_KEYFIRST:UInt32 = 0x0100
+public const WM_KEYFIRST
 public const WM_KEYDOWN:UInt32 = 0x0100
 public const WM_KEYUP:UInt32 = 0x0101
 public const WM_CHAR:UInt32 = 0x0102
@@ -167,7 +167,7 @@ public const WM_SYSKEYUP:UInt32 = 0x0105
 public const WM_SYSCHAR:UInt32 = 0x0106
 public const WM_SYSDEADCHAR:UInt32 = 0x0107
 public const WM_UNICHAR:UInt32 = 0x0109
-public const WM_KEYLAST:UInt32 = 0x0109
+public const WM_KEYLAST
 public const WM_IME_STARTCOMPOSITION:UInt32 = 0x010D
 public const WM_IME_ENDCOMPOSITION:UInt32 = 0x010E
 public const WM_IME_COMPOSITION:UInt32 = 0x010F
@@ -200,7 +200,7 @@ public const WM_CTLCOLORBTN:UInt32 = 0x0135
 public const WM_CTLCOLORDLG:UInt32 = 0x0136
 public const WM_CTLCOLORSCROLLBAR:UInt32 = 0x0137
 public const WM_CTLCOLORSTATIC:UInt32 = 0x0138
-public const WM_MOUSEFIRST:UInt32 = 0x0200
+public const WM_MOUSEFIRST
 public const WM_MOUSEMOVE:UInt32 = 0x0200
 public const WM_LBUTTONDOWN:UInt32 = 0x0201
 public const WM_LBUTTONUP:UInt32 = 0x0202
@@ -216,6 +216,7 @@ public const WM_XBUTTONDOWN:UInt32 = 0x020B
 public const WM_XBUTTONUP:UInt32 = 0x020C
 public const WM_XBUTTONDBLCLK:UInt32 = 0x020D
 public const WM_MOUSEHWHEEL:UInt32 = 0x020e
+public const WM_MOUSELAST
 public const WM_PARENTNOTIFY:UInt32 = 0x0210
 public const WM_ENTERMENULOOP:UInt32 = 0x0211
 public const WM_EXITMENULOOP:UInt32 = 0x0212
@@ -874,7 +875,110 @@ public const NF_REQUERY:UInt32 = 4
 
 public const GIDC_ARRIVAL:UInt32 = 1
 public const GIDC_REMOVAL:UInt32 = 2
+
+public const GCS_COMPREADSTR:UInt32 = 0x0001
+public const GCS_COMPREADATTR:UInt32 = 0x0002
+public const GCS_COMPREADCLAUSE:UInt32 = 0x0004
+public const GCS_COMPSTR:UInt32 = 0x0008
+public const GCS_COMPATTR:UInt32 = 0x0010
+public const GCS_COMPCLAUSE:UInt32 = 0x0020
+public const GCS_CURSORPOS:UInt32 = 0x0080
+public const GCS_DELTASTART:UInt32 = 0x0100
+public const GCS_RESULTREADSTR:UInt32 = 0x0200
+public const GCS_RESULTREADCLAUSE:UInt32 = 0x0400
+public const GCS_RESULTSTR:UInt32 = 0x0800
+public const GCS_RESULTCLAUSE:UInt32 = 0x1000
+
+public const SC_SIZE:UInt32 = 0xF000
+public const SC_MOVE:UInt32 = 0xF010
+public const SC_MINIMIZE:UInt32 = 0xF020
+public const SC_MAXIMIZE:UInt32 = 0xF030
+public const SC_NEXTWINDOW:UInt32 = 0xF040
+public const SC_PREVWINDOW:UInt32 = 0xF050
+public const SC_CLOSE:UInt32 = 0xF060
+public const SC_VSCROLL:UInt32 = 0xF070
+public const SC_HSCROLL:UInt32 = 0xF080
+public const SC_MOUSEMENU:UInt32 = 0xF090
+public const SC_KEYMENU:UInt32 = 0xF100
+public const SC_ARRANGE:UInt32 = 0xF110
+public const SC_RESTORE:UInt32 = 0xF120
+public const SC_TASKLIST:UInt32 = 0xF130
+public const SC_SCREENSAVE:UInt32 = 0xF140
+public const SC_HOTKEY:UInt32 = 0xF150
+public const SC_DEFAULT:UInt32 = 0xF160
+public const SC_MONITORPOWER:UInt32 = 0xF170
+public const SC_CONTEXTHELP:UInt32 = 0xF180
+public const SC_SEPARATOR:UInt32 = 0xF00F
+
+public const SB_LINEUP:UInt32 = 0
+public const SB_LINELEFT:UInt32 = 0
+public const SB_LINEDOWN:UInt32 = 1
+public const SB_LINERIGHT:UInt32 = 1
+public const SB_PAGEUP:UInt32 = 2
+public const SB_PAGELEFT:UInt32 = 2
+public const SB_PAGEDOWN:UInt32 = 3
+public const SB_PAGERIGHT:UInt32 = 3
+public const SB_THUMBPOSITION:UInt32 = 4
+public const SB_THUMBTRACK:UInt32 = 5
+public const SB_TOP:UInt32 = 6
+public const SB_LEFT:UInt32 = 6
+public const SB_BOTTOM:UInt32 = 7
+public const SB_RIGHT:UInt32 = 7
+public const SB_ENDSCROLL:UInt32 = 8
+
+public const MF_INSERT:UInt32 = 0x00000000
+public const MF_CHANGE:UInt32 = 0x00000080
+public const MF_APPEND:UInt32 = 0x00000100
+public const MF_DELETE:UInt32 = 0x00000200
+public const MF_REMOVE:UInt32 = 0x00001000
+public const MF_BYCOMMAND:UInt32 = 0x00000000
+public const MF_BYPOSITION:UInt32 = 0x00000400
+public const MF_SEPARATOR:UInt32 = 0x00000800
+public const MF_ENABLED:UInt32 = 0x00000000
+public const MF_GRAYED:UInt32 = 0x00000001
+public const MF_DISABLED:UInt32 = 0x00000002
+public const MF_UNCHECKED:UInt32 = 0x00000000
+public const MF_CHECKED:UInt32 = 0x00000008
+public const MF_USECHECKBITMAPS:UInt32 = 0x00000200
+public const MF_STRING:UInt32 = 0x00000000
+public const MF_BITMAP:UInt32 = 0x00000004
+public const MF_OWNERDRAW:UInt32 = 0x00000100
+public const MF_POPUP:UInt32 = 0x00000010
+public const MF_MENUBARBREAK:UInt32 = 0x00000020
+public const MF_MENUBREAK:UInt32 = 0x00000040
+public const MF_UNHILITE:UInt32 = 0x00000000
+public const MF_HILITE:UInt32 = 0x00000080
+public const MF_DEFAULT:UInt32 = 0x00001000
+public const MF_SYSMENU:UInt32 = 0x00002000
+public const MF_HELP:UInt32 = 0x00004000
+public const MF_RIGHTJUSTIFY:UInt32 = 0x00004000
+public const MF_MOUSESELECT:UInt32 = 0x00008000
+public const MF_END:UInt32 = 0x00000080
+
+public const MNC_IGNORE:UInt32 = 0
+public const MNC_CLOSE:UInt32 = 1
+public const MNC_EXECUTE:UInt32 = 2
+public const MNC_SELECT:UInt32 = 3
+
+public const MSGF_DIALOGBOX:UInt32 = 0
+public const MSGF_MESSAGEBOX:UInt32 = 1
+public const MSGF_MENU:UInt32 = 2
+public const MSGF_SCROLLBAR:UInt32 = 5
+public const MSGF_NEXTWINDOW:UInt32 = 6
+
+public const MNGO_NOINTERFACE:UInt32 = 0x00000000
+public const MNGO_NOERROR:UInt32 = 0x00000001
+
+public const UIS_SET:UInt32 = 1
+public const UIS_CLEAR:UInt32 = 2
+public const UIS_INITIALIZE:UInt32 = 3
+
+public const UISF_HIDEFOCUS:UInt32 = 0x1
+public const UISF_HIDEACCEL:UInt32 = 0x2
+public const UISF_ACTIVE:UInt32 = 0x4
 */
+
+public type HGESTUREINFO = CPointer<UNUSED>
 
 @C
 public struct tagMONITORINFO {
@@ -1034,6 +1138,27 @@ public struct tagNCCALCSIZE_PARAMS {
 }
 public type NCCALCSIZE_PARAMS = tagNCCALCSIZE_PARAMS
 public type LPNCCALCSIZE_PARAMS = CPointer<tagNCCALCSIZE_PARAMS>
+@C
+public struct tagGESTURENOTIFYSTRUCT {
+    public var cbSize:UINT = 0;
+    public var dwFlags:DWORD = 0;
+    public var hwndTarget:HWND = HWND();
+    public var ptsLocation:POINTS = POINTS();
+    public var dwInstanceID:DWORD = 0;
+}
+public type GESTURENOTIFYSTRUCT = tagGESTURENOTIFYSTRUCT
+public type PGESTURENOTIFYSTRUCT = CPointer<tagGESTURENOTIFYSTRUCT>
+@C
+public struct tagMENUGETOBJECTINFO {
+    public var dwFlags:DWORD = 0;
+    public var uPos:UINT = 0;
+    public var hmenu:HMENU = HMENU();
+    public var riid:PVOID = PVOID();
+    public var pvObj:PVOID = PVOID();
+}
+public type MENUGETOBJECTINFO = tagMENUGETOBJECTINFO
+public type PMENUGETOBJECTINFO = CPointer<tagMENUGETOBJECTINFO>
+
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){
