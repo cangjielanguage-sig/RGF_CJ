@@ -976,7 +976,38 @@ public const UIS_INITIALIZE:UInt32 = 3
 public const UISF_HIDEFOCUS:UInt32 = 0x1
 public const UISF_HIDEACCEL:UInt32 = 0x2
 public const UISF_ACTIVE:UInt32 = 0x4
+
+public const WMSZ_LEFT:UInt32 = 1
+public const WMSZ_RIGHT:UInt32 = 2
+public const WMSZ_TOP:UInt32 = 3
+public const WMSZ_TOPLEFT:UInt32 = 4
+public const WMSZ_TOPRIGHT:UInt32 = 5
+public const WMSZ_BOTTOM:UInt32 = 6
+public const WMSZ_BOTTOMLEFT:UInt32 = 7
+public const WMSZ_BOTTOMRIGHT:UInt32 = 8
+
+public const PBT_APMQUERYSUSPEND:UInt32 = 0x0000
+public const PBT_APMQUERYSTANDBY:UInt32 = 0x0001
+public const PBT_APMQUERYSUSPENDFAILED:UInt32 = 0x0002
+public const PBT_APMQUERYSTANDBYFAILED:UInt32 = 0x0003
+public const PBT_APMSUSPEND:UInt32 = 0x0004
+public const PBT_APMSTANDBY:UInt32 = 0x0005
+public const PBT_APMRESUMECRITICAL:UInt32 = 0x0006
+public const PBT_APMRESUMESUSPEND:UInt32 = 0x0007
+public const PBT_APMRESUMESTANDBY:UInt32 = 0x0008
+public const PBTF_APMRESUMEFROMFAILURE:UInt32 = 0x00000001
+public const PBT_APMBATTERYLOW:UInt32 = 0x0009
+public const PBT_APMPOWERSTATUSCHANGE:UInt32 = 0x000A
+public const PBT_APMOEMEVENT:UInt32 = 0x000B
+public const PBT_APMRESUMEAUTOMATIC:UInt32 = 0x0012
+public const PBT_POWERSETTINGCHANGE:UInt32 = 0x8013
+
+public const MDITILE_VERTICAL:UInt32 = 0x0000
+public const MDITILE_HORIZONTAL:UInt32 = 0x0001
+public const MDITILE_SKIPDISABLED:UInt32 = 0x0002
+public const MDITILE_ZORDER:UInt32 = 0x0004
 */
+
 
 public type HGESTUREINFO = CPointer<UNUSED>
 
@@ -1158,7 +1189,29 @@ public struct tagMENUGETOBJECTINFO {
 }
 public type MENUGETOBJECTINFO = tagMENUGETOBJECTINFO
 public type PMENUGETOBJECTINFO = CPointer<tagMENUGETOBJECTINFO>
-
+@C
+public struct tagMDINEXTMENU {
+    public var hmenuIn:HMENU = HMENU();
+    public var hmenuNext:HMENU = HMENU();
+    public var hwndNext:HWND = HWND();
+}
+public type MDINEXTMENU = tagMDINEXTMENU
+public type PMDINEXTMENU = CPointer<tagMDINEXTMENU>
+public type LPMDINEXTMENU = CPointer<tagMDINEXTMENU>
+@C
+public struct tagMDICREATESTRUCTW {
+    public var szClass:LPCWSTR = LPCWSTR();
+    public var szTitle:LPCWSTR = LPCWSTR();
+    public var hOwner:HANDLE = HANDLE();
+    public var x:INT = 0;
+    public var y:INT = 0;
+    public var cx:INT = 0;
+    public var cy:INT = 0;
+    public var style:DWORD = 0;
+    public var lParam:LPARAM = 0;
+}
+public type MDICREATESTRUCTW = tagMDICREATESTRUCTW
+public type LPMDICREATESTRUCTW = CPointer<tagMDICREATESTRUCTW>
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){

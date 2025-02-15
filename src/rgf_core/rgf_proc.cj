@@ -3409,6 +3409,439 @@ public open class RgfEvMouseWheel <: RgfEvCore{
         delta = rgfUtilRedefBit(HIWORD(wParam))
     }
 }
+public open class RgfEvParentNotify <: RgfEvCore{
+    public let msg:UInt32;
+    public let high16Bit:UInt32;
+    public let hwnd:?RgfHwnd;
+    public let point:?RgfPoint;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0210/*WM_PARENTNOTIFY*/, wParam,lParam)
+        msg = UInt32(LOWORD(wParam))
+        high16Bit = UInt32(HIWORD(wParam))
+        if(message == 0x0001/*WM_CREATE*/ || message == 0x0002/*WM_DESTROY*/){
+            hwnd = rgfUtilInt64SafeToUIntNative(lParam)
+            point = None
+        }else{
+            hwnd = None
+            point = RgfPoint(
+                winGetLParamX(lParam),
+                winGetLParamY(lParam)
+            )
+        }
+        
+    }
+}
+public open class RgfEvMenuLoop <: RgfEvCore{
+    public let isTrackPopupMenu:Bool;
+    @OverflowWrapping
+    public init(uMsg:UInt32,wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        isTrackPopupMenu = wParam != 0
+    }
+}
+public open class RgfEvNextMenu <: RgfEvCore{
+    public let key:RgfEmKey
+
+    public var hmenuIn:CPointer<Unit>;
+    public var hmenuNext:CPointer<Unit>;
+    public var hwndNext:RgfHwnd;
+
+    internal let ptr:CPointer<MDINEXTMENU>;
+    internal var Obj:MDINEXTMENU;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0213 /*WM_NEXTMENU*/, wParam,lParam)
+        ptr = CPointer<MDINEXTMENU>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        key = RgfEmKey.num2e(UInt8(wParam))
+
+        hmenuIn = CPointer<Unit>(Obj.hmenuIn)
+        hmenuNext = CPointer<Unit>(Obj.hmenuNext)
+        hwndNext = Obj.hwndNext.toUIntNative()
+    }
+    internal func postProcess(){
+        Obj.hmenuIn = CPointer<UNUSED>(hmenuIn)
+        Obj.hmenuNext = CPointer<UNUSED>(hmenuNext)
+        Obj.hwndNext = rgfUtilRgfHwndToHwnd(hwndNext)
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public enum RgfEmSizeEdge {
+    | Unknow
+    | Left
+    | Right
+    | Top
+    | TopLeft
+    | TopRight
+    | Bottom
+    | BottomLeft
+    | BottomRight
+    internal const static func e2Num(tk:RgfEmSizeEdge):UInt8{
+        return match (tk) {
+            case Unknow => 0
+            case Left => 1
+            case Right => 2
+            case Top => 3
+            case TopLeft => 4
+            case TopRight => 5
+            case Bottom => 6
+            case BottomLeft => 7
+            case BottomRight => 8
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmSizeEdge{
+        return match (num) {
+            case 1 => Left
+            case 2 => Right
+            case 3 => Top
+            case 4 => TopLeft
+            case 5 => TopRight
+            case 6 => Bottom
+            case 7 => BottomLeft
+            case 8 => BottomRight
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmSizeEdge):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmSizeEdge):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvSizing <: RgfEvCore{
+    public let edge:RgfEmSizeEdge
+    public var rect:RgfRect
+
+    internal let ptr:CPointer<RECT>;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0214 /*WM_SIZING*/, wParam,lParam)
+        ptr = CPointer<RECT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        let Obj:RECT = unsafe{ ptr.read() }
+
+        edge = RgfEmSizeEdge.num2e(UInt8(wParam))
+
+        rect = RgfRect.toClass(Obj)
+    }
+    internal func postProcess(){
+        unsafe{ ptr.write(rect.toStruct()) }
+    }
+}
+public open class RgfEvCaptureChanged <: RgfEvCore{
+    // 获取鼠标捕获的窗口的句柄
+    public let hwnd:RgfHwnd
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0215 /*WM_CAPTURECHANGED*/, wParam,lParam)
+
+        hwnd = rgfUtilInt64SafeToUIntNative(lParam)
+    }
+}
+public open class RgfEvMoving <: RgfEvCore{
+    public var rect:RgfRect
+
+    internal let ptr:CPointer<RECT>;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0214 /*WM_SIZING*/, wParam,lParam)
+        ptr = CPointer<RECT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        let Obj:RECT = unsafe{ ptr.read() }
+
+        rect = RgfRect.toClass(Obj)
+    }
+    internal func postProcess(){
+        unsafe{ ptr.write(rect.toStruct()) }
+    }
+}
+public enum RgfEmPowerMsg {
+    | ApmQuerySuspend
+    | ApmQueryStandby
+    | ApmQuerySuspendFailed
+    | ApmQueryStandbyFailed
+    | ApmSuspend
+    | ApmStandby
+    | ApmResumeCritical
+    | ApmResumeSuspend
+    | ApmResumeStandby
+    | ApmBatteryLow
+    | ApmPowerStatusChange
+    | ApmOemEvent
+    | ApmResumeAutomatic
+    | PowerSettingChange
+    internal const static func e2Num(tk:RgfEmPowerMsg):UInt16{
+        return match (tk) {
+            case ApmQuerySuspend => 0x0000
+            case ApmQueryStandby => 0x0001
+            case ApmQuerySuspendFailed => 0x0002
+            case ApmQueryStandbyFailed => 0x0003
+            case ApmSuspend => 0x0004
+            case ApmStandby => 0x0005
+            case ApmResumeCritical => 0x0006
+            case ApmResumeSuspend => 0x0007
+            case ApmResumeStandby => 0x0008
+            case ApmBatteryLow => 0x0009
+            case ApmPowerStatusChange => 0x000A
+            case ApmOemEvent => 0x000B
+            case ApmResumeAutomatic => 0x0012
+            case PowerSettingChange => 0x8013
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmPowerMsg{
+        return match (num) {
+            case 0x0001 => ApmQueryStandby
+            case 0x0002 => ApmQuerySuspendFailed
+            case 0x0003 => ApmQueryStandbyFailed
+            case 0x0004 => ApmSuspend
+            case 0x0005 => ApmStandby
+            case 0x0006 => ApmResumeCritical
+            case 0x0007 => ApmResumeSuspend
+            case 0x0008 => ApmResumeStandby
+            case 0x0009 => ApmBatteryLow
+            case 0x000A => ApmPowerStatusChange
+            case 0x000B => ApmOemEvent
+            case 0x0012 => ApmResumeAutomatic
+            case 0x8013 => PowerSettingChange
+            case _ => ApmQuerySuspend
+        }
+    }
+    public operator func ==(right:RgfEmPowerMsg):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmPowerMsg):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvPowerBroadcast <: RgfEvCore{
+    public let powerEvent:RgfEmPowerMsg
+    public let ptr:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0218 /*WM_POWERBROADCAST*/, wParam,lParam)
+        powerEvent = RgfEmPowerMsg.num2e(UInt16(wParam))
+        ptr = unsafe{ rApiUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))}
+    }
+}
+public enum RgfEmDeviceMsg {
+    | AppyBegin
+    | AppyEnd
+    | DevnodesChanged
+    | QueryChangeConfig
+    | ConfigChanged
+    | ConfigChangeCanceled
+    | MonitorChange
+    | ShellLoggedOn
+    | ConfigMgApi32
+    | VxdInitComplete
+    | VolLockQueryLock
+    | VolLockLockTaken
+    | VolLockLockFailed
+    | VolLockQueryUnlock
+    | VolLockLockReleased
+    | VolLockUnlockFailed
+    | NoDiskSpace
+    | LowDiskSpace
+    | ConfigMgPrivate
+    | DeviceArrival
+    | DeviceQueryRemove
+    | DeviceQueryRemoveFailed
+    | DeviceRemovePending
+    | DeviceRemoveComplete
+    | DeviceTypeSpecific
+    | CustomEvent
+    | VPowerDapi
+    | UserDefined
+    internal const static func e2Num(tk:RgfEmDeviceMsg):UInt16{
+        return match (tk) {
+            case AppyBegin => 0x0000
+            case AppyEnd => 0x0001
+            case DevnodesChanged => 0x0007
+            case QueryChangeConfig => 0x0017
+            case ConfigChanged => 0x0018
+            case ConfigChangeCanceled => 0x0019
+            case MonitorChange => 0x001B
+            case ShellLoggedOn => 0x0020
+            case ConfigMgApi32 => 0x0022
+            case VxdInitComplete => 0x0023
+            case VolLockQueryLock => 0x8041
+            case VolLockLockTaken => 0x8042
+            case VolLockLockFailed => 0x8043
+            case VolLockQueryUnlock => 0x8044
+            case VolLockLockReleased => 0x8045
+            case VolLockUnlockFailed => 0x8046
+            case NoDiskSpace => 0x0047
+            case LowDiskSpace => 0x0048
+            case ConfigMgPrivate => 0x7FFF
+            case DeviceArrival => 0x8000
+            case DeviceQueryRemove => 0x8001
+            case DeviceQueryRemoveFailed => 0x8002
+            case DeviceRemovePending => 0x8003
+            case DeviceRemoveComplete => 0x8004
+            case DeviceTypeSpecific => 0x8005
+            case CustomEvent => 0x8006
+            case VPowerDapi => 0x8100
+            case UserDefined => 0xFFFF
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmDeviceMsg{
+        return match (num) {
+            case 0x0001 => AppyEnd
+            case 0x0007 => DevnodesChanged
+            case 0x0017 => QueryChangeConfig
+            case 0x0018 => ConfigChanged
+            case 0x0019 => ConfigChangeCanceled
+            case 0x001B => MonitorChange
+            case 0x0020 => ShellLoggedOn
+            case 0x0022 => ConfigMgApi32
+            case 0x0023 => VxdInitComplete
+            case 0x8041 => VolLockQueryLock
+            case 0x8042 => VolLockLockTaken
+            case 0x8043 => VolLockLockFailed
+            case 0x8044 => VolLockQueryUnlock
+            case 0x8045 => VolLockLockReleased
+            case 0x8046 => VolLockUnlockFailed
+            case 0x0047 => NoDiskSpace
+            case 0x0048 => LowDiskSpace
+            case 0x7FFF => ConfigMgPrivate
+            case 0x8000 => DeviceArrival
+            case 0x8001 => DeviceQueryRemove
+            case 0x8002 => DeviceQueryRemoveFailed
+            case 0x8003 => DeviceRemovePending
+            case 0x8004 => DeviceRemoveComplete
+            case 0x8005 => DeviceTypeSpecific
+            case 0x8006 => CustomEvent
+            case 0x8100 => VPowerDapi
+            case 0xFFFF => UserDefined
+            case _ => AppyBegin
+        }
+    }
+    public operator func ==(right:RgfEmDeviceMsg):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmDeviceMsg):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvDeviceChange <: RgfEvCore{
+    public let deviceEvent:RgfEmDeviceMsg
+    public let ptr:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0219 /*WM_DEVICECHANGE*/, wParam,lParam)
+        deviceEvent = RgfEmDeviceMsg.num2e(UInt16(wParam))
+        ptr = unsafe{ rApiUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))}
+    }
+}
+public open class RgfEvMDICreate <: RgfEvCore{
+    public var szClass:String;
+    public var szTitle:String;
+    public var owner:CPointer<Unit>;
+    public var x:Int32;
+    public var y:Int32;
+    public var cx:Int32;
+    public var cy:Int32;
+    public var style:UInt32;
+    public var paramL:Int64;
+    internal init (wParam:UInt64, lParam:Int64){
+        super(0x0220 /*WM_MDICREATE*/,wParam,lParam)
+        if(lParam != 0){
+            let ptr:CPointer<MDICREATESTRUCTW> = CPointer<MDICREATESTRUCTW>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+            let stu:MDICREATESTRUCTW = unsafe{ ptr.read() }
+            this.owner = stu.hOwner
+            this.cy = stu.cy
+            this.cx = stu.cx
+            this.y = stu.y
+            this.x = stu.x
+            this.style = stu.style
+            this.szTitle = rgfWcharStrToCharStr(stu.szTitle).toString()
+            this.szClass = rgfWcharStrToCharStr(stu.szClass).toString()
+            this.paramL = stu.lParam
+        }else{
+            this.owner = CPointer<Unit>()
+            this.cy = 0
+            this.cx = 0
+            this.y = 0
+            this.x = 0
+            this.style = 0
+            this.szTitle = ""
+            this.szClass = ""
+            this.paramL = 0
+        }
+    }
+}
+public open class RgfEvMDIHwnd <: RgfEvCore{
+    public let mdiHwnd:RgfHwnd
+    internal init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
+        super(uMsg,wParam,lParam)
+        mdiHwnd = UIntNative(wParam)
+    }
+}
+public open class RgfEvMDINext <: RgfEvCore{
+    public let wHwnd:?RgfHwnd
+    public let lHwnd:RgfHwnd
+    internal init (wParam:UInt64, lParam:Int64){
+        super(0x0223/*WM_MDINEXT*/,wParam,lParam)
+        if(wParam != 0){
+            wHwnd = UIntNative(wParam)
+        }else{
+            wHwnd = None
+        }
+        lHwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
+    }
+}
+public enum RgfEmMDIDistributed {
+    | Vertical
+    | Horizontal
+    | SkipDisabled
+    | ZOrder
+    internal const static func e2Num(tk:RgfEmMDIDistributed):UInt8{
+        return match (tk) {
+            case Vertical => 0x0000
+            case Horizontal => 0x0001
+            case SkipDisabled => 0x0002
+            case ZOrder => 0x0004
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmMDIDistributed{
+        return match (num) {
+            case 0x0001 => Horizontal
+            case 0x0002 => SkipDisabled
+            case 0x0004 => ZOrder
+            case _ => Vertical
+        }
+    }
+    public operator func ==(right:RgfEmMDIDistributed):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmMDIDistributed):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvMDIDistributed <: RgfEvCore{
+    public let mdiType:RgfEmMDIDistributed
+    internal init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
+        super(uMsg,wParam,lParam)
+        mdiType = RgfEmMDIDistributed.num2e(UInt8(wParam & 0b1))
+    }
+}
+public open class RgfEvMDISetMenu <: RgfEvCore{
+    public let wHwnd:CPointer<Unit>
+    public let lHwnd:CPointer<Unit>
+    internal init (wParam:UInt64, lParam:Int64){
+        super(0x0230/*WM_MDISETMENU*/,wParam,lParam)
+        wHwnd = rgfUll2Ptr(UIntNative(wParam))
+        lHwnd = rgfUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))
+    }
+}
+public open class RgfEvDropFiles <: RgfEvCore{
+    public let hDropInfo:CPointer<Unit>
+    internal init (wParam:UInt64, lParam:Int64){
+        super(0x0233/*WM_DROPFILES*/,wParam,lParam)
+        hDropInfo = rgfUll2Ptr(UIntNative(wParam))
+    }
+}
 
 public interface IEventMethod{
     /**
@@ -4128,6 +4561,131 @@ public interface IEventMethod{
                 OnMouseHWheel(eObj)
                 return (0,eObj.isOverride)
             }
+            case 0x0210 /*WM_PARENTNOTIFY*/ =>{=>
+                let eObj:RgfEvParentNotify = RgfEvParentNotify(wParam,lParam)
+                OnParentNotify(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0211 /*WM_ENTERMENULOOP*/ =>{=>
+                let eObj:RgfEvMenuLoop = RgfEvMenuLoop(0x0211,wParam,lParam)
+                OnEnterMenuLoop(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0212 /*WM_EXITMENULOOP*/ =>{=>
+                let eObj:RgfEvMenuLoop = RgfEvMenuLoop(0x0212,wParam,lParam)
+                OnExitMenuLoop(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0213 /*WM_NEXTMENU*/ =>{=>
+                let eObj:RgfEvNextMenu = RgfEvNextMenu(wParam,lParam)
+                OnNextMenu(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (0,eObj.isOverride)
+            }
+            case 0x0214 /*WM_SIZING*/ =>{=>
+                let eObj:RgfEvSizing = RgfEvSizing(wParam,lParam)
+                OnSizing(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (1,eObj.isOverride)
+            }
+            case 0x0215 /*WM_CAPTURECHANGED*/ =>{=>
+                let eObj:RgfEvCaptureChanged = RgfEvCaptureChanged(wParam,lParam)
+                OnCaptureChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0216 /*WM_MOVING*/ =>{=>
+                let eObj:RgfEvMoving = RgfEvMoving(wParam,lParam)
+                OnMoving(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (1,eObj.isOverride)
+            }
+            case 0x0218 /*WM_POWERBROADCAST*/ =>{=>
+                let eObj:RgfEvPowerBroadcast = RgfEvPowerBroadcast(wParam,lParam)
+                OnPowerBroadcast(eObj)
+                return (1,eObj.isOverride)
+            }
+            case 0x0219 /*WM_DEVICECHANGE*/ =>{=>
+                let eObj:RgfEvDeviceChange = RgfEvDeviceChange(wParam,lParam)
+                let retv = OnDeviceChange(eObj)
+                return (if(retv){1}else{0x424D5144/*BROADCAST_QUERY_DENY*/},eObj.isOverride)
+            }
+            case 0x0220 /*WM_MDICREATE*/ =>{=>
+                let eObj:RgfEvMDICreate = RgfEvMDICreate(wParam,lParam)
+                let retv = OnMDICreate(eObj)
+                return if(retv){(1,false/*为真时向默认程序传递*/)}else{(0,true)}
+            }
+            case 0x0221 /*WM_MDIDESTROY*/ =>{=>
+                let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0221,wParam,lParam)
+                OnMDIDestroy(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0222 /*WM_MDIACTIVATE*/ =>{=>
+                let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0222,wParam,lParam)
+                OnMDIActivate(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0223 /*WM_MDIRESTORE*/ =>{=>
+                let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0223,wParam,lParam)
+                OnMDIRestore(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0224 /*WM_MDINEXT*/ =>{=>
+                let eObj:RgfEvMDINext = RgfEvMDINext(wParam,lParam)
+                OnMDINext(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0225 /*WM_MDIMAXIMIZE*/ =>{=>
+                let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0225,wParam,lParam)
+                OnMDIMaximize(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0226 /*WM_MDITILE*/ =>{=>
+                let eObj:RgfEvMDIDistributed = RgfEvMDIDistributed(0x0226,wParam,lParam)
+                let retv = OnMDITile(eObj)
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x0227 /*WM_MDICASCADE*/ =>{=>
+                let eObj:RgfEvMDIDistributed = RgfEvMDIDistributed(0x0227,wParam,lParam)
+                let retv = OnMDICascade(eObj)
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x0228 /*WM_MDIICONARRANGE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0228,wParam,lParam)
+                OnMDIIconArrange(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0229 /*WM_MDIGETACTIVE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0229,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDIGetActive(eObj)))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0230 /*WM_MDISETMENU*/=>{=>
+                let eObj:RgfEvMDISetMenu = RgfEvMDISetMenu(wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDISetMenu(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x0231 /*WM_ENTERSIZEMOVE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0231,wParam,lParam)
+                OnEnterSizeMove(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0232 /*WM_EXITSIZEMOVE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0232,wParam,lParam)
+                OnExitSizeMove(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0233 /*WM_DROPFILES*/=>{=>
+                let eObj:RgfEvDropFiles = RgfEvDropFiles(wParam,lParam)
+                OnDropFiles(eObj)
+                return (0,eObj.isOverride)
+            }
+            
 
 
             case _ =>{=>
@@ -4792,4 +5350,103 @@ public interface IEventMethod{
     func OnMouseHWheel(e:RgfEvMouseWheel):Unit{
         e.isOverride = false
     }
+    // 当创建或销毁父级的子窗口时，或者在光标位于子窗口上的情况下当用户单击鼠标按钮时触发
+    func OnParentNotify(e:RgfEvParentNotify):Unit{
+        e.isOverride = false
+    }
+    // 进入菜单模式循环后触发
+    func OnEnterMenuLoop(e:RgfEvMenuLoop):Unit{
+        e.isOverride = false
+    }
+    // 退出菜单模式循环后触发
+    func OnExitMenuLoop(e:RgfEvMenuLoop):Unit{
+        e.isOverride = false
+    }
+    // 使用向右键或向左键在菜单栏和系统菜单之间切换时触发
+    func OnNextMenu(e:RgfEvNextMenu):Unit{
+        e.isOverride = false
+    }
+    // 窗口正在调整尺寸中
+    func OnSizing(e:RgfEvSizing):Unit{
+        e.isOverride = false
+    }
+    // 丢失鼠标捕获时触发
+    func OnCaptureChanged(e:RgfEvCaptureChanged):Unit{
+        e.isOverride = false
+    }
+    // 窗口正在移动中
+    func OnMoving(e:RgfEvMoving):Unit{
+        e.isOverride = false
+    }
+    // 通知应用程序发生了某个电源管理事件
+    func OnPowerBroadcast(e:RgfEvPowerBroadcast):Unit{
+        e.isOverride = false
+    }
+    // 通知应用程序设备或计算机的硬件配置发生更改
+    func OnDeviceChange(e:RgfEvDeviceChange):Bool{
+        e.isOverride = false
+        return true
+    }
+    // MDI窗口创建
+    func OnMDICreate(e:RgfEvMDICreate):Bool{
+        e.isOverride = false
+        return true;
+    }
+    // MDI窗口销毁
+    func OnMDIDestroy(e:RgfEvMDIHwnd):Unit{
+        e.isOverride = false
+    }
+    // MDI窗口激活
+    func OnMDIActivate(e:RgfEvMDIHwnd):Unit{
+        e.isOverride = false
+    }
+    // MDI窗口恢复
+    func OnMDIRestore(e:RgfEvMDIHwnd):Unit{
+        e.isOverride = false
+    }
+    // MDI激活下一个或上一个子窗口
+    func OnMDINext(e:RgfEvMDINext):Unit{
+        e.isOverride = false
+    }
+    // MDI客户端窗口最大化 MDI 子窗口
+    func OnMDIMaximize(e:RgfEvMDIHwnd):Unit{
+        e.isOverride = false
+    }
+    // MDI 子窗口平铺
+    func OnMDITile(e:RgfEvMDIDistributed):Bool{
+        e.isOverride = false
+        return true
+    }
+    // MDI 子窗口层叠
+    func OnMDICascade(e:RgfEvMDIDistributed):Bool{
+        e.isOverride = false
+        return true
+    }
+    // MDI 客户端窗口排列所有最小化的 MDI 子窗口
+    func OnMDIIconArrange(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 检索活动 MDI 子窗口的句柄
+    func OnMDIGetActive(e:RgfEvCore):RgfHwnd{
+        e.isOverride = false
+        return 0
+    }
+    // MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的窗口菜单
+    func OnMDISetMenu(e:RgfEvMDISetMenu):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 进入窗口移动或缩放周期
+    func OnEnterSizeMove(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 退出窗口移动或缩放周期
+    func OnExitSizeMove(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当用户在一个已将自身注册为所放置文件的接收方的窗口上释放鼠标左键时触发
+    func OnDropFiles(e:RgfEvDropFiles):Unit{
+        e.isOverride = false
+    }
+
 }
