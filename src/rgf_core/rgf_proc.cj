@@ -23,6 +23,8 @@
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
 
+
+
 /*
     约定：事件以 On 开头接具体含义
     事件相关的参数类命名时，RgfEv+具体含义
@@ -55,7 +57,7 @@ public open class RgfEvCreate <: RgfEvCore{
     public let lpszName:String;
     public let lpszClass:String;
     public let dwExStyle:UInt32;
-    internal init (uMsg:UInt32, wParam:UInt64, lParam:Int64){
+    public init (uMsg:UInt32, wParam:UInt64, lParam:Int64){
         super(uMsg ,wParam,lParam)
         if(lParam != 0){
             let ptr:CPointer<tagCREATESTRUCTA> = CPointer<tagCREATESTRUCTA>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
@@ -2953,7 +2955,7 @@ public open class RgfEvScroll <: RgfEvCore{
             case _ => None
         }
         if(lParam != 0){
-            hwnd = UIntNative(lParam)
+            hwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
         }else{
             hwnd = None
         }
@@ -3744,7 +3746,7 @@ public open class RgfEvMDICreate <: RgfEvCore{
     public var cy:Int32;
     public var style:UInt32;
     public var paramL:Int64;
-    internal init (wParam:UInt64, lParam:Int64){
+    public init (wParam:UInt64, lParam:Int64){
         super(0x0220 /*WM_MDICREATE*/,wParam,lParam)
         if(lParam != 0){
             let ptr:CPointer<MDICREATESTRUCTW> = CPointer<MDICREATESTRUCTW>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
@@ -3773,7 +3775,7 @@ public open class RgfEvMDICreate <: RgfEvCore{
 }
 public open class RgfEvMDIHwnd <: RgfEvCore{
     public let mdiHwnd:RgfHwnd
-    internal init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
+    public init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
         super(uMsg,wParam,lParam)
         mdiHwnd = UIntNative(wParam)
     }
@@ -3781,7 +3783,7 @@ public open class RgfEvMDIHwnd <: RgfEvCore{
 public open class RgfEvMDINext <: RgfEvCore{
     public let wHwnd:?RgfHwnd
     public let lHwnd:RgfHwnd
-    internal init (wParam:UInt64, lParam:Int64){
+    public init (wParam:UInt64, lParam:Int64){
         super(0x0223/*WM_MDINEXT*/,wParam,lParam)
         if(wParam != 0){
             wHwnd = UIntNative(wParam)
@@ -3821,7 +3823,7 @@ public enum RgfEmMDIDistributed {
 }
 public open class RgfEvMDIDistributed <: RgfEvCore{
     public let mdiType:RgfEmMDIDistributed
-    internal init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
+    public init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
         super(uMsg,wParam,lParam)
         mdiType = RgfEmMDIDistributed.num2e(UInt8(wParam & 0b1))
     }
@@ -3829,7 +3831,7 @@ public open class RgfEvMDIDistributed <: RgfEvCore{
 public open class RgfEvMDISetMenu <: RgfEvCore{
     public let wHwnd:CPointer<Unit>
     public let lHwnd:CPointer<Unit>
-    internal init (wParam:UInt64, lParam:Int64){
+    public init (wParam:UInt64, lParam:Int64){
         super(0x0230/*WM_MDISETMENU*/,wParam,lParam)
         wHwnd = rgfUll2Ptr(UIntNative(wParam))
         lHwnd = rgfUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))
@@ -3837,11 +3839,665 @@ public open class RgfEvMDISetMenu <: RgfEvCore{
 }
 public open class RgfEvDropFiles <: RgfEvCore{
     public let hDropInfo:CPointer<Unit>
-    internal init (wParam:UInt64, lParam:Int64){
+    public init (wParam:UInt64, lParam:Int64){
         super(0x0233/*WM_DROPFILES*/,wParam,lParam)
         hDropInfo = rgfUll2Ptr(UIntNative(wParam))
     }
 }
+/*
+public enum RgfEmPointerDeviceChange {
+    | Unknow
+    | Arrival
+    | Removal
+    | Orientation0
+    | Orientation90
+    | Orientation180
+    | Orientation270
+    | ModeDefault
+    | ModeCentered
+    | MappingChange
+    | Resolution
+    | Origin
+    | ModeAspectRatioPreserved
+    internal const static func e2Num(tk:RgfEmPointerDeviceChange):UInt16{
+        return match (tk) {
+            case Unknow => 0
+            case Arrival => 0x001
+            case Removal => 0x002
+            case Orientation0 => 0x004
+            case Orientation90 => 0x008
+            case Orientation180 => 0x010
+            case Orientation270 => 0x020
+            case ModeDefault => 0x040
+            case ModeCentered => 0x080
+            case MappingChange => 0x100
+            case Resolution => 0x200
+            case Origin => 0x400
+            case ModeAspectRatioPreserved => 0x800
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmPointerDeviceChange{
+        return match (num) {
+            case 0x001 => Arrival
+            case 0x002 => Removal
+            case 0x004 => Orientation0
+            case 0x008 => Orientation90
+            case 0x010 => Orientation180
+            case 0x020 => Orientation270
+            case 0x040 => ModeDefault
+            case 0x080 => ModeCentered
+            case 0x100 => MappingChange
+            case 0x200 => Resolution
+            case 0x400 => Origin
+            case 0x800 => ModeAspectRatioPreserved
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmPointerDeviceChange):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmPointerDeviceChange):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+*/
+public open class RgfEvTouch <: RgfEvCore{
+    public let nInputsCount:UInt32
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init (wParam:UInt64, lParam:Int64){
+        super(0x0240/*WM_TOUCH*/,wParam,lParam)
+        nInputsCount = UInt32(wParam)
+        handle = rgfUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))
+    }
+}
+public open class RgfEvNcPointer <: RgfEvCore{
+    // 指针标识符
+    public let pointerId:UInt32;
+    // 位置的命中测试结果
+    public let hitTest:RgfEmHitTest
+    // 坐标
+    public let point:RgfPoint;
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        pointerId = UInt32(LOWORD(wParam))
+        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(HIWORD(wParam)))
+
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+    }
+}
+public open class RgfEvPointer <: RgfEvCore{
+    // 指针标识符
+    public let pointerId:UInt32;
+    // 相关标志位
+    public let flags:UInt32
+    // 坐标
+    public let point:RgfPoint;
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        pointerId = UInt32(LOWORD(wParam))
+        flags = UInt32(HIWORD(wParam))
+
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+    }
+}
+public enum RgfEmPointerActivate {
+    | Unknow
+    | Activate
+    | NoActivate
+    internal const static func e2Num(tk:RgfEmPointerActivate):UInt8{
+        return match (tk) {
+            case Activate => 1
+            case NoActivate => 3
+            case Unknow => 0
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmPointerActivate{
+        return match (num) {
+            case 1 => Activate
+            case 3 => NoActivate
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmPointerActivate):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmPointerActivate):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvPointerActivate <: RgfEvCore{
+    // 指针标识符
+    public let pointerId:UInt32;
+    // 位置的命中测试结果
+    public let hitTest:RgfEmHitTest
+    // 激活窗口句柄
+    public let hwnd:RgfHwnd;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x024b/*WM_POINTERACTIVATE*/, wParam,lParam)
+        pointerId = UInt32(LOWORD(wParam))
+        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(HIWORD(wParam)))
+
+        hwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
+    }
+}
+public open class RgfEvPointerCaptureChanged <: RgfEvCore{
+    // 指针标识符
+    public let pointerId:UInt32;
+    // 捕获输入的窗口句柄
+    public let hwnd:RgfHwnd;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x024c/*WM_POINTERCAPTURECHANGED*/, wParam,lParam)
+        pointerId = UInt32(LOWORD(wParam))
+
+        hwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
+    }
+}
+public open class RgfEvTouchHitTesting <: RgfEvCore{
+    public var pointerId:UInt32;
+    public var point:RgfPoint;
+    public var boundingBox:RgfRect;
+    public var nonOccludedBoundingBox:RgfRect;
+    public var orientation:UInt32;
+
+    internal let ptr:CPointer<TOUCH_HIT_TESTING_INPUT>;
+    internal var Obj:TOUCH_HIT_TESTING_INPUT;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x024d /*WM_TOUCHHITTESTING*/, wParam,lParam)
+        ptr = CPointer<TOUCH_HIT_TESTING_INPUT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+
+        pointerId = Obj.pointerId
+        point = RgfPoint.toClass(Obj.point)
+        boundingBox = RgfRect.toClass(Obj.boundingBox)
+        nonOccludedBoundingBox = RgfRect.toClass(Obj.nonOccludedBoundingBox)
+        orientation = Obj.orientation
+    }
+    internal func postProcess(){
+        Obj.pointerId = pointerId
+        Obj.point = point.toStruct()
+        Obj.boundingBox = boundingBox.toStruct()
+        Obj.nonOccludedBoundingBox = nonOccludedBoundingBox.toStruct()
+        Obj.orientation = orientation
+        unsafe{ ptr.write(Obj) }
+    }
+}
+public open class RgfEvPointerWheel <: RgfEvCore{
+    // 指针标识符
+    public let pointerId:UInt32;
+    public let point:RgfPoint;
+    public let delta:Int16;
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        pointerId = UInt32(LOWORD(wParam))
+        
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+        
+        delta = rgfUtilRedefBit(HIWORD(wParam))
+    }
+}
+public open class RgfEvImeSetContext <: RgfEvCore{
+    public let active:Bool;
+    public let flags:UInt32;
+    @OverflowWrapping
+    public init( wParam:UInt64, lParam:Int64) {
+        super(0x0281/*WM_IME_SETCONTEXT*/, wParam,lParam)
+        active = wParam != 0
+        flags = rgfUtilRedefBit(lParam)
+    }
+}
+public open class RgfEvImeSelect <: RgfEvCore{
+    public let select:Bool;
+    public let handle:CPointer<Unit>;
+    @OverflowWrapping
+    public init( wParam:UInt64, lParam:Int64) {
+        super(0x0285/*WM_IME_SELECT*/, wParam,lParam)
+        select = wParam != 0
+        handle = rgfUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))
+    }
+}
+public open class RgfEvNcMouseHit <: RgfEvCore{
+    // 光标位置的命中测试结果
+    public let hitTest:RgfEmHitTest
+    public let point:RgfPoint;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x02A0 /*WM_NCMOUSEHOVER*/,wParam,lParam)
+        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
+
+        point = RgfPoint(
+            winGetLParamX(lParam),
+            winGetLParamY(lParam)
+        )
+    }
+}
+public enum RgfEmWinTerminalServerState {
+    | Unknow
+    | ConsoleConnect
+    | ConsoleDisconnect
+    | RemoteConnect
+    | RemoteDisconnect
+    | SessionLogon
+    | SessionLogoff
+    | SessionLock
+    | SessionUnlock
+    | SessionRemoteControl
+    | SessionCreate
+    | SessionTerminate
+    internal const static func e2Num(tk:RgfEmWinTerminalServerState):UInt8{
+        return match (tk) {
+            case Unknow => 0x0
+            case ConsoleConnect => 0x1
+            case ConsoleDisconnect => 0x2
+            case RemoteConnect => 0x3
+            case RemoteDisconnect => 0x4
+            case SessionLogon => 0x5
+            case SessionLogoff => 0x6
+            case SessionLock => 0x7
+            case SessionUnlock => 0x8
+            case SessionRemoteControl => 0x9
+            case SessionCreate => 0xa
+            case SessionTerminate => 0xb
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfEmWinTerminalServerState{
+        return match (num) {
+            case 0x1 => ConsoleConnect
+            case 0x2 => ConsoleDisconnect
+            case 0x3 => RemoteConnect
+            case 0x4 => RemoteDisconnect
+            case 0x5 => SessionLogon
+            case 0x6 => SessionLogoff
+            case 0x7 => SessionLock
+            case 0x8 => SessionUnlock
+            case 0x9 => SessionRemoteControl
+            case 0xa => SessionCreate
+            case 0xb => SessionTerminate
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmWinTerminalServerState):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmWinTerminalServerState):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvWtsSessionChange <: RgfEvCore{
+    // 光标位置的命中测试结果
+    public let state:RgfEmWinTerminalServerState
+    public let sessionId:UInt32;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x02B1 /*WM_WTSSESSION_CHANGE*/,wParam,lParam)
+        state = RgfEmWinTerminalServerState.num2e(UInt8(wParam))
+
+        sessionId = rgfUtilRedefBit(lParam)
+    }
+}
+public open class RgfEvDpiChanged <: RgfEvCore{
+    public let dpiX:UInt32;
+    public let dpiY:UInt32;
+    public let rect:RgfRect
+
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x02e0 /*WM_DPICHANGED*/, wParam,lParam)
+        dpiX = UInt32(LOWORD(rgfUtilRedefBit(wParam)))
+        dpiY = UInt32(HIWORD(rgfUtilRedefBit(wParam)))
+        let ptr:CPointer<RECT> = CPointer<RECT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        let Obj:RECT = unsafe{ ptr.read() }
+        rect = RgfRect.toClass(Obj)
+    }
+}
+public open class RgfEvGetDpiScaledSize <: RgfEvCore{
+    public let dpi:UInt32;
+    public let size:RgfSize
+
+    internal let ptr:CPointer<SIZE>;
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x02e4 /*WM_GETDPISCALEDSIZE*/, wParam,lParam)
+        dpi = UInt32(wParam)
+
+        ptr = CPointer<SIZE>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        size = RgfSize.toClass(unsafe{ ptr.read() })
+    }
+    internal func postProcess(){
+        unsafe{ ptr.write(size.toStruct()) }
+    }
+}
+public enum RgfEmClipboardFormat {
+    | Unknow
+    | Text
+    | Bitmap
+    | MetafilePict
+    | Sylk
+    | Dif
+    | Tiff
+    | OemText
+    | Dib
+    | Palette
+    | PenData
+    | Riff
+    | Wave
+    | UnicodeText
+    | EnhMetafile
+    | Hdrop
+    | Locale
+    | DibV5
+    | OwnerDisplay
+    | DspText
+    | DspBitmap
+    | DspMetafilePict
+    | DspEnhMetafile
+    | PrivateFirst
+    | PrivateLast
+    | GdiObjFirst
+    | GdiObjLast
+    internal const static func e2Num(tk:RgfEmClipboardFormat):UInt16{
+        return match (tk) {
+            case Unknow => 0
+            case Text => 1
+            case Bitmap => 2
+            case MetafilePict => 3
+            case Sylk => 4
+            case Dif => 5
+            case Tiff => 6
+            case OemText => 7
+            case Dib => 8
+            case Palette => 9
+            case PenData => 10
+            case Riff => 11
+            case Wave => 12
+            case UnicodeText => 13
+            case EnhMetafile => 14
+            case Hdrop => 15
+            case Locale => 16
+            case DibV5 => 17
+            case OwnerDisplay => 0x0080
+            case DspText => 0x0081
+            case DspBitmap => 0x0082
+            case DspMetafilePict => 0x0083
+            case DspEnhMetafile => 0x008E
+            case PrivateFirst => 0x0200
+            case PrivateLast => 0x02FF
+            case GdiObjFirst => 0x0300
+            case GdiObjLast => 0x03FF
+        }
+    }
+    internal const static func num2e(num:UInt16):RgfEmClipboardFormat{
+        return match (num) {
+            case 1 => Text
+            case 2 => Bitmap
+            case 3 => MetafilePict
+            case 4 => Sylk
+            case 5 => Dif
+            case 6 => Tiff
+            case 7 => OemText
+            case 8 => Dib
+            case 9 => Palette
+            case 10 => PenData
+            case 11 => Riff
+            case 12 => Wave
+            case 13 => UnicodeText
+            case 14 => EnhMetafile
+            case 15 => Hdrop
+            case 16 => Locale
+            case 17 => DibV5
+            case 0x0080 => OwnerDisplay
+            case 0x0081 => DspText
+            case 0x0082 => DspBitmap
+            case 0x0083 => DspMetafilePict
+            case 0x008E => DspEnhMetafile
+            case 0x0200 => PrivateFirst
+            case 0x02FF => PrivateLast
+            case 0x0300 => GdiObjFirst
+            case 0x03FF => GdiObjLast
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmClipboardFormat):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmClipboardFormat):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvRenderFormat <: RgfEvCore{
+    public let format:RgfEmClipboardFormat
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0305 /*WM_RENDERFORMAT*/,wParam,lParam)
+        format = RgfEmClipboardFormat.num2e(UInt16(wParam))
+    }
+}
+public open class RgfEvPaintClipboard <: RgfEvCore{
+    public let hwnd:RgfHwnd
+    public let handle:CPointer<Unit>
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0309 /*WM_PAINTCLIPBOARD*/,wParam,lParam)
+        hwnd = UIntNative(wParam)
+
+        handle = rgfUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))
+    }
+}
+public open class RgfEvScrollClipboard <: RgfEvCore{
+    // 滚动条代码
+    public let sbCode:RgfEmScrollCode
+    // 滚动条值
+    public let pos:?UInt32
+    // 发送源控件句柄，可能为空
+    public let hwnd:RgfHwnd
+    @OverflowWrapping
+    public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
+        super(uMsg,wParam,lParam)
+        hwnd = UIntNative(wParam)
+
+        sbCode = RgfEmScrollCode.num2e(UInt8(LOWORD(rgfUtilRedefBit<Int64,UInt64>(lParam))))
+        pos = match(sbCode){
+            case ThumbPosition => UInt32(HIWORD(rgfUtilRedefBit<Int64,UInt64>(lParam)))
+            case _ => None
+        }
+        
+    }
+}
+public open class RgfEvSizeClipboard <: RgfEvCore{
+    public let hwnd:RgfHwnd
+    public let handle:CPointer<Unit>
+
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x030B /*WM_SIZECLIPBOARD*/, wParam,lParam)
+        hwnd = UIntNative(wParam)
+
+        handle = rgfUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))
+    }
+}
+public open class RgfEvAskCbFormatName <: RgfEvCore{
+    public var name:String
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x030C /*WM_ASKCBFORMATNAME*/, wParam,lParam)
+        name = ""
+    }
+    internal func postProcess(){
+        // 将传回的字符串按要求复制入指针
+        let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        let min = min(rgfUtilRedefBit(wParam),name.size / 2 + 1)
+        let strTmp:LPWSTR = rgfStrToWcharStr(name)
+        for(e in 0..(min - 1)){
+            unsafe{ strPtr.write(e,strTmp.read(e)) }
+        }
+        if(min > 0){
+            unsafe{ strPtr.write(min - 1,0) }
+        }
+        unsafe{
+            rApiReleaseWcharStr(strTmp)
+        }
+    }
+}
+public open class RgfEvChangeCbChain <: RgfEvCore{
+    public let hwnd:RgfHwnd
+    public let nextHwnd:?RgfHwnd
+
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x030F /*WM_QUERYNEWPALETTE*/, wParam,lParam)
+        hwnd = UIntNative(wParam)
+        if(lParam != 0){
+            nextHwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
+        }else{
+            nextHwnd = None
+        }
+        
+    }
+}
+public open class RgfEvPallette <: RgfEvCore{
+    public let hwnd:RgfHwnd
+    @OverflowWrapping
+    public init(uMsg:UInt32,wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        hwnd = UIntNative(wParam)
+    }
+}
+public enum RgfEmHotKeyId {
+    | Unknow
+    | SnapWindow
+    | SnapDesktop
+    internal const static func e2Num(tk:RgfEmHotKeyId):Int8{
+        return match (tk) {
+            case Unknow => 0
+            case SnapWindow => -1
+            case SnapDesktop => -2
+        }
+    }
+    internal const static func num2e(num:Int8):RgfEmHotKeyId{
+        return match (num) {
+            case -1 => SnapWindow
+            case -2 => SnapDesktop
+            case _ => Unknow
+        }
+    }
+    public operator func ==(right:RgfEmHotKeyId):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    public operator func !=(right:RgfEmHotKeyId):Bool{
+        return e2Num(this) != e2Num(right);
+    }
+}
+public open class RgfEvHotKey <: RgfEvCore{
+    public let hotKeyId:RgfEmHotKeyId
+    public let keyFlags:UInt32
+    public let key:RgfEmKey
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0312/*WM_HOTKEY*/, wParam,lParam)
+        hotKeyId = RgfEmHotKeyId.num2e(Int8(rgfUtilRedefBit<UInt64,Int64>(wParam)))
+
+        keyFlags = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
+        key = RgfEmKey.num2e(rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam))))
+    }
+}
+public open class RgfEvPrint <: RgfEvCore{
+    public let hdc:RgfHdc
+    public let flags:UInt32
+    @OverflowWrapping
+    public init(uMsg:UInt32,wParam:UInt64, lParam:Int64) {
+        super(uMsg, wParam,lParam)
+        hdc = UIntNative(wParam)
+        flags = UInt32(lParam)
+    }
+}
+public open class RgfEvAppCommand <: RgfEvCore{
+    public let hwnd:RgfHwnd
+    public let flags:UInt32
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0319 /*WM_APPCOMMAND*/, wParam,lParam)
+        hwnd = UIntNative(wParam)
+        flags = rgfUtilRedefBit(lParam)
+    }
+}
+public open class RgfEvDwmNcRenderingChanged <: RgfEvCore{
+    public let isRendering:Bool
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x031f /*WM_DWMNCRENDERINGCHANGED*/, wParam,lParam)
+        isRendering = wParam != 0
+    }
+}
+public open class RgfEvDwmColorizationColorChanged <: RgfEvCore{
+    // 0xAARRGGBB 
+    public let colorizationColor:UInt32
+    public let opacity:Bool
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0320 /*WM_DWMCOLORIZATIONCOLORCHANGED*/, wParam,lParam)
+        colorizationColor = UInt32(wParam)
+        opacity = lParam != 0
+    }
+}
+public open class RgfEvDwmWindowMaximizedChange <: RgfEvCore{
+    public let isMaximized:Bool
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0321 /*WM_DWMWINDOWMAXIMIZEDCHANGE*/, wParam,lParam)
+        isMaximized = wParam != 0
+    }
+}
+public open class RgfEvDwmSendIconicThumbnail <: RgfEvCore{
+    public let width:UInt32
+    public let height:UInt32
+    @OverflowWrapping
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x0323 /*WM_DWMSENDICONICTHUMBNAIL*/, wParam,lParam)
+        width = rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam)))
+        height = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
+    }
+}
+public open class RgfEvGetTitleBarInfoEx <: RgfEvCore{
+    public var titleBar:RgfRect;
+    public var state:Array<UInt32>
+    public var rect:Array<RgfRect>
+
+    internal let ptr:CPointer<TITLEBARINFOEX>;
+    internal var Obj:TITLEBARINFOEX;
+    public init(wParam:UInt64, lParam:Int64) {
+        super(0x033f /*WM_GETTITLEBARINFOEX*/,wParam,lParam)
+        ptr = CPointer<TITLEBARINFOEX>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+        Obj = unsafe{ ptr.read() }
+        let tmp = Box(Obj)
+
+        titleBar = RgfRect.toClass(Obj.rcTitleBar)
+        state = Array(6,{idx=>tmp.value.rgstate[idx]})
+        rect = Array(6,{idx=>RgfRect.toClass(tmp.value.rgrect[idx])})
+    }
+    internal func postProcess(){
+        Obj.cbSize = 140 //sizeof(TITLEBARINFOEX)
+        Obj.rcTitleBar = titleBar.toStruct()
+        for(i in 0..6){
+            Obj.rgstate[i] = state[i]
+        }
+        for(i in 0..6){
+            Obj.rgrect[i] = rect[i].toStruct()
+        }
+        unsafe{ ptr.write(Obj) }
+    }
+}
+
+
 
 public interface IEventMethod{
     /**
@@ -4685,7 +5341,361 @@ public interface IEventMethod{
                 OnDropFiles(eObj)
                 return (0,eObj.isOverride)
             }
-            
+            case 0x0234 /*WM_MDIREFRESHMENU*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0234,wParam,lParam)
+                let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDIRefreshMenu(eObj).toUIntNative()))
+                return (retv,eObj.isOverride)
+            }
+            case 0x238 /*WM_POINTERDEVICECHANGE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x238,wParam,lParam)
+                OnPointerDeviceChange(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x239 /*WM_POINTERDEVICEINRANGE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x239,wParam,lParam)
+                OnPointerDeviceInRange(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x23a /*WM_POINTERDEVICEOUTOFRANGE*/=>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x23a,wParam,lParam)
+                OnPointerDeviceOutOfRange(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0240 /*WM_TOUCH*/=>{=>
+                let eObj:RgfEvTouch = RgfEvTouch(wParam,lParam)
+                OnTouch(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0241 /*WM_NCPOINTERUPDATE*/ =>{=>
+                let eObj:RgfEvNcPointer = RgfEvNcPointer(0x0241,wParam,lParam)
+                OnNcPointerUpdate(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0242 /*WM_NCPOINTERDOWN*/ =>{=>
+                let eObj:RgfEvNcPointer = RgfEvNcPointer(0x0242,wParam,lParam)
+                OnNcPointerDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0243 /*WM_NCPOINTERUP*/ =>{=>
+                let eObj:RgfEvNcPointer = RgfEvNcPointer(0x0243,wParam,lParam)
+                OnNcPointerUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0245 /*WM_POINTERUPDATE*/ =>{=>
+                let eObj:RgfEvPointer = RgfEvPointer(0x0245,wParam,lParam)
+                OnPointerUpdate(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0246 /*WM_POINTERDOWN*/ =>{=>
+                let eObj:RgfEvPointer = RgfEvPointer(0x0246,wParam,lParam)
+                OnPointerDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0247 /*WM_POINTERUP*/ =>{=>
+                let eObj:RgfEvPointer = RgfEvPointer(0x0247,wParam,lParam)
+                OnPointerUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0249 /*WM_POINTERENTER*/ =>{=>
+                let eObj:RgfEvPointer = RgfEvPointer(0x0247,wParam,lParam)
+                OnPointerEnter(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x024a /*WM_POINTERLEAVE*/ =>{=>
+                let eObj:RgfEvPointer = RgfEvPointer(0x024a,wParam,lParam)
+                OnPointerLeave(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x024b /*WM_POINTERACTIVATE*/ =>{=>
+                let eObj:RgfEvPointerActivate = RgfEvPointerActivate(wParam,lParam)
+                let retv = Int64(RgfEmPointerActivate.e2Num(OnPointerActivate(eObj)))
+                return (retv,eObj.isOverride)
+            }
+            case 0x024c /*WM_POINTERCAPTURECHANGED*/ =>{=>
+                let eObj:RgfEvPointerCaptureChanged = RgfEvPointerCaptureChanged(wParam,lParam)
+                OnPointerCaptureChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x024d /*WM_TOUCHHITTESTING*/ =>{=>
+                let eObj:RgfEvTouchHitTesting = RgfEvTouchHitTesting(wParam,lParam)
+                let retv = OnTouchHitTesting(eObj)
+                if(eObj.isOverride){
+                    eObj.postProcess()
+                }
+                return (retv,eObj.isOverride)
+            }
+            case 0x024e /*WM_POINTERWHEEL*/ =>{=>
+                let eObj:RgfEvPointerWheel = RgfEvPointerWheel(0x024e,wParam,lParam)
+                OnPointerWheel(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x024f /*WM_POINTERHWHEEL*/ =>{=>
+                let eObj:RgfEvPointerWheel = RgfEvPointerWheel(0x024f,wParam,lParam)
+                OnPointerHWheel(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0250 /*DM_POINTERHITTEST*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0250,wParam,lParam)
+                OnPointerHitTest(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0251 /*WM_POINTERROUTEDTO*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0251,wParam,lParam)
+                OnPointerRoutedTo(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0252 /*WM_POINTERROUTEDAWAY*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0252,wParam,lParam)
+                OnPointerRoutedAway(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0253 /*WM_POINTERROUTEDRELEASED*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0253,wParam,lParam)
+                OnPointerRoutedReleased(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0281 /*WM_IME_SETCONTEXT*/ =>{=>
+                let eObj:RgfEvImeSetContext = RgfEvImeSetContext(wParam,lParam)
+                return (OnImeSetContext(eObj),eObj.isOverride)
+            }
+            case 0x0282 /*WM_IME_NOTIFY*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0282,wParam,lParam)
+                return (OnImeNotify(eObj),eObj.isOverride)
+            }
+            case 0x0283 /*WM_IME_CONTROL*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0283,wParam,lParam)
+                return (OnImeControl(eObj),eObj.isOverride)
+            }
+            case 0x0284 /*WM_IME_COMPOSITIONFULL*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0284,wParam,lParam)
+                OnImeCompositionFull(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0285 /*WM_IME_SELECT*/ =>{=>
+                let eObj:RgfEvImeSelect = RgfEvImeSelect(wParam,lParam)
+                OnImeSelect(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0286 /*WM_IME_CHAR*/ =>{=>
+                let eObj:RgfEvChar = RgfEvChar(0x0286,wParam,lParam)
+                OnImeChar(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0288 /*WM_IME_REQUEST*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0288,wParam,lParam)
+                return (OnImeRequest(eObj),eObj.isOverride)
+            }
+            case 0x0290 /*WM_IME_KEYDOWN*/ =>{=>
+                let eObj:RgfEvKey = RgfEvKey(0x0290,wParam,lParam)
+                OnImeKeyDown(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0291 /*WM_IME_KEYUP*/ =>{=>
+                let eObj:RgfEvKey = RgfEvKey(0x0291,wParam,lParam)
+                OnImeKeyUp(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02A1 /*WM_MOUSEHOVER*/ =>{=>
+                let eObj:RgfEvMouse = RgfEvMouse(0x02A1,wParam,lParam)
+                OnMouseHover(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02A3 /*WM_MOUSELEAVE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x02A3,wParam,lParam)
+                OnMouseLeave(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02A0 /*WM_NCMOUSELEAVE*/ =>{=>
+                let eObj:RgfEvNcMouseHit = RgfEvNcMouseHit(wParam,lParam)
+                OnNcMouseHover(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02A2 /*WM_MOUSELEAVE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x02A2,wParam,lParam)
+                OnNcMouseLeave(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02B1 /*WM_WTSSESSION_CHANGE*/ =>{=>
+                let eObj:RgfEvWtsSessionChange = RgfEvWtsSessionChange(wParam,lParam)
+                OnWtsSessionChange(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02e0 /*WM_DPICHANGED*/ =>{=>
+                let eObj:RgfEvDpiChanged = RgfEvDpiChanged(wParam,lParam)
+                OnDpiChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02e2 /*WM_DPICHANGED_BEFOREPARENT*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x02e2,wParam,lParam)
+                OnDpiChangedBeforeParent(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02e3 /*WM_DPICHANGED_AFTERPARENT*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x02e3,wParam,lParam)
+                OnDpiChangedAfterParent(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x02e4 /*WM_GETDPISCALEDSIZE*/ =>{=>
+                let eObj:RgfEvGetDpiScaledSize = RgfEvGetDpiScaledSize(wParam,lParam)
+                let retv = OnGetDpiScaledSize(eObj)
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x0300 /*WM_CUT*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0300,wParam,lParam)
+                OnCut(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0301 /*WM_COPY*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0300,wParam,lParam)
+                OnCopy(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0302 /*WM_PASTE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0302,wParam,lParam)
+                OnPaste(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0303 /*WM_CLEAR*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0303,wParam,lParam)
+                OnClear(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0304 /*WM_UNDO*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0304,wParam,lParam)
+                let retv = OnUnDo(eObj)
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x0305 /*WM_RENDERFORMAT*/ =>{=>
+                let eObj:RgfEvRenderFormat = RgfEvRenderFormat(wParam,lParam)
+                OnRenderFormat(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0306 /*WM_RENDERALLFORMATS*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0306,wParam,lParam)
+                OnRenderAllFormats(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0307 /*WM_DESTROYCLIPBOARD*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0307,wParam,lParam)
+                OnDestroyClipboard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0308 /*WM_DRAWCLIPBOARD*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0308,wParam,lParam)
+                OnDrawClipboard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0309 /*WM_PAINTCLIPBOARD*/ =>{=>
+                let eObj:RgfEvPaintClipboard = RgfEvPaintClipboard(wParam,lParam)
+                OnPaintClipboard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x030A /*WM_VSCROLLCLIPBOARD*/ =>{=>
+                let eObj:RgfEvScrollClipboard = RgfEvScrollClipboard(0x030A,wParam,lParam)
+                OnVScrollClipboard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x030E /*WM_HSCROLLCLIPBOARD*/ =>{=>
+                let eObj:RgfEvScrollClipboard = RgfEvScrollClipboard(0x030E,wParam,lParam)
+                OnHScrollClipboard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x030B /*WM_SIZECLIPBOARD*/ =>{=>
+                let eObj:RgfEvSizeClipboard = RgfEvSizeClipboard(wParam,lParam)
+                OnSizeClipboard(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x030C /*WM_ASKCBFORMATNAME*/ =>{=>
+                let eObj:RgfEvAskCbFormatName = RgfEvAskCbFormatName(wParam,lParam)
+                OnAskCbFormatName(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x030D /*WM_CHANGECBCHAIN*/ =>{=>
+                let eObj:RgfEvChangeCbChain = RgfEvChangeCbChain(wParam,lParam)
+                OnChangeCbChain(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x030F /*WM_QUERYNEWPALETTE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x030F,wParam,lParam)
+                let retv = OnQueryNewPalette(eObj)
+                return (if(retv){1}else{0},eObj.isOverride)
+            }
+            case 0x0310 /*WM_PALETTEISCHANGING*/ =>{=>
+                let eObj:RgfEvPallette = RgfEvPallette(0x0310,wParam,lParam)
+                OnPalletteIsChanging(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0311 /*WM_PALETTECHANGED*/ =>{=>
+                let eObj:RgfEvPallette = RgfEvPallette(0x0311,wParam,lParam)
+                OnPalletteChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0312 /*WM_HOTKEY*/ =>{=>
+                let eObj:RgfEvHotKey = RgfEvHotKey(wParam,lParam)
+                OnHotKey(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0317 /*WM_PRINT*/ =>{=>
+                let eObj:RgfEvPrint = RgfEvPrint(0x0317,wParam,lParam)
+                OnPrint(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0318 /*WM_PRINTCLIENT*/ =>{=>
+                let eObj:RgfEvPrint = RgfEvPrint(0x0318,wParam,lParam)
+                OnPrintClient(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0319 /*WM_APPCOMMAND*/ =>{=>
+                let eObj:RgfEvAppCommand = RgfEvAppCommand(wParam,lParam)
+                OnAppCommand(eObj)
+                return (1,eObj.isOverride)
+            }
+            case 0x031A /*WM_THEMECHANGED*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x031A,wParam,lParam)
+                OnThemeChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x031d /*WM_CLIPBOARDUPDATE*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x031d,wParam,lParam)
+                OnClipboardUpdate(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x031e /*WM_DWMCOMPOSITIONCHANGED*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x031e,wParam,lParam)
+                OnDwmCompositionChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x031f /*WM_DWMNCRENDERINGCHANGED*/ =>{=>
+                let eObj:RgfEvDwmNcRenderingChanged = RgfEvDwmNcRenderingChanged(wParam,lParam)
+                OnDwmNcRenderingChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0320 /*WM_DWMCOLORIZATIONCOLORCHANGED*/ =>{=>
+                let eObj:RgfEvDwmColorizationColorChanged = RgfEvDwmColorizationColorChanged(wParam,lParam)
+                OnDwmColorizationColorChanged(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0321 /*WM_DWMWINDOWMAXIMIZEDCHANGE*/ =>{=>
+                let eObj:RgfEvDwmWindowMaximizedChange = RgfEvDwmWindowMaximizedChange(wParam,lParam)
+                OnDwmWindowMaximizedChange(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0323 /*WM_DWMSENDICONICTHUMBNAIL*/ =>{=>
+                let eObj:RgfEvDwmSendIconicThumbnail = RgfEvDwmSendIconicThumbnail(wParam,lParam)
+                OnDwmSendIconicThumbnail(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x0326 /*WM_DWMSENDICONICLIVEPREVIEWBITMAP*/ =>{=>
+                let eObj:RgfEvCore = RgfEvCore(0x0326,wParam,lParam)
+                OnDwmSendIconicLivePreviewBitmap(eObj)
+                return (0,eObj.isOverride)
+            }
+            case 0x033f /*WM_GETTITLEBARINFOEX*/ =>{=>
+                let eObj:RgfEvGetTitleBarInfoEx = RgfEvGetTitleBarInfoEx(wParam,lParam)
+                OnGetTitleBarInfoEx(eObj)
+                return (0,eObj.isOverride)
+            }
+
 
 
             case _ =>{=>
@@ -4710,7 +5720,8 @@ public interface IEventMethod{
     //0x0054 WM_USERCHANGED 自 Windows Vista 起，不支持此消息
     //WM_KEYFIRST 和 WM_KEYLAST 用于类似 PeekMessage(&msg, NULL, WM_KEYFIRST, WM_KEYLAST, PM_REMOVE) 的方式获取键盘序列消息，无消息意义，仅为定界存在
     //WM_IME_KEYLAST 类似 WM_KEYLAST
-    //WM_MOUSEFIRST 和 WM_MOUSELAST同上
+    //WM_MOUSEFIRST 和 WM_MOUSELAST 同上
+    //WM_TABLET_FIRST 和 WM_TABLET_LAST 同上
 
     // 窗口创建
     func OnCreate(e:RgfEvCreate):Bool{
@@ -5448,5 +6459,299 @@ public interface IEventMethod{
     func OnDropFiles(e:RgfEvDropFiles):Unit{
         e.isOverride = false
     }
-
+    // 刷新MDI框架窗口菜单
+    func OnMDIRefreshMenu(e:RgfEvCore):CPointer<Unit>{
+        e.isOverride = false
+        return CPointer<Unit>()
+    }
+    // 当附加了数字化器的监视器的设置发生更改时触发
+    func OnPointerDeviceChange(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 在输入数字化器的监视器的范围内检测到指针设备时触发
+    func OnPointerDeviceInRange(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当设备离开输入数字化器的监视器的范围时时触发
+    func OnPointerDeviceOutOfRange(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 触屏事件
+    func OnTouch(e:RgfEvTouch):Unit{
+        e.isOverride = false
+    }
+    // 当指针在窗口的非客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的非客户端区域上方时触发
+    func OnNcPointerUpdate(e:RgfEvNcPointer):Unit{
+        e.isOverride = false
+    }
+    // 当指针在窗口的非工作区上触摸时触发
+    func OnNcPointerDown(e:RgfEvNcPointer):Unit{
+        e.isOverride = false
+    }
+    // 在窗口的非客户端区域上进行触摸的指针断开触摸时触发
+    func OnNcPointerUp(e:RgfEvNcPointer):Unit{
+        e.isOverride = false
+    }
+    // 当指针在窗口的客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的客户端区域上方时触发
+    func OnPointerUpdate(e:RgfEvPointer):Unit{
+        e.isOverride = false
+    }
+    // 当指针在窗口的工作区上触摸时触发
+    func OnPointerDown(e:RgfEvPointer):Unit{
+        e.isOverride = false
+    }
+    // 在窗口的客户端区域上进行触摸的指针断开触摸时触发
+    func OnPointerUp(e:RgfEvPointer):Unit{
+        e.isOverride = false
+    }
+    // 当触摸点指针进入时触发
+    func OnPointerEnter(e:RgfEvPointer):Unit{
+        e.isOverride = false
+    }
+    // 当触摸点指针离开时触发
+    func OnPointerLeave(e:RgfEvPointer):Unit{
+        e.isOverride = false
+    }
+    // 当触摸点指针激活窗口时触发
+    func OnPointerActivate(e:RgfEvPointerActivate):RgfEmPointerActivate{
+        e.isOverride = false
+        return RgfEmPointerActivate.Activate
+    }
+    // 当触摸点指针被窗口捕获时触发
+    func OnPointerCaptureChanged(e:RgfEvPointerCaptureChanged):Unit{
+        e.isOverride = false
+    }
+    // 向下发送到触摸的窗口，以确定最有可能的触摸目标
+    func OnTouchHitTesting(e:RgfEvTouchHitTesting):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 旋转滚轮时，使用前台键盘焦点发布到窗口
+    func OnPointerWheel(e:RgfEvPointerWheel):Unit{
+        e.isOverride = false
+    }
+    // 在水平滚轮旋转时，使用前台键盘焦点发布到窗口
+    func OnPointerHWheel(e:RgfEvPointerWheel):Unit{
+        e.isOverride = false
+    }
+    // 首次检测到指针输入时发送到窗口
+    func OnPointerHitTest(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 在正在进行的指针输入时发送，对于现有指针 ID，跨为跨进程链接配置的内容从一个进程转换到另一个进程。此消息将发送到当前未接收指针输入的进程
+    func OnPointerRoutedTo(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当指针输入从一个进程转换到另一个进程之间跨为跨进程链接配置的内容时触发
+    func OnPointerRoutedAway(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 在当前进程上收到 PointerUp 消息时，发送到所有进程
+    func OnPointerRoutedReleased(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 激活窗口时发送到输入法应用程序
+    func OnImeSetContext(e:RgfEvImeSetContext):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 通知其输入法窗口变动的消息
+    func OnImeNotify(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 指示 IME 窗口执行请求的命令
+    func OnImeControl(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // 当 IME 窗口找不到用于扩展合成窗口区域的空间时触发
+    func OnImeCompositionFull(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当操作系统即将更改当前 IME 时触发
+    func OnImeSelect(e:RgfEvImeSelect):Unit{
+        e.isOverride = false
+    }
+    // IME 字符输入
+    func OnImeChar(e:RgfEvChar):Unit{
+        e.isOverride = false
+    }
+    // 提供 IME 命令和请求信息
+    func OnImeRequest(e:RgfEvCore):Int64{
+        e.isOverride = false
+        return 0
+    }
+    // IME 键按下
+    func OnImeKeyDown(e:RgfEvKey):Unit{
+        e.isOverride = false
+    }
+    // IME 键释放
+    func OnImeKeyUp(e:RgfEvKey):Unit{
+        e.isOverride = false
+    }
+    // 当光标将鼠标悬停在窗口的工作区上时触发
+    func OnMouseHover(e:RgfEvMouse):Unit{
+        e.isOverride = false
+    }
+    // 当光标离开指定注册的窗口工作区上时触发
+    func OnMouseLeave(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当光标将鼠标悬停在窗口的非工作区上时触发
+    func OnNcMouseHover(e:RgfEvNcMouseHit):Unit{
+        e.isOverride = false
+    }
+    // 当光标离开指定注册的窗口非工作区上时触发
+    func OnNcMouseLeave(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 通知应用程序会话状态的更改
+    func OnWtsSessionChange(e:RgfEvWtsSessionChange):Unit{
+        e.isOverride = false
+    }
+    // DPI 已更改
+    func OnDpiChanged(e:RgfEvDpiChanged):Unit{
+        e.isOverride = false
+    }
+    // DPI 已更改前所有子组件触发
+    func OnDpiChangedBeforeParent(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // DPI 已更改后所有子组件触发
+    func OnDpiChangedAfterParent(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 操作系统告知窗口的大小将调整为默认值以外的其他尺寸
+    func OnGetDpiScaledSize(e:RgfEvGetDpiScaledSize):Bool{
+        e.isOverride = false
+        return false;
+    }
+    // 剪切到剪贴板
+    func OnCut(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 复制到剪贴板
+    func OnCopy(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 从剪贴板粘贴
+    func OnPaste(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 清除当前选择
+    func OnClear(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 撤销编辑控件的上一次操作
+    func OnUnDo(e:RgfEvCore):Bool{
+        e.isOverride = false
+        return true
+    }
+    // 呈现剪贴板触发
+    func OnRenderFormat(e:RgfEvRenderFormat):Unit{
+        e.isOverride = false
+    }
+    // 如果剪贴板所有者延迟了呈现一种或多种剪贴板格式，在销毁剪贴板之前将其发送给剪贴板所有者
+    func OnRenderAllFormats(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当对 EmptyClipboard 函数的调用清空剪贴板时，发送给剪贴板所有者
+    func OnDestroyClipboard(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当剪贴板的内容发生更改时，发送到剪贴板查看器链中的第一个窗口
+    func OnDrawClipboard(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 当剪贴板包含 CF_OWNERDISPLAY 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
+    func OnPaintClipboard(e:RgfEvPaintClipboard):Unit{
+        e.isOverride = false
+    }
+    // 剪贴板查看器垂直滚动条事件
+    func OnVScrollClipboard(e:RgfEvScrollClipboard):Unit{
+        e.isOverride = false
+    }
+    // 剪贴板查看器尺寸更改
+    func OnSizeClipboard(e:RgfEvSizeClipboard):Unit{
+        e.isOverride = false
+    }
+    // 剪贴板查看器窗口发送给剪贴板所有者
+    func OnAskCbFormatName(e:RgfEvAskCbFormatName):Unit{
+        e.isOverride = false
+    }
+    // 从链中删除窗口时，发送到剪贴板查看器链中的第一个窗口
+    func OnChangeCbChain(e:RgfEvChangeCbChain):Unit{
+        e.isOverride = false
+    }
+    // 剪贴板查看器水平滚动条事件
+    func OnHScrollClipboard(e:RgfEvScrollClipboard):Unit{
+        e.isOverride = false
+    }
+    // 窗口即将接收键盘焦点，使窗口有机会在接收焦点时实现其逻辑调色板
+    func OnQueryNewPalette(e:RgfEvCore):Bool{
+        e.isOverride = false
+        return false
+    }
+    // 通知应用程序应用程序将实现其逻辑调色板
+    func OnPalletteIsChanging(e:RgfEvPallette):Unit{
+        e.isOverride = false
+    }
+    // 在具有键盘焦点的窗口实现其逻辑调色板后，触发到所有顶级窗口和重叠窗口
+    func OnPalletteChanged(e:RgfEvPallette):Unit{
+        e.isOverride = false
+    }
+    // 当用户按下注册的热键时触发
+    func OnHotKey(e:RgfEvHotKey):Unit{
+        e.isOverride = false
+    }
+    // 请求它在指定的设备上下文（最常见的是打印机设备上下文）中绘制自身
+    func OnPrint(e:RgfEvPrint):Unit{
+        e.isOverride = false
+    }
+    // 请求它在指定的设备上下文中绘制其工作区，最常见的是在打印机设备上下文中
+    func OnPrintClient(e:RgfEvPrint):Unit{
+        e.isOverride = false
+    }
+    // 通知窗口用户生成应用程序命令事件
+    func OnAppCommand(e:RgfEvAppCommand):Unit{
+        e.isOverride = false
+    }
+    // 在系统主题更改事件后触发
+    func OnThemeChanged(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 剪贴板的内容发生更改时触发
+    func OnClipboardUpdate(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
+    func OnDwmCompositionChanged(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
+    func OnDwmNcRenderingChanged(e:RgfEvDwmNcRenderingChanged):Unit{
+        e.isOverride = false
+    }
+    // 通知所有顶级窗口着色颜色已更改
+    func OnDwmColorizationColorChanged(e:RgfEvDwmColorizationColorChanged):Unit{
+        e.isOverride = false
+    }
+    // 当桌面窗口管理器 (DWM) 组合窗口最大化时发送
+    func OnDwmWindowMaximizedChange(e:RgfEvDwmWindowMaximizedChange):Unit{
+        e.isOverride = false
+    }
+    // 指示窗口提供一个静态位图，用作该窗口的缩略图表示形式
+    func OnDwmSendIconicThumbnail(e:RgfEvDwmSendIconicThumbnail):Unit{
+        e.isOverride = false
+    }
+    // 指示窗口提供静态位图，用作 实时预览 (也称为该窗口的 速览预览)
+    func OnDwmSendIconicLivePreviewBitmap(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    // 发送请求扩展标题栏信息
+    func OnGetTitleBarInfoEx(e:RgfEvCore):Unit{
+        e.isOverride = false
+    }
+    
 }

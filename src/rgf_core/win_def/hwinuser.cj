@@ -276,8 +276,8 @@ public const WM_MOUSELEAVE:UInt32 = 0x02A3
 public const WM_NCMOUSEHOVER:UInt32 = 0x02A0
 public const WM_NCMOUSELEAVE:UInt32 = 0x02A2
 public const WM_WTSSESSION_CHANGE:UInt32 = 0x02B1
-public const WM_TABLET_FIRST:UInt32 = 0x02c0
-public const WM_TABLET_LAST:UInt32 = 0x02df
+public const WM_TABLET_FIRST
+public const WM_TABLET_LAST
 public const WM_DPICHANGED:UInt32 = 0x02e0
 public const WM_DPICHANGED_BEFOREPARENT:UInt32 = 0x02e2
 public const WM_DPICHANGED_AFTERPARENT:UInt32 = 0x02e3
@@ -313,6 +313,7 @@ public const WM_DWMWINDOWMAXIMIZEDCHANGE:UInt32 = 0x0321
 public const WM_DWMSENDICONICTHUMBNAIL:UInt32 = 0x0323
 public const WM_DWMSENDICONICLIVEPREVIEWBITMAP:UInt32 = 0x0326
 public const WM_GETTITLEBARINFOEX:UInt32 = 0x033f
+
 public const WM_HANDHELDFIRST:UInt32 = 0x0358
 public const WM_HANDHELDLAST:UInt32 = 0x035F
 public const WM_AFXFIRST:UInt32 = 0x0360
@@ -1006,10 +1007,76 @@ public const MDITILE_VERTICAL:UInt32 = 0x0000
 public const MDITILE_HORIZONTAL:UInt32 = 0x0001
 public const MDITILE_SKIPDISABLED:UInt32 = 0x0002
 public const MDITILE_ZORDER:UInt32 = 0x0004
+
+public const PDC_ARRIVAL:UInt32 = 0x001
+public const PDC_REMOVAL:UInt32 = 0x002
+public const PDC_ORIENTATION_0:UInt32 = 0x004
+public const PDC_ORIENTATION_90:UInt32 = 0x008
+public const PDC_ORIENTATION_180:UInt32 = 0x010
+public const PDC_ORIENTATION_270:UInt32 = 0x020
+public const PDC_MODE_DEFAULT:UInt32 = 0x040
+public const PDC_MODE_CENTERED:UInt32 = 0x080
+public const PDC_MAPPING_CHANGE:UInt32 = 0x100
+public const PDC_RESOLUTION:UInt32 = 0x200
+public const PDC_ORIGIN:UInt32 = 0x400
+public const PDC_MODE_ASPECTRATIOPRESERVED:UInt32 = 0x800
+
+public const POINTER_MESSAGE_FLAG_NEW:UInt32 = 0x00000001
+public const POINTER_MESSAGE_FLAG_INRANGE:UInt32 = 0x00000002
+public const POINTER_MESSAGE_FLAG_INCONTACT:UInt32 = 0x00000004
+public const POINTER_MESSAGE_FLAG_FIRSTBUTTON:UInt32 = 0x00000010
+public const POINTER_MESSAGE_FLAG_SECONDBUTTON:UInt32 = 0x00000020
+public const POINTER_MESSAGE_FLAG_THIRDBUTTON:UInt32 = 0x00000040
+public const POINTER_MESSAGE_FLAG_FOURTHBUTTON:UInt32 = 0x00000080
+public const POINTER_MESSAGE_FLAG_FIFTHBUTTON:UInt32 = 0x00000100
+public const POINTER_MESSAGE_FLAG_PRIMARY:UInt32 = 0x00002000
+public const POINTER_MESSAGE_FLAG_CONFIDENCE:UInt32 = 0x00004000
+public const POINTER_MESSAGE_FLAG_CANCELED:UInt32 = 0x00008000
+
+public const WTS_CONSOLE_CONNECT:UInt32 = 0x1
+public const WTS_CONSOLE_DISCONNECT:UInt32 = 0x2
+public const WTS_REMOTE_CONNECT:UInt32 = 0x3
+public const WTS_REMOTE_DISCONNECT:UInt32 = 0x4
+public const WTS_SESSION_LOGON:UInt32 = 0x5
+public const WTS_SESSION_LOGOFF:UInt32 = 0x6
+public const WTS_SESSION_LOCK:UInt32 = 0x7
+public const WTS_SESSION_UNLOCK:UInt32 = 0x8
+public const WTS_SESSION_REMOTE_CONTROL:UInt32 = 0x9
+public const WTS_SESSION_CREATE:UInt32 = 0xa
+public const WTS_SESSION_TERMINATE:UInt32 = 0xb
+
+public const CF_TEXT:UInt32 = 1
+public const CF_BITMAP:UInt32 = 2
+public const CF_METAFILEPICT:UInt32 = 3
+public const CF_SYLK:UInt32 = 4
+public const CF_DIF:UInt32 = 5
+public const CF_TIFF:UInt32 = 6
+public const CF_OEMTEXT:UInt32 = 7
+public const CF_DIB:UInt32 = 8
+public const CF_PALETTE:UInt32 = 9
+public const CF_PENDATA:UInt32 = 10
+public const CF_RIFF:UInt32 = 11
+public const CF_WAVE:UInt32 = 12
+public const CF_UNICODETEXT:UInt32 = 13
+public const CF_ENHMETAFILE:UInt32 = 14
+public const CF_HDROP:UInt32 = 15
+public const CF_LOCALE:UInt32 = 16
+public const CF_DIBV5:UInt32 = 17
+public const CF_OWNERDISPLAY:UInt32 = 0x0080
+public const CF_DSPTEXT:UInt32 = 0x0081
+public const CF_DSPBITMAP:UInt32 = 0x0082
+public const CF_DSPMETAFILEPICT:UInt32 = 0x0083
+public const CF_DSPENHMETAFILE:UInt32 = 0x008E
+public const CF_PRIVATEFIRST:UInt32 = 0x0200
+public const CF_PRIVATELAST:UInt32 = 0x02FF
+public const CF_GDIOBJFIRST:UInt32 = 0x0300
+public const CF_GDIOBJLAST:UInt32 = 0x03FF
 */
 
 
+
 public type HGESTUREINFO = CPointer<UNUSED>
+public type HTOUCHINPUT = CPointer<UNUSED>
 
 @C
 public struct tagMONITORINFO {
@@ -1212,6 +1279,63 @@ public struct tagMDICREATESTRUCTW {
 }
 public type MDICREATESTRUCTW = tagMDICREATESTRUCTW
 public type LPMDICREATESTRUCTW = CPointer<tagMDICREATESTRUCTW>
+@C
+public struct tagTOUCHINPUT {
+    public var x:LONG = 0;
+    public var y:LONG = 0;
+    public var hSource:HANDLE = HANDLE();
+    public var dwID:DWORD = 0;
+    public var dwFlags:DWORD = 0;
+    public var dwMask:DWORD = 0;
+    public var dwTime:DWORD = 0;
+    public var dwExtraInfo:ULONG_PTR = 0;
+    public var cxContact:DWORD = 0;
+    public var cyContact:DWORD = 0;
+}
+public type TOUCHINPUT = tagMDICREATESTRUCTW
+public type PTOUCHINPUT = CPointer<tagMDICREATESTRUCTW>
+@C
+public struct tagTOUCH_HIT_TESTING_INPUT {
+    public var pointerId:UINT32 = 0;
+    public var point:POINT = POINT();
+    public var boundingBox:RECT = RECT();
+    public var nonOccludedBoundingBox:RECT = RECT();
+    public var orientation:UINT32 = 0;
+}
+public type TOUCH_HIT_TESTING_INPUT = tagTOUCH_HIT_TESTING_INPUT
+public type PTOUCH_HIT_TESTING_INPUT = CPointer<tagTOUCH_HIT_TESTING_INPUT>
+@C
+public struct tagPAINTSTRUCT {
+    public var hdc:HDC = HDC();
+    public var fErase:BOOL = 0;
+    public var rcPaint:RECT = RECT();
+    public var fRestore:BOOL = 0;
+    public var fIncUpdate:BOOL = 0;
+    public var rgbReserved:VArray<BYTE,$32> = [
+        0,0,0,0,0,0,0,0,
+        0,0,0,0,0,0,0,0,
+        0,0,0,0,0,0,0,0,
+        0,0,0,0,0,0,0,0
+    ];
+}
+public type PAINTSTRUCT = tagPAINTSTRUCT
+public type PPAINTSTRUCT = CPointer<tagPAINTSTRUCT>
+public type NPPAINTSTRUCT = CPointer<tagPAINTSTRUCT>
+public type LPPAINTSTRUCT = CPointer<tagPAINTSTRUCT>
+@C
+public struct tagTITLEBARINFOEX{
+    public var cbSize:DWORD = 0;
+    public var rcTitleBar:RECT = RECT();
+    public var rgstate:VArray<DWORD,$6> = [
+        0,0,0,0,0,0
+    ];//[5/*CCHILDREN_TITLEBAR*/ + 1]
+    public var rgrect:VArray<RECT,$6> = [
+        RECT(),RECT(),RECT(),RECT(),RECT(),RECT()
+    ];//[5/*CCHILDREN_TITLEBAR*/ + 1]
+}
+public type TITLEBARINFOEX = tagTITLEBARINFOEX
+public type PTITLEBARINFOEX = CPointer<tagTITLEBARINFOEX>
+public type LPTITLEBARINFOEX = CPointer<tagTITLEBARINFOEX>
 
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){
