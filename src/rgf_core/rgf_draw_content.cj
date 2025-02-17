@@ -168,7 +168,28 @@ public interface IDrawContent{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func drawEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
-    
+    /**
+    *  @brief 绘制椭圆
+    *  @param point         浮点坐标点
+    *  @param xRadius       横向半径
+    *  @param yRadius       纵向半径
+    *  @param pBrush        画刷
+    *  @param pStrokeStyle  样式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func drawEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    /**
+    *  @brief 绘制椭圆
+    *  @param point         坐标点
+    *  @param xRadius       横向半径
+    *  @param yRadius       纵向半径
+    *  @param pBrush        画刷
+    *  @param pStrokeStyle  样式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func drawEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
     
     
     /**
@@ -297,7 +318,28 @@ public interface IDrawContent{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func fillEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
-    
+    /**
+    *  @brief 填充椭圆
+    *  @param point         浮点坐标点
+    *  @param xRadius       横向半径
+    *  @param yRadius       纵向半径
+    *  @param pBrush        画刷
+    *  @param pStrokeStyle  样式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func fillEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    /**
+    *  @brief 填充椭圆
+    *  @param point         坐标点
+    *  @param xRadius       横向半径
+    *  @param yRadius       纵向半径
+    *  @param pBrush        画刷
+    *  @param pStrokeStyle  样式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func fillEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
     
     
     /**

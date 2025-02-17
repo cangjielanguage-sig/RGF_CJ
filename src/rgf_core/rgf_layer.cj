@@ -149,6 +149,12 @@ public open class Layer <: Image & IDrawContent{
             ) 
         }
     }
+    public func drawEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        return drawEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
+    }
+    public func drawEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        return drawEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
+    }
     public func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         if(!isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
@@ -231,6 +237,12 @@ public open class Layer <: Image & IDrawContent{
                 pBrush.objPtr
             ) 
         }
+    }
+    public func fillEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+        return fillEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush)
+    }
+    public func fillEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+        return fillEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush)
     }
     public func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         if(!isValid() || !pBrush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }

@@ -55,7 +55,7 @@ public open class RgfWinTest <: RgfBase{
     // 处理鼠标移动事件
     func OnMouseMove(e:RgfEvMouse):Unit{
         if(rgfRenderer.beginDraw()){
-            rgfRenderer.fillEllipseRadius(Float32(e.point.x),Float32(e.point.y),radius,radius,red)
+            rgfRenderer.fillEllipseRadius(e.point,radius,radius,red)
             rgfRenderer.endDraw()
         }
     }
