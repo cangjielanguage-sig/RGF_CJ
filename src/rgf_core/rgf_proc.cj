@@ -4523,37 +4523,37 @@ public interface IEventMethod{
             case 0x0003 /*WM_MOVE*/ =>{=>
                 let eObj:RgfEvMove = RgfEvMove(wParam,lParam)
                 OnMove(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0005 /*WM_SIZE*/ =>{=>
                 let eObj:RgfEvSize = RgfEvSize(wParam,lParam)
                 OnSize(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0006 /*WM_ACTIVATE*/ =>{=>
                 let eObj:RgfEvActivate = RgfEvActivate(wParam,lParam)
                 OnActivate(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0007 /*WM_SETFOCUS*/ =>{=>
                 let eObj:RgfEvSetFocus = RgfEvSetFocus(wParam,lParam)
                 OnSetFocus(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0008 /*WM_KILLFOCUS*/ =>{=>
                 let eObj:RgfEvKillFocus = RgfEvKillFocus(wParam,lParam)
                 OnKillFocus(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x000A /*WM_ENABLE*/ =>{=>
                 let eObj:RgfEvEnable = RgfEvEnable(wParam,lParam)
                 OnEnable(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x000B /*WM_SETREDRAW*/ =>{=>
                 let eObj:RgfEvSetRedraw = RgfEvSetRedraw(wParam,lParam)
                 OnSetRedraw(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x000C /*WM_SETTEXT*/ =>{=>
                 let eObj:RgfEvSetText = RgfEvSetText(wParam,lParam)
@@ -4576,7 +4576,7 @@ public interface IEventMethod{
             case 0x0010 /*WM_CLOSE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0010,wParam,lParam)
                 OnCloss(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0011 /*WM_QUERYENDSESSION*/ =>{=>
                 let eObj:RgfEvQueryEndSession = RgfEvQueryEndSession(wParam,lParam)
@@ -4591,52 +4591,52 @@ public interface IEventMethod{
             case 0x0016 /*WM_ENDSESSION*/ =>{=>
                 let eObj:RgfEvEndSession = RgfEvEndSession(wParam,lParam)
                 OnEndSession(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0015 /*WM_SYSCOLORCHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0015,wParam,lParam)
                 OnSysColorChange(eObj)
-                return (Int64(0),false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
+                return (0,false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
             }
             case 0x0018 /*WM_SHOWWINDOW*/ =>{=>
                 let eObj:RgfEvShow = RgfEvShow(wParam,lParam)
                 OnShowWindow(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x001A /*WM_SETTINGCHANGE*/ =>{=>
                 let eObj:RgfEvSettingChange = RgfEvSettingChange(wParam,lParam)
                 OnSettingChange(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x001B /*WM_DEVMODECHANGE*/ =>{=>
                 let eObj:RgfEvDevModeChange = RgfEvDevModeChange(wParam,lParam)
                 OnDevModeChange(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x001C /*WM_ACTIVATEAPP*/ =>{=>
                 let eObj:RgfEvActivateApp = RgfEvActivateApp(wParam,lParam)
                 OnActivateApp(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x001D /*WM_FONTCHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001D,wParam,lParam)
                 OnFontChange(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x001E /*WM_TIMECHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001E,wParam,lParam)
                 OnTimeChange(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x001F /*WM_CANCELMODE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001F,wParam,lParam)
                 OnCancelMode(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0020 /*WM_SETCURSOR*/ =>{=>
                 let eObj:RgfEvSetCursor = RgfEvSetCursor(wParam,lParam)
                 OnSetCursor(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0021 /*WM_MOUSEACTIVATE*/ =>{=>
                 let eObj:RgfEvMouseActivate = RgfEvMouseActivate(wParam,lParam)
@@ -4646,12 +4646,12 @@ public interface IEventMethod{
             case 0x0022 /*WM_CHILDACTIVATE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0022,wParam,lParam)
                 OnChildActivate(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0023 /*WM_QUEUESYNC*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0023,wParam,lParam)
                 OnQueueSync(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0024 /*WM_GETMINMAXINFO*/ =>{=>
                 let eObj:RgfEvGetMinMaxInfo = RgfEvGetMinMaxInfo(wParam,lParam)
@@ -4659,12 +4659,12 @@ public interface IEventMethod{
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x0028 /*WM_NEXTDLGCTL*/ =>{=>
                 let eObj:RgfEvNextDlgCtl = RgfEvNextDlgCtl(wParam,lParam)
                 OnNextDlgCtl(eObj)
-                return (Int64(0),eObj.isOverride)
+                return (0,eObj.isOverride)
             }
             case 0x002B /*WM_DRAWITEM*/ =>{=>
                 let eObj:RgfEvDrawItem = RgfEvDrawItem(wParam,lParam)
@@ -4808,7 +4808,7 @@ public interface IEventMethod{
             case 0x007E /*WM_DISPLAYCHANGE*/ =>{=>
                 let eObj:RgfEvDisplayChange = RgfEvDisplayChange(wParam,lParam)
                 OnDisplayChange(eObj)
-                return (Int64(0),false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
+                return (0,false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
             }
             case 0x007F /*WM_GETICON*/ =>{=>
                 let eObj:RgfEvGetIcon = RgfEvGetIcon(wParam,lParam)
@@ -5027,7 +5027,7 @@ public interface IEventMethod{
             }
             case 0x0115 /*WM_VSCROLL*/ =>{=>
                 let eObj:RgfEvScroll = RgfEvScroll(0x0115,wParam,lParam)
-                OnHScroll(eObj)
+                OnVScroll(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0116 /*WM_INITMENU*/ =>{=>
@@ -5311,57 +5311,57 @@ public interface IEventMethod{
                 let retv = OnMDICascade(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
-            case 0x0228 /*WM_MDIICONARRANGE*/=>{=>
+            case 0x0228 /*WM_MDIICONARRANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0228,wParam,lParam)
                 OnMDIIconArrange(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x0229 /*WM_MDIGETACTIVE*/=>{=>
+            case 0x0229 /*WM_MDIGETACTIVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0229,wParam,lParam)
                 let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDIGetActive(eObj)))
                 return (retv,eObj.isOverride)
             }
-            case 0x0230 /*WM_MDISETMENU*/=>{=>
+            case 0x0230 /*WM_MDISETMENU*/ =>{=>
                 let eObj:RgfEvMDISetMenu = RgfEvMDISetMenu(wParam,lParam)
                 let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDISetMenu(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
-            case 0x0231 /*WM_ENTERSIZEMOVE*/=>{=>
+            case 0x0231 /*WM_ENTERSIZEMOVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0231,wParam,lParam)
                 OnEnterSizeMove(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x0232 /*WM_EXITSIZEMOVE*/=>{=>
+            case 0x0232 /*WM_EXITSIZEMOVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0232,wParam,lParam)
                 OnExitSizeMove(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x0233 /*WM_DROPFILES*/=>{=>
+            case 0x0233 /*WM_DROPFILES*/ =>{=>
                 let eObj:RgfEvDropFiles = RgfEvDropFiles(wParam,lParam)
                 OnDropFiles(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x0234 /*WM_MDIREFRESHMENU*/=>{=>
+            case 0x0234 /*WM_MDIREFRESHMENU*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0234,wParam,lParam)
                 let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDIRefreshMenu(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
-            case 0x238 /*WM_POINTERDEVICECHANGE*/=>{=>
+            case 0x238 /*WM_POINTERDEVICECHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x238,wParam,lParam)
                 OnPointerDeviceChange(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x239 /*WM_POINTERDEVICEINRANGE*/=>{=>
+            case 0x239 /*WM_POINTERDEVICEINRANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x239,wParam,lParam)
                 OnPointerDeviceInRange(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x23a /*WM_POINTERDEVICEOUTOFRANGE*/=>{=>
+            case 0x23a /*WM_POINTERDEVICEOUTOFRANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x23a,wParam,lParam)
                 OnPointerDeviceOutOfRange(eObj)
                 return (0,eObj.isOverride)
             }
-            case 0x0240 /*WM_TOUCH*/=>{=>
+            case 0x0240 /*WM_TOUCH*/ =>{=>
                 let eObj:RgfEvTouch = RgfEvTouch(wParam,lParam)
                 OnTouch(eObj)
                 return (0,eObj.isOverride)
@@ -5695,8 +5695,6 @@ public interface IEventMethod{
                 OnGetTitleBarInfoEx(eObj)
                 return (0,eObj.isOverride)
             }
-
-
 
             case _ =>{=>
                 return (0,false)
@@ -6750,7 +6748,7 @@ public interface IEventMethod{
         e.isOverride = false
     }
     // 发送请求扩展标题栏信息
-    func OnGetTitleBarInfoEx(e:RgfEvCore):Unit{
+    func OnGetTitleBarInfoEx(e:RgfEvGetTitleBarInfoEx):Unit{
         e.isOverride = false
     }
     

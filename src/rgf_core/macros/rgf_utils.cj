@@ -91,6 +91,33 @@ func traverseRes(decls:ArrayList<Decl>,callback:(varDecl:VarDecl,typeName:String
         }
     }
 }
+// 遍历所有声明节点，找出强关联回调事件的方法
+func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,ret:String)->Unit){
+    for (decl in decls) {
+        if(let Some(funcDecl) <- (decl as FuncDecl)){
+            // 为函数则获取关键信息
+            // 1. 要求事件方法不关联接口，通过 重载 判断
+            // 2. 要求必须仅携带一个 参数
+            if(funcDecl.overloadOp.size == 0 && funcDecl.funcParams.size == 1){
+                // 获取返回值
+                let retTks = funcDecl.declType.toTokens()
+                var retType:String;
+                if(retTks.size == 0){
+                    retType = "Unit"
+                }else{
+                    retType = retTks[0].value
+                }
+                // 获取参数类型
+                let paramTks = funcDecl.funcParams[0].paramType.toTokens()
+                if(paramTks.size != 0){
+                    let paramType:String = paramTks[0].value
+                    // 回调
+                    callback(funcDecl,paramType,retType)
+                }
+            }
+        }
+    }
+}
 // 在类中确保始终存在指定的成员函数，并且对成员函数体进行操作
 func ensureExistFunc(decls:ArrayList<Decl>,list:ArrayList<RegisterFunc>){
     for (decl in decls) {

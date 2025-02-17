@@ -1241,7 +1241,7 @@ public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
         if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
             return retv
         }else{
-            return unsafe{ rApiGfClassCallProc(basePackage,rgfUtilRgfHwndToHwnd(hwnd),uMsg,wParam,lParam); }
+            return super.wndProc(hwnd,uMsg,wParam,lParam)
         }
     }*/
 }
