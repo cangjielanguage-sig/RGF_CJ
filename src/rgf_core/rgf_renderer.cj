@@ -45,9 +45,15 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassBeginDraw(objPtr) }
     }
-    public func endDraw():Bool{
+    internal func endDrawInner():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassEndDraw(objPtr) }
+    }
+    public func endDraw():Bool{
+        let retv = endDrawInner()
+        // 解共享渲染锁
+		unsafe{ rApiDttClassUnlockRender(this.objPtr) }
+        return retv
     }
     public func clear(r:Float32,g:Float32,b:Float32,a:Float32):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }

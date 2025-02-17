@@ -139,7 +139,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
 					createDeviceResources_();
 				}
 				onPaint_(rect);//调用虚函数
-				if (!super.endDraw()) {
+				if (!super.endDrawInner()) {
 					/*此处先释放自己创建的内容*/
 					destroyDeviceResources_();
 					unsafe { rApiSfccorClassCreateDeviceResources_(this.objPtr) }
@@ -171,7 +171,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
 					createDeviceResources_();
 				}
 				onPaint_(rect);//调用虚函数
-				if (!super.endDraw()) {
+				if (!super.endDrawInner()) {
 					/*此处先释放自己创建的内容*/
 					destroyDeviceResources_();
 					unsafe { rApiSfccorClassCreateDeviceResources_(this.objPtr) }
