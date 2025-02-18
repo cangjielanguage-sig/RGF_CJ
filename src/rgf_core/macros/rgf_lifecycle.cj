@@ -182,9 +182,13 @@ public macro Abbr(input: Tokens): Tokens {
                     tmp.append(e)
                     continue
                 }
+            }else{
+                tmp.append(e)
+                continue
             }
         }else{
             tmp.append(e)
+            continue
         }
     }
     return tmp
