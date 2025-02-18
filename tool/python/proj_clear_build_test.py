@@ -40,6 +40,9 @@ def_glb_config['help'] = False
 
 # 启动参数 --nsty 输出不携带风格
 def_glb_config['nsty'] = False
+
+# 启动参数 --sp 处理 sample 案例
+def_glb_config['sp'] = False
 # ------------------------------------------------
 
 import utils.pathUtil as projpath
@@ -181,11 +184,22 @@ def test_target_proj(path):
     projpath.execute_bat_if_exists(f"{path}\\clearDependency.bat")
     log.output("}")
     return retv
+# 编译项目
+def sample_target_proj(path):
+    log.output(lang_data[9] + " {")
+    projpath.execute_bat_if_exists(f"{path}\\initDependency.bat")
+    retv = projcjpm.cjpm_build_proj_execute_wait(path)
+    projpath.execute_bat_if_exists(f"{path}\\clearDependency.bat")
+    log.output("}")
+    return retv
 # 选中项标志
 proj_test_select_flag = 0
 # 检索所有测试用例
 log.output(lang_data[10] + " {")
-dir_test = project_directory + "\\" + projpath.DIR_TEST
+if def_glb_config['sp']:
+    dir_test = project_directory + "\\" + projpath.DIR_SAMPLES
+else:
+    dir_test = project_directory + "\\" + projpath.DIR_TEST
 i = 0
 test_path_arr = projpath.get_files(dir_test,projpath.FILE_TOML,True)
 for toml_path in test_path_arr:
@@ -222,7 +236,10 @@ log.output(f"{lang_data[14]}\"{dir_test_path}\"")
 # 测试编译标志
 proj_test_compiled_flag = False
 # 开始测试
-proj_test_compiled_flag = test_target_proj(dir_test_path)
+if def_glb_config['sp']:
+    proj_test_compiled_flag = sample_target_proj(dir_test_path)
+else:
+    proj_test_compiled_flag = test_target_proj(dir_test_path)
 # 如果核心部分编译失败，则跳出
 if not proj_test_compiled_flag:
     log.output(lang_data[15],level = projlog.Level.ERROR)

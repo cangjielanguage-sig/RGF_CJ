@@ -15,7 +15,7 @@ if not exist "%current_dir%target\release\unittest_bin" (
 )
 
 :: 复制文件到指定目录
-xcopy "%main_dir%\test\res" "%current_dir%target\release\unittest_bin\res" /E /I
+xcopy "%main_dir%\res" "%current_dir%target\release\unittest_bin\res" /E /I
 :: 拷贝DLL
 echo Copy "%main_dir%\libs\libRgf.dll" to "%current_dir%target\release\unittest_bin"
 copy "%main_dir%\libs\libRgf.dll" "%current_dir%target\release\unittest_bin" /Y

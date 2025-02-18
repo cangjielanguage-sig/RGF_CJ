@@ -1,0 +1,21 @@
+[dependencies]
+rgf = { path = "../../", version = "1.0.0" }
+
+[package]
+  cjc-version = "0.57.3"
+  compile-option = "-Woff unused --debug-macro -g -O0"
+  description = "RGF GUI Test"
+  link-option = ""
+  name = "rgfTest"
+  output-type = "executable"
+  override-compile-option = ""
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+
+  [package.package-configuration]
+  [target.x86_64-w64-mingw32]
+    link-option = "-L ../../libs -l:libRgf.dll -l user32 -l imm32"
+  [target.x86_64-w64-mingw32.bin-dependencies.package-option]
+    "rgf.rgf_core" = "../../target/release/rgf/rgf.rgf_core.cjo"
+    "rgf.rgf_core.win_def" = "../../target/release/rgf/rgf.rgf_core.win_def.cjo"
