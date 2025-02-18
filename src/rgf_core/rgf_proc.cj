@@ -4512,57 +4512,57 @@ public interface IEventMethod{
         let retvTmp:(Int64,Bool) = match (uMsg) {
             case 0x0001 /*WM_CREATE*/ =>{=>
                 let eObj:RgfEvCreate = RgfEvCreate(0x0001,wParam,lParam)
-                let retv = OnCreate(eObj)
+                let retv = onCreate(eObj)
                 return (if(retv){0}else{-1},eObj.isOverride)
             }
             case 0x0002 /*WM_DESTROY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0002,wParam,lParam)
-                OnDestroy(eObj)
+                onDestroy(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0003 /*WM_MOVE*/ =>{=>
                 let eObj:RgfEvMove = RgfEvMove(wParam,lParam)
-                OnMove(eObj)
+                onMove(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0005 /*WM_SIZE*/ =>{=>
                 let eObj:RgfEvSize = RgfEvSize(wParam,lParam)
-                OnSize(eObj)
+                onSize(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0006 /*WM_ACTIVATE*/ =>{=>
                 let eObj:RgfEvActivate = RgfEvActivate(wParam,lParam)
-                OnActivate(eObj)
+                onActivate(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0007 /*WM_SETFOCUS*/ =>{=>
                 let eObj:RgfEvSetFocus = RgfEvSetFocus(wParam,lParam)
-                OnSetFocus(eObj)
+                onSetFocus(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0008 /*WM_KILLFOCUS*/ =>{=>
                 let eObj:RgfEvKillFocus = RgfEvKillFocus(wParam,lParam)
-                OnKillFocus(eObj)
+                onKillFocus(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x000A /*WM_ENABLE*/ =>{=>
                 let eObj:RgfEvEnable = RgfEvEnable(wParam,lParam)
-                OnEnable(eObj)
+                onEnable(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x000B /*WM_SETREDRAW*/ =>{=>
                 let eObj:RgfEvSetRedraw = RgfEvSetRedraw(wParam,lParam)
-                OnSetRedraw(eObj)
+                onSetRedraw(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x000C /*WM_SETTEXT*/ =>{=>
                 let eObj:RgfEvSetText = RgfEvSetText(wParam,lParam)
-                let retv:Bool = OnSetText(eObj)
+                let retv:Bool = onSetText(eObj)
                 return (Int64(if(retv){1}else{0}),eObj.isOverride)
             }
             case 0x000D /*WM_GETTEXT*/ =>{=>
                 let eObj:RgfEvGetText = RgfEvGetText(wParam,lParam)
-                var retv:Int64 = OnGetText(eObj)
+                var retv:Int64 = onGetText(eObj)
                 if(eObj.isOverride){
                     retv = eObj.postProcess(retv)
                 }
@@ -4570,92 +4570,92 @@ public interface IEventMethod{
             }
             case 0x000E /*WM_GETTEXTLENGTH*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x000E,wParam,lParam)
-                let retv:Int64 = OnGetTextlength(eObj)
+                let retv:Int64 = onGetTextlength(eObj)
                 return (Int64(retv),eObj.isOverride)
             }
             case 0x0010 /*WM_CLOSE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0010,wParam,lParam)
-                OnCloss(eObj)
+                onCloss(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0011 /*WM_QUERYENDSESSION*/ =>{=>
                 let eObj:RgfEvQueryEndSession = RgfEvQueryEndSession(wParam,lParam)
-                let retv:Int64 = if(OnQueryEndSession(eObj)){1}else{0}
+                let retv:Int64 = if(onQueryEndSession(eObj)){1}else{0}
                 return (Int64(retv),eObj.isOverride)
             }
             case 0x0013 /*WM_QUERYOPEN*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0013,wParam,lParam)
-                let retv:Int64 = if(OnQueryOpen(eObj)){1}else{0}
+                let retv:Int64 = if(onQueryOpen(eObj)){1}else{0}
                 return (Int64(retv),eObj.isOverride)
             }
             case 0x0016 /*WM_ENDSESSION*/ =>{=>
                 let eObj:RgfEvEndSession = RgfEvEndSession(wParam,lParam)
-                OnEndSession(eObj)
+                onEndSession(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0015 /*WM_SYSCOLORCHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0015,wParam,lParam)
-                OnSysColorChange(eObj)
+                onSysColorChange(eObj)
                 return (0,false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
             }
             case 0x0018 /*WM_SHOWWINDOW*/ =>{=>
                 let eObj:RgfEvShow = RgfEvShow(wParam,lParam)
-                OnShowWindow(eObj)
+                onShowWindow(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x001A /*WM_SETTINGCHANGE*/ =>{=>
                 let eObj:RgfEvSettingChange = RgfEvSettingChange(wParam,lParam)
-                OnSettingChange(eObj)
+                onSettingChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x001B /*WM_DEVMODECHANGE*/ =>{=>
                 let eObj:RgfEvDevModeChange = RgfEvDevModeChange(wParam,lParam)
-                OnDevModeChange(eObj)
+                onDevModeChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x001C /*WM_ACTIVATEAPP*/ =>{=>
                 let eObj:RgfEvActivateApp = RgfEvActivateApp(wParam,lParam)
-                OnActivateApp(eObj)
+                onActivateApp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x001D /*WM_FONTCHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001D,wParam,lParam)
-                OnFontChange(eObj)
+                onFontChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x001E /*WM_TIMECHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001E,wParam,lParam)
-                OnTimeChange(eObj)
+                onTimeChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x001F /*WM_CANCELMODE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x001F,wParam,lParam)
-                OnCancelMode(eObj)
+                onCancelMode(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0020 /*WM_SETCURSOR*/ =>{=>
                 let eObj:RgfEvSetCursor = RgfEvSetCursor(wParam,lParam)
-                OnSetCursor(eObj)
+                onSetCursor(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0021 /*WM_MOUSEACTIVATE*/ =>{=>
                 let eObj:RgfEvMouseActivate = RgfEvMouseActivate(wParam,lParam)
-                let retv:UInt8 = RgfEmMouseActivate.e2Num(OnMouseActivate(eObj))
+                let retv:UInt8 = RgfEmMouseActivate.e2Num(onMouseActivate(eObj))
                 return (Int64(retv),eObj.isOverride)
             }
             case 0x0022 /*WM_CHILDACTIVATE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0022,wParam,lParam)
-                OnChildActivate(eObj)
+                onChildActivate(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0023 /*WM_QUEUESYNC*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0023,wParam,lParam)
-                OnQueueSync(eObj)
+                onQueueSync(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0024 /*WM_GETMINMAXINFO*/ =>{=>
                 let eObj:RgfEvGetMinMaxInfo = RgfEvGetMinMaxInfo(wParam,lParam)
-                OnGetMinMaxInfo(eObj)
+                onGetMinMaxInfo(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4663,12 +4663,12 @@ public interface IEventMethod{
             }
             case 0x0028 /*WM_NEXTDLGCTL*/ =>{=>
                 let eObj:RgfEvNextDlgCtl = RgfEvNextDlgCtl(wParam,lParam)
-                OnNextDlgCtl(eObj)
+                onNextDlgCtl(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x002B /*WM_DRAWITEM*/ =>{=>
                 let eObj:RgfEvDrawItem = RgfEvDrawItem(wParam,lParam)
-                let retv = OnDrawItem(eObj)
+                let retv = onDrawItem(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4676,7 +4676,7 @@ public interface IEventMethod{
             }
             case 0x002C /*WM_MEASUREITEM*/ =>{=>
                 let eObj:RgfEvMeasureItem = RgfEvMeasureItem(wParam,lParam)
-                let retv = OnMeasureItem(eObj)
+                let retv = onMeasureItem(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4684,7 +4684,7 @@ public interface IEventMethod{
             }
             case 0x002D /*WM_DELETEITEM*/ =>{=>
                 let eObj:RgfEvDeleteItem = RgfEvDeleteItem(wParam,lParam)
-                let retv = OnDeleteItem(eObj)
+                let retv = onDeleteItem(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4692,37 +4692,37 @@ public interface IEventMethod{
             }
             case 0x002E /*WM_VKEYTOITEM*/ =>{=>
                 let eObj:RgfEvVKeyToItem = RgfEvVKeyToItem(wParam,lParam)
-                let retv = OnVKeyToItem(eObj)
+                let retv = onVKeyToItem(eObj)
                 return (retv,eObj.isOverride)
             }
             case 0x0030 /*WM_SETFONT*/ =>{=>
                 let eObj:RgfEvSetFont = RgfEvSetFont(wParam,lParam)
-                OnSetFont(eObj)
+                onSetFont(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0031 /*WM_GETFONT*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0031,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnGetFont(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onGetFont(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0032 /*WM_SETHOTKEY*/ =>{=>
                 let eObj:RgfEvSetHotKey = RgfEvSetHotKey(wParam,lParam)
-                let retv = OnSetHotKey(eObj)
+                let retv = onSetHotKey(eObj)
                 return (retv,eObj.isOverride)
             }
             case 0x0033 /*WM_GETHOTKEY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0033,wParam,lParam)
-                let retv = OnGetHotKey(eObj)
+                let retv = onGetHotKey(eObj)
                 return (retv,eObj.isOverride)
             }
             case 0x0037 /*WM_QUERYDRAGICON*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0037,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnQueryDragIcon(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onQueryDragIcon(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0039 /*WM_COMPAREITEM*/ =>{=>
                 let eObj:RgfEvCompareItem = RgfEvCompareItem(wParam,lParam)
-                let retv:Int64 = Int64(RgfEmCompare.e2Num(OnCompareItem(eObj)))
+                let retv:Int64 = Int64(RgfEmCompare.e2Num(onCompareItem(eObj)))
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4730,16 +4730,17 @@ public interface IEventMethod{
             }
             case 0x003D /*WM_GETOBJECT*/ =>{=>
                 let eObj:RgfEvGetObject = RgfEvGetObject(wParam,lParam)
-                return (OnGetObject(eObj),eObj.isOverride)
+                let retv = onGetObject(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0041 /*WM_COMPACTING*/ =>{=>
                 let eObj:RgfEvCompacting = RgfEvCompacting(wParam,lParam)
-                OnCompacting(eObj)
+                onCompacting(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0046 /*WM_WINDOWPOSCHANGING*/ =>{=>
                 let eObj:RgfEvWindowPosChange = RgfEvWindowPosChange(0x0046, wParam,lParam)
-                OnWindowPosChanging(eObj)
+                onWindowPosChanging(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4747,12 +4748,12 @@ public interface IEventMethod{
             }
             case 0x0047 /*WM_WINDOWPOSCHANGED*/ =>{=>
                 let eObj:RgfEvWindowPosChange = RgfEvWindowPosChange(0x0047, wParam,lParam)
-                OnWindowPosChanged(eObj)
+                onWindowPosChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x004A /*WM_COPYDATA*/ =>{=>
                 let eObj:RgfEvCopyData = RgfEvCopyData(wParam,lParam)
-                let retv = OnCopyData(eObj)
+                let retv = onCopyData(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4760,41 +4761,42 @@ public interface IEventMethod{
             }
             case 0x004E /*WM_NOTIFY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x004E,wParam,lParam)
-                return (OnNotify(eObj),eObj.isOverride)
+                let retv = onNotify(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0050 /*WM_INPUTLANGCHANGEREQUEST*/ =>{=>
                 let eObj:RgfEvInputLangChangeRequest = RgfEvInputLangChangeRequest(wParam,lParam)
-                OnInputLangChangeRequest(eObj)
+                onInputLangChangeRequest(eObj)
                 return (0,false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
             }
             case 0x0051 /*WM_INPUTLANGCHANGE*/ =>{=>
                 let eObj:RgfEvInputLangChange = RgfEvInputLangChange(wParam,lParam)
-                OnInputLangChange(eObj)
+                onInputLangChange(eObj)
                 return (if(eObj.isOverride){1}else{0},eObj.isOverride)
             }
             case 0x0052 /*WM_TCARD*/ =>{=>
                 let eObj:RgfEvTCard = RgfEvTCard(wParam,lParam)
-                OnTCard(eObj)
+                onTCard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0053 /*WM_HELP*/ =>{=>
                 let eObj:RgfEvHelp = RgfEvHelp(wParam,lParam)
-                OnHelp(eObj)
+                onHelp(eObj)
                 return (1,eObj.isOverride)
             }
             case 0x0055 /*WM_NOTIFYFORMAT*/ =>{=>
                 let eObj:RgfEvNotifyFormat = RgfEvNotifyFormat(wParam,lParam)
-                let retv:Int64 = Int64(RgfEmNotifyRtv.e2Num(OnNotifyFormat(eObj)))
+                let retv:Int64 = Int64(RgfEmNotifyRtv.e2Num(onNotifyFormat(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x007B /*WM_CONTEXTMENU*/ =>{=>
                 let eObj:RgfEvContextMenu = RgfEvContextMenu(wParam,lParam)
-                OnContextMenu(eObj)
+                onContextMenu(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x007C /*WM_STYLECHANGING*/ =>{=>
                 let eObj:RgfEvStyleChange = RgfEvStyleChange(0x007C,wParam,lParam)
-                OnStyleChanging(eObj)
+                onStyleChanging(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4802,38 +4804,38 @@ public interface IEventMethod{
             }
             case 0x007D /*WM_STYLECHANGED*/ =>{=>
                 let eObj:RgfEvStyleChange = RgfEvStyleChange(0x007D,wParam,lParam)
-                OnStyleChanged(eObj)
+                onStyleChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x007E /*WM_DISPLAYCHANGE*/ =>{=>
                 let eObj:RgfEvDisplayChange = RgfEvDisplayChange(wParam,lParam)
-                OnDisplayChange(eObj)
+                onDisplayChange(eObj)
                 return (0,false/*eObj.isOverride*/) // <-- 作为通知，始终具备传递属性
             }
             case 0x007F /*WM_GETICON*/ =>{=>
                 let eObj:RgfEvGetIcon = RgfEvGetIcon(wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnGetIcon(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onGetIcon(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0080 /*WM_SETICON*/ =>{=>
                 let eObj:RgfEvSetIcon = RgfEvSetIcon(wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnSetIcon(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onSetIcon(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0081 /*WM_NCCREATE*/ =>{=>
                 let eObj:RgfEvCreate = RgfEvCreate(0x0081,wParam,lParam)
-                let retv = OnNCCreate(eObj)
+                let retv = onNCCreate(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0082 /*WM_NCDESTROY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0082,wParam,lParam)
-                OnNCDestroy(eObj)
+                onNCDestroy(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0083 /*WM_NCCALCSIZE*/ =>{=>
                 // TODO 此处结构可以被优化
                 let eObj:RgfEvCalcSize = RgfEvCalcSize(wParam,lParam)
-                let retv = OnCalcSize(eObj)
+                let retv = onCalcSize(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4841,23 +4843,23 @@ public interface IEventMethod{
             }
             case 0x0084 /*WM_NCHITTEST*/ =>{=>
                 let eObj:RgfEvNcHitTest = RgfEvNcHitTest(wParam,lParam)
-                let retv = Int64(RgfEmHitTest.e2Num(OnNcHitTest(eObj)))
+                let retv = Int64(RgfEmHitTest.e2Num(onNcHitTest(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0085 /*WM_NCPAINT*/ =>{=>
                 let eObj:RgfEvNcPaint = RgfEvNcPaint(hwnd,wParam,lParam)
-                OnNcPaint(eObj)
+                onNcPaint(eObj)
                 eObj.postProcess(hwnd)
                 return (0,eObj.isOverride)
             }
             case 0x0086 /*WM_NCACTIVATE*/ =>{=>
                 let eObj:RgfEvNcActivate = RgfEvNcActivate(wParam,lParam)
-                let retv = OnNcActivate(eObj)
+                let retv = onNcActivate(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0087 /*WM_GETDLGCODE*/ =>{=>
                 let eObj:RgfEvGetDlgCode = RgfEvGetDlgCode(wParam,lParam)
-                let retv = OnGetDlgCode(eObj)
+                let retv = onGetDlgCode(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4865,219 +4867,222 @@ public interface IEventMethod{
             }
             case 0x0088 /*WM_SYNCPAINT*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0088,wParam,lParam)
-                return (OnSyncPaint(eObj),eObj.isOverride)
+                let retv = onSyncPaint(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x00A0 /*WM_NCMOUSEMOVE*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A0,wParam,lParam)
-                OnNcMouseMove(eObj)
+                onNcMouseMove(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A1 /*WM_NCLBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A1,wParam,lParam)
-                OnNcLButtonDown(eObj)
+                onNcLButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A2 /*WM_NCLBUTTONUP*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A2,wParam,lParam)
-                OnNcLButtonUp(eObj)
+                onNcLButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A3 /*WM_NCLBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A3,wParam,lParam)
-                OnNcLButtonDblClk(eObj)
+                onNcLButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A4 /*WM_NCRBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A4,wParam,lParam)
-                OnNcRButtonDown(eObj)
+                onNcRButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A5 /*WM_NCRBUTTONUP*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A5,wParam,lParam)
-                OnNcRButtonUp(eObj)
+                onNcRButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A6 /*WM_NCRBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A6,wParam,lParam)
-                OnNcRButtonDblClk(eObj)
+                onNcRButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A7 /*WM_NCMBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A7,wParam,lParam)
-                OnNcMButtonDown(eObj)
+                onNcMButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A8 /*WM_NCMBUTTONUP*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A8,wParam,lParam)
-                OnNcMButtonUp(eObj)
+                onNcMButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00A9 /*WM_NCMBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvNcMouse = RgfEvNcMouse(0x00A9,wParam,lParam)
-                OnNcMButtonDblClk(eObj)
+                onNcMButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00AB /*WM_NCXBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvNcXMouse = RgfEvNcXMouse(0x00AB,wParam,lParam)
-                OnNcXButtonDown(eObj)
+                onNcXButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00AC /*WM_NCXBUTTONUP*/ =>{=>
                 let eObj:RgfEvNcXMouse = RgfEvNcXMouse(0x00AC,wParam,lParam)
-                OnNcXButtonUp(eObj)
+                onNcXButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00AD /*WM_NCXBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvNcXMouse = RgfEvNcXMouse(0x00AD,wParam,lParam)
-                OnNcXButtonDblClk(eObj)
+                onNcXButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00FE /*WM_INPUT_DEVICE_CHANGE*/ =>{=>
                 let eObj:RgfEvInputDeviceChange = RgfEvInputDeviceChange(wParam,lParam)
-                OnInputDeviceChange(eObj)
+                onInputDeviceChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x00FF /*WM_INPUT*/ =>{=>
                 let eObj:RgfEvInput = RgfEvInput(wParam,lParam)
-                OnInput(eObj)
+                onInput(eObj)
                 return (0,false/*eObj.isOverride*/) // <-- 此事件要求始终传递，以便执行清理
             }
             case 0x0100 /*WM_KEYDOWN*/ =>{=>
                 let eObj:RgfEvKey = RgfEvKey(0x0100,wParam,lParam)
-                OnKeyDown(eObj)
+                onKeyDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0101 /*WM_KEYUP*/ =>{=>
                 let eObj:RgfEvKey = RgfEvKey(0x0101,wParam,lParam)
-                OnKeyUp(eObj)
+                onKeyUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0102 /*WM_CHAR*/ =>{=>
                 let eObj:RgfEvChar = RgfEvChar(0x0102,wParam,lParam)
-                OnChar(eObj)
+                onChar(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0103 /*WM_DEADCHAR*/ =>{=>
                 let eObj:RgfEvChar = RgfEvChar(0x0103,wParam,lParam)
-                OnDeadChar(eObj)
+                onDeadChar(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0104 /*WM_SYSKEYDOWN*/ =>{=>
                 let eObj:RgfEvKey = RgfEvKey(0x0104,wParam,lParam)
-                OnSysKeyDown(eObj)
+                onSysKeyDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0105 /*WM_SYSKEYUP*/ =>{=>
                 let eObj:RgfEvKey = RgfEvKey(0x0105,wParam,lParam)
-                OnSysKeyUp(eObj)
+                onSysKeyUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0106 /*WM_SYSCHAR*/ =>{=>
                 let eObj:RgfEvChar = RgfEvChar(0x0106,wParam,lParam)
-                OnSysChar(eObj)
+                onSysChar(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0107 /*WM_SYSDEADCHAR*/ =>{=>
                 let eObj:RgfEvChar = RgfEvChar(0x0107,wParam,lParam)
-                OnSysDeadChar(eObj)
+                onSysDeadChar(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0109 /*WM_UNICHAR*/ =>{=>
                 let eObj:RgfEvChar = RgfEvChar(0x0109,wParam,lParam)
-                OnUniChar(eObj)
+                onUniChar(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x010D /*WM_IME_STARTCOMPOSITION*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x010D,wParam,lParam)
-                OnImeStartComposition(eObj)
+                onImeStartComposition(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x010E /*WM_IME_ENDCOMPOSITION*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x010E,wParam,lParam)
-                OnImeEndComposition(eObj)
+                onImeEndComposition(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x010F /*WM_IME_COMPOSITION*/ =>{=>
                 let eObj:RgfEvImeComposition = RgfEvImeComposition(wParam,lParam)
-                OnImeComposition(eObj)
+                onImeComposition(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0110 /*WM_INITDIALOG*/ =>{=>
                 let eObj:RgfEvInitDialog = RgfEvInitDialog(wParam,lParam)
-                let retv = OnInitDialog(eObj)
+                let retv = onInitDialog(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0111 /*WM_COMMAND*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0111,wParam,lParam)
-                return (OnCommand(eObj),eObj.isOverride)
+                let retv = onCommand(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0112 /*WM_SYSCOMMAND*/ =>{=>
                 let eObj:RgfEvSysCommand = RgfEvSysCommand(wParam,lParam)
-                return (OnSysCommand(eObj),eObj.isOverride)
+                let retv = onSysCommand(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0113 /*WM_TIMER*/ =>{=>
                 let eObj:RgfEvTimer = RgfEvTimer(wParam,lParam)
-                OnTimer(eObj)
+                onTimer(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0114 /*WM_HSCROLL*/ =>{=>
                 let eObj:RgfEvScroll = RgfEvScroll(0x0114,wParam,lParam)
-                OnHScroll(eObj)
+                onHScroll(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0115 /*WM_VSCROLL*/ =>{=>
                 let eObj:RgfEvScroll = RgfEvScroll(0x0115,wParam,lParam)
-                OnVScroll(eObj)
+                onVScroll(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0116 /*WM_INITMENU*/ =>{=>
                 let eObj:RgfEvInitMenu = RgfEvInitMenu(wParam,lParam)
-                OnInitMenu(eObj)
+                onInitMenu(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0117 /*WM_INITMENUPOPUP*/ =>{=>
                 let eObj:RgfEvInitMenuPopup = RgfEvInitMenuPopup(wParam,lParam)
-                OnInitMenuPopup(eObj)
+                onInitMenuPopup(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x011F /*WM_MENUSELECT*/ =>{=>
                 let eObj:RgfEvMenuSelect = RgfEvMenuSelect(wParam,lParam)
-                OnMenuSelect(eObj)
+                onMenuSelect(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0119 /*WM_GESTURE*/ =>{=>
                 let eObj:RgfEvGesture = RgfEvGesture(wParam,lParam)
-                OnGesture(eObj)
+                onGesture(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x011A /*WM_GESTURENOTIFY*/ =>{=>
                 let eObj:RgfEvGestureNotify = RgfEvGestureNotify(wParam,lParam)
-                OnGestureNotify(eObj)
+                onGestureNotify(eObj)
                 return (0,false/*eObj.isOverride*/) // 本消息始终应该从 DefWindowProc 返回值
             }
             case 0x0120 /*WM_MENUCHAR*/ =>{=>
                 let eObj:RgfEvMenuChar = RgfEvMenuChar(wParam,lParam)
-                let retv = Int64(RgfEmMenuCharRet.e2Num(OnMenuChar(eObj)))
+                let retv = Int64(RgfEmMenuCharRet.e2Num(onMenuChar(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0121 /*WM_ENTERIDLE*/ =>{=>
                 let eObj:RgfEvEnterIdle = RgfEvEnterIdle(wParam,lParam)
-                OnEnterIdle(eObj)
+                onEnterIdle(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0122 /*WM_MENURBUTTONUP*/ =>{=>
                 let eObj:RgfEvMenuIdx = RgfEvMenuIdx(0x0122, wParam,lParam)
-                OnMenuRButtonUp(eObj)
+                onMenuRButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0123 /*WM_MENUDRAG*/ =>{=>
                 let eObj:RgfEvMenuIdx = RgfEvMenuIdx(0x0123, wParam,lParam)
-                let retv = Int64(RgfEmMenuDragRet.e2Num(OnMenuDrag(eObj)))
+                let retv = Int64(RgfEmMenuDragRet.e2Num(onMenuDrag(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0124 /*WM_MENUGETOBJECT*/ =>{=>
                 let eObj:RgfEvMenuGetObject = RgfEvMenuGetObject(wParam,lParam)
-                let retv = Int64(RgfEmMenuGetObjectRet.e2Num(OnMenuGetObject(eObj)))
+                let retv = Int64(RgfEmMenuGetObjectRet.e2Num(onMenuGetObject(eObj)))
                 if(eObj.isOverride){
                     eObj.postProcess
                 }
@@ -5085,156 +5090,157 @@ public interface IEventMethod{
             }
             case 0x0125 /*WM_UNINITMENUPOPUP*/ =>{=>
                 let eObj:RgfEvUnInitMenuPopup = RgfEvUnInitMenuPopup(wParam,lParam)
-                OnUnInitMenuPopup(eObj)
+                onUnInitMenuPopup(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0126 /*WM_MENUCOMMAND*/ =>{=>
                 let eObj:RgfEvMenuIdx = RgfEvMenuIdx(0x0126, wParam,lParam)
-                OnMenuCommand(eObj)
+                onMenuCommand(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0127 /*WM_CHANGEUISTATE*/ =>{=>
                 let eObj:RgfEvUIState = RgfEvUIState(0x0127,wParam,lParam)
-                OnChangeUIState(eObj)
+                onChangeUIState(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0128 /*WM_UPDATEUISTATE*/ =>{=>
                 let eObj:RgfEvUIState = RgfEvUIState(0x0128,wParam,lParam)
-                OnUpdateUIState(eObj)
+                onUpdateUIState(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0129 /*WM_QUERYUISTATE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0129,wParam,lParam)
-                return (OnQueryUIState(eObj),eObj.isOverride)
+                let retv = onQueryUIState(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0132 /*WM_CTLCOLORMSGBOX*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0132 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorMsgBox(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorMsgBox(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0133 /*WM_CTLCOLOREDIT*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0133 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorEdit(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorEdit(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0134 /*WM_CTLCOLORLISTBOX*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0134 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorListBox(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorListBox(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0135 /*WM_CTLCOLORBTN*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0135 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorBtn(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorBtn(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0136 /*WM_CTLCOLORDLG*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0136 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorDlg(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorDlg(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0137 /*WM_CTLCOLORSCROLLBAR*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0137 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorScrollBar(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorScrollBar(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0138 /*WM_CTLCOLORSTATIC*/ =>{=>
                 let eObj:RgfEvCtlColor = RgfEvCtlColor(0x0138 ,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnCtlColorStatic(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onCtlColorStatic(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0200 /*WM_MOUSEMOVE*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0200,wParam,lParam)
-                OnMouseMove(eObj)
+                onMouseMove(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0201 /*WM_LBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0201,wParam,lParam)
-                OnLButtonDown(eObj)
+                onLButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0202 /*WM_LBUTTONUP*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0202,wParam,lParam)
-                OnLButtonUp(eObj)
+                onLButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0203 /*WM_LBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0203,wParam,lParam)
-                OnLButtonDblClk(eObj)
+                onLButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0204 /*WM_RBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0204,wParam,lParam)
-                OnRButtonDown(eObj)
+                onRButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0205 /*WM_RBUTTONUP*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0205,wParam,lParam)
-                OnRButtonUp(eObj)
+                onRButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0206 /*WM_RBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0206,wParam,lParam)
-                OnRButtonDblClk(eObj)
+                onRButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0207 /*WM_MBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0207,wParam,lParam)
-                OnMButtonDown(eObj)
+                onMButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0208 /*WM_MBUTTONUP*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0208,wParam,lParam)
-                OnMButtonUp(eObj)
+                onMButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0209 /*WM_MBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x0209,wParam,lParam)
-                OnMButtonDblClk(eObj)
+                onMButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x020A /*WM_MOUSEWHEEL*/ =>{=>
                 let eObj:RgfEvMouseWheel = RgfEvMouseWheel(0x020A,wParam,lParam)
-                OnMouseWheel(eObj)
+                onMouseWheel(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x020B /*WM_XBUTTONDOWN*/ =>{=>
                 let eObj:RgfEvXMouse = RgfEvXMouse(0x020B,wParam,lParam)
-                OnXButtonDown(eObj)
+                onXButtonDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x020C /*WM_XBUTTONUP*/ =>{=>
                 let eObj:RgfEvXMouse = RgfEvXMouse(0x020C,wParam,lParam)
-                OnXButtonUp(eObj)
+                onXButtonUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x020D /*WM_XBUTTONDBLCLK*/ =>{=>
                 let eObj:RgfEvXMouse = RgfEvXMouse(0x020D,wParam,lParam)
-                OnXButtonDblClk(eObj)
+                onXButtonDblClk(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x020E /*WM_MOUSEHWHEEL*/ =>{=>
                 let eObj:RgfEvMouseWheel = RgfEvMouseWheel(0x020E,wParam,lParam)
-                OnMouseHWheel(eObj)
+                onMouseHWheel(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0210 /*WM_PARENTNOTIFY*/ =>{=>
                 let eObj:RgfEvParentNotify = RgfEvParentNotify(wParam,lParam)
-                OnParentNotify(eObj)
+                onParentNotify(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0211 /*WM_ENTERMENULOOP*/ =>{=>
                 let eObj:RgfEvMenuLoop = RgfEvMenuLoop(0x0211,wParam,lParam)
-                OnEnterMenuLoop(eObj)
+                onEnterMenuLoop(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0212 /*WM_EXITMENULOOP*/ =>{=>
                 let eObj:RgfEvMenuLoop = RgfEvMenuLoop(0x0212,wParam,lParam)
-                OnExitMenuLoop(eObj)
+                onExitMenuLoop(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0213 /*WM_NEXTMENU*/ =>{=>
                 let eObj:RgfEvNextMenu = RgfEvNextMenu(wParam,lParam)
-                OnNextMenu(eObj)
+                onNextMenu(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -5242,7 +5248,7 @@ public interface IEventMethod{
             }
             case 0x0214 /*WM_SIZING*/ =>{=>
                 let eObj:RgfEvSizing = RgfEvSizing(wParam,lParam)
-                OnSizing(eObj)
+                onSizing(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -5250,12 +5256,12 @@ public interface IEventMethod{
             }
             case 0x0215 /*WM_CAPTURECHANGED*/ =>{=>
                 let eObj:RgfEvCaptureChanged = RgfEvCaptureChanged(wParam,lParam)
-                OnCaptureChanged(eObj)
+                onCaptureChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0216 /*WM_MOVING*/ =>{=>
                 let eObj:RgfEvMoving = RgfEvMoving(wParam,lParam)
-                OnMoving(eObj)
+                onMoving(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -5263,162 +5269,162 @@ public interface IEventMethod{
             }
             case 0x0218 /*WM_POWERBROADCAST*/ =>{=>
                 let eObj:RgfEvPowerBroadcast = RgfEvPowerBroadcast(wParam,lParam)
-                OnPowerBroadcast(eObj)
+                onPowerBroadcast(eObj)
                 return (1,eObj.isOverride)
             }
             case 0x0219 /*WM_DEVICECHANGE*/ =>{=>
                 let eObj:RgfEvDeviceChange = RgfEvDeviceChange(wParam,lParam)
-                let retv = OnDeviceChange(eObj)
+                let retv = onDeviceChange(eObj)
                 return (if(retv){1}else{0x424D5144/*BROADCAST_QUERY_DENY*/},eObj.isOverride)
             }
             case 0x0220 /*WM_MDICREATE*/ =>{=>
                 let eObj:RgfEvMDICreate = RgfEvMDICreate(wParam,lParam)
-                let retv = OnMDICreate(eObj)
+                let retv = onMDICreate(eObj)
                 return if(retv){(1,false/*为真时向默认程序传递*/)}else{(0,true)}
             }
             case 0x0221 /*WM_MDIDESTROY*/ =>{=>
                 let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0221,wParam,lParam)
-                OnMDIDestroy(eObj)
+                onMDIDestroy(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0222 /*WM_MDIACTIVATE*/ =>{=>
                 let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0222,wParam,lParam)
-                OnMDIActivate(eObj)
+                onMDIActivate(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0223 /*WM_MDIRESTORE*/ =>{=>
                 let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0223,wParam,lParam)
-                OnMDIRestore(eObj)
+                onMDIRestore(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0224 /*WM_MDINEXT*/ =>{=>
                 let eObj:RgfEvMDINext = RgfEvMDINext(wParam,lParam)
-                OnMDINext(eObj)
+                onMDINext(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0225 /*WM_MDIMAXIMIZE*/ =>{=>
                 let eObj:RgfEvMDIHwnd = RgfEvMDIHwnd(0x0225,wParam,lParam)
-                OnMDIMaximize(eObj)
+                onMDIMaximize(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0226 /*WM_MDITILE*/ =>{=>
                 let eObj:RgfEvMDIDistributed = RgfEvMDIDistributed(0x0226,wParam,lParam)
-                let retv = OnMDITile(eObj)
+                let retv = onMDITile(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0227 /*WM_MDICASCADE*/ =>{=>
                 let eObj:RgfEvMDIDistributed = RgfEvMDIDistributed(0x0227,wParam,lParam)
-                let retv = OnMDICascade(eObj)
+                let retv = onMDICascade(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0228 /*WM_MDIICONARRANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0228,wParam,lParam)
-                OnMDIIconArrange(eObj)
+                onMDIIconArrange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0229 /*WM_MDIGETACTIVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0229,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDIGetActive(eObj)))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onMDIGetActive(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0230 /*WM_MDISETMENU*/ =>{=>
                 let eObj:RgfEvMDISetMenu = RgfEvMDISetMenu(wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDISetMenu(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onMDISetMenu(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x0231 /*WM_ENTERSIZEMOVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0231,wParam,lParam)
-                OnEnterSizeMove(eObj)
+                onEnterSizeMove(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0232 /*WM_EXITSIZEMOVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0232,wParam,lParam)
-                OnExitSizeMove(eObj)
+                onExitSizeMove(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0233 /*WM_DROPFILES*/ =>{=>
                 let eObj:RgfEvDropFiles = RgfEvDropFiles(wParam,lParam)
-                OnDropFiles(eObj)
+                onDropFiles(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0234 /*WM_MDIREFRESHMENU*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0234,wParam,lParam)
-                let retv:Int64 = rgfUtilRedefBit(UInt64(OnMDIRefreshMenu(eObj).toUIntNative()))
+                let retv:Int64 = rgfUtilRedefBit(UInt64(onMDIRefreshMenu(eObj).toUIntNative()))
                 return (retv,eObj.isOverride)
             }
             case 0x238 /*WM_POINTERDEVICECHANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x238,wParam,lParam)
-                OnPointerDeviceChange(eObj)
+                onPointerDeviceChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x239 /*WM_POINTERDEVICEINRANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x239,wParam,lParam)
-                OnPointerDeviceInRange(eObj)
+                onPointerDeviceInRange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x23a /*WM_POINTERDEVICEOUTOFRANGE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x23a,wParam,lParam)
-                OnPointerDeviceOutOfRange(eObj)
+                onPointerDeviceOutOfRange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0240 /*WM_TOUCH*/ =>{=>
                 let eObj:RgfEvTouch = RgfEvTouch(wParam,lParam)
-                OnTouch(eObj)
+                onTouch(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0241 /*WM_NCPOINTERUPDATE*/ =>{=>
                 let eObj:RgfEvNcPointer = RgfEvNcPointer(0x0241,wParam,lParam)
-                OnNcPointerUpdate(eObj)
+                onNcPointerUpdate(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0242 /*WM_NCPOINTERDOWN*/ =>{=>
                 let eObj:RgfEvNcPointer = RgfEvNcPointer(0x0242,wParam,lParam)
-                OnNcPointerDown(eObj)
+                onNcPointerDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0243 /*WM_NCPOINTERUP*/ =>{=>
                 let eObj:RgfEvNcPointer = RgfEvNcPointer(0x0243,wParam,lParam)
-                OnNcPointerUp(eObj)
+                onNcPointerUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0245 /*WM_POINTERUPDATE*/ =>{=>
                 let eObj:RgfEvPointer = RgfEvPointer(0x0245,wParam,lParam)
-                OnPointerUpdate(eObj)
+                onPointerUpdate(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0246 /*WM_POINTERDOWN*/ =>{=>
                 let eObj:RgfEvPointer = RgfEvPointer(0x0246,wParam,lParam)
-                OnPointerDown(eObj)
+                onPointerDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0247 /*WM_POINTERUP*/ =>{=>
                 let eObj:RgfEvPointer = RgfEvPointer(0x0247,wParam,lParam)
-                OnPointerUp(eObj)
+                onPointerUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0249 /*WM_POINTERENTER*/ =>{=>
                 let eObj:RgfEvPointer = RgfEvPointer(0x0247,wParam,lParam)
-                OnPointerEnter(eObj)
+                onPointerEnter(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x024a /*WM_POINTERLEAVE*/ =>{=>
                 let eObj:RgfEvPointer = RgfEvPointer(0x024a,wParam,lParam)
-                OnPointerLeave(eObj)
+                onPointerLeave(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x024b /*WM_POINTERACTIVATE*/ =>{=>
                 let eObj:RgfEvPointerActivate = RgfEvPointerActivate(wParam,lParam)
-                let retv = Int64(RgfEmPointerActivate.e2Num(OnPointerActivate(eObj)))
+                let retv = Int64(RgfEmPointerActivate.e2Num(onPointerActivate(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x024c /*WM_POINTERCAPTURECHANGED*/ =>{=>
                 let eObj:RgfEvPointerCaptureChanged = RgfEvPointerCaptureChanged(wParam,lParam)
-                OnPointerCaptureChanged(eObj)
+                onPointerCaptureChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x024d /*WM_TOUCHHITTESTING*/ =>{=>
                 let eObj:RgfEvTouchHitTesting = RgfEvTouchHitTesting(wParam,lParam)
-                let retv = OnTouchHitTesting(eObj)
+                let retv = onTouchHitTesting(eObj)
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -5426,273 +5432,277 @@ public interface IEventMethod{
             }
             case 0x024e /*WM_POINTERWHEEL*/ =>{=>
                 let eObj:RgfEvPointerWheel = RgfEvPointerWheel(0x024e,wParam,lParam)
-                OnPointerWheel(eObj)
+                onPointerWheel(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x024f /*WM_POINTERHWHEEL*/ =>{=>
                 let eObj:RgfEvPointerWheel = RgfEvPointerWheel(0x024f,wParam,lParam)
-                OnPointerHWheel(eObj)
+                onPointerHWheel(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0250 /*DM_POINTERHITTEST*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0250,wParam,lParam)
-                OnPointerHitTest(eObj)
+                onPointerHitTest(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0251 /*WM_POINTERROUTEDTO*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0251,wParam,lParam)
-                OnPointerRoutedTo(eObj)
+                onPointerRoutedTo(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0252 /*WM_POINTERROUTEDAWAY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0252,wParam,lParam)
-                OnPointerRoutedAway(eObj)
+                onPointerRoutedAway(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0253 /*WM_POINTERROUTEDRELEASED*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0253,wParam,lParam)
-                OnPointerRoutedReleased(eObj)
+                onPointerRoutedReleased(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0281 /*WM_IME_SETCONTEXT*/ =>{=>
                 let eObj:RgfEvImeSetContext = RgfEvImeSetContext(wParam,lParam)
-                return (OnImeSetContext(eObj),eObj.isOverride)
+                let retv = onImeSetContext(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0282 /*WM_IME_NOTIFY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0282,wParam,lParam)
-                return (OnImeNotify(eObj),eObj.isOverride)
+                let retv = onImeNotify(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0283 /*WM_IME_CONTROL*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0283,wParam,lParam)
-                return (OnImeControl(eObj),eObj.isOverride)
+                let retv = onImeControl(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0284 /*WM_IME_COMPOSITIONFULL*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0284,wParam,lParam)
-                OnImeCompositionFull(eObj)
+                onImeCompositionFull(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0285 /*WM_IME_SELECT*/ =>{=>
                 let eObj:RgfEvImeSelect = RgfEvImeSelect(wParam,lParam)
-                OnImeSelect(eObj)
+                onImeSelect(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0286 /*WM_IME_CHAR*/ =>{=>
                 let eObj:RgfEvChar = RgfEvChar(0x0286,wParam,lParam)
-                OnImeChar(eObj)
+                onImeChar(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0288 /*WM_IME_REQUEST*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0288,wParam,lParam)
-                return (OnImeRequest(eObj),eObj.isOverride)
+                let retv = onImeRequest(eObj)
+                return (retv,eObj.isOverride)
             }
             case 0x0290 /*WM_IME_KEYDOWN*/ =>{=>
                 let eObj:RgfEvKey = RgfEvKey(0x0290,wParam,lParam)
-                OnImeKeyDown(eObj)
+                onImeKeyDown(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0291 /*WM_IME_KEYUP*/ =>{=>
                 let eObj:RgfEvKey = RgfEvKey(0x0291,wParam,lParam)
-                OnImeKeyUp(eObj)
+                onImeKeyUp(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02A1 /*WM_MOUSEHOVER*/ =>{=>
                 let eObj:RgfEvMouse = RgfEvMouse(0x02A1,wParam,lParam)
-                OnMouseHover(eObj)
+                onMouseHover(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02A3 /*WM_MOUSELEAVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x02A3,wParam,lParam)
-                OnMouseLeave(eObj)
+                onMouseLeave(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02A0 /*WM_NCMOUSELEAVE*/ =>{=>
                 let eObj:RgfEvNcMouseHit = RgfEvNcMouseHit(wParam,lParam)
-                OnNcMouseHover(eObj)
+                onNcMouseHover(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02A2 /*WM_MOUSELEAVE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x02A2,wParam,lParam)
-                OnNcMouseLeave(eObj)
+                onNcMouseLeave(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02B1 /*WM_WTSSESSION_CHANGE*/ =>{=>
                 let eObj:RgfEvWtsSessionChange = RgfEvWtsSessionChange(wParam,lParam)
-                OnWtsSessionChange(eObj)
+                onWtsSessionChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02e0 /*WM_DPICHANGED*/ =>{=>
                 let eObj:RgfEvDpiChanged = RgfEvDpiChanged(wParam,lParam)
-                OnDpiChanged(eObj)
+                onDpiChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02e2 /*WM_DPICHANGED_BEFOREPARENT*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x02e2,wParam,lParam)
-                OnDpiChangedBeforeParent(eObj)
+                onDpiChangedBeforeParent(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02e3 /*WM_DPICHANGED_AFTERPARENT*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x02e3,wParam,lParam)
-                OnDpiChangedAfterParent(eObj)
+                onDpiChangedAfterParent(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x02e4 /*WM_GETDPISCALEDSIZE*/ =>{=>
                 let eObj:RgfEvGetDpiScaledSize = RgfEvGetDpiScaledSize(wParam,lParam)
-                let retv = OnGetDpiScaledSize(eObj)
+                let retv = onGetDpiScaledSize(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0300 /*WM_CUT*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0300,wParam,lParam)
-                OnCut(eObj)
+                onCut(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0301 /*WM_COPY*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0300,wParam,lParam)
-                OnCopy(eObj)
+                onCopy(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0302 /*WM_PASTE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0302,wParam,lParam)
-                OnPaste(eObj)
+                onPaste(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0303 /*WM_CLEAR*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0303,wParam,lParam)
-                OnClear(eObj)
+                onClear(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0304 /*WM_UNDO*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0304,wParam,lParam)
-                let retv = OnUnDo(eObj)
+                let retv = onUnDo(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0305 /*WM_RENDERFORMAT*/ =>{=>
                 let eObj:RgfEvRenderFormat = RgfEvRenderFormat(wParam,lParam)
-                OnRenderFormat(eObj)
+                onRenderFormat(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0306 /*WM_RENDERALLFORMATS*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0306,wParam,lParam)
-                OnRenderAllFormats(eObj)
+                onRenderAllFormats(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0307 /*WM_DESTROYCLIPBOARD*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0307,wParam,lParam)
-                OnDestroyClipboard(eObj)
+                onDestroyClipboard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0308 /*WM_DRAWCLIPBOARD*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0308,wParam,lParam)
-                OnDrawClipboard(eObj)
+                onDrawClipboard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0309 /*WM_PAINTCLIPBOARD*/ =>{=>
                 let eObj:RgfEvPaintClipboard = RgfEvPaintClipboard(wParam,lParam)
-                OnPaintClipboard(eObj)
+                onPaintClipboard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x030A /*WM_VSCROLLCLIPBOARD*/ =>{=>
                 let eObj:RgfEvScrollClipboard = RgfEvScrollClipboard(0x030A,wParam,lParam)
-                OnVScrollClipboard(eObj)
+                onVScrollClipboard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x030E /*WM_HSCROLLCLIPBOARD*/ =>{=>
                 let eObj:RgfEvScrollClipboard = RgfEvScrollClipboard(0x030E,wParam,lParam)
-                OnHScrollClipboard(eObj)
+                onHScrollClipboard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x030B /*WM_SIZECLIPBOARD*/ =>{=>
                 let eObj:RgfEvSizeClipboard = RgfEvSizeClipboard(wParam,lParam)
-                OnSizeClipboard(eObj)
+                onSizeClipboard(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x030C /*WM_ASKCBFORMATNAME*/ =>{=>
                 let eObj:RgfEvAskCbFormatName = RgfEvAskCbFormatName(wParam,lParam)
-                OnAskCbFormatName(eObj)
+                onAskCbFormatName(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x030D /*WM_CHANGECBCHAIN*/ =>{=>
                 let eObj:RgfEvChangeCbChain = RgfEvChangeCbChain(wParam,lParam)
-                OnChangeCbChain(eObj)
+                onChangeCbChain(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x030F /*WM_QUERYNEWPALETTE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x030F,wParam,lParam)
-                let retv = OnQueryNewPalette(eObj)
+                let retv = onQueryNewPalette(eObj)
                 return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0310 /*WM_PALETTEISCHANGING*/ =>{=>
                 let eObj:RgfEvPallette = RgfEvPallette(0x0310,wParam,lParam)
-                OnPalletteIsChanging(eObj)
+                onPalletteIsChanging(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0311 /*WM_PALETTECHANGED*/ =>{=>
                 let eObj:RgfEvPallette = RgfEvPallette(0x0311,wParam,lParam)
-                OnPalletteChanged(eObj)
+                onPalletteChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0312 /*WM_HOTKEY*/ =>{=>
                 let eObj:RgfEvHotKey = RgfEvHotKey(wParam,lParam)
-                OnHotKey(eObj)
+                onHotKey(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0317 /*WM_PRINT*/ =>{=>
                 let eObj:RgfEvPrint = RgfEvPrint(0x0317,wParam,lParam)
-                OnPrint(eObj)
+                onPrint(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0318 /*WM_PRINTCLIENT*/ =>{=>
                 let eObj:RgfEvPrint = RgfEvPrint(0x0318,wParam,lParam)
-                OnPrintClient(eObj)
+                onPrintClient(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0319 /*WM_APPCOMMAND*/ =>{=>
                 let eObj:RgfEvAppCommand = RgfEvAppCommand(wParam,lParam)
-                OnAppCommand(eObj)
+                onAppCommand(eObj)
                 return (1,eObj.isOverride)
             }
             case 0x031A /*WM_THEMECHANGED*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x031A,wParam,lParam)
-                OnThemeChanged(eObj)
+                onThemeChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x031d /*WM_CLIPBOARDUPDATE*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x031d,wParam,lParam)
-                OnClipboardUpdate(eObj)
+                onClipboardUpdate(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x031e /*WM_DWMCOMPOSITIONCHANGED*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x031e,wParam,lParam)
-                OnDwmCompositionChanged(eObj)
+                onDwmCompositionChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x031f /*WM_DWMNCRENDERINGCHANGED*/ =>{=>
                 let eObj:RgfEvDwmNcRenderingChanged = RgfEvDwmNcRenderingChanged(wParam,lParam)
-                OnDwmNcRenderingChanged(eObj)
+                onDwmNcRenderingChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0320 /*WM_DWMCOLORIZATIONCOLORCHANGED*/ =>{=>
                 let eObj:RgfEvDwmColorizationColorChanged = RgfEvDwmColorizationColorChanged(wParam,lParam)
-                OnDwmColorizationColorChanged(eObj)
+                onDwmColorizationColorChanged(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0321 /*WM_DWMWINDOWMAXIMIZEDCHANGE*/ =>{=>
                 let eObj:RgfEvDwmWindowMaximizedChange = RgfEvDwmWindowMaximizedChange(wParam,lParam)
-                OnDwmWindowMaximizedChange(eObj)
+                onDwmWindowMaximizedChange(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0323 /*WM_DWMSENDICONICTHUMBNAIL*/ =>{=>
                 let eObj:RgfEvDwmSendIconicThumbnail = RgfEvDwmSendIconicThumbnail(wParam,lParam)
-                OnDwmSendIconicThumbnail(eObj)
+                onDwmSendIconicThumbnail(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x0326 /*WM_DWMSENDICONICLIVEPREVIEWBITMAP*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x0326,wParam,lParam)
-                OnDwmSendIconicLivePreviewBitmap(eObj)
+                onDwmSendIconicLivePreviewBitmap(eObj)
                 return (0,eObj.isOverride)
             }
             case 0x033f /*WM_GETTITLEBARINFOEX*/ =>{=>
                 let eObj:RgfEvGetTitleBarInfoEx = RgfEvGetTitleBarInfoEx(wParam,lParam)
-                OnGetTitleBarInfoEx(eObj)
+                onGetTitleBarInfoEx(eObj)
                 return (0,eObj.isOverride)
             }
 
@@ -5722,154 +5732,154 @@ public interface IEventMethod{
     //WM_TABLET_FIRST 和 WM_TABLET_LAST 同上
 
     // 窗口创建
-    func OnCreate(e:RgfEvCreate):Bool{
+    func onCreate(e:RgfEvCreate):Bool{
         e.isOverride = false
         return true;
     }
     // 窗口非客户区创建
-    func OnNCCreate(e:RgfEvCreate):Bool{
+    func onNCCreate(e:RgfEvCreate):Bool{
         e.isOverride = false
         return true;
     }
     // 窗口销毁
-    func OnDestroy(e:RgfEvCore):Unit{
+    func onDestroy(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 窗口非客户区销毁
-    func OnNCDestroy(e:RgfEvCore):Unit{
+    func onNCDestroy(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 窗口移动
-    func OnMove(e:RgfEvMove):Unit{
+    func onMove(e:RgfEvMove):Unit{
         e.isOverride = false
     }
     // 窗口尺寸调整
-    func OnSize(e:RgfEvSize):Unit{
+    func onSize(e:RgfEvSize):Unit{
         e.isOverride = false
     }
     // 窗口激活
-    func OnActivate(e:RgfEvActivate):Unit{
+    func onActivate(e:RgfEvActivate):Unit{
         e.isOverride = false
     }
     // 窗口获得焦点
-    func OnSetFocus(e:RgfEvSetFocus):Unit{
+    func onSetFocus(e:RgfEvSetFocus):Unit{
         e.isOverride = false
     }
     // 窗口失去焦点
-    func OnKillFocus(e:RgfEvKillFocus):Unit{
+    func onKillFocus(e:RgfEvKillFocus):Unit{
         e.isOverride = false
     }
     // 窗口启用或禁用
-    func OnEnable(e:RgfEvEnable):Unit{
+    func onEnable(e:RgfEvEnable):Unit{
         e.isOverride = false
     }
     // 窗口是否可重绘
-    func OnSetRedraw(e:RgfEvSetRedraw):Unit{
+    func onSetRedraw(e:RgfEvSetRedraw):Unit{
         e.isOverride = false
     }
     // 窗口设置文本
-    func OnSetText(e:RgfEvSetText):Bool{
+    func onSetText(e:RgfEvSetText):Bool{
         e.isOverride = false
         return true
     }
     // 获取窗口指定长度字符串
-    func OnGetText(e:RgfEvGetText):Int64{
+    func onGetText(e:RgfEvGetText):Int64{
         e.isOverride = false
         return 0
     }
     // 获取字符串长度
-    func OnGetTextlength(e:RgfEvCore):Int64{
+    func onGetTextlength(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 获取字符串长度
-    func OnCloss(e:RgfEvCore):Unit{
+    func onCloss(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当用户选择结束会话或应用程序调用某个系统关闭函数时触发
-    func OnQueryEndSession(e:RgfEvQueryEndSession):Bool{
+    func onQueryEndSession(e:RgfEvQueryEndSession):Bool{
         e.isOverride = false
         // 出于尊重用户的选择，应该返回 true
         return true
     }
     // 当用户请求将窗口还原到其以前的大小和位置时，发送到图标
-    func OnQueryOpen(e:RgfEvCore):Bool{
+    func onQueryOpen(e:RgfEvCore):Bool{
         e.isOverride = false
         return true
     }
-    // 系统处理OnQueryEndSession的结果后，会将OnEndSession发送到应用程序。 OnEndSession消息通知应用程序会话是否已结束
-    func OnEndSession(e:RgfEvEndSession):Unit{
+    // 系统处理onQueryEndSession的结果后，会将OnEndSession发送到应用程序。 OnEndSession消息通知应用程序会话是否已结束
+    func onEndSession(e:RgfEvEndSession):Unit{
         e.isOverride = false
     }
     // 系统配色更改
-    func OnSysColorChange(e:RgfEvCore):Unit{
+    func onSysColorChange(e:RgfEvCore):Unit{
         //e.isOverride = false // <-- 作为通知，始终具备传递属性
     }
     // 窗口显示或隐藏
-    func OnShowWindow(e:RgfEvShow):Unit{
+    func onShowWindow(e:RgfEvShow):Unit{
         e.isOverride = false
     }
     // 系统在参数设置更改时触发
-    func OnSettingChange(e:RgfEvSettingChange):Unit{
+    func onSettingChange(e:RgfEvSettingChange):Unit{
         e.isOverride = false
     }
     // 在用户更改设备模式设置时触发
-    func OnDevModeChange(e:RgfEvDevModeChange):Unit{
+    func onDevModeChange(e:RgfEvDevModeChange):Unit{
         e.isOverride = false
     }
     // 激活应用状态更改
-    func OnActivateApp(e:RgfEvActivateApp):Unit{
+    func onActivateApp(e:RgfEvActivateApp):Unit{
         e.isOverride = false
     }
     // 系统字体资源更改
-    func OnFontChange(e:RgfEvCore):Unit{
+    func onFontChange(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 系统时间被更改
-    func OnTimeChange(e:RgfEvCore):Unit{
+    func onTimeChange(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 取消某些模式，例如鼠标捕获。或当显示对话框或消息框时触发
-    func OnCancelMode(e:RgfEvCore):Unit{
+    func onCancelMode(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 未捕获鼠标输入并且鼠标光标在窗口内移动
-    func OnSetCursor(e:RgfEvSetCursor):Unit{
+    func onSetCursor(e:RgfEvSetCursor):Unit{
         e.isOverride = false
     }
     // 鼠标激活窗口
-    func OnMouseActivate(e:RgfEvMouseActivate):RgfEmMouseActivate{
+    func onMouseActivate(e:RgfEvMouseActivate):RgfEmMouseActivate{
         e.isOverride = false
         return RgfEmMouseActivate.Activate
     }
     // 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
-    func OnChildActivate(e:RgfEvCore):Unit{
+    func onChildActivate(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 由基于计算机的训练 (CBT) 应用程序发送触发
-    func OnQueueSync(e:RgfEvCore):Unit{
+    func onQueueSync(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
-    func OnGetMinMaxInfo(e:RgfEvGetMinMaxInfo):Unit{
+    func onGetMinMaxInfo(e:RgfEvGetMinMaxInfo):Unit{
         e.isOverride = false
     }
     // 发送到对话框过程，以将键盘焦点设置为对话框中的其他控件
-    func OnNextDlgCtl(e:RgfEvNextDlgCtl):Unit{
+    func onNextDlgCtl(e:RgfEvNextDlgCtl):Unit{
         e.isOverride = false
     }
     // 当按钮、组合框、列表框或菜单的可视方面发生更改时，发送到所有者绘制的按钮、组合框、列表框或菜单的父窗口
-    func OnDrawItem(e:RgfEvDrawItem):Bool{
+    func onDrawItem(e:RgfEvDrawItem):Bool{
         e.isOverride = false
         return true
     }
     // 通知系统所有者绘制的控件或菜单项的尺寸。 这允许系统正确处理用户与控件的交互
-    func OnMeasureItem(e:RgfEvMeasureItem):Bool{
+    func onMeasureItem(e:RgfEvMeasureItem):Bool{
         e.isOverride = false
         return true
     }
     // 框架调用此成员函数来告知所有者绘制列表框或组合框的所有者该列表框或组合框已销毁，或者项已经被销毁
-    func OnDeleteItem(e:RgfEvDeleteItem):Bool{
+    func onDeleteItem(e:RgfEvDeleteItem):Bool{
         e.isOverride = false
         return true
     }
@@ -5879,16 +5889,16 @@ public interface IEventMethod{
      * 返回值 -1 表示列表框应执行默认操作来响应击键。
      * 不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作
     */
-    func OnVKeyToItem(e:RgfEvVKeyToItem):Int64{
+    func onVKeyToItem(e:RgfEvVKeyToItem):Int64{
         e.isOverride = false
         return 0
     }
     // 设置控件在绘制文本时要使用的字体
-    func OnSetFont(e:RgfEvSetFont):Unit{
+    func onSetFont(e:RgfEvSetFont):Unit{
         e.isOverride = false
     }
     // 获取控件在绘制文本时要使用的字体
-    func OnGetFont(e:RgfEvCore):CPointer<Unit>{
+    func onGetFont(e:RgfEvCore):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
@@ -5899,7 +5909,7 @@ public interface IEventMethod{
      * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
      * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
     */
-    func OnSetHotKey(e:RgfEvSetHotKey):Int64{
+    func onSetHotKey(e:RgfEvSetHotKey):Int64{
         e.isOverride = false
         return 1
     }
@@ -5910,7 +5920,7 @@ public interface IEventMethod{
      * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
      * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
     */
-    func OnGetHotKey(e:RgfEvCore):Int64{
+    func onGetHotKey(e:RgfEvCore):Int64{
         e.isOverride = false
         return 1
     }
@@ -5921,87 +5931,87 @@ public interface IEventMethod{
      * 该光标或图标必须与显示驱动程序的分辨率兼容。 
      * 如果应用程序返回 NULL，则系统将显示默认游标
     */ 
-    func OnQueryDragIcon(e:RgfEvCore):CPointer<Unit>{
+    func onQueryDragIcon(e:RgfEvCore):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
-    func OnCompareItem(e:RgfEvCompareItem):RgfEmCompare{
+    func onCompareItem(e:RgfEvCompareItem):RgfEmCompare{
         e.isOverride = false
         return RgfEmCompare.Equal
     }
     // 请求获取对象
-    func OnGetObject(e:RgfEvGetObject):Int64{
+    func onGetObject(e:RgfEvGetObject):Int64{
         e.isOverride = false
         return 0
     }
     // 系统内存不足，当系统在 30 到 60 秒间隔内检测到超过 12.5% 的系统时间用于压缩内存时触发
-    func OnCompacting(e:RgfEvCompacting):Unit{
+    func onCompacting(e:RgfEvCompacting):Unit{
         e.isOverride = false
     }
     // 即将更改大小、位置或 Z 顺序时触发
-    func OnWindowPosChanging(e:RgfEvWindowPosChange):Unit{
+    func onWindowPosChanging(e:RgfEvWindowPosChange):Unit{
         e.isOverride = false
     }
     // 更改大小、位置或 Z 顺序时触发
-    func OnWindowPosChanged(e:RgfEvWindowPosChange):Unit{
+    func onWindowPosChanged(e:RgfEvWindowPosChange):Unit{
         e.isOverride = false
     }
     // 将数据从一个应用程序复制到另一个应用程序
-    func OnCopyData(e:RgfEvCopyData):Bool{
+    func onCopyData(e:RgfEvCopyData):Bool{
         e.isOverride = false
         return true
     }
     // 消息通知，当事件发生或控件需要一些信息时，由公共控件发送到其父窗口
-    func OnNotify(e:RgfEvCore):Int64{
+    func onNotify(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 当用户选择新的输入语言时触发
-    func OnInputLangChangeRequest(e:RgfEvInputLangChangeRequest):Unit{
+    func onInputLangChangeRequest(e:RgfEvInputLangChangeRequest):Unit{
         //e.isOverride = false
         // WM_INPUTLANGCHANGEREQUEST 消息具备传递属性，始终传递
     }
     // 更改应用程序的输入语言后触发
-    func OnInputLangChange(e:RgfEvInputLangChange):Unit{
+    func onInputLangChange(e:RgfEvInputLangChange):Unit{
         e.isOverride = false
     }
     // 当用户单击可创作型按钮时触发
-    func OnTCard(e:RgfEvTCard):Unit{
+    func onTCard(e:RgfEvTCard):Unit{
         e.isOverride = false
     }
     // 用户按下 F1 打开帮助
-    func OnHelp(e:RgfEvHelp):Unit{
+    func onHelp(e:RgfEvHelp):Unit{
         e.isOverride = false
     }
     // 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
-    func OnNotifyFormat(e:RgfEvNotifyFormat):RgfEmNotifyRtv{
+    func onNotifyFormat(e:RgfEvNotifyFormat):RgfEmNotifyRtv{
         e.isOverride = false
         return RgfEmNotifyRtv.Unicode
     }
     // 通知窗口用户希望显示上下文菜单。 用户可能单击了鼠标右键 (在窗口中右键单击) ，按下了 Shift+F10 或按下了应用程序键， (上下文菜单键) 某些键盘上可用
-    func OnContextMenu(e:RgfEvContextMenu):Unit{
+    func onContextMenu(e:RgfEvContextMenu):Unit{
         e.isOverride = false
     }
     // 将更改窗口的一个或多个样式时触发
-    func OnStyleChanging(e:RgfEvStyleChange):Unit{
+    func onStyleChanging(e:RgfEvStyleChange):Unit{
         e.isOverride = false
     }
     // 窗口的一个或多个样式已更改时触发
-    func OnStyleChanged(e:RgfEvStyleChange):Unit{
+    func onStyleChanged(e:RgfEvStyleChange):Unit{
         e.isOverride = false
     }
     // 系统显示分辨率更改
-    func OnDisplayChange(e:RgfEvDisplayChange):Unit{
+    func onDisplayChange(e:RgfEvDisplayChange):Unit{
         e.isOverride = false
     }
     // 获取图标
-    func OnGetIcon(e:RgfEvGetIcon):CPointer<Unit>{
+    func onGetIcon(e:RgfEvGetIcon):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 设置新图标
-    func OnSetIcon(e:RgfEvSetIcon):CPointer<Unit>{
+    func onSetIcon(e:RgfEvSetIcon):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
@@ -6018,21 +6028,21 @@ public interface IEventMethod{
         WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
         此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
     */
-    func OnCalcSize(e:RgfEvCalcSize):Int64 {
+    func onCalcSize(e:RgfEvCalcSize):Int64 {
         e.isOverride = false
         return 0
     }
     // 非客户区命中测试
-    func OnNcHitTest(e:RgfEvNcHitTest):RgfEmHitTest{
+    func onNcHitTest(e:RgfEvNcHitTest):RgfEmHitTest{
         e.isOverride = false
         return RgfEmHitTest.NowHere
     }
     // 绘制非客户区
-    func OnNcPaint(e:RgfEvNcPaint):Unit{
+    func onNcPaint(e:RgfEvNcPaint):Unit{
         e.isOverride = false
     }
     // 非客户区激活
-    func OnNcActivate(e:RgfEvNcActivate):Bool{
+    func onNcActivate(e:RgfEvNcActivate):Bool{
         e.isOverride = false
         return true
     }
@@ -6050,207 +6060,207 @@ public interface IEventMethod{
         DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
         DLGC_WANTTAB 0x0002
     */
-    func OnGetDlgCode(e:RgfEvGetDlgCode):Int64{
+    func onGetDlgCode(e:RgfEvGetDlgCode):Int64{
         e.isOverride = false
         return 0
     }
     // 用于同步绘制，同时避免链接独立的 GUI 线程
-    func OnSyncPaint(e:RgfEvCore):Int64{
+    func onSyncPaint(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 非客户区光标移动
-    func OnNcMouseMove(e:RgfEvNcMouse):Unit{
+    func onNcMouseMove(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区按下鼠标左键
-    func OnNcLButtonDown(e:RgfEvNcMouse):Unit{
+    func onNcLButtonDown(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区释放鼠标左键
-    func OnNcLButtonUp(e:RgfEvNcMouse):Unit{
+    func onNcLButtonUp(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区双击鼠标左键
-    func OnNcLButtonDblClk(e:RgfEvNcMouse):Unit{
+    func onNcLButtonDblClk(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区按下鼠标右键
-    func OnNcRButtonDown(e:RgfEvNcMouse):Unit{
+    func onNcRButtonDown(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区释放鼠标右键
-    func OnNcRButtonUp(e:RgfEvNcMouse):Unit{
+    func onNcRButtonUp(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区双击鼠标右键
-    func OnNcRButtonDblClk(e:RgfEvNcMouse):Unit{
+    func onNcRButtonDblClk(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区按下鼠标中键
-    func OnNcMButtonDown(e:RgfEvNcMouse):Unit{
+    func onNcMButtonDown(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区释放鼠标中键
-    func OnNcMButtonUp(e:RgfEvNcMouse):Unit{
+    func onNcMButtonUp(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区双击鼠标中键
-    func OnNcMButtonDblClk(e:RgfEvNcMouse):Unit{
+    func onNcMButtonDblClk(e:RgfEvNcMouse):Unit{
         e.isOverride = false
     }
     // 非客户区按下鼠标X键
-    func OnNcXButtonDown(e:RgfEvNcXMouse):Unit{
+    func onNcXButtonDown(e:RgfEvNcXMouse):Unit{
         e.isOverride = false
     }
     // 非客户区释放鼠标X键
-    func OnNcXButtonUp(e:RgfEvNcXMouse):Unit{
+    func onNcXButtonUp(e:RgfEvNcXMouse):Unit{
         e.isOverride = false
     }
     // 非客户区双击鼠标X键
-    func OnNcXButtonDblClk(e:RgfEvNcXMouse):Unit{
+    func onNcXButtonDblClk(e:RgfEvNcXMouse):Unit{
         e.isOverride = false
     }
     // 注册接收原始输入的窗口会触发此方法
-    func OnInputDeviceChange(e:RgfEvInputDeviceChange):Unit{
+    func onInputDeviceChange(e:RgfEvInputDeviceChange):Unit{
         e.isOverride = false
     }
     // 窗口正在获取原始输入
-    func OnInput(e:RgfEvInput):Unit{
+    func onInput(e:RgfEvInput):Unit{
         e.isOverride = false
     }
     // 键按下
-    func OnKeyDown(e:RgfEvKey):Unit{
+    func onKeyDown(e:RgfEvKey):Unit{
         e.isOverride = false
     }
     // 键释放
-    func OnKeyUp(e:RgfEvKey):Unit{
+    func onKeyUp(e:RgfEvKey):Unit{
         e.isOverride = false
     }
     // 字符输入
-    func OnChar(e:RgfEvChar):Unit{
+    func onChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
     // 死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
-    func OnDeadChar(e:RgfEvChar):Unit{
+    func onDeadChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
     // 系统键按下（当用户释放按住 Alt 键时按下的键）
-    func OnSysKeyDown(e:RgfEvKey):Unit{
+    func onSysKeyDown(e:RgfEvKey):Unit{
         e.isOverride = false
     }
     // 系统键释放（当用户释放按住 Alt 键时按下的键）
-    func OnSysKeyUp(e:RgfEvKey):Unit{
+    func onSysKeyUp(e:RgfEvKey):Unit{
         e.isOverride = false
     }
     // 系统字符输入
-    func OnSysChar(e:RgfEvChar):Unit{
+    func onSysChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
     // 系统死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
-    func OnSysDeadChar(e:RgfEvChar):Unit{
+    func onSysDeadChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
     // Unicode字符输入 UTF-32
-    func OnUniChar(e:RgfEvChar):Unit{
+    func onUniChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
     // 在输入法生成组合字符串之前立即触发
-    func OnImeStartComposition(e:RgfEvCore):Unit{
+    func onImeStartComposition(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 在输入法生成组合字符串之后触发
-    func OnImeEndComposition(e:RgfEvCore):Unit{
+    func onImeEndComposition(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当输入法因击键而更改组合状态时触发
-    func OnImeComposition(e:RgfEvImeComposition):Unit{
+    func onImeComposition(e:RgfEvImeComposition):Unit{
         e.isOverride = false
     }
     // 初始化对话框触发
-    func OnInitDialog(e:RgfEvInitDialog):Bool{
+    func onInitDialog(e:RgfEvInitDialog):Bool{
         e.isOverride = false
         return true
     }
     // 命令触发
-    func OnCommand(e:RgfEvCore):Int64{
+    func onCommand(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 系统命令触发
-    func OnSysCommand(e:RgfEvSysCommand):Int64{
+    func onSysCommand(e:RgfEvSysCommand):Int64{
         e.isOverride = false
         return 0
     }
     // 时钟事件
-    func OnTimer(e:RgfEvTimer):Unit{
+    func onTimer(e:RgfEvTimer):Unit{
         e.isOverride = false
     }
     // 水平滚动条事件
-    func OnHScroll(e:RgfEvScroll):Unit{
+    func onHScroll(e:RgfEvScroll):Unit{
         e.isOverride = false
     }
     // 垂直滚动条事件
-    func OnVScroll(e:RgfEvScroll):Unit{
+    func onVScroll(e:RgfEvScroll):Unit{
         e.isOverride = false
     }
     // 当菜单即将变为活动状态时发送
-    func OnInitMenu(e:RgfEvInitMenu):Unit{
+    func onInitMenu(e:RgfEvInitMenu):Unit{
         e.isOverride = false
     }
     // 弹出菜单即将变为获得状态
-    func OnInitMenuPopup(e:RgfEvInitMenuPopup):Unit{
+    func onInitMenuPopup(e:RgfEvInitMenuPopup):Unit{
         e.isOverride = false
     }
     // 选择菜单
-    func OnMenuSelect(e:RgfEvMenuSelect):Unit{
+    func onMenuSelect(e:RgfEvMenuSelect):Unit{
         e.isOverride = false
     }
     // 手势触发
-    func OnGesture(e:RgfEvGesture):Unit{
+    func onGesture(e:RgfEvGesture):Unit{
         e.isOverride = false
     }
     // 本消息可设置手势配置
-    func OnGestureNotify(e:RgfEvGestureNotify):Unit{
+    func onGestureNotify(e:RgfEvGestureNotify):Unit{
         e.isOverride = false
     }
     // 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
-    func OnMenuChar(e:RgfEvMenuChar):RgfEmMenuCharRet{
+    func onMenuChar(e:RgfEvMenuChar):RgfEmMenuCharRet{
         e.isOverride = false
         return RgfEmMenuCharRet.Ignore
     }
     // 对话框或消息框进入空闲状态
-    func OnEnterIdle(e:RgfEvEnterIdle):Unit{
+    func onEnterIdle(e:RgfEvEnterIdle):Unit{
         e.isOverride = false
     }
     // 菜单上释放鼠标右键
-    func OnMenuRButtonUp(e:RgfEvMenuIdx):Unit{
+    func onMenuRButtonUp(e:RgfEvMenuIdx):Unit{
         e.isOverride = false
     }
     // 当用户拖动菜单项时触发
-    func OnMenuDrag(e:RgfEvMenuIdx):RgfEmMenuDragRet{
+    func onMenuDrag(e:RgfEvMenuIdx):RgfEmMenuDragRet{
         e.isOverride = false
         return RgfEmMenuDragRet.Continue
     }
     // 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
-    func OnMenuGetObject(e:RgfEvMenuGetObject):RgfEmMenuGetObjectRet{
+    func onMenuGetObject(e:RgfEvMenuGetObject):RgfEmMenuGetObjectRet{
         e.isOverride = false
         return RgfEmMenuGetObjectRet.NoInterface
     }
     // 在下拉菜单或子菜单已销毁时触发
-    func OnUnInitMenuPopup(e:RgfEvUnInitMenuPopup):Unit{
+    func onUnInitMenuPopup(e:RgfEvUnInitMenuPopup):Unit{
         e.isOverride = false
     }
     // 当用户从菜单进行选择时触发
-    func OnMenuCommand(e:RgfEvMenuIdx):Unit{
+    func onMenuCommand(e:RgfEvMenuIdx):Unit{
         e.isOverride = false
     }
     // 在应更改用户界面 (UI) 状态时触发
-    func OnChangeUIState(e:RgfEvUIState):Unit{
+    func onChangeUIState(e:RgfEvUIState):Unit{
         e.isOverride = false
     }
     // 调用以更改指定窗口及其所有子窗口的用户界面 (UI) 状态
-    func OnUpdateUIState(e:RgfEvUIState):Unit{
+    func onUpdateUIState(e:RgfEvUIState):Unit{
         e.isOverride = false
     }
     /**
@@ -6260,495 +6270,495 @@ public interface IEventMethod{
         UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
         UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。
     */
-    func OnQueryUIState(e:RgfEvCore):Int64{
+    func onQueryUIState(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 在系统绘制消息框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorMsgBox(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorMsgBox(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 在系统绘制编辑框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorEdit(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorEdit(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 在系统绘制列表框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorListBox(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorListBox(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 在系统绘制按钮之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorBtn(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorBtn(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 在系统绘制对话框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorDlg(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorDlg(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 在系统绘制滚动条之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorScrollBar(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorScrollBar(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 在系统绘制静态控件之前发送到父窗口，用于修改色彩，返回画刷句柄
-    func OnCtlColorStatic(e:RgfEvCtlColor):CPointer<Unit>{
+    func onCtlColorStatic(e:RgfEvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 客户区光标移动
-    func OnMouseMove(e:RgfEvMouse):Unit{
+    func onMouseMove(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区按下鼠标左键
-    func OnLButtonDown(e:RgfEvMouse):Unit{
+    func onLButtonDown(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区释放鼠标左键
-    func OnLButtonUp(e:RgfEvMouse):Unit{
+    func onLButtonUp(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区双击鼠标左键
-    func OnLButtonDblClk(e:RgfEvMouse):Unit{
+    func onLButtonDblClk(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区按下鼠标右键
-    func OnRButtonDown(e:RgfEvMouse):Unit{
+    func onRButtonDown(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区释放鼠标右键
-    func OnRButtonUp(e:RgfEvMouse):Unit{
+    func onRButtonUp(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区双击鼠标右键
-    func OnRButtonDblClk(e:RgfEvMouse):Unit{
+    func onRButtonDblClk(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区按下鼠标中键
-    func OnMButtonDown(e:RgfEvMouse):Unit{
+    func onMButtonDown(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区释放鼠标中键
-    func OnMButtonUp(e:RgfEvMouse):Unit{
+    func onMButtonUp(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 客户区双击鼠标中键
-    func OnMButtonDblClk(e:RgfEvMouse):Unit{
+    func onMButtonDblClk(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 当鼠标滚轮倾斜或旋转时触发
-    func OnMouseWheel(e:RgfEvMouseWheel):Unit{
+    func onMouseWheel(e:RgfEvMouseWheel):Unit{
         e.isOverride = false
     }
     // 客户区按下鼠标X键
-    func OnXButtonDown(e:RgfEvXMouse):Unit{
+    func onXButtonDown(e:RgfEvXMouse):Unit{
         e.isOverride = false
     }
     // 客户区释放鼠标X键
-    func OnXButtonUp(e:RgfEvXMouse):Unit{
+    func onXButtonUp(e:RgfEvXMouse):Unit{
         e.isOverride = false
     }
     // 客户区双击鼠标X键
-    func OnXButtonDblClk(e:RgfEvXMouse):Unit{
+    func onXButtonDblClk(e:RgfEvXMouse):Unit{
         e.isOverride = false
     }
     // 当鼠标水平滚轮倾斜或旋转时触发
-    func OnMouseHWheel(e:RgfEvMouseWheel):Unit{
+    func onMouseHWheel(e:RgfEvMouseWheel):Unit{
         e.isOverride = false
     }
     // 当创建或销毁父级的子窗口时，或者在光标位于子窗口上的情况下当用户单击鼠标按钮时触发
-    func OnParentNotify(e:RgfEvParentNotify):Unit{
+    func onParentNotify(e:RgfEvParentNotify):Unit{
         e.isOverride = false
     }
     // 进入菜单模式循环后触发
-    func OnEnterMenuLoop(e:RgfEvMenuLoop):Unit{
+    func onEnterMenuLoop(e:RgfEvMenuLoop):Unit{
         e.isOverride = false
     }
     // 退出菜单模式循环后触发
-    func OnExitMenuLoop(e:RgfEvMenuLoop):Unit{
+    func onExitMenuLoop(e:RgfEvMenuLoop):Unit{
         e.isOverride = false
     }
     // 使用向右键或向左键在菜单栏和系统菜单之间切换时触发
-    func OnNextMenu(e:RgfEvNextMenu):Unit{
+    func onNextMenu(e:RgfEvNextMenu):Unit{
         e.isOverride = false
     }
     // 窗口正在调整尺寸中
-    func OnSizing(e:RgfEvSizing):Unit{
+    func onSizing(e:RgfEvSizing):Unit{
         e.isOverride = false
     }
     // 丢失鼠标捕获时触发
-    func OnCaptureChanged(e:RgfEvCaptureChanged):Unit{
+    func onCaptureChanged(e:RgfEvCaptureChanged):Unit{
         e.isOverride = false
     }
     // 窗口正在移动中
-    func OnMoving(e:RgfEvMoving):Unit{
+    func onMoving(e:RgfEvMoving):Unit{
         e.isOverride = false
     }
     // 通知应用程序发生了某个电源管理事件
-    func OnPowerBroadcast(e:RgfEvPowerBroadcast):Unit{
+    func onPowerBroadcast(e:RgfEvPowerBroadcast):Unit{
         e.isOverride = false
     }
     // 通知应用程序设备或计算机的硬件配置发生更改
-    func OnDeviceChange(e:RgfEvDeviceChange):Bool{
+    func onDeviceChange(e:RgfEvDeviceChange):Bool{
         e.isOverride = false
         return true
     }
     // MDI窗口创建
-    func OnMDICreate(e:RgfEvMDICreate):Bool{
+    func onMDICreate(e:RgfEvMDICreate):Bool{
         e.isOverride = false
         return true;
     }
     // MDI窗口销毁
-    func OnMDIDestroy(e:RgfEvMDIHwnd):Unit{
+    func onMDIDestroy(e:RgfEvMDIHwnd):Unit{
         e.isOverride = false
     }
     // MDI窗口激活
-    func OnMDIActivate(e:RgfEvMDIHwnd):Unit{
+    func onMDIActivate(e:RgfEvMDIHwnd):Unit{
         e.isOverride = false
     }
     // MDI窗口恢复
-    func OnMDIRestore(e:RgfEvMDIHwnd):Unit{
+    func onMDIRestore(e:RgfEvMDIHwnd):Unit{
         e.isOverride = false
     }
     // MDI激活下一个或上一个子窗口
-    func OnMDINext(e:RgfEvMDINext):Unit{
+    func onMDINext(e:RgfEvMDINext):Unit{
         e.isOverride = false
     }
     // MDI客户端窗口最大化 MDI 子窗口
-    func OnMDIMaximize(e:RgfEvMDIHwnd):Unit{
+    func onMDIMaximize(e:RgfEvMDIHwnd):Unit{
         e.isOverride = false
     }
     // MDI 子窗口平铺
-    func OnMDITile(e:RgfEvMDIDistributed):Bool{
+    func onMDITile(e:RgfEvMDIDistributed):Bool{
         e.isOverride = false
         return true
     }
     // MDI 子窗口层叠
-    func OnMDICascade(e:RgfEvMDIDistributed):Bool{
+    func onMDICascade(e:RgfEvMDIDistributed):Bool{
         e.isOverride = false
         return true
     }
     // MDI 客户端窗口排列所有最小化的 MDI 子窗口
-    func OnMDIIconArrange(e:RgfEvCore):Unit{
+    func onMDIIconArrange(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 检索活动 MDI 子窗口的句柄
-    func OnMDIGetActive(e:RgfEvCore):RgfHwnd{
+    func onMDIGetActive(e:RgfEvCore):RgfHwnd{
         e.isOverride = false
         return 0
     }
     // MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的窗口菜单
-    func OnMDISetMenu(e:RgfEvMDISetMenu):CPointer<Unit>{
+    func onMDISetMenu(e:RgfEvMDISetMenu):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 进入窗口移动或缩放周期
-    func OnEnterSizeMove(e:RgfEvCore):Unit{
+    func onEnterSizeMove(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 退出窗口移动或缩放周期
-    func OnExitSizeMove(e:RgfEvCore):Unit{
+    func onExitSizeMove(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当用户在一个已将自身注册为所放置文件的接收方的窗口上释放鼠标左键时触发
-    func OnDropFiles(e:RgfEvDropFiles):Unit{
+    func onDropFiles(e:RgfEvDropFiles):Unit{
         e.isOverride = false
     }
     // 刷新MDI框架窗口菜单
-    func OnMDIRefreshMenu(e:RgfEvCore):CPointer<Unit>{
+    func onMDIRefreshMenu(e:RgfEvCore):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     // 当附加了数字化器的监视器的设置发生更改时触发
-    func OnPointerDeviceChange(e:RgfEvCore):Unit{
+    func onPointerDeviceChange(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 在输入数字化器的监视器的范围内检测到指针设备时触发
-    func OnPointerDeviceInRange(e:RgfEvCore):Unit{
+    func onPointerDeviceInRange(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当设备离开输入数字化器的监视器的范围时时触发
-    func OnPointerDeviceOutOfRange(e:RgfEvCore):Unit{
+    func onPointerDeviceOutOfRange(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 触屏事件
-    func OnTouch(e:RgfEvTouch):Unit{
+    func onTouch(e:RgfEvTouch):Unit{
         e.isOverride = false
     }
     // 当指针在窗口的非客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的非客户端区域上方时触发
-    func OnNcPointerUpdate(e:RgfEvNcPointer):Unit{
+    func onNcPointerUpdate(e:RgfEvNcPointer):Unit{
         e.isOverride = false
     }
     // 当指针在窗口的非工作区上触摸时触发
-    func OnNcPointerDown(e:RgfEvNcPointer):Unit{
+    func onNcPointerDown(e:RgfEvNcPointer):Unit{
         e.isOverride = false
     }
     // 在窗口的非客户端区域上进行触摸的指针断开触摸时触发
-    func OnNcPointerUp(e:RgfEvNcPointer):Unit{
+    func onNcPointerUp(e:RgfEvNcPointer):Unit{
         e.isOverride = false
     }
     // 当指针在窗口的客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的客户端区域上方时触发
-    func OnPointerUpdate(e:RgfEvPointer):Unit{
+    func onPointerUpdate(e:RgfEvPointer):Unit{
         e.isOverride = false
     }
     // 当指针在窗口的工作区上触摸时触发
-    func OnPointerDown(e:RgfEvPointer):Unit{
+    func onPointerDown(e:RgfEvPointer):Unit{
         e.isOverride = false
     }
     // 在窗口的客户端区域上进行触摸的指针断开触摸时触发
-    func OnPointerUp(e:RgfEvPointer):Unit{
+    func onPointerUp(e:RgfEvPointer):Unit{
         e.isOverride = false
     }
     // 当触摸点指针进入时触发
-    func OnPointerEnter(e:RgfEvPointer):Unit{
+    func onPointerEnter(e:RgfEvPointer):Unit{
         e.isOverride = false
     }
     // 当触摸点指针离开时触发
-    func OnPointerLeave(e:RgfEvPointer):Unit{
+    func onPointerLeave(e:RgfEvPointer):Unit{
         e.isOverride = false
     }
     // 当触摸点指针激活窗口时触发
-    func OnPointerActivate(e:RgfEvPointerActivate):RgfEmPointerActivate{
+    func onPointerActivate(e:RgfEvPointerActivate):RgfEmPointerActivate{
         e.isOverride = false
         return RgfEmPointerActivate.Activate
     }
     // 当触摸点指针被窗口捕获时触发
-    func OnPointerCaptureChanged(e:RgfEvPointerCaptureChanged):Unit{
+    func onPointerCaptureChanged(e:RgfEvPointerCaptureChanged):Unit{
         e.isOverride = false
     }
     // 向下发送到触摸的窗口，以确定最有可能的触摸目标
-    func OnTouchHitTesting(e:RgfEvTouchHitTesting):Int64{
+    func onTouchHitTesting(e:RgfEvTouchHitTesting):Int64{
         e.isOverride = false
         return 0
     }
     // 旋转滚轮时，使用前台键盘焦点发布到窗口
-    func OnPointerWheel(e:RgfEvPointerWheel):Unit{
+    func onPointerWheel(e:RgfEvPointerWheel):Unit{
         e.isOverride = false
     }
     // 在水平滚轮旋转时，使用前台键盘焦点发布到窗口
-    func OnPointerHWheel(e:RgfEvPointerWheel):Unit{
+    func onPointerHWheel(e:RgfEvPointerWheel):Unit{
         e.isOverride = false
     }
     // 首次检测到指针输入时发送到窗口
-    func OnPointerHitTest(e:RgfEvCore):Unit{
+    func onPointerHitTest(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 在正在进行的指针输入时发送，对于现有指针 ID，跨为跨进程链接配置的内容从一个进程转换到另一个进程。此消息将发送到当前未接收指针输入的进程
-    func OnPointerRoutedTo(e:RgfEvCore):Unit{
+    func onPointerRoutedTo(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当指针输入从一个进程转换到另一个进程之间跨为跨进程链接配置的内容时触发
-    func OnPointerRoutedAway(e:RgfEvCore):Unit{
+    func onPointerRoutedAway(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 在当前进程上收到 PointerUp 消息时，发送到所有进程
-    func OnPointerRoutedReleased(e:RgfEvCore):Unit{
+    func onPointerRoutedReleased(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 激活窗口时发送到输入法应用程序
-    func OnImeSetContext(e:RgfEvImeSetContext):Int64{
+    func onImeSetContext(e:RgfEvImeSetContext):Int64{
         e.isOverride = false
         return 0
     }
     // 通知其输入法窗口变动的消息
-    func OnImeNotify(e:RgfEvCore):Int64{
+    func onImeNotify(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 指示 IME 窗口执行请求的命令
-    func OnImeControl(e:RgfEvCore):Int64{
+    func onImeControl(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // 当 IME 窗口找不到用于扩展合成窗口区域的空间时触发
-    func OnImeCompositionFull(e:RgfEvCore):Unit{
+    func onImeCompositionFull(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当操作系统即将更改当前 IME 时触发
-    func OnImeSelect(e:RgfEvImeSelect):Unit{
+    func onImeSelect(e:RgfEvImeSelect):Unit{
         e.isOverride = false
     }
     // IME 字符输入
-    func OnImeChar(e:RgfEvChar):Unit{
+    func onImeChar(e:RgfEvChar):Unit{
         e.isOverride = false
     }
     // 提供 IME 命令和请求信息
-    func OnImeRequest(e:RgfEvCore):Int64{
+    func onImeRequest(e:RgfEvCore):Int64{
         e.isOverride = false
         return 0
     }
     // IME 键按下
-    func OnImeKeyDown(e:RgfEvKey):Unit{
+    func onImeKeyDown(e:RgfEvKey):Unit{
         e.isOverride = false
     }
     // IME 键释放
-    func OnImeKeyUp(e:RgfEvKey):Unit{
+    func onImeKeyUp(e:RgfEvKey):Unit{
         e.isOverride = false
     }
     // 当光标将鼠标悬停在窗口的工作区上时触发
-    func OnMouseHover(e:RgfEvMouse):Unit{
+    func onMouseHover(e:RgfEvMouse):Unit{
         e.isOverride = false
     }
     // 当光标离开指定注册的窗口工作区上时触发
-    func OnMouseLeave(e:RgfEvCore):Unit{
+    func onMouseLeave(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当光标将鼠标悬停在窗口的非工作区上时触发
-    func OnNcMouseHover(e:RgfEvNcMouseHit):Unit{
+    func onNcMouseHover(e:RgfEvNcMouseHit):Unit{
         e.isOverride = false
     }
     // 当光标离开指定注册的窗口非工作区上时触发
-    func OnNcMouseLeave(e:RgfEvCore):Unit{
+    func onNcMouseLeave(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 通知应用程序会话状态的更改
-    func OnWtsSessionChange(e:RgfEvWtsSessionChange):Unit{
+    func onWtsSessionChange(e:RgfEvWtsSessionChange):Unit{
         e.isOverride = false
     }
     // DPI 已更改
-    func OnDpiChanged(e:RgfEvDpiChanged):Unit{
+    func onDpiChanged(e:RgfEvDpiChanged):Unit{
         e.isOverride = false
     }
     // DPI 已更改前所有子组件触发
-    func OnDpiChangedBeforeParent(e:RgfEvCore):Unit{
+    func onDpiChangedBeforeParent(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // DPI 已更改后所有子组件触发
-    func OnDpiChangedAfterParent(e:RgfEvCore):Unit{
+    func onDpiChangedAfterParent(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 操作系统告知窗口的大小将调整为默认值以外的其他尺寸
-    func OnGetDpiScaledSize(e:RgfEvGetDpiScaledSize):Bool{
+    func onGetDpiScaledSize(e:RgfEvGetDpiScaledSize):Bool{
         e.isOverride = false
         return false;
     }
     // 剪切到剪贴板
-    func OnCut(e:RgfEvCore):Unit{
+    func onCut(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 复制到剪贴板
-    func OnCopy(e:RgfEvCore):Unit{
+    func onCopy(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 从剪贴板粘贴
-    func OnPaste(e:RgfEvCore):Unit{
+    func onPaste(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 清除当前选择
-    func OnClear(e:RgfEvCore):Unit{
+    func onClear(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 撤销编辑控件的上一次操作
-    func OnUnDo(e:RgfEvCore):Bool{
+    func onUnDo(e:RgfEvCore):Bool{
         e.isOverride = false
         return true
     }
     // 呈现剪贴板触发
-    func OnRenderFormat(e:RgfEvRenderFormat):Unit{
+    func onRenderFormat(e:RgfEvRenderFormat):Unit{
         e.isOverride = false
     }
     // 如果剪贴板所有者延迟了呈现一种或多种剪贴板格式，在销毁剪贴板之前将其发送给剪贴板所有者
-    func OnRenderAllFormats(e:RgfEvCore):Unit{
+    func onRenderAllFormats(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当对 EmptyClipboard 函数的调用清空剪贴板时，发送给剪贴板所有者
-    func OnDestroyClipboard(e:RgfEvCore):Unit{
+    func onDestroyClipboard(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当剪贴板的内容发生更改时，发送到剪贴板查看器链中的第一个窗口
-    func OnDrawClipboard(e:RgfEvCore):Unit{
+    func onDrawClipboard(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 当剪贴板包含 CF_OWNERDISPLAY 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
-    func OnPaintClipboard(e:RgfEvPaintClipboard):Unit{
+    func onPaintClipboard(e:RgfEvPaintClipboard):Unit{
         e.isOverride = false
     }
     // 剪贴板查看器垂直滚动条事件
-    func OnVScrollClipboard(e:RgfEvScrollClipboard):Unit{
+    func onVScrollClipboard(e:RgfEvScrollClipboard):Unit{
         e.isOverride = false
     }
     // 剪贴板查看器尺寸更改
-    func OnSizeClipboard(e:RgfEvSizeClipboard):Unit{
+    func onSizeClipboard(e:RgfEvSizeClipboard):Unit{
         e.isOverride = false
     }
     // 剪贴板查看器窗口发送给剪贴板所有者
-    func OnAskCbFormatName(e:RgfEvAskCbFormatName):Unit{
+    func onAskCbFormatName(e:RgfEvAskCbFormatName):Unit{
         e.isOverride = false
     }
     // 从链中删除窗口时，发送到剪贴板查看器链中的第一个窗口
-    func OnChangeCbChain(e:RgfEvChangeCbChain):Unit{
+    func onChangeCbChain(e:RgfEvChangeCbChain):Unit{
         e.isOverride = false
     }
     // 剪贴板查看器水平滚动条事件
-    func OnHScrollClipboard(e:RgfEvScrollClipboard):Unit{
+    func onHScrollClipboard(e:RgfEvScrollClipboard):Unit{
         e.isOverride = false
     }
     // 窗口即将接收键盘焦点，使窗口有机会在接收焦点时实现其逻辑调色板
-    func OnQueryNewPalette(e:RgfEvCore):Bool{
+    func onQueryNewPalette(e:RgfEvCore):Bool{
         e.isOverride = false
         return false
     }
     // 通知应用程序应用程序将实现其逻辑调色板
-    func OnPalletteIsChanging(e:RgfEvPallette):Unit{
+    func onPalletteIsChanging(e:RgfEvPallette):Unit{
         e.isOverride = false
     }
     // 在具有键盘焦点的窗口实现其逻辑调色板后，触发到所有顶级窗口和重叠窗口
-    func OnPalletteChanged(e:RgfEvPallette):Unit{
+    func onPalletteChanged(e:RgfEvPallette):Unit{
         e.isOverride = false
     }
     // 当用户按下注册的热键时触发
-    func OnHotKey(e:RgfEvHotKey):Unit{
+    func onHotKey(e:RgfEvHotKey):Unit{
         e.isOverride = false
     }
     // 请求它在指定的设备上下文（最常见的是打印机设备上下文）中绘制自身
-    func OnPrint(e:RgfEvPrint):Unit{
+    func onPrint(e:RgfEvPrint):Unit{
         e.isOverride = false
     }
     // 请求它在指定的设备上下文中绘制其工作区，最常见的是在打印机设备上下文中
-    func OnPrintClient(e:RgfEvPrint):Unit{
+    func onPrintClient(e:RgfEvPrint):Unit{
         e.isOverride = false
     }
     // 通知窗口用户生成应用程序命令事件
-    func OnAppCommand(e:RgfEvAppCommand):Unit{
+    func onAppCommand(e:RgfEvAppCommand):Unit{
         e.isOverride = false
     }
     // 在系统主题更改事件后触发
-    func OnThemeChanged(e:RgfEvCore):Unit{
+    func onThemeChanged(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 剪贴板的内容发生更改时触发
-    func OnClipboardUpdate(e:RgfEvCore):Unit{
+    func onClipboardUpdate(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
-    func OnDwmCompositionChanged(e:RgfEvCore):Unit{
+    func onDwmCompositionChanged(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
-    func OnDwmNcRenderingChanged(e:RgfEvDwmNcRenderingChanged):Unit{
+    func onDwmNcRenderingChanged(e:RgfEvDwmNcRenderingChanged):Unit{
         e.isOverride = false
     }
     // 通知所有顶级窗口着色颜色已更改
-    func OnDwmColorizationColorChanged(e:RgfEvDwmColorizationColorChanged):Unit{
+    func onDwmColorizationColorChanged(e:RgfEvDwmColorizationColorChanged):Unit{
         e.isOverride = false
     }
     // 当桌面窗口管理器 (DWM) 组合窗口最大化时发送
-    func OnDwmWindowMaximizedChange(e:RgfEvDwmWindowMaximizedChange):Unit{
+    func onDwmWindowMaximizedChange(e:RgfEvDwmWindowMaximizedChange):Unit{
         e.isOverride = false
     }
     // 指示窗口提供一个静态位图，用作该窗口的缩略图表示形式
-    func OnDwmSendIconicThumbnail(e:RgfEvDwmSendIconicThumbnail):Unit{
+    func onDwmSendIconicThumbnail(e:RgfEvDwmSendIconicThumbnail):Unit{
         e.isOverride = false
     }
     // 指示窗口提供静态位图，用作 实时预览 (也称为该窗口的 速览预览)
-    func OnDwmSendIconicLivePreviewBitmap(e:RgfEvCore):Unit{
+    func onDwmSendIconicLivePreviewBitmap(e:RgfEvCore):Unit{
         e.isOverride = false
     }
     // 发送请求扩展标题栏信息
-    func OnGetTitleBarInfoEx(e:RgfEvGetTitleBarInfoEx):Unit{
+    func onGetTitleBarInfoEx(e:RgfEvGetTitleBarInfoEx):Unit{
         e.isOverride = false
     }
     

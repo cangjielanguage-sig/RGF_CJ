@@ -97,8 +97,14 @@ func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,
         if(let Some(funcDecl) <- (decl as FuncDecl)){
             // 为函数则获取关键信息
             // 1. 要求事件方法不关联接口，通过 重载 判断
-            // 2. 要求必须仅携带一个 参数
-            if(funcDecl.overloadOp.size == 0 && funcDecl.funcParams.size == 1){
+            // 2. 要求必须仅携带一个 非命名参数
+            var paramCount = 0
+            for(e in funcDecl.funcParams){
+                if(e.not.value != "!"){
+                    paramCount++
+                }
+            }
+            if(funcDecl.overloadOp.size == 0 && paramCount == 1){
                 // 获取返回值
                 let retTks = funcDecl.declType.toTokens()
                 var retType:String;
@@ -116,6 +122,14 @@ func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,
                     callback(funcDecl,paramType,retType)
                 }
             }
+        }
+    }
+}
+// 遍历所有声明节点
+func traverseFuncAll(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl)->Unit){
+    for (decl in decls) {
+        if(let Some(funcDecl) <- (decl as FuncDecl)){
+            callback(funcDecl)
         }
     }
 }

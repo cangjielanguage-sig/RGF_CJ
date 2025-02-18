@@ -8,6 +8,7 @@ import std.collection.{ArrayList}
 @Abbr
 @HookProc
 @LifeCycle 
+@Painter
 public open class RgfWinTest <: RgfBase{
     private let brush:SolidColorBrush
     private let red:SolidColorBrush
@@ -53,8 +54,13 @@ public open class RgfWinTest <: RgfBase{
         rgfRenderer.fillRectangle(rect,brush)
     }
     // 处理鼠标移动事件
-    @Painter[]
-    func OnMouseMove(e:RgfEvMouse):Unit{
+    @Paint[]
+    func onMouseMove(e:RgfEvMouse):Unit{
         rgfRenderer.fillEllipseRadius(e.point,radius,radius,red)
+    }
+    // 测试宏
+    @Paint[skip=false]
+    func test():Unit{
+        onMouseMove(RgfEvMouse(0,0,0))
     }
 }

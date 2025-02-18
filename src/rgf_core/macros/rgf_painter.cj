@@ -22,28 +22,45 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
+import std.collection.HashMap
 
 let MACRO_PARAM_SKIP:String = "SKIP"
 
 let CODE_SKIP:String = "skip"
 
+let DEFAULT_DRAW_FUNC = "onPaint"
+
+let FLAG_PAINT:String = "Paint"
+let FUNC_NAME_PAINT:String = "Paint"
+let FUNC_NAME_PAINTER:String = "Painter"
+
 /**
-*  @brief 绘制者
-*  本宏 @Painter 会自动为函数增加绘制所需的 begin-end
-*  本宏要求函数必须为 Unit 返回类型或函数体内末尾包含返回语句
+*  @brief 绘制方法
+*  本宏 @Paint 会自动为函数增加绘制所需的 begin-end
+*  当 Paint[skip=false] 时，本宏要求函数必须为 Unit 返回类型或函数体内末尾包含返回语句
+*  当 Paint[skip=true] 时，本宏会向函数形参尾部追加 skip:Bool ，并且自动处理内部绘制代码
+*  onPaint 函数添加 @Paint 为可选状态
 */
-public macro Painter(attr: Tokens,input: Tokens): Tokens {
-    let param = attrToMap(attr)
-    var skipLock = false
+public macro Paint(attr: Tokens,input: Tokens): Tokens {
+    // 确保当前节点在外层宏中
+    assertParentContext(FUNC_NAME_PAINTER)
+
     // 获取参数判断
+    let param = attrToMap(attr)
+    var skipLock = true// 默认为
     if(param.contains(MACRO_PARAM_SKIP)){
         skipLock = param.get(MACRO_PARAM_SKIP).getOrThrow().value.toAsciiUpper() == "TRUE"
     }
 
-        // 获取一个 Decl 声明节点
+    // 获取一个 Decl 声明节点
     let decl = parseDecl(input)
     // 确保获取到的是 Func 声明节点
     if(let Some(funcDecl) <- (decl as FuncDecl)){
+        // 确保不是 onPaint 
+        if(funcDecl.identifier.value == DEFAULT_DRAW_FUNC){
+            // 是则忽略处理
+            return input
+        }
         // 前置条件判断
         // 1.返回类型为 Unit
         let retTks = funcDecl.declType.toTokens()
@@ -109,7 +126,83 @@ if(rgfRenderer.beginDraw()){
                 funcDecl.block.nodes.append(ret)
             }
         }
+        // 成功则向外层宏提供绘制者方法名
+        setItem(FLAG_PAINT, funcDecl.identifier.value)
         return funcDecl.toTokens()
+    }
+    return input
+}
+
+class PainterVisitor <: Visitor {
+    let paintFuns: HashMap<String,Bool>
+    let state:Int64
+    public init(state:Int64,paintFuns: HashMap<String,Bool>){
+        // 0:设置内部调用者 skip = true，用于 onPaint 或 Paint[]
+        this.state = state
+        this.paintFuns = paintFuns
+    }
+    public override func visit(callExpr: CallExpr) {
+        // 尊重开发者自己的意愿，若手动设置 skip 值，则不处理
+        /*for(e in callExpr.arguments){
+            if(e.identifier.value == CODE_SKIP){
+                return
+            }
+        }*/
+        // 获取调用函数的函数名
+        var callName = ""
+        if(let Some(refExpr) <- (callExpr.callFunc as RefExpr)){
+            callName = refExpr.identifier.value
+        }
+        if(state == 0 && paintFuns.contains(callName)){
+            let arg = Argument()
+            arg.identifier = Token(TokenKind.IDENTIFIER,CODE_SKIP)
+            arg.colon = Token(TokenKind.COLON,":")
+            arg.expr = LitConstExpr(quote(true))
+            callExpr.arguments.append(arg)
+        }else if(state == 1 && paintFuns.contains(callName)){
+            let arg = Argument()
+            arg.identifier = Token(TokenKind.IDENTIFIER,CODE_SKIP)
+            arg.colon = Token(TokenKind.COLON,":")
+            arg.expr = RefExpr(cangjieLex("${CODE_SKIP}"))
+            callExpr.arguments.append(arg)
+        }
+        breakTraverse() // 不会继续遍历 varDecl 的子节点
+        return
+    }
+}
+/**
+*  @brief 绘制者
+*  本宏 @Painter 应该置于类前
+*/
+public macro Painter(input: Tokens): Tokens{
+    // 所有绘制方法
+    let paintFuns: HashMap<String,Bool> = HashMap<String,Bool>()
+    // 获取内部 Paint[] 的相关信息
+    let paintMsg = getChildMessages(FUNC_NAME_PAINT)
+    for (m in paintMsg) {
+        let funcName = m.getString(FLAG_PAINT)
+        paintFuns.put(funcName,true)
+    }
+
+    // 获取一个 Decl 声明节点
+    let decl = parseDecl(input)
+    // 确保获取到的是 Class 声明节点
+    if(let Some(classDecl) <- (decl as ClassDecl)){
+        // 开始遍历方法
+        traverseFuncAll(classDecl.body.decls,{funcDecl=>
+            // 若是 onPaint 则内部调用的 Paint[] 方法都跳过上锁
+            if(funcDecl.identifier.value == DEFAULT_DRAW_FUNC){
+                let doObj = PainterVisitor(0,paintFuns)
+                funcDecl.traverse(doObj)
+            }else if(paintFuns.contains(funcDecl.identifier.value)){
+                // 若不是则判断是否在 Paint[] 方法内，若在 Paint[] 方法内，都跳过上锁
+                let doObj = PainterVisitor(0,paintFuns)
+                funcDecl.traverse(doObj)
+            }else{
+                // 否则保持不变，即 Paint[] 方法默认上锁
+            }
+        })
+        return classDecl.toTokens()
     }
     return input
 }
