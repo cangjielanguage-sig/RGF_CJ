@@ -98,8 +98,26 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
         // 开始补齐 begin-end
         // 将默认结构加入到节点内部
         if(skipLock){
-            // 添加跳过参数
-            funcDecl.funcParams.append(FuncParam(cangjieLex("${CODE_SKIP}!:Bool = false")))
+            var alreadyExists = false
+            // 若开发者自己声明则不再添加
+            for(e in funcDecl.funcParams){
+                if(e.identifier.value == CODE_SKIP){
+                    if(
+                        e.not.value == "!" && 
+                        let Some(pmType) <- (e.paramType as PrimitiveType) && pmType.keyword.value == "Bool" && 
+                        let Some(defVal) <- (e.expr as LitConstExpr) && defVal.literal.value == "false"
+                    ){
+                        alreadyExists = true
+                    }else{
+                        diagReport(DiagReportLevel.ERROR, Tokens([e.identifier]), "[RGF]>> Incorrectly defined parameter.",   "The customization of the \"skip\" parameter is not standardized.")
+                        return input
+                    }
+                }
+            }
+            if(!alreadyExists){
+                // 添加跳过参数
+                funcDecl.funcParams.append(FuncParam(cangjieLex("${CODE_SKIP}!:Bool = false")))
+            }
             funcDecl.block.nodes.append(parseExpr(cangjieLex("""
 if(${CODE_SKIP} || rgfRenderer.beginDraw()){
     if(!${CODE_SKIP}){
