@@ -41,7 +41,7 @@ public open class RgfWinTest <: RgfBase{
         // 创建文本相关内容
         rgfRenderer.createTextCore(textCore)
         rgfRenderer.createTextFormat(textfmt,24.0)
-        rgfRenderer.createTextLayout(textlyt,"RGF",textfmt,RgfSize(60,60))
+        rgfRenderer.createTextLayout(textlyt,"RGF - TEST - TEXT",textfmt,RgfSize(Int32.Max,60))
         return true;
     }
     // 绘制窗口
