@@ -6,8 +6,8 @@ import rgf.rgf_core.macros.*
 import std.time.{ DateTime }
 import std.collection.{ArrayList}
 
-@abbr
-@lifeCycle 
+@Abbr
+@LifeCycle 
 public open class RgfWinTest <: RgfBase{
     /*使用了 @lifeCycle 后，设备相关资源无需再手动构造*/
     private let brush:SolidColorBrush/* = SolidColorBrush()*/

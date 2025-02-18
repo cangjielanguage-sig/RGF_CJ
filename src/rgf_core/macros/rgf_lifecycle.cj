@@ -23,16 +23,16 @@
 macro package rgf.rgf_core.macros
 import std.ast.*
 
-let FLAG_SKIP:String = "skip"
+let FLAG_SKIP:String = "Skip"
 
-let FUNC_NAME_SKIP:String = "skip"
-let FUNC_NAME_LIFECYCLE:String = "lifeCycle"
+let FUNC_NAME_SKIP:String = "Skip"
+let FUNC_NAME_LIFECYCLE:String = "LifeCycle"
 
 /**
 *  @brief 生命周期
-*  本宏 @lifeCycle 会自动管理类内的设备相关资源生命周期，自动释放类内成员
+*  本宏 @LifeCycle 会自动管理类内的设备相关资源生命周期，自动释放类内成员
 */
-public macro lifeCycle(input: Tokens): Tokens {
+public macro LifeCycle(input: Tokens): Tokens {
     // 获取一个 Decl 声明节点
     let decl = parseDecl(input)
     // 确保获取到的是 Class 声明节点
@@ -100,9 +100,9 @@ public macro lifeCycle(input: Tokens): Tokens {
 
 /**
 *  @brief 跳过
-*  本宏 @skip 会将标记的设备无关资源从自动释放中剔除，使得生命周期自动管理跳过释放指定的资源
+*  本宏 @Skip 会将标记的设备无关资源从自动释放中剔除，使得生命周期自动管理跳过释放指定的资源
 */
-public macro skip(input: Tokens): Tokens {
+public macro Skip(input: Tokens): Tokens {
     // 确保当前节点在外层宏中
     assertParentContext(FUNC_NAME_LIFECYCLE)
     // 获取一个 Decl 声明节点
@@ -126,9 +126,9 @@ public macro skip(input: Tokens): Tokens {
 
 /**
 *  @brief 替换 - 色彩字面量
-*  本宏 @abbr 会将关联的内容中 "#FFF" "#FFFF" "#FFFFFF" "#FFFFFFFF" 替换为 RgfFColor 对象
+*  本宏 @Abbr 会将关联的内容中 "#FFF" "#FFFF" "#FFFFFF" "#FFFFFFFF" 替换为 RgfFColor 对象
 */
-public macro abbr(input: Tokens): Tokens {
+public macro Abbr(input: Tokens): Tokens {
     let tmp = Tokens()
     for(e in input){
         if(e.kind == TokenKind.STRING_LITERAL){

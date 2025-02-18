@@ -4,16 +4,21 @@
 </div>
 
 <p align="center">
-<!--<img alt="" src="https://img.shields.io/badge/release-1.1.1-red" style="display: inline-block;" />-->
+<img alt="" src="https://img.shields.io/badge/release-1.0.0-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.57.3-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Computer_Graphics-8A2BE2" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/Apache_2.0_License-gold" style="display: inline-block;" />
 </p>
 
 ## 介绍
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF是一个Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。
+
+### 视频教程
+
+本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
 
 ### 项目特性
 
@@ -32,6 +37,10 @@
 - 平台原生
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF专注于Windows操作系统，无跨平台相关的冗余兼容代码和性能浪费。
+
+- 线程安全
+
+&nbsp;&nbsp;&nbsp;&nbsp;RGF核心渲染流程由C++侧原子操作保护，确保在系统多线程以及仓颉用户态线程下始终安全渲染。此外，锁机制带有超时保护，当出现极端意外情况时自动释放锁，避免程序长时间卡死。
 
 ### 项目计划
 
@@ -88,9 +97,9 @@
 
 *(注‘ 本项目提供Build脚本进行自动化编译，编译结果自动置入Build文件夹中。使用自动化脚本前，请确保已经完整安装Cangjie编译环境，并且正确配置环境变量)*
 
-1. 选择并下载合适的 Release/Debug 版本库`libRgf.dll`，置入`./libs/`目录
+1. 选择并下载合适的 Release/Debug 版本库，重命名为`libRgf.dll`后，置入`./libs/`目录
 
-2. 选择合适版本的静态库`libuser32.a`、`libimm32.a`置入`./libs/`目录
+2. *(非必须)选择合适版本的静态库`libuser32.a`、`libimm32.a`置入`./libs/`目录*
 
 3. 确认`cjpm.toml`中的库路径配置与链接配置
 
@@ -99,7 +108,7 @@
 >链接项目库：-l:libRgf.dll<br/>
 >指定子系统：-subsystem windows
 
-*(注‘ 若采用静态链接库，则至少应确保程序链接列举的所有库`-l:librgfc.a -l stdc++ -l gcc -l user32 -l imm32 -l gdi32 -l ole32 -l gdiplus -l dwrite -l d3d10_1 -l dxgi -l d2d1 -l windowscodecs -l msimg32"`)*
+*(注‘ 若采用静态链接库，则至少应确保程序链接列举的所有库`-l:libRgf.a -l stdc++ -l gcc -l user32 -l imm32 -l gdi32 -l ole32 -l gdiplus -l dwrite -l d3d10_1 -l dxgi -l d2d1 -l windowscodecs -l msimg32"`)*
 
 4. 配置异常抛出语言 *(注' 可跳过，默认英文)*
 
@@ -251,7 +260,3 @@ cjpm build
 ## 参与贡献
 
 欢迎大家提交PR、Issue，欢迎大家参与任何形式的贡献。
-
-## 贡献者名单
-
-1. 饶子俊(首版开发者)

@@ -24,10 +24,10 @@ macro package rgf.rgf_core.macros
 import std.ast.*
 
 /**
-*  @hookProc 事件钩子宏
+*  @HookProc 事件钩子宏
 *  本宏可实现在Rgf窗口类不扩展接口 IEventMethod 的同时按需扩展所需的事件方法
 */
-public macro hookProc(input: Tokens): Tokens {
+public macro HookProc(input: Tokens): Tokens {
     // 获取一个 Decl 声明节点
     let decl = parseDecl(input)
     // 确保获取到的是 Class 声明节点

@@ -5,9 +5,9 @@ import rgf.rgf_core.macros.*
 import std.time.{ DateTime }
 import std.collection.{ArrayList}
 
-@abbr
-@hookProc
-@lifeCycle 
+@Abbr
+@HookProc
+@LifeCycle 
 public open class RgfWinTest <: RgfBase{
     private let brush:SolidColorBrush
     private let red:SolidColorBrush
@@ -53,10 +53,8 @@ public open class RgfWinTest <: RgfBase{
         rgfRenderer.fillRectangle(rect,brush)
     }
     // 处理鼠标移动事件
+    @Painter[]
     func OnMouseMove(e:RgfEvMouse):Unit{
-        if(rgfRenderer.beginDraw()){
-            rgfRenderer.fillEllipseRadius(e.point,radius,radius,red)
-            rgfRenderer.endDraw()
-        }
+        rgfRenderer.fillEllipseRadius(e.point,radius,radius,red)
     }
 }

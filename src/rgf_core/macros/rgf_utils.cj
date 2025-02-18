@@ -103,7 +103,8 @@ func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,
                 let retTks = funcDecl.declType.toTokens()
                 var retType:String;
                 if(retTks.size == 0){
-                    retType = "Unit"
+                    diagReport(DiagReportLevel.WARNING, retTks, "[RGF]>> Invalid return type declaration",   "Return type is not declared")
+                    retType = ""
                 }else{
                     retType = retTks[0].value
                 }
@@ -157,4 +158,15 @@ func parse16(hex:String):Option<UInt64>{
         }
     }
     return result;
+}
+// 将宏入参转为Map
+func attrToMap(attr: Tokens):HashMap<String, Token>{
+    let retv = HashMap<String, Token>()
+    let len = attr.size
+    for(i in 0..len){
+        if(attr[i].kind == TokenKind.IDENTIFIER && i+2 < len && attr[i+1].kind == TokenKind.ASSIGN){
+            retv.put(attr[i].value.toAsciiUpper(),attr[i+2])
+        }
+    }
+    return retv
 }
