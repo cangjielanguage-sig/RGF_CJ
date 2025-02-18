@@ -143,11 +143,14 @@ class PainterVisitor <: Visitor {
     }
     public override func visit(callExpr: CallExpr) {
         // 尊重开发者自己的意愿，若手动设置 skip 值，则不处理
-        /*for(e in callExpr.arguments){
-            if(e.identifier.value == CODE_SKIP){
-                return
-            }
-        }*/
+        for(e in callExpr.arguments){
+            try{
+                if(e.identifier.value == CODE_SKIP){
+                    return
+                }
+            } catch (e:ASTException){ continue }
+        }
+        
         // 获取调用函数的函数名
         var callName = ""
         if(let Some(refExpr) <- (callExpr.callFunc as RefExpr)){
