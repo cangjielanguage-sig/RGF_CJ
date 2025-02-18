@@ -49,7 +49,7 @@ public open class RgfWinTest <: RgfBase{
 
     // 窗口已创建完成
     public override open func created(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32):Unit{
-        rgfWinSetIcon(hwnd,"./res/zb.ico");
+        //rgfWinSetIcon(hwnd,"./res/zb.ico");
         println("created")
         show(true)
         //setWindowTop(true)

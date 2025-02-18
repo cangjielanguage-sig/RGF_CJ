@@ -15,7 +15,7 @@ if not exist "%current_dir%target\release\unittest_bin\res" (
 )
 
 :: 复制文件到指定目录
-copy "%main_dir%\res\test.png" "%current_dir%target\release\unittest_bin\res\test.png" /Y
+copy "%main_dir%\test\res\test.png" "%current_dir%target\release\unittest_bin\res\test.png" /Y
 :: 拷贝DLL
 echo Copy "%main_dir%\libs\libRgf.dll" to "%current_dir%target\release\unittest_bin"
 copy "%main_dir%\libs\libRgf.dll" "%current_dir%target\release\unittest_bin" /Y
