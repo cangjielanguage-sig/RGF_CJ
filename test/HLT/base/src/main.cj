@@ -1,8 +1,9 @@
 package rgfTest
+import std.math.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import rgf.rgf_core.{ RgfWinContext,RgfContext,rgfRegisterWinClass,rgfUnregisterWinClass,RgfSubstrate,rgfMain,rgfSetCurrentDirectoryToModule }
-import std.core.sleep
+//import std.core.sleep
 
 
 
@@ -28,9 +29,9 @@ func TestCall(): Int64 {
             rgfUnregisterWinClass(winClass)
         }
     )
-    println("OUT")
-    sleep(Duration.second * 5);
-    println("END")
+    //println("OUT")
+    //sleep(Duration.second * 5);
+    //println("END")
     return 0
 }
 

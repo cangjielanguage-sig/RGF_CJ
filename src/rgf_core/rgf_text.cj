@@ -712,7 +712,7 @@ public open class TextLayout <: TextFormat{
             let len:Int64 = Int64(unsafe{ retLen.read() })
             let retArr:ArrayList<RgfTxtClusterMetrics> = ArrayList(len)
             for(i in 0..len:1){
-                retArr.append(unsafe{ cache.read(i) }.toClass())
+                retArr.add(unsafe{ cache.read(i) }.toClass())
             }
             unsafe{ 
                 LibC.free(cache)
@@ -740,7 +740,7 @@ public open class TextLayout <: TextFormat{
             let len:Int64 = Int64(unsafe{ retLen.read() })
             let retArr:ArrayList<RgfTxtLineMetrics> = ArrayList(len)
             for(i in 0..len:1){
-                retArr.append(unsafe{ cache.read(i) }.toClass())
+                retArr.add(unsafe{ cache.read(i) }.toClass())
             }
             unsafe{ 
                 LibC.free(cache)
@@ -950,7 +950,7 @@ public open class TextLayout <: TextFormat{
             let len:Int64 = Int64(unsafe{ actualHitTestMetricsCount.read() })
             let retArr:ArrayList<RgfTxtHitTestMetrics> = ArrayList(len)
             for(i in 0..len:1){
-                retArr.append(unsafe{ cache.read(i) }.toClass())
+                retArr.add(unsafe{ cache.read(i) }.toClass())
             }
             unsafe{ 
                 LibC.free(cache)

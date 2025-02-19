@@ -22,6 +22,7 @@
  */
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
+import std.math.*
 
 
 

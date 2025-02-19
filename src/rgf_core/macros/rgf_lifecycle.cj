@@ -22,6 +22,7 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
+import std.collection.{ ArrayList }
 
 let FLAG_SKIP:String = "Skip"
 
@@ -45,10 +46,10 @@ public macro LifeCycle(input: Tokens): Tokens {
         traverseRes(classDecl.body.decls,{varDecl:VarDecl,typeName:String,resTp:ResType=>
             match(resTp){
                 case ResType.Dependent => {=>
-                    resDependent.append(varDecl.identifier.value)
+                    resDependent.add(varDecl.identifier.value)
                 }
                 case ResType.Independent => {=>
-                    resIndependent.append(varDecl.identifier.value)
+                    resIndependent.add(varDecl.identifier.value)
                 }
             }()
         })
@@ -62,26 +63,26 @@ public macro LifeCycle(input: Tokens): Tokens {
         let registerFuncs:ArrayList<RegisterFunc> = ArrayList<RegisterFunc>()
         if(resDependent.size > 0){
             // 向销毁设备相关资源函数内添加释放代码
-            registerFuncs.append(RegisterFunc(
+            registerFuncs.add(RegisterFunc(
                 "destroyDeviceResources",
                 quote(public func destroyDeviceResources():Bool{ return true; }),
                 {block:Block=>
                     for(e in resDependent){
-                        block.nodes.prepend(parseExpr(
+                        block.nodes.add(parseExpr(
                             quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
-                        ))
+                        ),at:0)
                     }
                 }
             ))
         }
         if(resIndependent.size > 0){
             // 向销毁函数内添加释放设备无关资源代码
-            registerFuncs.append(RegisterFunc(
+            registerFuncs.add(RegisterFunc(
                 "beforeDestroy",
                 quote(public func beforeDestroy():Unit{}),
                 {block:Block=>
                     for(e in resIndependent){
-                        block.nodes.append(parseExpr(
+                        block.nodes.add(parseExpr(
                             quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
                         ))
                     }

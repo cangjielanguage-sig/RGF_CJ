@@ -22,6 +22,7 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
+import std.collection.{ ArrayList }
 
 /**
 *  @HookProc 事件钩子宏
@@ -41,7 +42,7 @@ public macro HookProc(input: Tokens): Tokens {
             let caseCode = canConstituteEvent(funName,param,ret)
             // 如果返回值非空，则代表当前函数为可挂接代码
             if(caseCode != ""){
-                matchCase.append(caseCode)
+                matchCase.add(caseCode)
             }
         })
         // 将所有 case 代码置入窗口类的 wndProc 方法
@@ -53,7 +54,7 @@ public macro HookProc(input: Tokens): Tokens {
                     // 首先将节点都备份，并且清空原始节点
                     let oldCode = ArrayList<Node>()
                     for(e in block.nodes){
-                        oldCode.append(e)
+                        oldCode.add(e)
                     }
                     block.nodes.clear()
                     // 构建默认 match
@@ -64,7 +65,7 @@ public macro HookProc(input: Tokens): Tokens {
                     codeAppend += "\ncase _ =>{=> 0"
                     codeAppend += "}})()\n"
                     // 将默认结构加入到节点内部
-                    block.nodes.append(parseExpr(cangjieLex(codeAppend)))
+                    block.nodes.add(parseExpr(cangjieLex(codeAppend)))
                     // 将上述结构中 case _ 中的代码替换会上方备份的节点
                     if(let Some(retExpr) <- (block.nodes[0] as ReturnExpr)){
                         // 获取 call 表达式
@@ -81,7 +82,7 @@ public macro HookProc(input: Tokens): Tokens {
                                                 lambdaExpr.nodes.clear()
                                                 // 将缓存的原始代码置入其中
                                                 for(e in oldCode){
-                                                    lambdaExpr.nodes.append(e)
+                                                    lambdaExpr.nodes.add(e)
                                                 }
                                             }
                                         }

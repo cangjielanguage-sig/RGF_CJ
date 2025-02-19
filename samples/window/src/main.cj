@@ -1,4 +1,5 @@
 package rgfTest
+import std.math.*
 import rgf.rgf_core.{ RgfWinContext,RgfContext,rgfRegisterWinClass,rgfUnregisterWinClass,RgfSubstrate,rgfMain,rgfSetCurrentDirectoryToModule }
 
 main(): Int64 {

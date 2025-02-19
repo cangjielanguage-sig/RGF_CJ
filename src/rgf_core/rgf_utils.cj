@@ -22,6 +22,7 @@
  */
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
+import std.math.*
 import std.binary.*
 
 import std.collection.{ArrayList}
@@ -137,8 +138,8 @@ public func rgfDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:I
 *  @return T2 重新解释后的值
 */
 public func rgfUtilRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType,T2 <: LittleEndianOrder<T2> & CType{
-    let minSize = Int64(max(sizeOf<T1>(),sizeOf<T2>()))
-    let buffer: Array<Byte> = Array<Byte>(minSize,repeat:0)
+    let minSize = Int64(max(Int64(sizeOf<T1>()),Int64(sizeOf<T2>())))
+    let buffer: Array<Byte> = ArrayList<Byte>(minSize,{idx=>0}).toArray()/*Array<Byte>(minSize,repeat:0)*/ // <-- 此处是为了兼容 Cangjie 0.53.4 
     v.writeLittleEndian(buffer)
     return T2.readLittleEndian(buffer)
 }
@@ -696,14 +697,14 @@ public class RgfRectUtils {
     
             // 上方区域
             if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
-                result.append(RgfRect(
+                result.add(RgfRect(
                     rect1.left,
                     rect1.top,
                     rect1.right,
                     intersection.top,
                 ));
             }else if(intersection.top > rect2.top){
-                result.append(RgfRect(
+                result.add(RgfRect(
                     rect2.left,
                     rect2.top,
                     rect2.right,
@@ -713,14 +714,14 @@ public class RgfRectUtils {
     
             // 左边区域
             if (intersection.left > rect1.left) {
-                result.append(RgfRect(
+                result.add(RgfRect(
                     rect1.left,
                     intersection.top,
                     intersection.left,
                     intersection.bottom
                 ));
             }else if(intersection.left > rect2.left){
-                result.append(RgfRect(
+                result.add(RgfRect(
                     rect2.left,
                     intersection.top,
                     intersection.left,
@@ -730,14 +731,14 @@ public class RgfRectUtils {
     
             // 右边区域
             if (intersection.right < rect1.right) {
-                result.append(RgfRect(
+                result.add(RgfRect(
                     intersection.right,
                     intersection.top,
                     rect1.right,
                     intersection.bottom
                 ));
             }else if (intersection.right < rect2.right) {
-                result.append(RgfRect(
+                result.add(RgfRect(
                     intersection.right,
                     intersection.top,
                     rect2.right,
@@ -747,14 +748,14 @@ public class RgfRectUtils {
     
             // 下方区域
             if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
-                result.append(RgfRect(
+                result.add(RgfRect(
                     rect1.left,
                     intersection.bottom,
                     rect1.right,
                     rect1.bottom
                 ));
             }else if(intersection.bottom < rect2.bottom){
-                result.append(RgfRect(
+                result.add(RgfRect(
                     rect2.left,
                     intersection.bottom,
                     rect2.right,
@@ -763,7 +764,7 @@ public class RgfRectUtils {
             }
         } else {
             // 如果没有相交，则第一个矩形就是剩余区域
-            result.append(rect1);
+            result.add(rect1);
         }
         return result.toArray();
     }

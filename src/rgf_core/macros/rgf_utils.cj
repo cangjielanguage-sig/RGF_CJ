@@ -22,7 +22,7 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
-import std.collection.HashMap
+import std.collection.{ HashMap,ArrayList }
 
 // 判断是否为设备无关资源
 func isDeviceIndependentResources(declType:String):Bool{
@@ -149,7 +149,7 @@ func ensureExistFunc(decls:ArrayList<Decl>,list:ArrayList<RegisterFunc>){
     for(rgFunc in list){
         let function:FuncDecl = FuncDecl(rgFunc.default)
         rgFunc.callback(function.block)
-        decls.append(function)
+        decls.add(function)
     }
     list.clear()
 }
@@ -179,7 +179,7 @@ func attrToMap(attr: Tokens):HashMap<String, Token>{
     let len = attr.size
     for(i in 0..len){
         if(attr[i].kind == TokenKind.IDENTIFIER && i+2 < len && attr[i+1].kind == TokenKind.ASSIGN){
-            retv.put(attr[i].value.toAsciiUpper(),attr[i+2])
+            retv.add(attr[i].value.toAsciiUpper(),attr[i+2])
         }
     }
     return retv

@@ -22,7 +22,7 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
-import std.collection.HashMap
+import std.collection.{ HashMap,ArrayList }
 
 let MACRO_PARAM_SKIP:String = "SKIP"
 
@@ -31,6 +31,7 @@ let CODE_SKIP:String = "skip"
 let DEFAULT_DRAW_FUNC = "onPaint"
 
 let FLAG_PAINT:String = "Paint"
+let FLAG_PAINT_NOPARAM:String = "Paint_NParam"
 let FUNC_NAME_PAINT:String = "Paint"
 let FUNC_NAME_PAINTER:String = "Painter"
 
@@ -79,7 +80,7 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
                 // 向其中增加 begin-end
                 // 首先将节点都备份，并且清空原始节点
                 for(i in 0..last){
-                    oldCode.append(funcDecl.block.nodes[i])
+                    oldCode.add(funcDecl.block.nodes[i])
                 }
                 retCode = funcDecl.block.nodes[last]
                 funcDecl.block.nodes.clear()
@@ -91,7 +92,7 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
             // 向其中增加 begin-end
             // 首先将节点都备份，并且清空原始节点
             for(e in funcDecl.block.nodes){
-                oldCode.append(e)
+                oldCode.add(e)
             }
             funcDecl.block.nodes.clear()
         }
@@ -102,7 +103,22 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
             // 若开发者自己声明则不再添加
             for(e in funcDecl.funcParams){
                 if(e.identifier.value == CODE_SKIP){
+                    
                     if(
+                        /*
+                        // 出于兼容 Cangjie 0.53.4 的目的
+                        // 此处采用如此写法
+                        {=>
+                            if(e.not.value != "!"){return false}
+                            if((e.paramType as PrimitiveType).isNone()){ return false }
+                            if((e.expr as LitConstExpr).isNone()){ return false }
+                            let pmType = (e.paramType as PrimitiveType).getOrThrow()
+                            let defVal = (e.expr as LitConstExpr).getOrThrow()
+                            if(pmType.keyword.value != "Bool"){ return false }
+                            if(defVal.literal.value != "false"){ return false }
+                            return true
+                        }()
+                        */
                         e.not.value == "!" && 
                         let Some(pmType) <- (e.paramType as PrimitiveType) && pmType.keyword.value == "Bool" && 
                         let Some(defVal) <- (e.expr as LitConstExpr) && defVal.literal.value == "false"
@@ -116,9 +132,9 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
             }
             if(!alreadyExists){
                 // 添加跳过参数
-                funcDecl.funcParams.append(FuncParam(cangjieLex("${CODE_SKIP}!:Bool = false")))
+                funcDecl.funcParams.add(FuncParam(cangjieLex("${CODE_SKIP}!:Bool = false")))
             }
-            funcDecl.block.nodes.append(parseExpr(cangjieLex("""
+            funcDecl.block.nodes.add(parseExpr(cangjieLex("""
 if(${CODE_SKIP} || rgfRenderer.beginDraw()){
     if(!${CODE_SKIP}){
         rgfRenderer.endDraw()
@@ -126,7 +142,7 @@ if(${CODE_SKIP} || rgfRenderer.beginDraw()){
 }
             """)))
         }else{
-            funcDecl.block.nodes.append(parseExpr(quote(
+            funcDecl.block.nodes.add(parseExpr(quote(
 if(rgfRenderer.beginDraw()){
     rgfRenderer.endDraw()
 }
@@ -138,24 +154,29 @@ if(rgfRenderer.beginDraw()){
             oldCode.reverse()// 反转顺序
             for(e in oldCode){
                 // 前向插入
-                ifExpr.ifBlock.nodes.prepend(e)
+                ifExpr.ifBlock.nodes.add(e,at:0)
             }
             if(let Some(ret) <- retCode){
-                funcDecl.block.nodes.append(ret)
+                funcDecl.block.nodes.add(ret)
             }
         }
         // 成功则向外层宏提供绘制者方法名
-        setItem(FLAG_PAINT, funcDecl.identifier.value)
+        if(skipLock){
+            setItem(FLAG_PAINT, funcDecl.identifier.value)
+        }else{
+            setItem(FLAG_PAINT_NOPARAM, funcDecl.identifier.value)
+        }
         return funcDecl.toTokens()
     }
     return input
 }
 
 class PainterVisitor <: Visitor {
-    let paintFuns: HashMap<String,Bool>
+    let paintFuns: HashMap<String,Int8>
     let state:Int64
-    public init(state:Int64,paintFuns: HashMap<String,Bool>){
+    public init(state:Int64,paintFuns: HashMap<String,Int8>){
         // 0:设置内部调用者 skip = true，用于 onPaint 或 Paint[]
+        // 1:表示引用外层 Paint[] 的 skip 参数
         this.state = state
         this.paintFuns = paintFuns
     }
@@ -175,17 +196,26 @@ class PainterVisitor <: Visitor {
             callName = refExpr.identifier.value
         }
         if(state == 0 && paintFuns.contains(callName)){
-            let arg = Argument()
-            arg.identifier = Token(TokenKind.IDENTIFIER,CODE_SKIP)
-            arg.colon = Token(TokenKind.COLON,":")
-            arg.expr = LitConstExpr(quote(true))
-            callExpr.arguments.append(arg)
+            if(paintFuns.get(callName) == 0){
+                let arg = Argument()
+                arg.identifier = Token(TokenKind.IDENTIFIER,CODE_SKIP)
+                arg.colon = Token(TokenKind.COLON,":")
+                arg.expr = LitConstExpr(quote(true))
+                callExpr.arguments.add(arg)
+            }else{
+                // 错误的调用关系，禁止在 'onPaint()'函数 或者被 '@Paint[]' 注解的函数中，调用被 '@Paint[skip=false]' 注解的函数
+                diagReport(DiagReportLevel.ERROR, callExpr.toTokens(), "[RGF]>> Wrong calling relationship",   "It is prohibited to call functions annotated with \"@Paint[skip=false]\" within the \"onPaint()\" function or functions annotated with \"@paint[]\".")
+            }
         }else if(state == 1 && paintFuns.contains(callName)){
-            let arg = Argument()
-            arg.identifier = Token(TokenKind.IDENTIFIER,CODE_SKIP)
-            arg.colon = Token(TokenKind.COLON,":")
-            arg.expr = RefExpr(cangjieLex("${CODE_SKIP}"))
-            callExpr.arguments.append(arg)
+            if(paintFuns.get(callName) == 0){
+                let arg = Argument()
+                arg.identifier = Token(TokenKind.IDENTIFIER,CODE_SKIP)
+                arg.colon = Token(TokenKind.COLON,":")
+                arg.expr = RefExpr(cangjieLex("${CODE_SKIP}"))
+                callExpr.arguments.add(arg)
+            }else{
+                diagReport(DiagReportLevel.ERROR, callExpr.toTokens(), "[RGF]>> Wrong calling relationship",   "It is prohibited to call functions annotated with \"@Paint[skip=false]\" within the \"onPaint()\" function or functions annotated with \"@paint[]\".")
+            }
         }
         breakTraverse() // 不会继续遍历 varDecl 的子节点
         return
@@ -197,12 +227,18 @@ class PainterVisitor <: Visitor {
 */
 public macro Painter(input: Tokens): Tokens{
     // 所有绘制方法
-    let paintFuns: HashMap<String,Bool> = HashMap<String,Bool>()
+    let paintFuns: HashMap<String,Int8> = HashMap<String,Int8>()
     // 获取内部 Paint[] 的相关信息
     let paintMsg = getChildMessages(FUNC_NAME_PAINT)
     for (m in paintMsg) {
-        let funcName = m.getString(FLAG_PAINT)
-        paintFuns.put(funcName,true)
+        if(m.hasItem(FLAG_PAINT)){
+            let funcName = m.getString(FLAG_PAINT)
+            paintFuns.add(funcName,0/*表示带参数的基础可跳过函数*/)
+        }else if(m.hasItem(FLAG_PAINT_NOPARAM)){
+            let funcName = m.getString(FLAG_PAINT_NOPARAM)
+            paintFuns.add(funcName,1/*表示不带参数的不可跳过函数*/)
+        }
+        
     }
 
     // 获取一个 Decl 声明节点
