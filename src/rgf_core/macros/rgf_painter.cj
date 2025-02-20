@@ -191,9 +191,16 @@ class PainterVisitor <: Visitor {
         }
         
         // 获取调用函数的函数名
+        // 目前支持获取 直接调用的成员函数 以及 this 修饰的成员函数
         var callName = ""
         if(let Some(refExpr) <- (callExpr.callFunc as RefExpr)){
             callName = refExpr.identifier.value
+        }else if(
+            let Some(memAcc) <- (callExpr.callFunc as MemberAccess) &&
+            let Some(refExpr) <- (memAcc.baseExpr as RefExpr) &&
+            refExpr.identifier.kind == TokenKind.THIS
+        ){
+            callName = memAcc.field.value
         }
         if(state == 0 && paintFuns.contains(callName)){
             if(paintFuns.get(callName) == 0){

@@ -54,13 +54,20 @@ public open class RgfWinTest <: RgfBase{
         rgfRenderer.fillRectangle(rect,brush)
     }
     // 处理鼠标移动事件
-    @Paint[]
+    /*
+        skip 表示当前函数可否跳过上锁
+        若一个 @Paint[] 方法需要被另一个 @Paint[] 方法或 onPaint 方法调用
+        则前者必须为 @Paint[skip=true] ，@Paint[] 默认为可跳过上锁模式
+    */
+    @Paint[skip=true/*可省略*/]
     func onMouseMove(e:RgfEvMouse):Unit{
         rgfRenderer.fillEllipseRadius(e.point,radius,radius,red)
     }
     // 测试宏
     @Paint[skip=false]
     func test():Unit{
-        onMouseMove(RgfEvMouse(0,0,0))
+        // test -> onMouseMove 是一个绘制调用链
+        // 目前宏支持识别 直接调用的成员函数 以及 this 修饰的成员函数
+        this.onMouseMove(RgfEvMouse(0,0,0))
     }
 }
