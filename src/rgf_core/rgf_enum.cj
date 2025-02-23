@@ -325,3 +325,260 @@ public enum RgfImgFormat {
         }
     }
 }
+
+
+// --------------------------- 窗口样式
+
+public enum RgfWinStyle {
+    | Overlapped
+    | Popup
+    | Child
+    | Minimize
+    | Visible
+    | Disabled
+    | ClipSiblings
+    | ClipChildren
+    | Maximize
+    | Caption
+    | Border
+    | DlgFrame
+    | VScroll
+    | HScroll
+    | SysMenu
+    | ThickFrame
+    | GroupOrMinimizeBox
+    | TabStopOrMaximizeBox
+    
+    | OverlappedWindow
+    | PopupWindow
+    public const static func e2n(tk:RgfWinStyle):UInt32{
+        return match (tk) {
+            case Overlapped => 0x00000000
+            case Popup => 0x80000000
+            case Child => 0x40000000
+            case Minimize => 0x20000000
+            case Visible => 0x10000000
+            case Disabled => 0x08000000
+            case ClipSiblings => 0x04000000
+            case ClipChildren => 0x02000000
+            case Maximize => 0x01000000
+            case Caption => 0x00C00000
+            case Border => 0x00800000
+            case DlgFrame => 0x00400000
+            case VScroll => 0x00200000
+            case HScroll => 0x00100000
+            case SysMenu => 0x00080000
+            case ThickFrame => 0x00040000
+            case GroupOrMinimizeBox => 0x00020000
+            case TabStopOrMaximizeBox => 0x00010000
+
+            case OverlappedWindow => 0x00CF0000
+            case PopupWindow => 0x80880000
+        }
+    }
+    public const static func n2e(num:UInt32):RgfWinStyle{
+        return match (num) {
+            case 0x80000000 => Popup
+            case 0x40000000 => Child
+            case 0x20000000 => Minimize
+            case 0x10000000 => Visible
+            case 0x08000000 => Disabled
+            case 0x04000000 => ClipSiblings
+            case 0x02000000 => ClipChildren
+            case 0x01000000 => Maximize
+            case 0x00C00000 => Caption
+            case 0x00800000 => Border
+            case 0x00400000 => DlgFrame
+            case 0x00200000 => VScroll
+            case 0x00100000 => HScroll
+            case 0x00080000 => SysMenu
+            case 0x00040000 => ThickFrame
+            case 0x00020000 => GroupOrMinimizeBox
+            case 0x00010000 => TabStopOrMaximizeBox
+
+            case 0x00CF0000 => OverlappedWindow
+            case 0x80880000 => PopupWindow
+
+            case _ => Overlapped
+        }
+    }
+    public operator func |(right:RgfWinStyle):UInt32{
+        return e2n(this) | e2n(right);
+    }
+    public operator func |(right:UInt32):UInt32{
+        return e2n(this) | right;
+    }
+    public operator func &(right:RgfWinStyle):UInt32{
+        return e2n(this) & e2n(right);
+    }
+    public operator func &(right:UInt32):UInt32{
+        return e2n(this) & right;
+    }
+}
+
+public enum RgfWinStyleEx {
+    | Default
+    | DlgModalFrame
+    | NoParentNotify
+    | TopMost
+    | AcceptFiles
+    | Transparent
+    | MdiChild
+    | ToolWindow
+    | WindowEdge
+    | ClientEdge
+    | ContextHelp
+    | Right
+    | RtlReading
+    | LeftScrollBar
+    | ControlParent
+    | StaticEdge
+    | AppWindow
+
+    | OverlappedWindow
+    | PaletteWindow
+    | Layered
+    | NoInheritLayout
+    | NoRedirectionBitmap
+    | LayoutRtl
+    | Composited
+    | NoActivate
+    public const static func e2n(tk:RgfWinStyleEx):UInt32{
+        return match (tk) {
+            case Default => 0
+            case DlgModalFrame => 0x00000001
+            case NoParentNotify => 0x00000004
+            case TopMost => 0x00000008
+            case AcceptFiles => 0x00000010
+            case Transparent => 0x00000020
+            case MdiChild => 0x00000040
+            case ToolWindow => 0x00000080
+            case WindowEdge => 0x00000100
+            case ClientEdge => 0x00000200
+            case ContextHelp => 0x00000400
+            case Right => 0x00001000
+            case RtlReading => 0x00002000
+            case LeftScrollBar => 0x00004000
+            case ControlParent => 0x00010000
+            case StaticEdge => 0x00020000
+            case AppWindow => 0x00040000
+
+            case OverlappedWindow => 0x00000300
+            case PaletteWindow => 0x00000188
+            case Layered => 0x00080000
+            case NoInheritLayout => 0x00100000
+            case NoRedirectionBitmap => 0x00200000
+            case LayoutRtl => 0x00400000
+            case Composited => 0x02000000
+            case NoActivate => 0x08000000
+        }
+    }
+    public const static func n2e(num:UInt32):RgfWinStyleEx{
+        return match (num) {
+            case 0x00000001 => DlgModalFrame
+            case 0x00000004 => NoParentNotify
+            case 0x00000008 => TopMost
+            case 0x00000010 => AcceptFiles
+            case 0x00000020 => Transparent
+            case 0x00000040 => MdiChild
+            case 0x00000080 => ToolWindow
+            case 0x00000100 => WindowEdge
+            case 0x00000200 => ClientEdge
+            case 0x00000400 => ContextHelp
+            case 0x00001000 => Right
+            case 0x00002000 => RtlReading
+            case 0x00004000 => LeftScrollBar
+            case 0x00010000 => ControlParent
+            case 0x00020000 => StaticEdge
+            case 0x00040000 => AppWindow
+
+            case 0x00000300 => OverlappedWindow
+            case 0x00000188 => PaletteWindow
+            case 0x00080000 => Layered
+            case 0x00100000 => NoInheritLayout
+            case 0x00200000 => NoRedirectionBitmap
+            case 0x00400000 => LayoutRtl
+            case 0x02000000 => Composited
+            case 0x08000000 => NoActivate
+
+            case _ => Default
+        }
+    }
+    public operator func |(right:RgfWinStyleEx):UInt32{
+        return e2n(this) | e2n(right);
+    }
+    public operator func |(right:UInt32):UInt32{
+        return e2n(this) | right;
+    }
+    public operator func &(right:RgfWinStyleEx):UInt32{
+        return e2n(this) & e2n(right);
+    }
+    public operator func &(right:UInt32):UInt32{
+        return e2n(this) & right;
+    }
+}
+
+public enum RgfWinClassStyle {
+    | Default
+    | VRedraw
+    | HRedraw
+    | DblClks
+    | OwnDC
+    | ClassDC
+    | ParentDC
+    | NoClose
+    | SaveBits
+    | ByteAlignClient
+    | ByteAlignWindow
+    | GlobalClass
+    | Ime
+    | DropShadow
+    public const static func e2n(tk:RgfWinClassStyle):UInt32{
+        return match (tk) {
+            case VRedraw => 0x0001
+            case HRedraw => 0x0002
+            case DblClks => 0x0008
+            case OwnDC => 0x0020
+            case ClassDC => 0x0040
+            case ParentDC => 0x0080
+            case NoClose => 0x0200
+            case SaveBits => 0x0800
+            case ByteAlignClient => 0x1000
+            case ByteAlignWindow => 0x2000
+            case GlobalClass => 0x4000
+            case Ime => 0x00010000
+            case DropShadow => 0x00020000
+            case Default => 0
+        }
+    }
+    public const static func n2e(num:UInt32):RgfWinClassStyle{
+        return match (num) {
+            case 0x0001 => VRedraw
+            case 0x0002 => HRedraw
+            case 0x0008 => DblClks
+            case 0x0020 => OwnDC
+            case 0x0040 => ClassDC
+            case 0x0080 => ParentDC
+            case 0x0200 => NoClose
+            case 0x0800 => SaveBits
+            case 0x1000 => ByteAlignClient
+            case 0x2000 => ByteAlignWindow
+            case 0x4000 => GlobalClass
+            case 0x00010000 => Ime
+            case 0x00020000 => DropShadow
+            case _ => Default
+        }
+    }
+    public operator func |(right:RgfWinClassStyle):UInt32{
+        return e2n(this) | e2n(right);
+    }
+    public operator func |(right:UInt32):UInt32{
+        return e2n(this) | right;
+    }
+    public operator func &(right:RgfWinClassStyle):UInt32{
+        return e2n(this) & e2n(right);
+    }
+    public operator func &(right:UInt32):UInt32{
+        return e2n(this) & right;
+    }
+}

@@ -2,10 +2,11 @@ package rgfTest
 import std.math.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import rgf.rgf_core.{ RgfWinContext,RgfContext,rgfRegisterWinClass,rgfUnregisterWinClass,RgfSubstrate,rgfMain,rgfSetCurrentDirectoryToModule }
+import rgf.rgf_core.*
+import rgf.rgf_core.macros.*
 //import std.core.sleep
 
-
+@Dependent()
 
 @Test
 func TestCall(): Int64 {
@@ -15,10 +16,17 @@ func TestCall(): Int64 {
     rgfMain(
         {context:RgfContext=>
             //1. 注册窗口类
-            rgfRegisterWinClass(winClass,"GF_",context,5,0x0008 | 0x0002 | 0x0001)
+            rgfRegisterWinClass(winClass,"GF_",context,5,
+                RgfWinClassStyle.DblClks | 
+                RgfWinClassStyle.HRedraw | 
+                RgfWinClassStyle.VRedraw
+            )
             //2. 创建窗口
-            mainWin.createWin(winClass,"test",Int32.Min,Int32.Min,500,500,0,0,
-                0x00000000 | 0x00C00000 | 0x00080000 | 0x00040000 | 0x00020000 | 0x00010000,
+            //2. 创建窗口
+            mainWin.createWin(winClass,"test",
+                Int32.Min,Int32.Min,500,500,0,
+                RgfWinStyleEx.e2n(RgfWinStyleEx.Default),
+                RgfWinStyle.e2n(RgfWinStyle.OverlappedWindow),
                 context,substrate:RgfSubstrate.Direct2D,layered:false
             )
         },

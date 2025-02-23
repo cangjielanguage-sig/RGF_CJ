@@ -34,7 +34,6 @@ public open class RgfWinTest <: RgfBase{
     // 窗口已创建完成
     public override open func created(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32):Unit{
         println("created")
-        show(true)
     }
     // 窗口主过程函数
     public override open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{

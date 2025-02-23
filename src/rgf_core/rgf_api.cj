@@ -139,7 +139,7 @@ foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBa
 *  @param style            窗口风格
 *  @note 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
 */
-public func rgfRegisterWinClass (ctxt:RgfWinContext,className:String, hInstance:RgfContext, hbrBackground:INT, style:UINT):Unit{ 
+public func rgfRegisterWinClass (ctxt:RgfWinContext,className:String, hInstance:RgfContext, hbrBackground:Int32, style:UInt32):Unit{ 
     let str:LPWSTR = unsafe{ rgfStrToWcharStr(className) }
     ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,hInstance.hInst,hbrBackground,style) } 
     unsafe{
