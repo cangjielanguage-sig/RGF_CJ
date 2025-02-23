@@ -79,8 +79,8 @@ public open class RgfWinTest <: RgfBase{
         slbbrush = rgfRenderer.createSolidColorBrush(0.0,0.2,1.0,1.0,2.0);
 
         let arr:ArrayList<RgfPctColor> = ArrayList<RgfPctColor>()
-        arr.append(RgfPctColor(RgfFColor(0.0,1.0,0.0,1.0),0.5))
-        arr.append(RgfPctColor(RgfFColor(0.0,0.0,1.0,1.0),0.7))
+        arr.add(RgfPctColor(RgfFColor(0.0,1.0,0.0,1.0),0.5))
+        arr.add(RgfPctColor(RgfFColor(0.0,0.0,1.0,1.0),0.7))
         linearBrush = rgfRenderer.createLinearGradientBrush(
             RgfFColor(1.0,0.0,0.0,1.0),
             RgfFColor(0.0,0.0,1.0,1.0),
