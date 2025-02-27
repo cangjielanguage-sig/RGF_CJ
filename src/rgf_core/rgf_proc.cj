@@ -5808,7 +5808,7 @@ public interface IEventMethod{
         e.isOverride = false
         return true
     }
-    // 系统处理onQueryEndSession的结果后，会将OnEndSession发送到应用程序。 OnEndSession消息通知应用程序会话是否已结束
+    // 系统处理onQueryEndSession的结果后，会将onEndSession发送到应用程序。 onEndSession消息通知应用程序会话是否已结束
     func onEndSession(e:RgfEvEndSession):Unit{
         e.isOverride = false
     }
@@ -6673,7 +6673,7 @@ public interface IEventMethod{
     func onDrawClipboard(e:RgfEvCore):Unit{
         e.isOverride = false
     }
-    // 当剪贴板包含 CF_OWNERDISPLAY 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
+    // 当剪贴板包含 OwnerDisplay 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
     func onPaintClipboard(e:RgfEvPaintClipboard):Unit{
         e.isOverride = false
     }
