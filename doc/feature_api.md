@@ -31,6 +31,13 @@
 1. [RgfRenderer](./api/renderer/RgfRenderer.md)(渲染表面)
 2. [RgfBindRenderer](./api/renderer/RgfBindRenderer.md)(绑定式渲染表面)
 
+-- 接口 --
+
+1. [IDrawContent](./api/renderer/RgfRenderer.md)(绘制内容接口)
+2. [IDrawCreater](./api/renderer/RgfRenderer.md)(绘制创建者接口)
+3. [IEventMethod](./api/renderer/RgfRenderer.md)(事件方法接口)
+3. [IRgfBaseMethod](./api/renderer/RgfRenderer.md)(窗口基本方法接口)
+
 -- 工具 --
 
 1. [RgfColorUtils](./api/utils/RgfColorUtils.md)(色彩运算)
