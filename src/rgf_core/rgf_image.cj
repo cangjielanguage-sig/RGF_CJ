@@ -23,12 +23,12 @@
 package rgf.rgf_core
 import rgf.rgf_core.win_def.*
 
-public open class Image <: RgfSfcSubObjBase{
-    public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.Image)
+public abstract class Image <: RgfSfcSubObjBase{
+    internal init(oType:RgfSfcSubObjType){
+        super(CPointer<Unit>(),oType)
     }
-    internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.Image)
+    internal init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType){
+        super(oPtr,oType)
     }
 
     internal func getRectInner():RECT{
@@ -51,35 +51,23 @@ public open class Image <: RgfSfcSubObjBase{
     *  @return 宽度
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public open func getWidth ():Float32{
-        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ rApiImgClassGetWidth(objPtr) }
-    }
+    public open func getWidth ():Float32
     /**
     *  @brief 获取图像高度
     *  @return 高度
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public open func getHeight ():Float32{
-        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ rApiImgClassGetHeight(objPtr) }
-    }
+    public open func getHeight ():Float32
     /**
     *  @brief 获取图像横向DPI
     *  @return DPI
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public open func getDpiX ():Float32{
-        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ rApiImgClassGetDpiX(objPtr) }
-    }
+    public open func getDpiX ():Float32
     /**
     *  @brief 获取图像纵向DPI
     *  @return DPI
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public open func getDpiY ():Float32{
-        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ rApiImgClassGetDpiY(objPtr) }
-    }
+    public open func getDpiY ():Float32
 }

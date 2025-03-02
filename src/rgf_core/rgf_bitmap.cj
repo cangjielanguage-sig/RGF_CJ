@@ -24,10 +24,10 @@ package rgf.rgf_core
 
 public open class Bitmap <: Image{
     public init(){
-        super(CPointer<Unit>())
+        super(CPointer<Unit>(),RgfSfcSubObjType.Bitmap)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr)
+        super(oPtr,RgfSfcSubObjType.Bitmap)
     }
     /**
     *  @brief 转文本
@@ -41,5 +41,22 @@ public open class Bitmap <: Image{
         builder.append(objPtr.toUIntNative());
         builder.append(",\"type\":\"Bitmap\"}");
         return builder.toString()
+    }
+
+    public open func getWidth ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiImgClassGetWidth(objPtr) }
+    }
+    public open func getHeight ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiImgClassGetHeight(objPtr) }
+    }
+    public open func getDpiX ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiImgClassGetDpiX(objPtr) }
+    }
+    public open func getDpiY ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiImgClassGetDpiY(objPtr) }
     }
 }

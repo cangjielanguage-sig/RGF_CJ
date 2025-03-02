@@ -282,6 +282,8 @@ foreign func rApiDctClassCreateBitmapFromMemory (dctClass:RgfDct, pMemBmp:RgfMem
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateBitmapBrush (dctClass:RgfDct, img:RgfImage):RgfBitmapBrh;
 @CallingConv[STDCALL]
+foreign func rApiDctClassCreateBitmapBrushLay (dctClass:RgfDct, img:RgfImage):RgfBitmapBrh;
+@CallingConv[STDCALL]
 foreign func rApiDctClassCreatePath (dctClass:RgfDct):RgfPath;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateLayer (dctClass:RgfDct, Width:INT, Height:INT):RgfLayer;
@@ -291,6 +293,8 @@ foreign func rApiDctClassReSetLayerSize (dctClass:RgfDct, rLayerPtr:RgfLayer, Wi
 foreign func rApiDctClassCreateTextCore(dctClass:RgfDct, gamma:Float32,enhancedContrast:Float32,clearTypeLevel:Float32,renderingMode:UInt8):RgfTxtCore
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateTextInlineObject(dctClass:RgfDct,x:Float32,y:Float32,width:Float32,height:Float32,bmp:RgfImage):RgfTxtInlineObj
+@CallingConv[STDCALL]
+foreign func rApiDctClassCreateTextInlineObjectLay(dctClass:RgfDct,x:Float32,y:Float32,width:Float32,height:Float32,bmp:RgfImage):RgfTxtInlineObj
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateTextFormat(dctClass:RgfDct,family_name:LPCTSTR,collection:RgfFontColtion,weight:UInt16,style:UInt8,stretch:UInt8,size:Float32,locale:LPCTSTR):RgfTxtFormat
 @CallingConv[STDCALL]

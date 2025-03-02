@@ -156,7 +156,7 @@ var context:Option<RgfContext> = Option<RgfContext>.None
 internal enum RgfSfcSubObjType {
     | Brush
     | StrokeStyle
-    | Image
+    | Bitmap
     | Path
     | Matrix
     | TextCore
@@ -164,6 +164,7 @@ internal enum RgfSfcSubObjType {
     | TextFormat
     | TextLayout
     | MemBitmap
+    | Layer
 
     //----------------- 以下内容调用Release后不会手动释放，因为已经被接管(会自动释放)
     | Unknow
@@ -174,7 +175,7 @@ internal enum RgfSfcSubObjType {
         return match (tk) {
             case Brush => 0u8
             case StrokeStyle => 1u8
-            case Image => 2u8
+            case Bitmap => 2u8
             case Path => 3u8
             case Matrix => 4u8
             case TextCore => 5u8
@@ -182,6 +183,7 @@ internal enum RgfSfcSubObjType {
             case TextFormat => 7u8
             case TextLayout => 8u8
             case MemBitmap => 9u8
+            case Layer => 10u8
 
             //----------------- 以下内容调用Release后不会手动释放，因为已经被接管(会自动释放)
             //case Unknow => ???
@@ -190,11 +192,17 @@ internal enum RgfSfcSubObjType {
             case _ => 255u8
         }
     }
+    internal operator func ==(right:RgfSfcSubObjType):Bool{
+        return e2Num(this) == e2Num(right);
+    }
+    internal operator func !=(right:RgfSfcSubObjType):Bool{
+        return e2Num(this) != e2Num(right);
+    }
     internal func toString():String{
         return match(this){
             case Brush => "Brush"
             case StrokeStyle => "StrokeStyle"
-            case Image => "Image"
+            case Bitmap => "Bitmap"
             case Path => "Path"
             case Matrix => "Matrix"
             case TextCore => "TextCore"
@@ -204,6 +212,7 @@ internal enum RgfSfcSubObjType {
             case MemBitmap => "MemBitmap"
             case Renderer => "Renderer"
             case BindRenderer => "BindRenderer"
+            case Layer => "Layer"
             case Unknow => "Unknow"
         }
     }

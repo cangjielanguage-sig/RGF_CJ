@@ -903,12 +903,24 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     // 创建位图画刷
     public func createBitmapBrush (img:Image):BitmapBrush{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) })
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) })
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrushLay(objPtr,img.objPtr) })
+        }
+        throw Exception(rgfErrorCpluapluaObjNotExist)
     }
     public func createBitmapBrush (ref:BitmapBrush,img:Image):Unit{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) }
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) }
+            return
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrushLay(objPtr,img.objPtr) }
+            return
+        }
+        throw Exception(rgfErrorCpluapluaObjNotExist)
     }
     // 创建线段风格
     public func createStrokeStyle(
@@ -1123,7 +1135,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     // 创建文本行内对象
     public func createTextInlineObject(x:Float32,y:Float32,width:Float32,height:Float32,img:Image):TextInlineObj{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) })
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) })
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObjectLay(objPtr,x,y,width,height,img.objPtr) })
+        }
+        throw Exception(rgfErrorCpluapluaObjNotExist)
     }
     public func createTextInlineObject(rect:RgfFRect, img:Image):TextInlineObj{
         return createTextInlineObject(
@@ -1140,7 +1157,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     public func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):Unit{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) }
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) }
+            return
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObjectLay(objPtr,x,y,width,height,img.objPtr) }
+            return
+        }
+        throw Exception(rgfErrorCpluapluaObjNotExist)
     }
     public func createTextInlineObject(ref:TextInlineObj,rect:RgfFRect, img:Image):Unit{
         createTextInlineObject(

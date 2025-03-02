@@ -24,10 +24,10 @@ package rgf.rgf_core
 
 public open class Layer <: Image & IDrawContent{
     public init(){
-        super(CPointer<Unit>())
+        super(CPointer<Unit>(),RgfSfcSubObjType.Layer)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr)
+        super(oPtr,RgfSfcSubObjType.Layer)
     }
     public override open func toString():String{
         // 未被单独列举释放的子类需要覆盖 toString 以满足类型输出
