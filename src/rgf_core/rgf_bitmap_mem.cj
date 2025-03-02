@@ -66,4 +66,18 @@ public open class MemBitmap <: RgfSfcSubObjBase{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMemBmpClassLoadFromScreen(objPtr) }
     }
+    /**
+    *  @brief 将内存位图保存到文件中
+    *  @return 是否加载成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func saveToFile (uri:String, format:RgfImgFormat):Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let tmp:Bool = unsafe{ rApiMemBmpClassSaveToFile(objPtr, str, RgfImgFormat.e2Num(format)) }
+        unsafe{
+            rApiReleaseWcharStr(str)
+        }
+        return tmp
+    }
 }

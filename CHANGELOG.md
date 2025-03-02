@@ -1,3 +1,22 @@
+# [1.2.0]
+
+## Feature
++ **DLL 增加API rApiMemBmpClassSaveBitmapToFile**
++ **DLL 增加API rApiSfcutsClassSaveBitmapToMemory**
++ **DLL 增加API rApiMemBmpClassSaveLayerToFile**
++ **DLL 增加API rApiSfcutsClassSaveLayerToMemory**
+
++ Renderer 增加 saveImgToFile 重载函数
+
+# [1.1.0]
+
+## Feature
++ **DLL 增加API rApiMemBmpClassSaveToFile**
++ **DLL 增加API rApiSfcutsClassSaveSurfaceToMemory**
+
++ Renderer 增加 saveImgToFile 重载函数
++ MemBitmap 增加 saveToFile 函数
+
 # [1.0.2]
 
 ## Feature

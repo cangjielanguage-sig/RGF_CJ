@@ -230,7 +230,17 @@ foreign func rApiSfccorClassReSetSurfaceSize (sfccorClass:RgfSfccor,nWidth:INT ,
 // (SurfaceUtils) 表面工具类相关
 
 @CallingConv[STDCALL]
-foreign func rApiSfcutsClassSaveSurfaceToFile(sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT,uri:LPCWSTR, saveType:UInt8):Bool;
+foreign func rApiSfcutsClassSaveSurfaceToFile (sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT,uri:LPCWSTR, saveType:UInt8):Bool;
+@CallingConv[STDCALL]
+foreign func rApiSfcutsClassSaveSurfaceToMemory (sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT):RgfMemBitmap;
+@CallingConv[STDCALL]
+foreign func rApiSfcutsClassSaveBitmapToFile (sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT,pImg:RgfBitmap,uri:LPCWSTR, saveType:UInt8):Bool;
+@CallingConv[STDCALL]
+foreign func rApiSfcutsClassSaveBitmapToMemory (sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT,pImg:RgfBitmap):RgfMemBitmap;
+@CallingConv[STDCALL]
+foreign func rApiSfcutsClassSaveLayerToFile (sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT,pImg:RgfLayer,uri:LPCWSTR, saveType:UInt8):Bool;
+@CallingConv[STDCALL]
+foreign func rApiSfcutsClassSaveLayerToMemory (sfcutsClass:RgfSfcuts, Left:INT, Top:INT, Width:INT, Height:INT,pImg:RgfLayer):RgfMemBitmap;
 @CallingConv[STDCALL]
 foreign func rApiSfcutsClassGetRect (sfcutsClass:RgfSfcuts):RECT;
 
@@ -452,3 +462,5 @@ foreign func rApiMemBmpClassCreate ():RgfMemBitmap;
 foreign func rApiMemBmpClassLoadFromFile (memBmp:RgfMemBitmap, uri:LPWSTR):Bool;
 @CallingConv[STDCALL]
 foreign func rApiMemBmpClassLoadFromScreen (memBmp:RgfMemBitmap):Bool;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassSaveToFile (memBmp:RgfMemBitmap,uri:LPCWSTR,saveType:UInt8):Bool;

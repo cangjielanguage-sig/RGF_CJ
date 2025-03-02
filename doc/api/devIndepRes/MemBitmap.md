@@ -28,3 +28,13 @@ public func loadFromFile (uri:String):Bool
 */
 public func loadFromScreen ():Bool
 ```
+
+### 将内存位图保存到文件中
+```cangjie
+/**
+*  @brief 将内存位图保存到文件中
+*  @return 是否加载成功
+*  @exception 若请求时底层对象未创建，则抛出异常
+*/
+public func saveToFile (uri:String, format:RgfImgFormat):Bool
+```

@@ -1,5 +1,5 @@
 
-# RgfBindRenderer <: [IDrawContent](../interface/IDrawContent.md) & [IDrawCreater](../interface/IDrawCreater.md)
+# RgfBindRenderer <: [RgfRenderer](./RgfRenderer.md)
 
 ## 成员方法
 
