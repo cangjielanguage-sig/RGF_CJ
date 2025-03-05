@@ -25,8 +25,10 @@ import std.ast.*
 import std.collection.{ HashMap,ArrayList }
 
 let MACRO_PARAM_SKIP:String = "SKIP"
+let MACRO_PARAM_DRAWER:String = "DRAWER"
 
 let CODE_SKIP:String = "skip"
+let CODE_DRAWER:String = "drawer"
 
 let DEFAULT_DRAW_FUNC = "onPaint"
 
@@ -40,6 +42,10 @@ let FUNC_NAME_PAINTER:String = "Painter"
 *  本宏 @Paint 会自动为函数增加绘制所需的 begin-end
 *  当 Paint[skip=false] 时，本宏要求函数必须为 Unit 返回类型或函数体内末尾包含返回语句
 *  当 Paint[skip=true] 时，本宏会向函数形参尾部追加 skip:Bool ，并且自动处理内部绘制代码
+*  skip 默认为: true
+*  当 Paint[drawer=true] 时，本宏会向函数形参尾部追加 drawer:IDrawContent，允许开发者传入不同的绘制者
+*  指定了 drawer=true 的函数，会阻止 skip 的自动接管，开发者应根据调用链配置是否跳过上锁（默认不跳过）
+*  drawer 默认为: false
 *  onPaint 函数添加 @Paint 为可选状态
 */
 public macro Paint(attr: Tokens,input: Tokens): Tokens {
@@ -48,9 +54,13 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
 
     // 获取参数判断
     let param = attrToMap(attr)
-    var skipLock = true// 默认为
+    var skipLock = true// 默认为 true, 包含跳过参数
+    var drawer = true// 默认为 false, 不包含渲染对象指定参数
     if(param.contains(MACRO_PARAM_SKIP)){
         skipLock = param.get(MACRO_PARAM_SKIP).getOrThrow().value.toAsciiUpper() == "TRUE"
+    }
+    if(param.contains(MACRO_PARAM_DRAWER)){
+        drawer = param.get(MACRO_PARAM_DRAWER).getOrThrow().value.toAsciiUpper() == "TRUE"
     }
 
     // 获取一个 Decl 声明节点
@@ -96,59 +106,33 @@ public macro Paint(attr: Tokens,input: Tokens): Tokens {
             }
             funcDecl.block.nodes.clear()
         }
+        var strCode = ""
         // 开始补齐 begin-end
         // 将默认结构加入到节点内部
         if(skipLock){
-            var alreadyExists = false
-            // 若开发者自己声明则不再添加
-            for(e in funcDecl.funcParams){
-                if(e.identifier.value == CODE_SKIP){
-                    
-                    if(
-                        /*
-                        // 出于兼容 Cangjie 0.53.4 的目的
-                        // 此处采用如此写法
-                        {=>
-                            if(e.not.value != "!"){return false}
-                            if((e.paramType as PrimitiveType).isNone()){ return false }
-                            if((e.expr as LitConstExpr).isNone()){ return false }
-                            let pmType = (e.paramType as PrimitiveType).getOrThrow()
-                            let defVal = (e.expr as LitConstExpr).getOrThrow()
-                            if(pmType.keyword.value != "Bool"){ return false }
-                            if(defVal.literal.value != "false"){ return false }
-                            return true
-                        }()
-                        */
-                        e.not.value == "!" && 
-                        let Some(pmType) <- (e.paramType as PrimitiveType) && pmType.keyword.value == "Bool" && 
-                        let Some(defVal) <- (e.expr as LitConstExpr) && defVal.literal.value == "false"
-                    ){
-                        alreadyExists = true
-                    }else{
-                        diagReport(DiagReportLevel.ERROR, Tokens([e.identifier]), "[RGF]>> Incorrectly defined parameter.",   "The customization of the \"skip\" parameter is not standardized.")
-                        return input
-                    }
-                }
-            }
-            if(!alreadyExists){
-                // 添加跳过参数
-                funcDecl.funcParams.add(FuncParam(cangjieLex("${CODE_SKIP}!:Bool = false")))
-            }
-            funcDecl.block.nodes.add(parseExpr(cangjieLex("""
+            if(!funParamAddSkip(funcDecl)){ return input }
+            strCode = """
 if(${CODE_SKIP} || rgfRenderer.beginDraw()){
     if(!${CODE_SKIP}){
         rgfRenderer.endDraw()
     }
 }
-            """)))
+"""
         }else{
-            funcDecl.block.nodes.add(parseExpr(quote(
+            strCode = """
 if(rgfRenderer.beginDraw()){
     rgfRenderer.endDraw()
 }
-            )))
+"""
+        }
+        // 开始增加相关 drawer 参数
+        if(drawer){
+            if(!funParamAddDrawer(funcDecl)){ return input }
+            strCode = strCode.replace("rgfRenderer","drawer")
         }
 
+        // 将代码置入
+        funcDecl.block.nodes.add(parseExpr(cangjieLex(strCode)))
         // 将默认的 {} 内代码替换回新增节点内部
         if(let Some(ifExpr) <- (funcDecl.block.nodes[0] as IfExpr)){
             oldCode.reverse()// 反转顺序
@@ -161,15 +145,86 @@ if(rgfRenderer.beginDraw()){
             }
         }
         // 成功则向外层宏提供绘制者方法名
-        if(skipLock){
-            setItem(FLAG_PAINT, funcDecl.identifier.value)
-        }else{
-            setItem(FLAG_PAINT_NOPARAM, funcDecl.identifier.value)
+        //   若为 可自定义绘制者 函数，则不自动接管 skip 参数，开发者需自行管理
+        if(!drawer){
+            if(skipLock){
+                setItem(FLAG_PAINT, funcDecl.identifier.value)
+            }else{
+                setItem(FLAG_PAINT_NOPARAM, funcDecl.identifier.value)
+            }
         }
+        
         return funcDecl.toTokens()
     }
     return input
 }
+
+// 确保函数尾部存在 skip!:Bool = false 参数，不存在则补齐，格式不正确则报错
+func funParamAddSkip(funcDecl:FuncDecl):Bool{
+    var alreadyExists = false
+    // 若开发者自己声明则不再添加
+    for(e in funcDecl.funcParams){
+        if(e.identifier.value == CODE_SKIP){
+            
+            if(
+                /*
+                // 出于兼容 Cangjie 0.53.4 的目的
+                // 此处采用如此写法
+                {=>
+                    if(e.not.value != "!"){return false}
+                    if((e.paramType as PrimitiveType).isNone()){ return false }
+                    if((e.expr as LitConstExpr).isNone()){ return false }
+                    let pmType = (e.paramType as PrimitiveType).getOrThrow()
+                    let defVal = (e.expr as LitConstExpr).getOrThrow()
+                    if(pmType.keyword.value != "Bool"){ return false }
+                    if(defVal.literal.value != "false"){ return false }
+                    return true
+                }()
+                */
+                e.not.value == "!" && 
+                let Some(pmType) <- (e.paramType as PrimitiveType) && pmType.keyword.value == "Bool" && 
+                let Some(defVal) <- (e.expr as LitConstExpr) && defVal.literal.value == "false"
+            ){
+                alreadyExists = true
+            }else{
+                diagReport(DiagReportLevel.ERROR, Tokens([e.identifier]), "[RGF]>> Incorrectly defined parameter.",   "The customization of the \"skip\" parameter is not standardized. (skip!:Bool = false)")
+                return false
+            }
+        }
+    }
+    if(!alreadyExists){
+        // 添加跳过参数
+        funcDecl.funcParams.add(FuncParam(cangjieLex("${CODE_SKIP}!:Bool = false")))
+    }
+    return true
+}
+// 确保函数尾部存在 drawer!:IDrawContent = rgfRenderer 参数，不存在则补齐，格式不正确则报错
+func funParamAddDrawer(funcDecl:FuncDecl):Bool{
+    var alreadyExists = false
+    // 若开发者自己声明则不再添加
+    for(e in funcDecl.funcParams){
+        if(e.identifier.value == CODE_DRAWER){
+            if(
+                e.not.value == "!" && 
+                let Some(pmType) <- (e.paramType as RefType) && pmType.identifier.value == "IDrawContent" && 
+                let Some(defVal) <- (e.expr as RefExpr) && defVal.identifier.value == "rgfRenderer"
+            ){
+                alreadyExists = true
+            }else{
+                diagReport(DiagReportLevel.ERROR, Tokens([e.identifier]), "[RGF]>> Incorrectly defined parameter.",   "The customization of the \"drawer\" parameter is not standardized. (drawer!:IDrawContent = rgfRenderer)")
+                return false
+            }
+        }
+    }
+    if(!alreadyExists){
+        // 添加跳过参数
+        funcDecl.funcParams.add(FuncParam(cangjieLex("${CODE_DRAWER}!:IDrawContent = rgfRenderer")))
+    }
+    return true
+}
+
+
+
 
 class PainterVisitor <: Visitor {
     let paintFuns: HashMap<String,Int8>
