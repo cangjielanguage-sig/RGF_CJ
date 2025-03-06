@@ -6,7 +6,7 @@
   compile-option = "--cfg \"RGF_LANG=zh-cn\" -Woff unused --debug-macro -g -O0"
   description = "RGF Cangjie SDK Implementation"
   version = "1.0.1"
-  link-option = "-L ./libs -l user32 -l imm32"
+  link-option = "-L ./libs -l user32"
   name = "rgf"
   output-type = "static"
   override-compile-option = ""

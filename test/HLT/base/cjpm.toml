@@ -15,7 +15,4 @@ rgf = { path = "../../../", version = "1.0.1" }
 
   [package.package-configuration]
   [target.x86_64-w64-mingw32]
-    link-option = "-L ../../../libs -l:libRgf.dll -l user32 -l imm32"
-  [target.x86_64-w64-mingw32.bin-dependencies.package-option]
-    "rgf.rgf_core" = "../../../target/release/rgf/rgf.rgf_core.cjo"
-    "rgf.rgf_core.win_def" = "../../../target/release/rgf/rgf.rgf_core.win_def.cjo"
+    link-option = "-L ../../../libs -l:libRgf.dll -l user32"

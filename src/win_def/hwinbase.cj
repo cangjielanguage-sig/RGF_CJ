@@ -20,10 +20,11 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core.win_def
+package rgf.win_def
 
-public type SHORT = Int16
-public type PBYTE = CPointer<BYTE>
-public type LPBYTE = CPointer<BYTE>
-public type PVOID = CPointer<Unit>
-public type PVOID64 = CPointer<Unit>
+/*
+* 以下值仅做参考
+
+public const IGNORE:UInt32 = 0
+public const INFINITE:UInt32 = 0xffffffff
+*/

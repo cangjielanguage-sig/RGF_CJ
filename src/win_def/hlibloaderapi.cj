@@ -20,28 +20,8 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core.win_def
+package rgf.win_def
 
-public type LPARAM = Int64
-public type WPARAM = UInt64
-public type LRESULT = Int64
-public type INT = Int32
-public type WINBOOL = Int32
-public type BOOL = Int32
-public type UINT = UInt32
-public type DWORD = UInt32
-public type LONG = Int32
-public type ULONG = UInt32
-public type CHAR = UInt8
-public type WCHAR = Int16
-public type LONG_PTR = Int64
-public type ULONG_PTR = UInt64
-public type DWORD_PTR = UInt64
-public type BYTE = UInt8
-public type WORD = UInt16
-public type LPDWORD = CPointer<DWORD>
-public type LPCWSTR = CPointer<WCHAR>
-public type LPCTSTR = CPointer<WCHAR>
-public type LPCSTR = CPointer<CHAR>
-public type LPWSTR = CPointer<WCHAR>
-public type HANDLE = CPointer<Unit>
+@CallingConv[STDCALL]
+foreign func GetModuleHandleW (lpModuleName:LPCWSTR):HMODULE
+public func winGetModuleHandleW (lpModuleName:LPCWSTR):HMODULE{ unsafe { GetModuleHandleW(lpModuleName) } }

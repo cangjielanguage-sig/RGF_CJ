@@ -20,6 +20,8 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core.win_def
+package rgf.win_def
 
-public type HDROP = CPointer<UNUSED>
+@CallingConv[STDCALL]
+foreign func GetLastError ():DWORD
+public func winGetLastError():UInt32{ unsafe { GetLastError() } }

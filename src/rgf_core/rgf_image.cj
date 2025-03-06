@@ -21,7 +21,7 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_core
-import rgf.rgf_core.win_def.*
+import rgf.win_def.*
 
 public abstract class Image <: RgfSfcSubObjBase{
     internal init(oType:RgfSfcSubObjType){

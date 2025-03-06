@@ -20,9 +20,8 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core.win_def
-
+package rgf.win_def
 
 @CallingConv[STDCALL]
-foreign func CloseHandle (hObject:HANDLE):WINBOOL;
-public func winCloseHandle (hObject:HANDLE):Bool { unsafe { CloseHandle(hObject) != 0 } }
+foreign func GetConsoleWindow ():HWND
+public func winGetConsoleWindow():HWND{ unsafe { GetConsoleWindow() } }

@@ -20,9 +20,5 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core.win_def
-
-
-@CallingConv[STDCALL]
-foreign func WaitForSingleObject (hHandle:HANDLE, dwMilliseconds:DWORD):DWORD;
-public func winWaitForSingleObject (hHandle:HANDLE, dwMilliseconds:DWORD):DWORD { unsafe { WaitForSingleObject(hHandle,dwMilliseconds) } }
+package rgf.rgf_imm
+import rgf.win_imm.*
