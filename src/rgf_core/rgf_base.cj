@@ -25,7 +25,7 @@ import rgf.win_def.*
 
 import std.collection.{HashMap}
 import std.random.*
-import std.sync.{ Timer,CatchupStyle,AtomicBool }
+import std.sync.{ /*Timer*/ /*0.59.6存在LLVM ir问题，暂时取消使用,*/CatchupStyle,AtomicBool }
 // import std.time.{ Duration }
 
 // 全局唯一主窗口依据
@@ -330,7 +330,7 @@ public open class RgfCore <: ToString {
     // 0 表示不刷新，>0 自动按照间隔刷新
     private    var refreshInterval:UInt32 = 0;
     // 自动刷新时钟在窗口创建完成时启动，渲染表面销毁前停止
-    private    var autoRefresh:Option<Timer> = Option<Timer>.None
+    private    var autoRefresh:Option<RgfTimer/*Timer*/> = Option<RgfTimer/*Timer*/>.None //Timer 0.59.6存在LLVM ir问题，暂时取消使用
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
     private    var callbackBeforeCreate:Option<()->Bool> = Option<()->Bool>.None
     internal func callListenBeforeCreate():Bool{ this.callbackBeforeCreate?() ?? true }
@@ -481,7 +481,18 @@ public open class RgfCore <: ToString {
                             // 就绪后开始定时渲染
                             if(obj.refreshInterval > 0 && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
-                                obj.autoRefresh = Timer.repeat(Duration.Zero,Duration.millisecond * Int64(obj.refreshInterval),{=> obj.draw() },style:CatchupStyle.Skip)
+                                /* Timer 0.59.6存在LLVM ir问题，暂时取消使用
+                                // obj.autoRefresh = Timer.repeat(Duration.Zero,Duration.millisecond * Int64(obj.refreshInterval),{=> obj.draw() },style:CatchupStyle.Skip) 
+                                */obj.autoRefresh = rgfCreateSysTimer(
+                                    {lpParameter:CPointer<Unit>,timerOrWaitFired:UInt8=>
+                                        let tmp:GFBase = CPointer<GFBase>(lpParameter).read();
+                                        if(let Some(obj) <- tmp.getObj()){
+                                            obj.draw()
+                                        }
+                                    },
+                                    cThis,
+                                    0,obj.refreshInterval
+                                )
                             }
                         }
                     },
@@ -510,7 +521,10 @@ public open class RgfCore <: ToString {
                             // 释放前结束定时渲染
                             if(!obj.autoRefresh.isNone()){
                                 // 设备资源销毁之前，则窗口及时停止定时刷新
-                                obj.autoRefresh.getOrThrow().cancel()
+                                /* Timer 0.59.6存在LLVM ir问题，暂时取消使用
+                                // obj.autoRefresh.getOrThrow().cancel()
+                                */rgfDestroySysTimer(obj.autoRefresh.getOrThrow())
+                                
                             }
                             // 表面不允许渲染
                             obj.allowRendering.store(false);

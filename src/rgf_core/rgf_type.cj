@@ -64,3 +64,5 @@ type rgfClassDestroyDeviceResources = CFunc<(cThis:CContext) -> Bool>
 type rgfClassRendererDestroyed = CFunc<(cThis:CContext) -> Unit>
 type rgfClassBeforeDestroy = CFunc<(cThis:CContext) -> Unit>
 type rgfClassDestroyed = CFunc<(cThis:CContext) -> Unit>
+// Timer句柄
+public type RgfTimer = HANDLE
