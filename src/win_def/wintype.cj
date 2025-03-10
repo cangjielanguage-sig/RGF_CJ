@@ -22,12 +22,14 @@
  */
 package rgf.win_def
 
+public type VOID = Unit
 public type LPARAM = Int64
 public type WPARAM = UInt64
 public type LRESULT = Int64
 public type INT = Int32
 public type WINBOOL = Int32
 public type BOOL = Int32
+public type BOOLEAN = BYTE
 public type UINT = UInt32
 public type DWORD = UInt32
 public type LONG = Int32
@@ -44,4 +46,7 @@ public type LPCWSTR = CPointer<WCHAR>
 public type LPCTSTR = CPointer<WCHAR>
 public type LPCSTR = CPointer<CHAR>
 public type LPWSTR = CPointer<WCHAR>
-public type HANDLE = CPointer<Unit>
+public type HANDLE = CPointer<VOID>
+public type PHANDLE = CPointer<HANDLE>
+public type WAITORTIMERCALLBACKFUNC = CFunc<(PVOID,BOOLEAN)->VOID>
+public type WAITORTIMERCALLBACK = WAITORTIMERCALLBACKFUNC

@@ -362,13 +362,52 @@ public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
 }
 /**
 *  @brief 设置窗口Icon图标
-*  @param rgfWin    窗口接口
+*  @param rgfWin      窗口接口
 *  @param iconPath    图标路径
 */
 public func rgfWinSetIcon(rgfWin:IRgfBaseMethod,iconPath:String):Unit{
     rgfWinSetIcon(rgfWin.hWnd,iconPath)
 }
-
+/**
+*  @brief 设置一个定时器
+*  @param callback    回调的@C Lambda表达式
+*  @param parameter   回调函数的参数
+*  @param dueTime     首次执行等待时间
+*  @param period      每次间隔时间
+*  @return 成功返回定时器句柄
+*  @note 凡是本函数创建的定时器，都需要销毁
+*/
+public func rgfCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,parameter:CPointer<Unit>,dueTime:UInt32,period:UInt32):RgfTimer{
+    let phNewTimer:PHANDLE = unsafe{ LibC.malloc<HANDLE>() }
+    var hde:?HANDLE = None
+    let retv:Bool = winCreateTimerQueueTimer(
+        phNewTimer,
+        rgfUll2Ptr(0),
+        callback,
+        parameter,
+        dueTime,
+        period,
+        0x00000000u32 /*WT_EXECUTEDEFAULT*/ |
+        0x00000010u32 /*WT_EXECUTELONGFUNCTION*/
+    ) != 0
+    if(retv){
+        hde = unsafe{ phNewTimer.read() }
+    }
+    unsafe{ LibC.free<HANDLE>(phNewTimer) }
+    if(!retv){
+        throw WinException(winGetLastError())
+    }
+    return hde.getOrThrow()
+}
+/**
+* @brief 注销一个定时器
+* @param timer    定时器句柄
+*/
+public func rgfDestroySysTimer(timer:RgfTimer):Unit{
+    if(!winDeleteTimerQueueTimer(rgfUll2Ptr(0),timer,rgfUll2Ptr(0)) == 0){
+        throw WinException(winGetLastError())
+    }
+}
 
 // ---- 以下方法在窗口类中也存在
 
