@@ -33,10 +33,10 @@
 
 -- 接口 --
 
-1. [IDrawContent](./api/renderer/RgfRenderer.md)(绘制内容接口)
-2. [IDrawCreater](./api/renderer/RgfRenderer.md)(绘制创建者接口)
-3. [IEventMethod](./api/renderer/RgfRenderer.md)(事件方法接口)
-3. [IRgfBaseMethod](./api/renderer/RgfRenderer.md)(窗口基本方法接口)
+1. [IDrawContent](./api/interface/IDrawContent.md)(绘制内容接口)
+2. [IDrawCreater](./api/interface/IDrawCreater.md)(绘制创建者接口)
+3. [IEventMethod](./api/interface/IEventMethod.md)(事件方法接口)
+3. [IRgfBaseMethod](./api/interface/IRgfBaseMethod.md)(窗口基本方法接口)
 
 -- 工具 --
 
