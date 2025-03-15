@@ -38,3 +38,45 @@ public func loadFromScreen ():Bool
 */
 public func saveToFile (uri:String, format:RgfImgFormat):Bool
 ```
+
+### 根据指定模式遍历像素
+```cangjie
+/**
+*  @brief 根据指定模式遍历像素
+*  @param x             左边
+*  @param y             顶边
+*  @param width         宽度
+*  @param height        高度
+*  @param callback      像素色彩回调函数
+*  @param lockMod       访问模式
+*  @return 是否成功
+*  @exception 若请求时底层对象未创建，则抛出异常
+*/
+public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool
+```
+
+### 根据指定模式遍历像素
+```cangjie
+/**
+*  @brief 根据指定模式遍历像素
+*  @param rect          矩形
+*  @param callback      像素色彩回调函数
+*  @param lockMod       访问模式
+*  @return 是否成功
+*  @exception 若请求时底层对象未创建，则抛出异常
+*/
+public func traversePixels(rect:RgfRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool
+```
+
+### 根据指定模式遍历像素
+```cangjie
+/**
+*  @brief 根据指定模式遍历像素
+*  @param rect          浮点矩形
+*  @param callback      像素色彩回调函数
+*  @param lockMod       访问模式
+*  @return 是否成功
+*  @exception 若请求时底层对象未创建，则抛出异常
+*/
+public func traversePixels(rect:RgfFRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool
+```

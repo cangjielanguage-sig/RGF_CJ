@@ -59,6 +59,15 @@ public open class RgfWinTest <: RgfBase{
     public override open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
         if(uMsg == 0x0203/*WM_LBUTTONDBLCLK*/){
             rgfRenderer.saveImgToFile(rgfRenderer.getRect(),"./s.png",RgfImgFormat.Png)
+        }else if(uMsg == 0x0206/*WM_RBUTTONDBLCLK*/){
+            let bmp:MemBitmap = MemBitmap()
+            bmp.loadFromScreen()
+            bmp.traversePixels(0,0,100,100,{color:Box<RgfFColor>=>
+                color.value = RgfFColor(
+                    1.0,0.0,0.0,1.0
+                )
+            },RgfImgLockMod.ReadAndWrite)
+            bmp.saveToFile("./s2.png",RgfImgFormat.Png)
         }
         return super.wndProc(hwnd,uMsg,wParam,lParam);
     }

@@ -31,6 +31,7 @@ public type WINBOOL = Int32
 public type BOOL = Int32
 public type BOOLEAN = BYTE
 public type UINT = UInt32
+public type UINT_PTR = UInt64
 public type DWORD = UInt32
 public type LONG = Int32
 public type ULONG = UInt32

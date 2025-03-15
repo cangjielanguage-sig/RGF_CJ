@@ -22,13 +22,32 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
+import std.collection.{HashMap,ArrayList}
 
 public open class MemBitmap <: RgfSfcSubObjBase{
+    private static let callBackArr:HashMap<UInt64,(color:Box<RgfFColor>) -> Unit> = HashMap()
+    private static let cacheIdx:ArrayList<UInt64> = ArrayList()
+    private static func addElement(e:(color:Box<RgfFColor>) -> Unit){
+        if(cacheIdx.size == 0){
+            let idx = UInt64(MemBitmap.callBackArr.size)
+            MemBitmap.callBackArr.add(idx,e)
+            return idx
+        }else{
+            let idx = cacheIdx.remove(at:0)
+            MemBitmap.callBackArr.add(idx,e)
+            return idx
+        }
+    }
+    private static func delElement(key:UInt64){
+        MemBitmap.callBackArr.remove(key)
+        cacheIdx.add(key)
+    }
     public init(){
         super(unsafe{
             rApiMemBmpClassCreate()
         },RgfSfcSubObjType.MemBitmap)
     }
+
     /**
     *  @brief 从文件加载位图
     *  @param uri   文件路径
@@ -79,5 +98,72 @@ public open class MemBitmap <: RgfSfcSubObjBase{
             rApiReleaseWcharStr(str)
         }
         return tmp
+    }
+    /**
+    *  @brief 根据指定模式遍历像素
+    *  @param x             左边
+    *  @param y             顶边
+    *  @param width         宽度
+    *  @param height        高度
+    *  @param callback      像素色彩回调函数
+    *  @param lockMod       访问模式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        let thisIdx:UInt64 = MemBitmap.addElement(callback)
+        
+        let retv = unsafe{ rApiMemBmpClassTraversePixels (
+            objPtr,
+            x, y, width, height, 
+            {r:CPointer<UInt8>,g:CPointer<UInt8>,b:CPointer<UInt8>,a:CPointer<UInt8>,other:UInt64=>
+                var colorTmp = RgfFColor(
+                    Float32(unsafe{ r.read() } / 255),
+                    Float32(unsafe{ g.read() } / 255),
+                    Float32(unsafe{ b.read() } / 255),
+                    Float32(unsafe{ a.read() } / 255)
+                )
+                if(let Some(fun) <- MemBitmap.callBackArr.get(other)){
+                    let boxTmp = Box<RgfFColor>(colorTmp)
+                    fun(boxTmp)
+                    colorTmp = boxTmp.value
+                    unsafe{ 
+                        r.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.r * 255.0))) ) 
+                        g.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.g * 255.0))) )
+                        b.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.b * 255.0))) )
+                        a.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.a * 255.0))) )
+                    }
+                }
+            },
+            RgfImgLockMod.e2Num(lockMod),
+            thisIdx
+        ) }
+
+        MemBitmap.delElement(thisIdx)
+
+        return retv
+    }
+    /**
+    *  @brief 根据指定模式遍历像素
+    *  @param rect          矩形
+    *  @param callback      像素色彩回调函数
+    *  @param lockMod       访问模式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func traversePixels(rect:RgfRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+        return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
+    }
+    /**
+    *  @brief 根据指定模式遍历像素
+    *  @param rect          浮点矩形
+    *  @param callback      像素色彩回调函数
+    *  @param lockMod       访问模式
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func traversePixels(rect:RgfFRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+        return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
     }
 }

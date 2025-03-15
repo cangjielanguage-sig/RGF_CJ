@@ -326,6 +326,30 @@ public enum RgfImgFormat {
     }
 }
 
+// ----------------------------- 读写模式（图像锁）
+
+public enum RgfImgLockMod {
+    | Read
+	| Write
+	| ReadAndWrite
+
+    internal const static func e2Num(tk:RgfImgLockMod):UInt8{
+        return match (tk) {
+            case Read => 1u8
+            case Write => 2u8
+            case ReadAndWrite => 3u8
+        }
+    }
+    internal const static func num2e(num:UInt8):RgfImgLockMod{
+        return match (num) {
+            case 1u8 => Read
+            case 2u8 => Write
+            case 3u8 => ReadAndWrite
+            case _ => Read
+        }
+    }
+}
+
 
 // --------------------------- 窗口样式
 

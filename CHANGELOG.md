@@ -1,3 +1,14 @@
+# [1.3.1]
+
+## Bugfix
+
++ **DLL 修复文件加载部分对象未释放问题**
+
+## Feature
++ **DLL 增加API rApiMemBmpClassTraversePixels**
+
++ MemBitmap 增加 traversePixels 函数
+
 # [1.2.2]
 
 ## Feature

@@ -468,3 +468,8 @@ foreign func rApiMemBmpClassLoadFromFile (memBmp:RgfMemBitmap, uri:LPWSTR):Bool;
 foreign func rApiMemBmpClassLoadFromScreen (memBmp:RgfMemBitmap):Bool;
 @CallingConv[STDCALL]
 foreign func rApiMemBmpClassSaveToFile (memBmp:RgfMemBitmap,uri:LPCWSTR,saveType:UInt8):Bool;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassTraversePixels (memBmp:RgfMemBitmap,x:UINT, y:UINT, width:UINT , height:UINT , 
+    callback:CFunc<(r:CPointer<UInt8>,g:CPointer<UInt8>,b:CPointer<UInt8>,a:CPointer<UInt8>,other:UINT_PTR) -> Unit>,
+    lockMod:UInt8,other:UINT_PTR
+):Bool;
