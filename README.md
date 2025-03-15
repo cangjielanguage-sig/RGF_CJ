@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-1.2.1-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-1.3.1-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -47,10 +47,6 @@
  - v1.4.0 
 
 &nbsp;&nbsp;&nbsp;&nbsp;计划向RGF中引入特效管理，以满足开发者对图像特殊处理的需求，包括但不限于：高斯模糊等
-
- - v1.8.0
-
-&nbsp;&nbsp;&nbsp;&nbsp;计划向RGF中引入位图内存管理，允许操作单像素数据（不再兼容Win7）
 
  - v2.0.0
 
