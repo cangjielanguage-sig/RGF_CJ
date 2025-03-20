@@ -79,7 +79,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord:RgfMatrixOrder):Unit{
+    public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiMtxClassRotation(objPtr,angle,centerX,centerY,RgfMatrixOrder.e2Num(ord)) }
     }
@@ -90,7 +90,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func scale (scaleX:Float32, scaleY:Float32, ord:RgfMatrixOrder):Unit{
+    public func scale (scaleX:Float32, scaleY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiMtxClassScale(objPtr,scaleX,scaleY,RgfMatrixOrder.e2Num(ord)) }
     }
@@ -101,7 +101,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func translation (offsetX:Float32, offsetY:Float32, ord:RgfMatrixOrder):Unit{
+    public func translation (offsetX:Float32, offsetY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiMtxClassTranslation(objPtr,offsetX,offsetY,RgfMatrixOrder.e2Num(ord)) }
     }
@@ -112,7 +112,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func shear (shearX:Float32, shearY:Float32, ord:RgfMatrixOrder):Unit{
+    public func shear (shearX:Float32, shearY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiMtxClassShear(objPtr,shearX,shearY,RgfMatrixOrder.e2Num(ord)) }
     }
@@ -133,7 +133,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func setProduct (matrix:Matrix, ord:RgfMatrixOrder):Unit{
+    public func setProduct (matrix:Matrix, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
         if(!isValid() || !matrix.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiMtxClassSetProduct(objPtr,matrix.objPtr,RgfMatrixOrder.e2Num(ord)) }
     }
