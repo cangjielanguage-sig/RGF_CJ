@@ -1337,6 +1337,31 @@ public type TITLEBARINFOEX = tagTITLEBARINFOEX
 public type PTITLEBARINFOEX = CPointer<tagTITLEBARINFOEX>
 public type LPTITLEBARINFOEX = CPointer<tagTITLEBARINFOEX>
 
+/*
+public type WNDPROC = CFunc<(hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM) -> LRESULT>
+@C
+public struct tagWNDCLASSEXW {
+    public var cbSize:UINT = 0;
+    public var style:UINT = 0;
+    public var lpfnWndProc:WNDPROC = WNDPROC();
+    public var cbClsExtra:INT = 0;
+    public var cbWndExtra:INT = 0;
+    public var hInstance:HINSTANCE = HINSTANCE();
+    public var hIcon:HICON = HICON();
+    public var hCursor:HCURSOR = HCURSOR();
+    public var hbrBackground:HBRUSH = HBRUSH();
+    public var lpszMenuName:LPCWSTR = LPCWSTR();
+    public var lpszClassName:LPCWSTR = LPCWSTR();
+    public var hIconSm:HICON = HICON();
+} 
+public type WNDCLASSEXW = tagWNDCLASSEXW
+public type PWNDCLASSEXW = CPointer<WNDCLASSEXW>
+public type LPWNDCLASSEXW = CPointer<WNDCLASSEXW>
+public type NPWNDCLASSEXW = CPointer<WNDCLASSEXW>
+@CallingConv[STDCALL]
+foreign func RegisterClassExW(unnamedParam1:CPointer<WNDCLASSEXW>):ATOM;
+public func winRegisterClassExW(unnamedParam1:CPointer<WNDCLASSEXW>):ATOM{ unsafe { RegisterClassExW(unnamedParam1) } }
+*/
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){
         return -Int32(l & 0x7fff)
