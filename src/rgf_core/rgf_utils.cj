@@ -139,7 +139,7 @@ public func rgfDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:I
 */
 public func rgfUtilRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType,T2 <: LittleEndianOrder<T2> & CType{
     let minSize = Int64(max(Int64(sizeOf<T1>()),Int64(sizeOf<T2>())))
-    let buffer: Array<Byte> = ArrayList<Byte>(minSize,{idx=>0}).toArray()/*Array<Byte>(minSize,repeat:0)*/ // <-- 此处是为了兼容 Cangjie 0.53.4 
+    let buffer: Array<Byte> = Array<Byte>(minSize,repeat:0)/*ArrayList<Byte>(minSize,{idx=>0}).toArray()*/ // <-- 此处是为了兼容 Cangjie 0.53.4 
     v.writeLittleEndian(buffer)
     return T2.readLittleEndian(buffer)
 }

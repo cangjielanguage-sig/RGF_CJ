@@ -321,7 +321,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: IObj
     }
 }
 // ---------------------------------------------------------------------------------------------------- RgfCore(RGF库窗口核心)
-public open class RgfCore <: ToString {
+public open class RgfCore <: ToString & Hashable & Equatable<RgfCore>{
     internal   var basePtr:CPointer<GFBase>
     internal   var basePackage:PackageClass;
     internal   var gfState:GFState
@@ -911,6 +911,18 @@ public open class RgfCore <: ToString {
         builder.append(hWnd);
         builder.append("}");
         return builder.toString()
+    }
+    public func hashCode(): Int64{
+        if(gfState >= GFState.Created){
+            return rgfUtilUIntNativeSafeToInt64(hWnd)
+        }
+        throw Exception(rgfErrorWinUncreated)
+    }
+    public operator func ==(rhs: RgfCore): Bool{
+        return hashCode() == rhs.hashCode()
+    }
+    public operator func !=(rhs: RgfCore): Bool{
+        return hashCode() != rhs.hashCode()
     }
 }
 // ---------------------------------------------------------------------------------------------------- RgfBase(RGF库窗口类,携带窗口方法)
