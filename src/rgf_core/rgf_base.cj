@@ -1082,10 +1082,11 @@ public interface IRgfBaseMethod {
     /**
     *  @brief 设置监听鼠标悬停
     *  @param hoverTime 悬停触发时间
+    *  @param noNClient 是否为非客户区
     *  @return 是否成功
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func mouseHover(hoverTime: UInt32):Bool{
+    func mouseHover(hoverTime: UInt32,noNClient: Bool):Bool{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         // 悬停时间为0则取消悬停
         let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
@@ -1093,10 +1094,38 @@ public interface IRgfBaseMethod {
         tmpObj.hwndTrack = hwnd
         if(hoverTime == 0){
             tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000001/*TME_HOVER*/
+            if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
             tmpObj.dwHoverTime = 0xFFFFFFFF/*HOVER_DEFAULT*/
         }else{
             tmpObj.dwFlags = 0x00000001/*TME_HOVER*/
+            if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
             tmpObj.dwHoverTime = hoverTime
+        }
+        tmpObj.cbSize = 24
+        unsafe{ tmp.write(tmpObj) }
+        let retv = winTrackMouseEvent(tmp)
+        unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
+        return retv
+    }
+    /**
+    *  @brief 设置监听鼠标离开
+    *  @param use       是否监听
+    *  @param noNClient 是否为非客户区
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    func mouseLeave(use: Bool,noNClient: Bool):Bool{
+        let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
+        // 悬停时间为0则取消悬停
+        let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
+        var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
+        tmpObj.hwndTrack = hwnd
+        if(use){
+            tmpObj.dwFlags = 0x00000002/*TME_LEAVE*/
+            if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
+        }else{
+            tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000002/*TME_LEAVE*/
+            if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
         }
         tmpObj.cbSize = 24
         unsafe{ tmp.write(tmpObj) }
@@ -1276,6 +1305,27 @@ public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
             return super.wndProc(hwnd,uMsg,wParam,lParam)
         }
     }*/
+
+
+    /**
+    *  @brief 设置监听鼠标悬停
+    *  @param hoverTime 悬停触发时间
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    public func mouseHover(hoverTime: UInt32):Bool{
+        return mouseHover(hoverTime,false)
+    }
+    /**
+    *  @brief 设置监听鼠标离开
+    *  @param use       是否监听
+    *  @param noNClient 是否为非客户区
+    *  @return 是否成功
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    public func mouseLeave(use: Bool):Bool{
+        return mouseLeave(use,false)
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------- 入口封装

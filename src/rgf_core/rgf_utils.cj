@@ -590,20 +590,48 @@ public func rgfGetWindowRect(hWnd:RgfHwnd):Option<RgfRect>{
 /**
 *  @brief 设置监听鼠标悬停
 *  @param hWnd      窗口句柄
+*  @param noNClient 是否为非客户区
 *  @param hoverTime 悬停触发时间
 *  @return 是否成功
 */
-public func rgfMouseHover(hWnd:RgfHwnd,hoverTime: UInt32):Bool{
+public func rgfMouseHover(hWnd:RgfHwnd,hoverTime: UInt32,noNClient!: Bool = false):Bool{
     // 悬停时间为0则取消悬停
     let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
     var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
     tmpObj.hwndTrack = rgfUtilRgfHwndToHwnd(hWnd)
     if(hoverTime == 0){
         tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000001/*TME_HOVER*/
+        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
         tmpObj.dwHoverTime = 0xFFFFFFFF/*HOVER_DEFAULT*/
     }else{
         tmpObj.dwFlags = 0x00000001/*TME_HOVER*/
+        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
         tmpObj.dwHoverTime = hoverTime
+    }
+    tmpObj.cbSize = 24
+    unsafe{ tmp.write(tmpObj) }
+    let retv = winTrackMouseEvent(tmp)
+    unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
+    return retv
+}
+/**
+*  @brief 设置监听鼠标离开
+*  @param hWnd      窗口句柄
+*  @param use       是否监听
+*  @param noNClient 是否为非客户区
+*  @return 是否成功
+*/
+public func rgfMouseLeave(hWnd:RgfHwnd,use: Bool,noNClient!: Bool = false):Bool{
+    // 悬停时间为0则取消悬停
+    let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
+    var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
+    tmpObj.hwndTrack = rgfUtilRgfHwndToHwnd(hWnd)
+    if(use){
+        tmpObj.dwFlags = 0x00000002/*TME_LEAVE*/
+        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
+    }else{
+        tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000002/*TME_LEAVE*/
+        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
     }
     tmpObj.cbSize = 24
     unsafe{ tmp.write(tmpObj) }

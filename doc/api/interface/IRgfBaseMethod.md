@@ -135,10 +135,23 @@ func mouseRelease():Bool
 ```cangjie
 /**
 *  @param hoverTime 悬停触发时间
+*  @param noNClient 是否为非客户区
 *  @return 是否成功
 *  @exception 若请求时窗口未创建，则抛出异常
 */
 func mouseHover(hoverTime: UInt32):Bool
+```
+
+### 设置监听鼠标离开
+```cangjie
+/**
+*  @brief 设置监听鼠标离开
+*  @param use       是否监听
+*  @param noNClient 是否为非客户区
+*  @return 是否成功
+*  @exception 若请求时窗口未创建，则抛出异常
+*/
+func mouseLeave(use: Bool,noNClient: Bool):Bool
 ```
 
 ### 设置窗口激活
