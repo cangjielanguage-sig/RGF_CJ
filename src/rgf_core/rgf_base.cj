@@ -1186,12 +1186,13 @@ public interface IRgfBaseMethod {
     }
     /**
     *  @brief 设置窗口是否显示
-    *  @param show 是否显示
+    *  @param show     是否显示
+    *  @param activate 是否激活
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func show(show:Bool):Unit{
+    func show(show:Bool,activate: Bool):Unit{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
-        unsafe{ winShowWindow(hwnd,if(show){ 1/*SW_SHOWNORMAL*/ }else{ 0/*SW_HIDE*/ }) } 
+        unsafe{ winShowWindow(hwnd,if(show){ if(activate){1/*SW_SHOWNORMAL*/}else{4/*SW_SHOWNOACTIVATE*/} }else{ 0/*SW_HIDE*/ }) } 
     }
     /**
     *  @brief 获取窗口是否显示
@@ -1307,6 +1308,10 @@ public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
     }*/
 
 
+
+
+
+
     /**
     *  @brief 设置监听鼠标悬停
     *  @param hoverTime 悬停触发时间
@@ -1325,6 +1330,14 @@ public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
     */
     public func mouseLeave(use: Bool):Bool{
         return mouseLeave(use,false)
+    }
+    /**
+    *  @brief 设置窗口是否显示
+    *  @param show     是否显示
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    public func show(show:Bool):Unit{
+        this.show(show,true)
     }
 }
 
