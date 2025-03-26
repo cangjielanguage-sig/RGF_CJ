@@ -106,7 +106,7 @@ public enum RgfEmSize{
     | MaxShow //当其他一些窗口还原到其之前的大小时，消息将发送到所有弹出窗口。
     | Minimized //窗口已最小化。
     | Restored //窗口已调整大小，但 Minimized 和 Maximized 值都不适用。
-    internal const static func e2Num(tk:RgfEmSize):UInt8{
+    public const static func e2Num(tk:RgfEmSize):UInt8{
         return match (tk) {
             case MaxHide => 4u8
             case Maximized => 2u8
@@ -115,7 +115,7 @@ public enum RgfEmSize{
             case Restored => 0u8
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmSize{
+    public const static func num2e(num:UInt8):RgfEmSize{
         return match (num) {
             case 4u8 => MaxHide
             case 2u8 => Maximized
@@ -148,14 +148,14 @@ public enum RgfEmActivate{
     | InActive //正在停用窗口。
     | Active //正在通过除鼠标单击以外的某种方法激活窗口（例如，通过使用键盘接口选择窗口）。
     | ClickActive //正在通过鼠标单击激活窗口。
-    internal const static func e2Num(tk:RgfEmActivate):UInt8{
+    public const static func e2Num(tk:RgfEmActivate):UInt8{
         return match (tk) {
             case InActive => 0u8
             case Active => 1u8
             case ClickActive => 2u8
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmActivate{
+    public const static func num2e(num:UInt8):RgfEmActivate{
         return match (num) {
             case 0u8 => InActive
             case 1u8 => Active
@@ -314,7 +314,7 @@ public enum RgfEmShow{
     |ParentClosing //窗口的所有者(父级)窗口正在最小化。
     |ParentOpening //正在还原窗口的所有者(父级)窗口。
     |Null // 未定义
-    internal const static func e2Num(tk:RgfEmShow):UInt8{
+    public const static func e2Num(tk:RgfEmShow):UInt8{
         return match (tk) {
             case OtherUnzoom => 4u8
             case OtherZoom => 2u8
@@ -323,7 +323,7 @@ public enum RgfEmShow{
             case Null => 0u8
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmShow{
+    public const static func num2e(num:UInt8):RgfEmShow{
         return match (num) {
             case 4u8 => OtherUnzoom
             case 2u8 => OtherZoom
@@ -593,7 +593,7 @@ public enum RgfEmSpiFlags{
     | SetCaretTimeout
     | GetHandedness
     | SetHandedness
-    internal const static func e2Num(tk:RgfEmSpiFlags):UInt16{
+    public const static func e2Num(tk:RgfEmSpiFlags):UInt16{
         return match (tk) {
             case Unknow => 0
             case GetBeep => 0x0001
@@ -838,7 +838,7 @@ public enum RgfEmSpiFlags{
             case SetHandedness => 0x2025
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmSpiFlags{
+    public const static func num2e(num:UInt16):RgfEmSpiFlags{
         return match (num) {
             case 0x0001 => GetBeep
             case 0x0002 => SetBeep
@@ -1148,7 +1148,7 @@ public enum RgfEmHitTest{
     | TopRight //在窗口边框的右上角
     | Transparent //在同一线程当前由另一个窗口覆盖的窗口中（消息将发送到同一线程中的基础窗口，直到其中一个窗口返回不是 HTTRANSPARENT 的代码）
     | VScroll //在垂直滚动条中
-    internal const static func e2Num(tk:RgfEmHitTest):Int8{
+    public const static func e2Num(tk:RgfEmHitTest):Int8{
         return match (tk) {
             case Border => 18i8
             case Bottom => 15i8
@@ -1175,7 +1175,7 @@ public enum RgfEmHitTest{
             case VScroll => 7i8
         }
     }
-    internal const static func num2e(num:Int8):RgfEmHitTest{
+    public const static func num2e(num:Int8):RgfEmHitTest{
         return match (num) {
             case 18i8 => Border
             case 15i8 => Bottom
@@ -1214,7 +1214,7 @@ public enum RgfEmMouseActivate{
     | ActivateAndEat //激活窗口，并丢弃鼠标消息。
     | NoActivate //不激活窗口，并且不丢弃鼠标消息。
     | NoActivateAndEat //不激活窗口，但丢弃鼠标消息。
-    internal const static func e2Num(tk:RgfEmMouseActivate):UInt8{
+    public const static func e2Num(tk:RgfEmMouseActivate):UInt8{
         return match (tk) {
             case Activate => 1u8
             case ActivateAndEat => 2u8
@@ -1222,7 +1222,7 @@ public enum RgfEmMouseActivate{
             case NoActivateAndEat => 4u8
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmMouseActivate{
+    public const static func num2e(num:UInt8):RgfEmMouseActivate{
         return match (num) {
             case 1u8 => Activate
             case 2u8 => ActivateAndEat
@@ -1613,7 +1613,7 @@ public enum RgfEmKey {
     | Noname
     | Pa1
     | OemClear
-    internal const static func e2Num(tk:RgfEmKey):UInt8{
+    public const static func e2Num(tk:RgfEmKey):UInt8{
         return match (tk) {
             case Unknow => 0x00
             case LButton => 0x01
@@ -1808,7 +1808,7 @@ public enum RgfEmKey {
             case OemClear => 0xFE
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmKey{
+    public const static func num2e(num:UInt8):RgfEmKey{
         return match (num) {
             case 0x01 => LButton
             case 0x02 => RButton
@@ -2055,14 +2055,14 @@ public enum RgfEmCompare{
     |Less
     |Equal
     |Greater
-    internal const static func e2Num(tk:RgfEmCompare):Int8{
+    public const static func e2Num(tk:RgfEmCompare):Int8{
         return match (tk) {
             case Less => -1
             case Equal => 0
             case Greater => 1
         }
     }
-    internal const static func num2e(num:Int8):RgfEmCompare{
+    public const static func num2e(num:Int8):RgfEmCompare{
         return match (num) {
             case -1 => Less
             case 1 => Greater
@@ -2234,7 +2234,7 @@ public enum RgfEmActionId{
     | Help
     | TryAgain
     | Continue
-    internal const static func e2Num(tk:RgfEmActionId):UInt8{
+    public const static func e2Num(tk:RgfEmActionId):UInt8{
         return match (tk) {
             case Unknow => 0
             case Ok => 1
@@ -2250,7 +2250,7 @@ public enum RgfEmActionId{
             case Continue => 11
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmActionId{
+    public const static func num2e(num:UInt8):RgfEmActionId{
         return match (num) {
             case 1 => Ok
             case 2 => Cancel
@@ -2319,14 +2319,14 @@ public enum RgfEmNfCommand{
     | Unknow
     | Query
     | ReQuery
-    internal const static func e2Num(tk:RgfEmNfCommand):UInt8{
+    public const static func e2Num(tk:RgfEmNfCommand):UInt8{
         return match (tk) {
             case Unknow => 0
             case Query => 3
             case ReQuery => 4
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmNfCommand{
+    public const static func num2e(num:UInt8):RgfEmNfCommand{
         return match (num) {
             case 3 => Query
             case 4 => ReQuery
@@ -2344,14 +2344,14 @@ public enum RgfEmNotifyRtv{
     | Error
     | Ansi
     | Unicode
-    internal const static func e2Num(tk:RgfEmNotifyRtv):UInt8{
+    public const static func e2Num(tk:RgfEmNotifyRtv):UInt8{
         return match (tk) {
             case Error => 0
             case Ansi => 1
             case Unicode => 2
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmNotifyRtv{
+    public const static func num2e(num:UInt8):RgfEmNotifyRtv{
         return match (num) {
             case 1 => Ansi
             case 2 => Unicode
@@ -2435,14 +2435,14 @@ public enum RgfEmIcon{
     | Big
     | Small
     | Small2
-    internal const static func e2Num(tk:RgfEmIcon):UInt8{
+    public const static func e2Num(tk:RgfEmIcon):UInt8{
         return match (tk) {
             case Big => 1
             case Small => 0
             case Small2 => 2
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmIcon{
+    public const static func num2e(num:UInt8):RgfEmIcon{
         return match (num) {
             case 1 => Big
             case 2 => Small2
@@ -2664,14 +2664,14 @@ public enum RgfEmInputDeviceChange{
     | Unknow
     | Arrival
     | Removal
-    internal const static func e2Num(tk:RgfEmInputDeviceChange):UInt8{
+    public const static func e2Num(tk:RgfEmInputDeviceChange):UInt8{
         return match (tk) {
             case Arrival => 1
             case Removal => 2
             case Unknow => 0
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmInputDeviceChange{
+    public const static func num2e(num:UInt8):RgfEmInputDeviceChange{
         return match (num) {
             case 1 => Arrival
             case 2 => Removal
@@ -2698,13 +2698,13 @@ public open class RgfEvInputDeviceChange <: RgfEvCore{
 public enum RgfEmInput{
     | Input
     | InputSink
-    internal const static func e2Num(tk:RgfEmInput):UInt8{
+    public const static func e2Num(tk:RgfEmInput):UInt8{
         return match (tk) {
             case Input => 0
             case InputSink => 1
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmInput{
+    public const static func num2e(num:UInt8):RgfEmInput{
         return match (num) {
             case 1 => InputSink
             case _ => Input
@@ -2808,7 +2808,7 @@ public enum RgfEmSysCommand{
     | MonitorPower
     | ContextHelp
     | Separator
-    internal const static func e2Num(tk:RgfEmSysCommand):UInt16{
+    public const static func e2Num(tk:RgfEmSysCommand):UInt16{
         return match (tk) {
             case Unknow => 0
             case Size => 0xF000
@@ -2833,7 +2833,7 @@ public enum RgfEmSysCommand{
             case Separator => 0xF00F
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmSysCommand{
+    public const static func num2e(num:UInt16):RgfEmSysCommand{
         return match (num) {
             case 0xF000 => Size
             case 0xF010 => Move
@@ -2906,7 +2906,7 @@ public enum RgfEmScrollCode{
     | TopOrLeft
     | BottomOrRight
     | EndScroll
-    internal const static func e2Num(tk:RgfEmScrollCode):UInt8{
+    public const static func e2Num(tk:RgfEmScrollCode):UInt8{
         return match (tk) {
             case LineUpOrLineLeft => 0
             case LineDownOrLineRight => 1
@@ -2919,7 +2919,7 @@ public enum RgfEmScrollCode{
             case EndScroll => 8
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmScrollCode{
+    public const static func num2e(num:UInt8):RgfEmScrollCode{
         return match (num) {
             case 1 => LineDownOrLineRight
             case 2 => PageUpOrPageLeft
@@ -3006,7 +3006,7 @@ public enum RgfEmMenuFlags{
     | SysMenu
     | HelpOrRightJustify
     | MouseSelect
-    internal const static func e2Num(tk:RgfEmMenuFlags):UInt16{
+    public const static func e2Num(tk:RgfEmMenuFlags):UInt16{
         return match (tk) {
             case InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite => 0x00000000
             case ChangeOrHiliteOrEnd => 0x00000080
@@ -3027,7 +3027,7 @@ public enum RgfEmMenuFlags{
             case MouseSelect => 0x00008000
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmMenuFlags{
+    public const static func num2e(num:UInt16):RgfEmMenuFlags{
         return match (num) {
             case 0x00000080 => ChangeOrHiliteOrEnd
             case 0x00000100 => AppendOrOwnerDraw
@@ -3132,7 +3132,7 @@ public enum RgfEmMenuCharRet{
     | Close
     | Execute
     | Select
-    internal const static func e2Num(tk:RgfEmMenuCharRet):UInt8{
+    public const static func e2Num(tk:RgfEmMenuCharRet):UInt8{
         return match (tk) {
             case Ignore => 0
             case Close => 1
@@ -3140,7 +3140,7 @@ public enum RgfEmMenuCharRet{
             case Select => 3
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmMenuCharRet{
+    public const static func num2e(num:UInt8):RgfEmMenuCharRet{
         return match (num) {
             case 2 => Close
             case 3 => Execute
@@ -3177,7 +3177,7 @@ public enum RgfEmMsgFilter{
     | Menu
     | ScrollBar
     | NextWindow
-    internal const static func e2Num(tk:RgfEmMsgFilter):UInt8{
+    public const static func e2Num(tk:RgfEmMsgFilter):UInt8{
         return match (tk) {
             case DialogBox => 0
             case MessageBox => 1
@@ -3186,7 +3186,7 @@ public enum RgfEmMsgFilter{
             case NextWindow => 6
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmMsgFilter{
+    public const static func num2e(num:UInt8):RgfEmMsgFilter{
         return match (num) {
             case 1 => MessageBox
             case 2 => Menu
@@ -3229,13 +3229,13 @@ public open class RgfEvMenuIdx <: RgfEvCore{
 public enum RgfEmMenuDragRet{
     | Continue
     | End
-    internal const static func e2Num(tk:RgfEmMenuDragRet):UInt8{
+    public const static func e2Num(tk:RgfEmMenuDragRet):UInt8{
         return match (tk) {
             case Continue => 0
             case End => 1
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmMenuDragRet{
+    public const static func num2e(num:UInt8):RgfEmMenuDragRet{
         return match (num) {
             case 1 => End
             case _ => Continue
@@ -3281,13 +3281,13 @@ public open class RgfEvMenuGetObject <: RgfEvCore{
 public enum RgfEmMenuGetObjectRet{
     | NoInterface
     | NoError
-    internal const static func e2Num(tk:RgfEmMenuGetObjectRet):UInt8{
+    public const static func e2Num(tk:RgfEmMenuGetObjectRet):UInt8{
         return match (tk) {
             case NoInterface => 0x00000000
             case NoError => 0x00000001
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmMenuGetObjectRet{
+    public const static func num2e(num:UInt8):RgfEmMenuGetObjectRet{
         return match (num) {
             case 1 => NoError
             case _ => NoInterface
@@ -3481,7 +3481,7 @@ public enum RgfEmSizeEdge {
     | Bottom
     | BottomLeft
     | BottomRight
-    internal const static func e2Num(tk:RgfEmSizeEdge):UInt8{
+    public const static func e2Num(tk:RgfEmSizeEdge):UInt8{
         return match (tk) {
             case Unknow => 0
             case Left => 1
@@ -3494,7 +3494,7 @@ public enum RgfEmSizeEdge {
             case BottomRight => 8
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmSizeEdge{
+    public const static func num2e(num:UInt8):RgfEmSizeEdge{
         return match (num) {
             case 1 => Left
             case 2 => Right
@@ -3574,7 +3574,7 @@ public enum RgfEmPowerMsg {
     | ApmOemEvent
     | ApmResumeAutomatic
     | PowerSettingChange
-    internal const static func e2Num(tk:RgfEmPowerMsg):UInt16{
+    public const static func e2Num(tk:RgfEmPowerMsg):UInt16{
         return match (tk) {
             case ApmQuerySuspend => 0x0000
             case ApmQueryStandby => 0x0001
@@ -3592,7 +3592,7 @@ public enum RgfEmPowerMsg {
             case PowerSettingChange => 0x8013
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmPowerMsg{
+    public const static func num2e(num:UInt16):RgfEmPowerMsg{
         return match (num) {
             case 0x0001 => ApmQueryStandby
             case 0x0002 => ApmQuerySuspendFailed
@@ -3656,7 +3656,7 @@ public enum RgfEmDeviceMsg {
     | CustomEvent
     | VPowerDapi
     | UserDefined
-    internal const static func e2Num(tk:RgfEmDeviceMsg):UInt16{
+    public const static func e2Num(tk:RgfEmDeviceMsg):UInt16{
         return match (tk) {
             case AppyBegin => 0x0000
             case AppyEnd => 0x0001
@@ -3688,7 +3688,7 @@ public enum RgfEmDeviceMsg {
             case UserDefined => 0xFFFF
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmDeviceMsg{
+    public const static func num2e(num:UInt16):RgfEmDeviceMsg{
         return match (num) {
             case 0x0001 => AppyEnd
             case 0x0007 => DevnodesChanged
@@ -3799,7 +3799,7 @@ public enum RgfEmMDIDistributed {
     | Horizontal
     | SkipDisabled
     | ZOrder
-    internal const static func e2Num(tk:RgfEmMDIDistributed):UInt8{
+    public const static func e2Num(tk:RgfEmMDIDistributed):UInt8{
         return match (tk) {
             case Vertical => 0x0000
             case Horizontal => 0x0001
@@ -3807,7 +3807,7 @@ public enum RgfEmMDIDistributed {
             case ZOrder => 0x0004
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmMDIDistributed{
+    public const static func num2e(num:UInt8):RgfEmMDIDistributed{
         return match (num) {
             case 0x0001 => Horizontal
             case 0x0002 => SkipDisabled
@@ -3860,7 +3860,7 @@ public enum RgfEmPointerDeviceChange {
     | Resolution
     | Origin
     | ModeAspectRatioPreserved
-    internal const static func e2Num(tk:RgfEmPointerDeviceChange):UInt16{
+    public const static func e2Num(tk:RgfEmPointerDeviceChange):UInt16{
         return match (tk) {
             case Unknow => 0
             case Arrival => 0x001
@@ -3877,7 +3877,7 @@ public enum RgfEmPointerDeviceChange {
             case ModeAspectRatioPreserved => 0x800
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmPointerDeviceChange{
+    public const static func num2e(num:UInt16):RgfEmPointerDeviceChange{
         return match (num) {
             case 0x001 => Arrival
             case 0x002 => Removal
@@ -3952,14 +3952,14 @@ public enum RgfEmPointerActivate {
     | Unknow
     | Activate
     | NoActivate
-    internal const static func e2Num(tk:RgfEmPointerActivate):UInt8{
+    public const static func e2Num(tk:RgfEmPointerActivate):UInt8{
         return match (tk) {
             case Activate => 1
             case NoActivate => 3
             case Unknow => 0
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmPointerActivate{
+    public const static func num2e(num:UInt8):RgfEmPointerActivate{
         return match (num) {
             case 1 => Activate
             case 3 => NoActivate
@@ -4095,7 +4095,7 @@ public enum RgfEmWinTerminalServerState {
     | SessionRemoteControl
     | SessionCreate
     | SessionTerminate
-    internal const static func e2Num(tk:RgfEmWinTerminalServerState):UInt8{
+    public const static func e2Num(tk:RgfEmWinTerminalServerState):UInt8{
         return match (tk) {
             case Unknow => 0x0
             case ConsoleConnect => 0x1
@@ -4111,7 +4111,7 @@ public enum RgfEmWinTerminalServerState {
             case SessionTerminate => 0xb
         }
     }
-    internal const static func num2e(num:UInt8):RgfEmWinTerminalServerState{
+    public const static func num2e(num:UInt8):RgfEmWinTerminalServerState{
         return match (num) {
             case 0x1 => ConsoleConnect
             case 0x2 => ConsoleDisconnect
@@ -4206,7 +4206,7 @@ public enum RgfEmClipboardFormat {
     | PrivateLast
     | GdiObjFirst
     | GdiObjLast
-    internal const static func e2Num(tk:RgfEmClipboardFormat):UInt16{
+    public const static func e2Num(tk:RgfEmClipboardFormat):UInt16{
         return match (tk) {
             case Unknow => 0
             case Text => 1
@@ -4237,7 +4237,7 @@ public enum RgfEmClipboardFormat {
             case GdiObjLast => 0x03FF
         }
     }
-    internal const static func num2e(num:UInt16):RgfEmClipboardFormat{
+    public const static func num2e(num:UInt16):RgfEmClipboardFormat{
         return match (num) {
             case 1 => Text
             case 2 => Bitmap
@@ -4377,14 +4377,14 @@ public enum RgfEmHotKeyId {
     | Unknow
     | SnapWindow
     | SnapDesktop
-    internal const static func e2Num(tk:RgfEmHotKeyId):Int8{
+    public const static func e2Num(tk:RgfEmHotKeyId):Int8{
         return match (tk) {
             case Unknow => 0
             case SnapWindow => -1
             case SnapDesktop => -2
         }
     }
-    internal const static func num2e(num:Int8):RgfEmHotKeyId{
+    public const static func num2e(num:Int8):RgfEmHotKeyId{
         return match (num) {
             case -1 => SnapWindow
             case -2 => SnapDesktop
