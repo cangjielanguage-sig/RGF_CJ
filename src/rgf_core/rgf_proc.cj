@@ -30,6 +30,7 @@ import std.math.*
     约定：事件以 On 开头接具体含义
     事件相关的参数类命名时，RgfEv+具体含义
     事件相关的枚举命名时，RgfEm+具体含义
+    当参数指针可能为空时，若关联的结构体过于复杂，可另外建立一个以 SubStruct 结尾的类结构
     其余遵守仓颉命名规范
 */
 
@@ -2590,41 +2591,54 @@ public open class RgfEvNcActivate <: RgfEvCore{
         active = wParam != 0
     }
 }
+public class RgfEvGetDlgCodeSubStruct {
+    public var hwnd:RgfHwnd = 0;
+    public var msg:UInt32 = 0;
+    public var paramW:UInt64 = 0;
+    public var paramL:Int64 = 0;
+    public var time:UInt32 = 0;
+    public var pt:RgfPoint = RgfPoint();
+}
 public open class RgfEvGetDlgCode <: RgfEvCore{
     public let key:RgfEmKey;
 
-    public var hwnd:RgfHwnd;
-    public var msg:UInt32;
-    public var paramW:UInt64;
-    public var paramL:Int64;
-    public var time:UInt32;
-    public var pt:RgfPoint;
+    public var msg:Option<RgfEvGetDlgCodeSubStruct> = Option<RgfEvGetDlgCodeSubStruct>.None
 
     internal let ptr:CPointer<MSG>;
     internal var Obj:MSG;
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0087 /*WM_GETDLGCODE*/, wParam,lParam)
-        ptr = CPointer<MSG>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
-        Obj = unsafe{ ptr.read() }
-
         key = RgfEmKey.num2e(UInt8(wParam))
 
-        hwnd = Obj.hwnd.toUIntNative()
-        msg = Obj.message
-        paramW = Obj.wParam
-        paramL = Obj.lParam
-        time = Obj.time
-        pt = RgfPoint.toClass(Obj.pt)
+        if(lParam != 0){
+            let tmpObj = RgfEvGetDlgCodeSubStruct()
+
+            ptr = CPointer<MSG>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
+            Obj = unsafe{ ptr.read() }
+            tmpObj.hwnd = Obj.hwnd.toUIntNative()
+            tmpObj.msg = Obj.message
+            tmpObj.paramW = Obj.wParam
+            tmpObj.paramL = Obj.lParam
+            tmpObj.time = Obj.time
+            tmpObj.pt = RgfPoint.toClass(Obj.pt)
+
+            msg = tmpObj
+        }else{
+            Obj = MSG()
+            ptr = CPointer<MSG>()
+        }
     }
     public func postProcess(){
-        Obj.hwnd = rgfUtilRgfHwndToHwnd(hwnd)
-        Obj.message = msg
-        Obj.wParam = paramW
-        Obj.lParam = paramL
-        Obj.time = time
-        Obj.pt = pt.toStruct()
-        unsafe{ ptr.write(Obj) }
+        if(lParam != 0){
+            Obj.hwnd = rgfUtilRgfHwndToHwnd(msg.getOrThrow().hwnd)
+            Obj.message = msg.getOrThrow().msg
+            Obj.wParam = msg.getOrThrow().paramW
+            Obj.lParam = msg.getOrThrow().paramL
+            Obj.time = msg.getOrThrow().time
+            Obj.pt = msg.getOrThrow().pt.toStruct()
+            unsafe{ ptr.write(Obj) }
+        }
     }
 }
 public open class RgfEvNcMouse <: RgfEvCore{
