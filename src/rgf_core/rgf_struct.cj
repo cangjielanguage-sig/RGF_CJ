@@ -210,6 +210,24 @@ public class RgfFColor <: ToString{
         this.b = b
         this.a = a
     }
+    const public init(r:Float32,g:Float32,b:Float32) {
+        this.r = r
+        this.g = g
+        this.b = b
+        this.a = 1.0
+    }
+    public init(r:UInt8,g:UInt8,b:UInt8,a:UInt8) {
+        this.r = Float32(r) / 255.0
+        this.g = Float32(g) / 255.0
+        this.b = Float32(b) / 255.0
+        this.a = Float32(a) / 255.0
+    }
+    public init(r:UInt8,g:UInt8,b:UInt8) {
+        this.r = Float32(r) / 255.0
+        this.g = Float32(g) / 255.0
+        this.b = Float32(b) / 255.0
+        this.a = 1.0
+    }
     internal func toStruct():RgfColorF{
         return RgfColorF(r,g,b,a)
     }
