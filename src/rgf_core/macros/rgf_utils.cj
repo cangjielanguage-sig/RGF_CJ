@@ -92,6 +92,7 @@ func traverseRes(decls:ArrayList<Decl>,callback:(varDecl:VarDecl,typeName:String
     }
 }
 // 遍历所有声明节点，找出强关联回调事件的方法
+// 本方法要求函数必须是 过程调用方法 模板的函数
 func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,ret:String)->Unit){
     for (decl in decls) {
         if(let Some(funcDecl) <- (decl as FuncDecl)){
@@ -106,20 +107,26 @@ func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,
             }
             if(funcDecl.overloadOp.size == 0 && paramCount == 1){
                 // 获取返回值
-                let retTks = funcDecl.declType.toTokens()
-                var retType:String;
-                if(retTks.size == 0){
-                    diagReport(DiagReportLevel.WARNING, retTks, "[RGF]>> Invalid return type declaration",   "Return type is not declared")
-                    retType = ""
-                }else{
-                    retType = retTks[0].value
-                }
-                // 获取参数类型
-                let paramTks = funcDecl.funcParams[0].paramType.toTokens()
-                if(paramTks.size != 0){
-                    let paramType:String = paramTks[0].value
-                    // 回调
-                    callback(funcDecl,paramType,retType)
+                var retTksTmp:Option<Tokens> = Option<Tokens>.None
+                try{
+                    retTksTmp = funcDecl.declType.toTokens()
+                }catch (e:ASTException) {
+                    // 无需报错
+                    // diagReport(DiagReportLevel.WARNING, retTks, "[RGF]>> Invalid return type declaration",   "Return type is not declared")
+                    // retType = ""
+                }finally{
+                    if(let Some(retTks) <- retTksTmp){
+                        var retType:String;
+                        // 返回第一个Token，因为返回值不会有复杂的构成，都是基础类型
+                        retType = retTks[0].value
+                        // 获取参数类型
+                        let paramTks = funcDecl.funcParams[0].paramType.toTokens()
+                        if(paramTks.size != 0){
+                            let paramType:String = paramTks[0].value
+                            // 回调
+                            callback(funcDecl,paramType,retType)
+                        }
+                    }
                 }
             }
         }

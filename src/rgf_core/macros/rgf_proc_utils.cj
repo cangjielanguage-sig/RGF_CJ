@@ -26,6 +26,8 @@ import std.ast.*
 // 根据传入的参数判断能否构成回调函数，
 // 若可以则返回 case 分支代码
 // 不可以则返回 空字符串
+
+// ! 所有 if(eObj.isOverride) 都需要去除
 func canConstituteEvent(funName:String,param:String,ret:String):String{
     match((funName,param,ret)){
         case ("onCreate","RgfEvCreate","Bool") => ##"            case 0x0001 /*WM_CREATE*/ =>{=>
@@ -80,11 +82,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
             }"##
         case ("onGetText","RgfEvGetText","Int64") => ##"            case 0x000D /*WM_GETTEXT*/ =>{=>
                 let eObj:RgfEvGetText = RgfEvGetText(wParam,lParam)
-                var retv:Int64 = onGetText(eObj)
-                if(eObj.isOverride){
-                    retv = eObj.postProcess(retv)
-                }
-                return retv
+                return eObj.postProcess(onGetText(eObj))
             }"##
         case ("onGetTextlength","RgfEvCore","Int64") => ##"            case 0x000E /*WM_GETTEXTLENGTH*/ =>{=>
                 let eObj:RgfEvCore = RgfEvCore(0x000E,wParam,lParam)
@@ -174,9 +172,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onGetMinMaxInfo","RgfEvGetMinMaxInfo","Unit") => ##"            case 0x0024 /*WM_GETMINMAXINFO*/ =>{=>
                 let eObj:RgfEvGetMinMaxInfo = RgfEvGetMinMaxInfo(wParam,lParam)
                 onGetMinMaxInfo(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return 0
             }"##
         case ("onNextDlgCtl","RgfEvNextDlgCtl","Unit") => ##"            case 0x0028 /*WM_NEXTDLGCTL*/ =>{=>
@@ -187,25 +183,19 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onDrawItem","RgfEvDrawItem","Bool") => ##"            case 0x002B /*WM_DRAWITEM*/ =>{=>
                 let eObj:RgfEvDrawItem = RgfEvDrawItem(wParam,lParam)
                 let retv = onDrawItem(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return if(retv){1}else{0}
             }"##
         case ("onMeasureItem","RgfEvMeasureItem","Bool") => ##"            case 0x002C /*WM_MEASUREITEM*/ =>{=>
                 let eObj:RgfEvMeasureItem = RgfEvMeasureItem(wParam,lParam)
                 let retv = onMeasureItem(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return if(retv){1}else{0}
             }"##
         case ("onDeleteItem","RgfEvDeleteItem","Bool") => ##"            case 0x002D /*WM_DELETEITEM*/ =>{=>
                 let eObj:RgfEvDeleteItem = RgfEvDeleteItem(wParam,lParam)
                 let retv = onDeleteItem(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return if(retv){1}else{0}
             }"##
         case ("onVKeyToItem","RgfEvVKeyToItem","Int64") => ##"            case 0x002E /*WM_VKEYTOITEM*/ =>{=>
@@ -241,9 +231,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onCompareItem","RgfEvCompareItem","RgfEmCompare") => ##"            case 0x0039 /*WM_COMPAREITEM*/ =>{=>
                 let eObj:RgfEvCompareItem = RgfEvCompareItem(wParam,lParam)
                 let retv:Int64 = Int64(RgfEmCompare.e2Num(onCompareItem(eObj)))
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return retv
             }"##
         case ("onGetObject","RgfEvGetObject","Int64") => ##"            case 0x003D /*WM_GETOBJECT*/ =>{=>
@@ -259,9 +247,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onWindowPosChanging","RgfEvWindowPosChange","Unit") => ##"            case 0x0046 /*WM_WINDOWPOSCHANGING*/ =>{=>
                 let eObj:RgfEvWindowPosChange = RgfEvWindowPosChange(0x0046, wParam,lParam)
                 onWindowPosChanging(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return 0
             }"##
         case ("onWindowPosChanged","RgfEvWindowPosChange","Unit") => ##"            case 0x0047 /*WM_WINDOWPOSCHANGED*/ =>{=>
@@ -272,9 +258,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onCopyData","RgfEvCopyData","Bool") => ##"            case 0x004A /*WM_COPYDATA*/ =>{=>
                 let eObj:RgfEvCopyData = RgfEvCopyData(wParam,lParam)
                 let retv = onCopyData(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return if(retv){1}else{0}
             }"##
         case ("onNotify","RgfEvCore","Int64") => ##"            case 0x004E /*WM_NOTIFY*/ =>{=>
@@ -290,7 +274,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onInputLangChange","RgfEvInputLangChange","Unit") => ##"            case 0x0051 /*WM_INPUTLANGCHANGE*/ =>{=>
                 let eObj:RgfEvInputLangChange = RgfEvInputLangChange(wParam,lParam)
                 onInputLangChange(eObj)
-                return if(eObj.isOverride){1}else{0}
+                return 1
             }"##
         case ("onTCard","RgfEvTCard","Unit") => ##"            case 0x0052 /*WM_TCARD*/ =>{=>
                 let eObj:RgfEvTCard = RgfEvTCard(wParam,lParam)
@@ -315,9 +299,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onStyleChanging","RgfEvStyleChange","Unit") => ##"            case 0x007C /*WM_STYLECHANGING*/ =>{=>
                 let eObj:RgfEvStyleChange = RgfEvStyleChange(0x007C,wParam,lParam)
                 onStyleChanging(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return 0
             }"##
         case ("onStyleChanged","RgfEvStyleChange","Unit") => ##"            case 0x007D /*WM_STYLECHANGED*/ =>{=>
@@ -354,9 +336,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
                 // TODO 此处结构可以被优化
                 let eObj:RgfEvCalcSize = RgfEvCalcSize(wParam,lParam)
                 let retv = onCalcSize(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return retv
             }"##
         case ("onNcHitTest","RgfEvNcHitTest","RgfEmHitTest") => ##"            case 0x0084 /*WM_NCHITTEST*/ =>{=>
@@ -378,9 +358,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onGetDlgCode","RgfEvGetDlgCode","Int64") => ##"            case 0x0087 /*WM_GETDLGCODE*/ =>{=>
                 let eObj:RgfEvGetDlgCode = RgfEvGetDlgCode(wParam,lParam)
                 let retv = onGetDlgCode(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return retv
             }"##
         case ("onSyncPaint","RgfEvCore","Int64") => ##"            case 0x0088 /*WM_SYNCPAINT*/ =>{=>
@@ -601,9 +579,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onMenuGetObject","RgfEvMenuGetObject","RgfEmMenuGetObjectRet") => ##"            case 0x0124 /*WM_MENUGETOBJECT*/ =>{=>
                 let eObj:RgfEvMenuGetObject = RgfEvMenuGetObject(wParam,lParam)
                 let retv = Int64(RgfEmMenuGetObjectRet.e2Num(onMenuGetObject(eObj)))
-                if(eObj.isOverride){
-                    eObj.postProcess
-                }
+                eObj.postProcess()
                 return retv
             }"##
         case ("onUnInitMenuPopup","RgfEvUnInitMenuPopup","Unit") => ##"            case 0x0125 /*WM_UNINITMENUPOPUP*/ =>{=>
@@ -759,17 +735,13 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onNextMenu","RgfEvNextMenu","Unit") => ##"            case 0x0213 /*WM_NEXTMENU*/ =>{=>
                 let eObj:RgfEvNextMenu = RgfEvNextMenu(wParam,lParam)
                 onNextMenu(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return 0
             }"##
         case ("onSizing","RgfEvSizing","Unit") => ##"            case 0x0214 /*WM_SIZING*/ =>{=>
                 let eObj:RgfEvSizing = RgfEvSizing(wParam,lParam)
                 onSizing(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return 1
             }"##
         case ("onCaptureChanged","RgfEvCaptureChanged","Unit") => ##"            case 0x0215 /*WM_CAPTURECHANGED*/ =>{=>
@@ -780,9 +752,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onMoving","RgfEvMoving","Unit") => ##"            case 0x0216 /*WM_MOVING*/ =>{=>
                 let eObj:RgfEvMoving = RgfEvMoving(wParam,lParam)
                 onMoving(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return 1
             }"##
         case ("onPowerBroadcast","RgfEvPowerBroadcast","Unit") => ##"            case 0x0218 /*WM_POWERBROADCAST*/ =>{=>
@@ -943,9 +913,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onTouchHitTesting","RgfEvTouchHitTesting","Int64") => ##"            case 0x024d /*WM_TOUCHHITTESTING*/ =>{=>
                 let eObj:RgfEvTouchHitTesting = RgfEvTouchHitTesting(wParam,lParam)
                 let retv = onTouchHitTesting(eObj)
-                if(eObj.isOverride){
-                    eObj.postProcess()
-                }
+                eObj.postProcess()
                 return retv
             }"##
         case ("onPointerWheel","RgfEvPointerWheel","Unit") => ##"            case 0x024e /*WM_POINTERWHEEL*/ =>{=>

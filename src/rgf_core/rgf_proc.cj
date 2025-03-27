@@ -253,7 +253,7 @@ public open class RgfEvGetText <: RgfEvCore{
         len = Int64(wParam)
         str = ""
     }
-    internal func postProcess(input:Int64):Int64{
+    public func postProcess(input:Int64):Int64{
         // 将传回的字符串按要求复制入指针
         let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         let min = min(len,str.size / 2 + 1)
@@ -1284,7 +1284,7 @@ public open class RgfEvGetMinMaxInfo <: RgfEvCore{
         ptMinTrackSize = RgfPoint.toClass(Obj.ptMinTrackSize)
         ptMaxTrackSize = RgfPoint.toClass(Obj.ptMaxTrackSize)
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.ptReserved = ptReserved.toStruct()
         Obj.ptMaxSize = ptMaxSize.toStruct()
         Obj.ptMaxPosition = ptMaxPosition.toStruct()
@@ -1340,7 +1340,7 @@ public open class RgfEvDrawItem <: RgfEvCore{
         rcItem = RgfRect.toClass(Obj.rcItem)
         itemData = Obj.itemData
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.CtlType = ctlType
         Obj.CtlID = ctlID
         Obj.itemID = itemID
@@ -1378,7 +1378,7 @@ public open class RgfEvMeasureItem <: RgfEvCore{
         itemHeight = Obj.itemHeight
         itemData = Obj.itemData
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.CtlType = ctlType
         Obj.CtlID = ctlID
         Obj.itemID = itemID
@@ -1411,7 +1411,7 @@ public open class RgfEvDeleteItem <: RgfEvCore{
         hwndItem = Obj.hwndItem.toUIntNative()
         itemData = Obj.itemData
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.CtlType = ctlType
         Obj.CtlID = ctlID
         Obj.itemID = itemID
@@ -2105,7 +2105,7 @@ public open class RgfEvCompareItem <: RgfEvCore{
         itemData2 = Obj.itemData2
         dwLocaleId = Obj.dwLocaleId
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.CtlType = ctlType
         Obj.CtlID = ctlID
         Obj.itemID1 = itemID1
@@ -2162,7 +2162,7 @@ public open class RgfEvWindowPosChange <: RgfEvCore{
         cy = Obj.cy
         flags = Obj.flags
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.x = x
         Obj.y = y
         Obj.cx = cx
@@ -2190,7 +2190,7 @@ public open class RgfEvCopyData <: RgfEvCore{
         cbData = Obj.cbData
         lpData = Obj.lpData
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.dwData = dwData
         Obj.cbData = cbData
         Obj.lpData = lpData
@@ -2305,7 +2305,7 @@ public open class RgfEvHelp <: RgfEvCore{
         contextId = Obj.dwContextId
         mousePos = RgfPoint.toClass(Obj.MousePos)
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.cbSize = size
         Obj.iContextType = contextType
         Obj.iCtrlId = ctrlId
@@ -2409,7 +2409,7 @@ public open class RgfEvStyleChange <: RgfEvCore{
         styleOld = Obj.styleOld
         styleNew = Obj.styleNew
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.styleNew = styleNew
         Obj.styleOld = styleOld
         unsafe{ ptr.write(Obj) }
@@ -2539,7 +2539,7 @@ public open class RgfEvCalcSize <: RgfEvCore{
             flags = 0
         }
     }
-    internal func postProcess(){
+    public func postProcess(){
         if(calcValidRects){
             var tmp:NCCALCSIZE_PARAMS = (Obj as NCCALCSIZE_PARAMS).getOrThrow()
 
@@ -2617,7 +2617,7 @@ public open class RgfEvGetDlgCode <: RgfEvCore{
         time = Obj.time
         pt = RgfPoint.toClass(Obj.pt)
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.hwnd = rgfUtilRgfHwndToHwnd(hwnd)
         Obj.message = msg
         Obj.wParam = paramW
@@ -3117,7 +3117,7 @@ public open class RgfEvGestureNotify <: RgfEvCore{
         dwInstanceID = Obj.dwInstanceID
     }
     @OverflowWrapping
-    internal func postProcess(){
+    public func postProcess(){
         Obj.cbSize = cbSize
         Obj.dwFlags = dwFlags
         Obj.hwndTarget = rgfUtilRgfHwndToHwnd(hwndTarget)
@@ -3269,7 +3269,7 @@ public open class RgfEvMenuGetObject <: RgfEvCore{
         riid = Obj.riid
         pvObj = Obj.pvObj
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.dwFlags = dwFlags
         Obj.uPos = uPos
         Obj.hmenu = CPointer<UNUSED>(hmenu)
@@ -3464,7 +3464,7 @@ public open class RgfEvNextMenu <: RgfEvCore{
         hmenuNext = CPointer<Unit>(Obj.hmenuNext)
         hwndNext = Obj.hwndNext.toUIntNative()
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.hmenuIn = CPointer<UNUSED>(hmenuIn)
         Obj.hmenuNext = CPointer<UNUSED>(hmenuNext)
         Obj.hwndNext = rgfUtilRgfHwndToHwnd(hwndNext)
@@ -3529,7 +3529,7 @@ public open class RgfEvSizing <: RgfEvCore{
 
         rect = RgfRect.toClass(Obj)
     }
-    internal func postProcess(){
+    public func postProcess(){
         unsafe{ ptr.write(rect.toStruct()) }
     }
 }
@@ -3555,7 +3555,7 @@ public open class RgfEvMoving <: RgfEvCore{
 
         rect = RgfRect.toClass(Obj)
     }
-    internal func postProcess(){
+    public func postProcess(){
         unsafe{ ptr.write(rect.toStruct()) }
     }
 }
@@ -4021,7 +4021,7 @@ public open class RgfEvTouchHitTesting <: RgfEvCore{
         nonOccludedBoundingBox = RgfRect.toClass(Obj.nonOccludedBoundingBox)
         orientation = Obj.orientation
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.pointerId = pointerId
         Obj.point = point.toStruct()
         Obj.boundingBox = boundingBox.toStruct()
@@ -4174,7 +4174,7 @@ public open class RgfEvGetDpiScaledSize <: RgfEvCore{
         ptr = CPointer<SIZE>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         size = RgfSize.toClass(unsafe{ ptr.read() })
     }
-    internal func postProcess(){
+    public func postProcess(){
         unsafe{ ptr.write(size.toStruct()) }
     }
 }
@@ -4333,7 +4333,7 @@ public open class RgfEvAskCbFormatName <: RgfEvCore{
         super(0x030C /*WM_ASKCBFORMATNAME*/, wParam,lParam)
         name = ""
     }
-    internal func postProcess(){
+    public func postProcess(){
         // 将传回的字符串按要求复制入指针
         let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         let min = min(rgfUtilRedefBit(wParam),name.size / 2 + 1)
@@ -4485,7 +4485,7 @@ public open class RgfEvGetTitleBarInfoEx <: RgfEvCore{
         state = Array(6,{idx=>tmp.value.rgstate[idx]})
         rect = Array(6,{idx=>RgfRect.toClass(tmp.value.rgrect[idx])})
     }
-    internal func postProcess(){
+    public func postProcess(){
         Obj.cbSize = 140 //sizeof(TITLEBARINFOEX)
         Obj.rcTitleBar = titleBar.toStruct()
         for(i in 0..6){
@@ -5085,7 +5085,7 @@ public interface IEventMethod{
                 let eObj:RgfEvMenuGetObject = RgfEvMenuGetObject(wParam,lParam)
                 let retv = Int64(RgfEmMenuGetObjectRet.e2Num(onMenuGetObject(eObj)))
                 if(eObj.isOverride){
-                    eObj.postProcess
+                    eObj.postProcess()
                 }
                 return (retv,eObj.isOverride)
             }
