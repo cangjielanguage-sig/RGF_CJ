@@ -129,7 +129,7 @@ public func saveImgToMember(ref:MemBitmap,rect:RgfRect):Bool
 public func saveImgToMember(ref:MemBitmap,rect:RgfFRect):Bool
 ```
 
-### 保存 位图内容 到文件中
+### 保存 图像内容 到文件中
 ```cangjie
 /**
 *  @brief 保存 位图内容 到文件中
@@ -144,10 +144,10 @@ public func saveImgToMember(ref:MemBitmap,rect:RgfFRect):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,bitmap:Bitmap,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:RgfImgFormat):Bool
 ```
 
-### 保存 位图内容 到文件中
+### 保存 图像内容 到文件中
 ```cangjie
 /**
 *  @brief 保存 位图内容 到文件中
@@ -159,10 +159,10 @@ public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,bitma
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(rect:RgfRect,bitmap:Bitmap,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(rect:RgfRect,img:Image,uri:String, format:RgfImgFormat):Bool
 ```
 
-### 保存 位图内容 到文件中
+### 保存 图像内容 到文件中
 ```cangjie
 /**
 *  @brief 保存 位图内容 到文件中
@@ -174,58 +174,10 @@ public func saveImgToFile(rect:RgfRect,bitmap:Bitmap,uri:String, format:RgfImgFo
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(rect:RgfFRect,bitmap:Bitmap,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(rect:RgfFRect,img:Image,uri:String, format:RgfImgFormat):Bool
 ```
 
-### 保存 图层内容 到文件中
-```cangjie
-/**
-*  @brief 保存 图层内容 到文件中
-*  @param left   左边
-*  @param top    顶边
-*  @param width  宽度
-*  @param height 高度
-*  @param layer  图层
-*  @param uri    路径
-*  @param format 格式
-*  @return 是否成功
-*  @exception 若请求时底层对象未创建，则抛出异常
-*  @note (会阻塞渲染)
-*/
-public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,layer:Layer,uri:String, format:RgfImgFormat):Bool
-```
-
-### 保存 图层内容 到文件中
-```cangjie
-/**
-*  @brief 保存 图层内容 到文件中
-*  @param rect   矩形
-*  @param layer  图层
-*  @param uri    路径
-*  @param format 格式
-*  @return 是否成功
-*  @exception 若请求时底层对象未创建，则抛出异常
-*  @note (会阻塞渲染)
-*/
-public func saveImgToFile(rect:RgfRect,layer:Layer,uri:String, format:RgfImgFormat):Bool
-```
-
-### 保存 图层内容 到文件中
-```cangjie
-/**
-*  @brief 保存 图层内容 到文件中
-*  @param rect   浮点矩形
-*  @param layer  图层
-*  @param uri    路径
-*  @param format 格式
-*  @return 是否成功
-*  @exception 若请求时底层对象未创建，则抛出异常
-*  @note (会阻塞渲染)
-*/
-public func saveImgToFile(rect:RgfFRect,layer:Layer,uri:String, format:RgfImgFormat):Bool
-```
-
-### 保存 位图内容 到内存位图中
+### 保存 图像内容 到内存位图中
 ```cangjie
 /**
 *  @brief 保存 位图内容 到内存位图中
@@ -239,10 +191,10 @@ public func saveImgToFile(rect:RgfFRect,layer:Layer,uri:String, format:RgfImgFor
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,bitmap:Bitmap):Bool
+public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,img:Image):Bool
 ```
 
-### 保存 位图内容 到内存位图中
+### 保存 图像内容 到内存位图中
 ```cangjie
 /**
 *  @brief 保存 位图内容 到内存位图中
@@ -253,10 +205,10 @@ public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, he
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,rect:RgfRect,bitmap:Bitmap):Bool
+public func saveImgToMember(ref:MemBitmap,rect:RgfRect,img:Image):Bool
 ```
 
-### 保存 位图内容 到内存位图中
+### 保存 图像内容 到内存位图中
 ```cangjie
 /**
 *  @brief 保存 位图内容 到内存位图中
@@ -267,49 +219,5 @@ public func saveImgToMember(ref:MemBitmap,rect:RgfRect,bitmap:Bitmap):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,bitmap:Bitmap):Bool
+public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,img:Image):Bool
 ```
-
-### 保存 图层内容 到内存位图中
-```cangjie
-/**
-*  @brief 保存 图层内容 到内存位图中
-*  @param ref    内存位图
-*  @param left   左边
-*  @param top    顶边
-*  @param width  宽度
-*  @param height 高度
-*  @param layer  图层
-*  @return 是否成功
-*  @exception 若请求时底层对象未创建，则抛出异常
-*  @note (会阻塞渲染)
-*/
-public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,layer:Layer):Bool
-```
-
-### 保存 图层内容 到内存位图中
-```cangjie
-/**
-*  @brief 保存 图层内容 到内存位图中
-*  @param ref    内存位图
-*  @param rect   矩形
-*  @param layer  图层
-*  @return 是否成功
-*  @exception 若请求时底层对象未创建，则抛出异常
-*  @note (会阻塞渲染)
-*/
-public func saveImgToMember(ref:MemBitmap,rect:RgfRect,layer:Layer):Bool
-```
-
-### 保存 图层内容 到内存位图中
-```cangjie
-/**
-*  @brief 保存 图层内容 到内存位图中
-*  @param ref    内存位图
-*  @param rect   浮点矩形
-*  @param layer  图层
-*  @return 是否成功
-*  @exception 若请求时底层对象未创建，则抛出异常
-*  @note (会阻塞渲染)
-*/
-public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,layer:Layer):Bool

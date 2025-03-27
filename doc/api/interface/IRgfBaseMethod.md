@@ -203,9 +203,10 @@ func isEnable():Bool
 ```cangjie
 /**
 *  @param show 是否显示
+*  @param activate 是否激活
 *  @exception 若请求时窗口未创建，则抛出异常
 */
-func show(show:Bool):Unit
+func show(show:Bool,activate: Bool):Unit
 ```
 
 ### 获取窗口是否显示

@@ -277,14 +277,23 @@ public open class Layer <: Image & IDrawContent{
     }
     public func fillOpacityMask (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, mask:Image, brush:Brush, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32):Bool{
         if(!isValid() || !mask.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ 
-            rApiDttClassFillOpacityMask (
+        var tmp:Bool = false
+        if(mask.objType == RgfSfcSubObjType.Bitmap){
+            tmp = unsafe{ rApiDttClassFillOpacityMaskBmp (
                 objPtr,
                 destX,destY,destWidth,destHeight,
                 mask.objPtr,brush.objPtr,
                 srcX,srcY,srcWidth,srcHeight
-            ) 
+            ) }
+        }else if(mask.objType == RgfSfcSubObjType.Layer){
+            tmp = unsafe{ rApiDttClassFillOpacityMaskLay (
+                objPtr,
+                destX,destY,destWidth,destHeight,
+                mask.objPtr,brush.objPtr,
+                srcX,srcY,srcWidth,srcHeight
+            ) }
         }
+        return tmp
     }
     public func fillOpacityMask (destRect:RgfFRect, mask:Image, brush:Brush, srcRect:RgfFRect):Bool{
         fillOpacityMask(

@@ -342,7 +342,9 @@ foreign func rApiDttClassPushLayer (dttClass:RgfDtt,targetX:Float32, targetY:Flo
 @CallingConv[STDCALL]
 foreign func rApiDttClassPushLayerA (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, pLayer:RgfLayer, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32, alpha:Float32):Bool;
 @CallingConv[STDCALL]
-foreign func rApiDttClassFillOpacityMask (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, mask:RgfImage, brush:RgfBrh, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32):Bool;
+foreign func rApiDttClassFillOpacityMaskLay (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, mask:RgfLayer, brush:RgfBrh, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32):Bool;
+@CallingConv[STDCALL]
+foreign func rApiDttClassFillOpacityMaskBmp (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, mask:RgfBitmap, brush:RgfBrh, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32):Bool;
 @CallingConv[STDCALL]
 foreign func rApiDttClassDrawBitmap (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, bmp:RgfBitmap, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32, alpha:Float32):Bool;
 @CallingConv[STDCALL]

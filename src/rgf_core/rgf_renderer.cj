@@ -269,14 +269,23 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     }
     public func fillOpacityMask (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, mask:Image, brush:Brush, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32):Bool{
         if(!isValid() || !mask.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ 
-            rApiDttClassFillOpacityMask (
+        var tmp:Bool = false
+        if(mask.objType == RgfSfcSubObjType.Bitmap){
+            tmp = unsafe{ rApiDttClassFillOpacityMaskBmp (
                 objPtr,
                 destX,destY,destWidth,destHeight,
                 mask.objPtr,brush.objPtr,
                 srcX,srcY,srcWidth,srcHeight
-            ) 
+            ) }
+        }else if(mask.objType == RgfSfcSubObjType.Layer){
+            tmp = unsafe{ rApiDttClassFillOpacityMaskLay (
+                objPtr,
+                destX,destY,destWidth,destHeight,
+                mask.objPtr,brush.objPtr,
+                srcX,srcY,srcWidth,srcHeight
+            ) }
         }
+        return tmp
     }
     public func fillOpacityMask (destRect:RgfFRect, mask:Image, brush:Brush, srcRect:RgfFRect):Bool{
         fillOpacityMask(
@@ -566,29 +575,34 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
         )
     }
     /**
-    *  @brief 保存 位图内容 到文件中
+    *  @brief 保存 图像内容 到文件中
     *  @param left   左边
     *  @param top    顶边
     *  @param width  宽度
     *  @param height 高度
-    *  @param bitmap 位图
+    *  @param img    位图
     *  @param uri    路径
     *  @param format 格式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,bitmap:Bitmap,uri:String, format:RgfImgFormat):Bool{
-        if(!isValid() || !bitmap.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:RgfImgFormat):Bool{
+        if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
-        let tmp:Bool = unsafe{ rApiSfcutsClassSaveBitmapToFile(objPtr,left,top,width,height,bitmap.objPtr,str, RgfImgFormat.e2Num(format)) }
+        var tmp:Bool = false
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            tmp = unsafe{ rApiSfcutsClassSaveBitmapToFile(objPtr,left,top,width,height,img.objPtr,str, RgfImgFormat.e2Num(format)) }
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            tmp = unsafe{ rApiSfcutsClassSaveLayerToFile(objPtr,left,top,width,height,img.objPtr,str, RgfImgFormat.e2Num(format)) }
+        }
         unsafe{
             rApiReleaseWcharStr(str)
         }
         return tmp
     }
     /**
-    *  @brief 保存 位图内容 到文件中
+    *  @brief 保存 图像内容 到文件中
     *  @param rect   矩形
     *  @param bitmap 位图
     *  @param uri    路径
@@ -597,14 +611,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(rect:RgfRect,bitmap:Bitmap,uri:String, format:RgfImgFormat):Bool{
+    public func saveImgToFile(rect:RgfRect,img:Image,uri:String, format:RgfImgFormat):Bool{
         return saveImgToFile(
             rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
-            bitmap,uri,format
+            img,uri,format
         )
     }
     /**
-    *  @brief 保存 位图内容 到文件中
+    *  @brief 保存 图像内容 到文件中
     *  @param rect   浮点矩形
     *  @param bitmap 位图
     *  @param uri    路径
@@ -613,68 +627,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(rect:RgfFRect,bitmap:Bitmap,uri:String, format:RgfImgFormat):Bool{
+    public func saveImgToFile(rect:RgfFRect,img:Image,uri:String, format:RgfImgFormat):Bool{
         return saveImgToFile(
             Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
-            bitmap,uri,format
+            img,uri,format
         )
     }
     /**
-    *  @brief 保存 图层内容 到文件中
-    *  @param left   左边
-    *  @param top    顶边
-    *  @param width  宽度
-    *  @param height 高度
-    *  @param layer  图层
-    *  @param uri    路径
-    *  @param format 格式
-    *  @return 是否成功
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @note (会阻塞渲染)
-    */
-    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,layer:Layer,uri:String, format:RgfImgFormat):Bool{
-        if(!isValid() || !layer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
-        let tmp:Bool = unsafe{ rApiSfcutsClassSaveLayerToFile(objPtr,left,top,width,height,layer.objPtr,str, RgfImgFormat.e2Num(format)) }
-        unsafe{
-            rApiReleaseWcharStr(str)
-        }
-        return tmp
-    }
-    /**
-    *  @brief 保存 图层内容 到文件中
-    *  @param rect   矩形
-    *  @param layer  图层
-    *  @param uri    路径
-    *  @param format 格式
-    *  @return 是否成功
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @note (会阻塞渲染)
-    */
-    public func saveImgToFile(rect:RgfRect,layer:Layer,uri:String, format:RgfImgFormat):Bool{
-        return saveImgToFile(
-            rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
-            layer,uri,format
-        )
-    }
-    /**
-    *  @brief 保存 图层内容 到文件中
-    *  @param rect   浮点矩形
-    *  @param layer  图层
-    *  @param uri    路径
-    *  @param format 格式
-    *  @return 是否成功
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @note (会阻塞渲染)
-    */
-    public func saveImgToFile(rect:RgfFRect,layer:Layer,uri:String, format:RgfImgFormat):Bool{
-        return saveImgToFile(
-            Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
-            layer,uri,format
-        )
-    }
-    /**
-    *  @brief 保存 位图内容 到内存位图中
+    *  @brief 保存 图像内容 到内存位图中
     *  @param ref    内存位图
     *  @param left   左边
     *  @param top    顶边
@@ -685,9 +645,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,bitmap:Bitmap):Bool{
-        if(!isValid() || !bitmap.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let tmp = unsafe{ rApiSfcutsClassSaveBitmapToMemory(objPtr,left,top,width,height,bitmap.objPtr) }
+    public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,img:Image):Bool{
+        if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        var tmp:RgfMemBitmap = RgfMemBitmap()
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            tmp = unsafe{ rApiSfcutsClassSaveBitmapToMemory(objPtr,left,top,width,height,img.objPtr) }
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            tmp = unsafe{ rApiSfcutsClassSaveLayerToMemory(objPtr,left,top,width,height,img.objPtr) }
+        }
         if(tmp.isNotNull()){
             ref.release()
             ref.objPtr = tmp
@@ -697,7 +662,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
         }
     }
     /**
-    *  @brief 保存 位图内容 到内存位图中
+    *  @brief 保存 图像内容 到内存位图中
     *  @param ref    内存位图
     *  @param rect   矩形
     *  @param bitmap 位图
@@ -705,14 +670,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,rect:RgfRect,bitmap:Bitmap):Bool{
+    public func saveImgToMember(ref:MemBitmap,rect:RgfRect,img:Image):Bool{
         return saveImgToMember(
             ref,rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
-            bitmap
+            img
         )
     }
     /**
-    *  @brief 保存 位图内容 到内存位图中
+    *  @brief 保存 图像内容 到内存位图中
     *  @param ref    内存位图
     *  @param rect   浮点矩形
     *  @param bitmap 位图
@@ -720,66 +685,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,bitmap:Bitmap):Bool{
+    public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,img:Image):Bool{
         return saveImgToMember(
             ref,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
-            bitmap
+            img
         )
     }
-    /**
-    *  @brief 保存 图层内容 到内存位图中
-    *  @param ref    内存位图
-    *  @param left   左边
-    *  @param top    顶边
-    *  @param width  宽度
-    *  @param height 高度
-    *  @param layer  图层
-    *  @return 是否成功
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @note (会阻塞渲染)
-    */
-    public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,layer:Layer):Bool{
-        if(!isValid() || !layer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let tmp = unsafe{ rApiSfcutsClassSaveLayerToMemory(objPtr,left,top,width,height,layer.objPtr) }
-        if(tmp.isNotNull()){
-            ref.release()
-            ref.objPtr = tmp
-            return true
-        }else{
-            return false
-        }
-    }
-    /**
-    *  @brief 保存 图层内容 到内存位图中
-    *  @param ref    内存位图
-    *  @param rect   矩形
-    *  @param layer  图层
-    *  @return 是否成功
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @note (会阻塞渲染)
-    */
-    public func saveImgToMember(ref:MemBitmap,rect:RgfRect,layer:Layer):Bool{
-        return saveImgToMember(
-            ref,rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
-            layer
-        )
-    }
-    /**
-    *  @brief 保存 图层内容 到内存位图中
-    *  @param ref    内存位图
-    *  @param rect   浮点矩形
-    *  @param layer  图层
-    *  @return 是否成功
-    *  @exception 若请求时底层对象未创建，则抛出异常
-    *  @note (会阻塞渲染)
-    */
-    public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,layer:Layer):Bool{
-        return saveImgToMember(
-            ref,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
-            layer
-        )
-    }
-
 
 
 

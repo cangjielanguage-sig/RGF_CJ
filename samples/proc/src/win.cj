@@ -63,6 +63,12 @@ public open class RgfWinTest <: RgfBase{
     func onMouseMove(e:RgfEvMouse):Unit{
         rgfRenderer.fillEllipseRadius(e.point,radius,radius,red)
     }
+
+    // 窗口非客户区销毁
+    func onNCDestroy(e:RgfEvCore):Unit{
+        println("OUT")
+    }
+
     // 测试宏
     @Paint[skip=false]
     func test():Unit{
