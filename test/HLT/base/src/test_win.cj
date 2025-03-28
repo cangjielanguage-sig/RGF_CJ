@@ -135,7 +135,7 @@ public open class RgfWinTest <: RgfBase{
         textInline = rgfRenderer.createTextInlineObject(10.0,10.0,28.0,28.0,img);
         textformat = rgfRenderer.createTextFormat(28.0)
 
-        mtx.rotation(10.0, 20.0, 30.0, RgfMatrixOrder.Prepend);
+        mtx.rotation(10.0, 20.0, 30.0/*, RgfMatrixOrder.Prepend*/);
         rgfRenderer.setTransform(mtx);
 
         img.release()
