@@ -7,7 +7,7 @@
 *  @return 线条帽样式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getStartCap ():RgfCapStyle
+public func getStartCap ():CapStyle
 ```
 
 ### 获取结束线条帽样式
@@ -15,7 +15,7 @@ public func getStartCap ():RgfCapStyle
 *  @return 线条帽样式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getEndCap ():RgfCapStyle
+public func getEndCap ():CapStyle
 ```
 
 ### 获取虚线条帽样式
@@ -23,7 +23,7 @@ public func getEndCap ():RgfCapStyle
 *  @return 线条帽样式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getDashCap ():RgfCapStyle
+public func getDashCap ():CapStyle
 ```
 
 ### 获取虚线样式
@@ -31,7 +31,7 @@ public func getDashCap ():RgfCapStyle
 *  @return 线条帽样式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getDashStyle ():RgfDashStyle
+public func getDashStyle ():DashStyle
 ```
 
 ### 获取线条联接样式
@@ -39,7 +39,7 @@ public func getDashStyle ():RgfDashStyle
 *  @return 联接样式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getLineJoin ():RgfLineJoin
+public func getLineJoin ():LineJoin
 ```
 
 ### 获取虚线偏移量

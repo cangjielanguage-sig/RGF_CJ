@@ -1,3 +1,9 @@
+# [2.0.0 bate]
+
+## Feature
+
++ **修改接口、方法、成员变量 等相关内容的命名规范，简化开发**
+
 # [1.3.3]
 
 ## Bugfix
@@ -23,6 +29,7 @@
 + **DLL 修复文件加载部分对象未释放问题**
 
 ## Feature
+
 + **DLL 增加API rApiMemBmpClassTraversePixels**
 
 + MemBitmap 增加 traversePixels 函数
@@ -89,7 +96,7 @@
 + 添加置换宏 @Abbr，允许以 # + H16 值表示色彩
 + 添加事件钩子宏 @HookProc，允许自动挂钩事件
 + 添加绘制者宏 @Painter，自动包装绘制方法
-+ 添加 IEventMethod 接口，扩展窗口类事件回调
++ 添加 IEvent 接口，扩展窗口类事件回调
 + 新增大量类、枚举、接口
 + C++侧引入原子锁以及超时保护机制
 
@@ -112,7 +119,7 @@
 
 ## Feature
 
-+ 追加 RgfBindRenderer 实现绑定式渲染
++ 追加 BindSurface 实现绑定式渲染
 
 ## Bugfix
 

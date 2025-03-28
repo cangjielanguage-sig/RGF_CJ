@@ -58,45 +58,45 @@ public open class StrokeStyle <: RgfSfcSubObjBase{
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getStartCap ():RgfCapStyle{
+    public func getStartCap ():CapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetStartCap(objPtr) })
+        return CapStyle.num2e(unsafe{ rApiSstyClassGetStartCap(objPtr) })
     }
     /**
     *  @brief 获取结束线条帽样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getEndCap ():RgfCapStyle{
+    public func getEndCap ():CapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetEndCap(objPtr) })
+        return CapStyle.num2e(unsafe{ rApiSstyClassGetEndCap(objPtr) })
     }
     /**
     *  @brief 获取虚线条帽样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getDashCap ():RgfCapStyle{
+    public func getDashCap ():CapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetDashCap(objPtr) })
+        return CapStyle.num2e(unsafe{ rApiSstyClassGetDashCap(objPtr) })
     }
     /**
     *  @brief 获取虚线样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getDashStyle ():RgfDashStyle{
+    public func getDashStyle ():DashStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return RgfDashStyle.num2e(unsafe{ rApiSstyClassGetDashStyle(objPtr) })
+        return DashStyle.num2e(unsafe{ rApiSstyClassGetDashStyle(objPtr) })
     }
     /**
     *  @brief 获取线条联接样式
     *  @return 联接样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getLineJoin ():RgfLineJoin{
+    public func getLineJoin ():LineJoin{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return RgfLineJoin.num2e(unsafe{ rApiSstyClassGetLineJoin(objPtr) })
+        return LineJoin.num2e(unsafe{ rApiSstyClassGetLineJoin(objPtr) })
     }
     /**
     *  @brief 获取虚线偏移量

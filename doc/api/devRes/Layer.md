@@ -1,1 +1,1 @@
-# Layer <: [Image](Image.md) & [IDrawContent](../interface/IDrawContent.md)
+# Layer <: [Image](Image.md) & [IDraw](../interface/IDraw.md)

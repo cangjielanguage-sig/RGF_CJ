@@ -42,8 +42,8 @@ public abstract class Image <: RgfSfcSubObjBase{
     *  @return 矩形
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getRect():RgfRect{
-        return RgfRect.toClass(getRectInner())
+    public func getRect():Rect{
+        return Rect.toClass(getRectInner())
     }
 
     /**

@@ -25,9 +25,9 @@ import rgf.win_def.*
 import std.collection.{HashMap,ArrayList}
 
 public open class MemBitmap <: RgfSfcSubObjBase{
-    private static let callBackArr:HashMap<UInt64,(color:Box<RgfFColor>) -> Unit> = HashMap()
+    private static let callBackArr:HashMap<UInt64,(color:Box<Color>) -> Unit> = HashMap()
     private static let cacheIdx:ArrayList<UInt64> = ArrayList()
-    private static func addElement(e:(color:Box<RgfFColor>) -> Unit){
+    private static func addElement(e:(color:Box<Color>) -> Unit){
         if(cacheIdx.size == 0){
             let idx = UInt64(MemBitmap.callBackArr.size)
             MemBitmap.callBackArr.add(idx,e)
@@ -90,10 +90,10 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     *  @return 是否加载成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func saveToFile (uri:String, format:RgfImgFormat):Bool{
+    public func saveToFile (uri:String, format:ImgFormat):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
-        let tmp:Bool = unsafe{ rApiMemBmpClassSaveToFile(objPtr, str, RgfImgFormat.e2Num(format)) }
+        let tmp:Bool = unsafe{ rApiMemBmpClassSaveToFile(objPtr, str, ImgFormat.e2Num(format)) }
         unsafe{
             rApiReleaseWcharStr(str)
         }
@@ -110,7 +110,7 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+    public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<Color>) -> Unit,lockMod:ImgLock):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let thisIdx:UInt64 = MemBitmap.addElement(callback)
         
@@ -118,14 +118,14 @@ public open class MemBitmap <: RgfSfcSubObjBase{
             objPtr,
             x, y, width, height, 
             {r:CPointer<UInt8>,g:CPointer<UInt8>,b:CPointer<UInt8>,a:CPointer<UInt8>,other:UInt64=>
-                var colorTmp = RgfFColor(
+                var colorTmp = Color(
                     Float32(unsafe{ r.read() } / 255),
                     Float32(unsafe{ g.read() } / 255),
                     Float32(unsafe{ b.read() } / 255),
                     Float32(unsafe{ a.read() } / 255)
                 )
                 if(let Some(fun) <- MemBitmap.callBackArr.get(other)){
-                    let boxTmp = Box<RgfFColor>(colorTmp)
+                    let boxTmp = Box<Color>(colorTmp)
                     fun(boxTmp)
                     colorTmp = boxTmp.value
                     unsafe{ 
@@ -136,7 +136,7 @@ public open class MemBitmap <: RgfSfcSubObjBase{
                     }
                 }
             },
-            RgfImgLockMod.e2Num(lockMod),
+            ImgLock.e2Num(lockMod),
             thisIdx
         ) }
 
@@ -152,7 +152,7 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func traversePixels(rect:RgfRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+    public func traversePixels(rect:Rect,callback:(color:Box<Color>) -> Unit,lockMod:ImgLock):Bool{
         return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
     }
     /**
@@ -163,7 +163,7 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func traversePixels(rect:RgfFRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+    public func traversePixels(rect:FRect,callback:(color:Box<Color>) -> Unit,lockMod:ImgLock):Bool{
         return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
     }
 }

@@ -36,7 +36,7 @@ public func loadFromScreen ():Bool
 *  @return 是否加载成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func saveToFile (uri:String, format:RgfImgFormat):Bool
+public func saveToFile (uri:String, format:ImgFormat):Bool
 ```
 
 ### 根据指定模式遍历像素
@@ -52,7 +52,7 @@ public func saveToFile (uri:String, format:RgfImgFormat):Bool
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool
+public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<Color>) -> Unit,lockMod:ImgLock):Bool
 ```
 
 ### 根据指定模式遍历像素
@@ -65,7 +65,7 @@ public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,call
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func traversePixels(rect:RgfRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool
+public func traversePixels(rect:Rect,callback:(color:Box<Color>) -> Unit,lockMod:ImgLock):Bool
 ```
 
 ### 根据指定模式遍历像素
@@ -78,5 +78,5 @@ public func traversePixels(rect:RgfRect,callback:(color:Box<RgfFColor>) -> Unit,
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func traversePixels(rect:RgfFRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool
+public func traversePixels(rect:FRect,callback:(color:Box<Color>) -> Unit,lockMod:ImgLock):Bool
 ```

@@ -8,7 +8,7 @@
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFillMode (mode:RgfFillMode):Bool
+public func setFillMode (mode:FillMode):Bool
 ```
 
 ### 开始描绘
@@ -52,7 +52,7 @@ public func addLine (ex:Float32, ey:Float32):Bool
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func endFigure (figureEnd:RgfFigureEnd):Bool
+public func endFigure (figureEnd:FigureEnd):Bool
 ```
 
 ### 关闭

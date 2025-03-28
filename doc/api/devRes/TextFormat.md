@@ -7,7 +7,7 @@
 *  @return 文字流方向
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFlowDirection():RgfTxtFlowDirection
+public func getFlowDirection():FlowDirection
 ```
 
 ### 设置文字流方向
@@ -15,7 +15,7 @@ public func getFlowDirection():RgfTxtFlowDirection
 *  @param  flowDirection 文字流方向
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFlowDirection(flowDirection:RgfTxtFlowDirection):Bool
+public func setFlowDirection(flowDirection:FlowDirection):Bool
 ```
 
 ### 获取字体族名
@@ -39,7 +39,7 @@ public func getFontSize():Float32
 *  @return 字体延展
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontStretch():RgfTxtFontStretch
+public func getFontStretch():FontStretch
 ```
 
 ### 获取字体风格
@@ -47,7 +47,7 @@ public func getFontStretch():RgfTxtFontStretch
 *  @return 字体风格
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontStyle():RgfTxtFontStyle
+public func getFontStyle():FontStyle
 ```
 
 ### 获取字体权重
@@ -55,7 +55,7 @@ public func getFontStyle():RgfTxtFontStyle
 *  @return 字体权重
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontWeight():RgfTxtFontWeight
+public func getFontWeight():FontWeight
 ```
 
 ### 获取增量制表位值
@@ -79,7 +79,7 @@ public func setIncrementalTabStop(incrementalTabStop:Float32):Bool
 *  @return 行间距
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getLineSpacing():Option<RgfTxtLineSpacing>
+public func getLineSpacing():Option<LineSpacing>
 ```
 
 ### 设置行间距
@@ -90,7 +90,7 @@ public func getLineSpacing():Option<RgfTxtLineSpacing>
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setLineSpacing(lineSpacingMethod:RgfTxtLineSpacingMethod,lineSpacing:Float32,baseline:Float32):Bool
+public func setLineSpacing(lineSpacingMethod:LineSpacingMethod,lineSpacing:Float32,baseline:Float32):Bool
 ```
 
 ### 设置行间距
@@ -99,7 +99,7 @@ public func setLineSpacing(lineSpacingMethod:RgfTxtLineSpacingMethod,lineSpacing
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setLineSpacing(lineSpacin:RgfTxtLineSpacing):Bool
+public func setLineSpacing(lineSpacin:LineSpacing):Bool
 ```
 
 ### 获取区域设置名
@@ -115,7 +115,7 @@ public func getLocaleName():String
 *  @return 段落对齐选项
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getParagraphAlignment():RgfTxtParagraphAlignment
+public func getParagraphAlignment():ParagraphAlignment
 ```
 
 ### 设置当前段落对齐选项
@@ -123,7 +123,7 @@ public func getParagraphAlignment():RgfTxtParagraphAlignment
 *  @param paragraphAlignment 段落对齐选项
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setParagraphAlignment(paragraphAlignment:RgfTxtParagraphAlignment):Bool
+public func setParagraphAlignment(paragraphAlignment:ParagraphAlignment):Bool
 ```
 
 ### 获取阅读方向
@@ -131,7 +131,7 @@ public func setParagraphAlignment(paragraphAlignment:RgfTxtParagraphAlignment):B
 *  @return 阅读方向
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getReadingDirection():RgfTxtReadingDirection
+public func getReadingDirection():ReadingDirection
 ```
 
 ### 设置阅读方向
@@ -139,7 +139,7 @@ public func getReadingDirection():RgfTxtReadingDirection
 *  @param readingDirection 阅读方向
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setReadingDirection(readingDirection:RgfTxtReadingDirection):Bool
+public func setReadingDirection(readingDirection:ReadingDirection):Bool
 ```
 
 ### 获取文本对齐
@@ -147,7 +147,7 @@ public func setReadingDirection(readingDirection:RgfTxtReadingDirection):Bool
 *  @return 文本对齐
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getTextAlignment():RgfTxtTextAlignment
+public func getTextAlignment():TextAlignment
 ```
 
 ### 设置文本对齐
@@ -155,7 +155,7 @@ public func getTextAlignment():RgfTxtTextAlignment
 *  @param textAlignment 文本对齐
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setTextAlignment(textAlignment:RgfTxtTextAlignment):Bool
+public func setTextAlignment(textAlignment:TextAlignment):Bool
 ```
 
 ### 获取换行选项
@@ -163,7 +163,7 @@ public func setTextAlignment(textAlignment:RgfTxtTextAlignment):Bool
 *  @return 换行选项
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getWordWrapping():RgfTxtWordWrapping
+public func getWordWrapping():WordWrapping
 ```
 
 ### 设置换行选项
@@ -171,7 +171,7 @@ public func getWordWrapping():RgfTxtWordWrapping
 *  @param wordWrapping 换行选项
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setWordWrapping(wordWrapping:RgfTxtWordWrapping):Bool
+public func setWordWrapping(wordWrapping:WordWrapping):Bool
 ```
 
 ### 设置行裁剪
@@ -181,7 +181,7 @@ public func setWordWrapping(wordWrapping:RgfTxtWordWrapping):Bool
 *  @param 文本内联对象
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setTrimming(trimmingOptions:RgfTxtTrimming,trimmingSign:Option<TextInlineObj>):Bool
+public func setTrimming(trimmingOptions:Trimming,trimmingSign:Option<TextInlineObj>):Bool
 ```
 
 ### 设置行裁剪
@@ -190,7 +190,7 @@ public func setTrimming(trimmingOptions:RgfTxtTrimming,trimmingSign:Option<TextI
 *  @param trimming 行裁剪
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setTrimming(trimming:RgfTxtTrimmingPck):Bool
+public func setTrimming(trimming:TrimmingPck):Bool
 ```
 
 ### 获取行裁剪
@@ -198,5 +198,5 @@ public func setTrimming(trimming:RgfTxtTrimmingPck):Bool
 *  @return 行裁剪
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getTrimming():Option<RgfTxtTrimmingPck>
+public func getTrimming():Option<TrimmingPck>
 ```

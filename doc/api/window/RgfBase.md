@@ -1,2 +1,2 @@
-# RgfBase <: [RgfCore](RgfCore.md) & [IRgfBaseMethod](../interface/IRgfBaseMethod.md)
+# WinBase <: [WinCore](WinCore.md) & [IWinMethod](../interface/IWinMethod.md)
 

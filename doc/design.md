@@ -18,8 +18,8 @@
 
 -- 窗口相关 --
 
-RgfCore             // 本类为RGF核心，是窗口/组件的基本类，本类包含了RGF的基础生命周期回调
-RgfBase             // 本类继承了RgfCore并且实现IRgfBaseMethod，是GUI开发中最常用的基类
+WinCore             // 本类为RGF核心，是窗口/组件的基本类，本类包含了RGF的基础生命周期回调
+WinBase             // 本类继承了WinCore并且实现IWinMethod，是GUI开发中最常用的基类
 
 -- 渲染相关(设备无关资源) --
 
@@ -44,33 +44,33 @@ TextLayout          // 本类提供文本布局相关操作
 
 -- 渲染表面 --
 
-RgfRenderer         // 窗口渲染表面，随 RgfCore 基类自动管理
-RgfBindRenderer     // 绑定式渲染表面，需要自行绑定到渲染设备上，自带生命周期
+Surface         // 窗口渲染表面，随 WinCore 基类自动管理
+BindSurface     // 绑定式渲染表面，需要自行绑定到渲染设备上，自带生命周期
 
 -- 工具 --
 
-RgfColorUtils       // 色彩运算工具类
-RgfRectUtils        // 矩形运算工具类
+ColorUtils       // 色彩运算工具类
+RectUtils        // 矩形运算工具类
 
 -- 接口相关 --
 
 IObjLink            // 本接口是RGF仓颉实现C/C++侧安全管理的基础接口
-IRgfBaseMethod      // 本接口为基础方法接口，其中提供了常用的方法
-IDrawContent        // 绘制接口
-IDrawCreater        // 资源创建接口
+IWinMethod      // 本接口为基础方法接口，其中提供了常用的方法
+IDraw        // 绘制接口
+ICreater        // 资源创建接口
 
 -- 结构 -- 
 
-RgfSize             // 尺寸
-RgfRect             // 矩形
-RgfPoint            // 点位
-RgfFRect            // 浮点矩形
-RgfFColor           // 浮点颜色
-RgfFPoint           // 浮点点位
-Rgf3X3Matrix        // 3X3矩阵
-RgfPctColor         // 百分比色彩
-RgfContext          // RGF上下文
-RgfWinContext       // 窗口上下文
+Size             // 尺寸
+Rect             // 矩形
+Point            // 点位
+FRect            // 浮点矩形
+Color           // 浮点颜色
+FPoint           // 浮点点位
+Matrix3X3        // 3X3矩阵
+ColorPct         // 百分比色彩
+Context          // RGF上下文
+WinContext       // 窗口上下文
 ```
 
 ## 使用建议

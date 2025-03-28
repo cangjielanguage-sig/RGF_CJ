@@ -27,7 +27,7 @@ import rgf.win_def.*
 public type RgfHwnd = UIntNative
 // 设备上下文
 public type RgfHdc = UIntNative
-type RgfContextPtr = CPointer<Unit>
+type ContextPtr = CPointer<Unit>
 type CContext = CPointer<Unit>
 public type RgfWinCtxt = CPointer<Unit>
 type PackageClass = CPointer<Unit>
@@ -48,11 +48,11 @@ type RgfImage = CPointer<Unit>
 type RgfPath = CPointer<Unit>
 type RgfMatrix = CPointer<Unit>
 type RgfLayer = CPointer<Unit>
-type RgfTxtCore = CPointer<Unit>
-type RgfTxtInlineObj = CPointer<Unit>
+type Core = CPointer<Unit>
+type InlineObj = CPointer<Unit>
 type RgfFontColtion = CPointer<Unit>
-type RgfTxtFormat = CPointer<Unit>
-type RgfTxtLayout = CPointer<Unit>
+type Format = CPointer<Unit>
+type Layout = CPointer<Unit>
 type rgfClassInit = CFunc<(cThis:CContext,hwnd:HWND) -> Unit>
 type rgfClassBeforeCreate = CFunc<(cThis:CContext) -> Unit>
 type rgfClassCreated = CFunc<(cThis:CContext,hwnd:HWND,x:INT, y:INT, nWidth:INT, nHeight:INT) -> Unit>

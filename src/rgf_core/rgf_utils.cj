@@ -37,10 +37,10 @@ import std.collection.{ArrayList}
 
 // ---------- 以下为内部方法
 
-internal func refTagRECT2FRect(c:RECT):RgfFRect{
-    return RgfFRect(Float32(c.left),Float32(c.top),Float32(c.right),Float32(c.bottom))
+internal func refTagRECT2FRect(c:RECT):FRect{
+    return FRect(Float32(c.left),Float32(c.top),Float32(c.right),Float32(c.bottom))
 }
-internal func refFRect2TagREC(c:RgfFRect):RECT{
+internal func refFRect2TagREC(c:FRect):RECT{
     return RECT(Int32(c.left),Int32(c.top),Int32(c.right),Int32(c.bottom))
 }
 
@@ -117,7 +117,7 @@ internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
     return UIntNative(i64)
 }
 // 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
-internal func rgfWinSetMainWin(rgfWin:RgfCore,isMainWin:Bool):Bool{
+internal func rgfWinSetMainWin(rgfWin:WinCore,isMainWin:Bool):Bool{
     if(rgfWin.gfState >= GFState.Initialized){
         unsafe { rApiGfClassSetMainWin(rgfWin.basePackage,isMainWin); }
         return true
@@ -220,26 +220,26 @@ public func rgfUtilRgfHdcToHdc(rgfHdc:RgfHdc):HDC{
 *  @param rgfHwnd  Rgf窗口句柄
 *  @return 对应句柄的窗口类
 */
-public func rgfGetRgfClass(rgfHwnd:RgfHwnd):Option<RgfCore>{
+public func rgfGetRgfClass(rgfHwnd:RgfHwnd):Option<WinCore>{
     gfClassFromHandlePermanent(rgfHwnd)
 }
 /**
 *  @brief 获取全局上下文
-*  @return RgfContext
+*  @return Context
 */
-public func rgfGetContext():Option<RgfContext>{
+public func rgfGetContext():Option<Context>{
     return context
 }
 
 /**
 *  @brief 获取鼠标光标在桌面坐标系下的位置
-*  @return RgfPoint
+*  @return Point
 */
-public func rgfGetCursorPos():RgfPoint{
+public func rgfGetCursorPos():Point{
     let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
-    var retv:Option<RgfPoint> = Option<RgfPoint>.None
+    var retv:Option<Point> = Option<Point>.None
     if(winGetCursorPos(pos)){
-        retv = RgfPoint.toClass(unsafe{ pos.read() })
+        retv = Point.toClass(unsafe{ pos.read() })
     }
     unsafe{ LibC.free<POINT>(pos) }
     if(retv.isSome()){
@@ -253,16 +253,16 @@ public func rgfGetCursorPos():RgfPoint{
 *  @brief 获取点所在的显示器工作区宽高
 *  @param x  桌面坐标系下的X轴值
 *  @param Y  桌面坐标系下的Y轴值
-*  @return RgfRect
+*  @return Rect
 */
-public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
+public func rgfGetMonitorFromPoint(x:Int32,y:Int32):Rect{
     let rectPtr:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
-    unsafe{ rectPtr.write(RgfRect(x,y,0,0).toStruct()) }
-    var retv:Option<RgfRect> = Option<RgfRect>.None
+    unsafe{ rectPtr.write(Rect(x,y,0,0).toStruct()) }
+    var retv:Option<Rect> = Option<Rect>.None
     if(winEnumDisplayMonitors(CPointer(), CPointer(), {hMonitor:HMONITOR, hdcMonitor:HDC, lprcMonitor:LPRECT, dwData:LPARAM=>
         let rectPtr:CPointer<RECT> = unsafe{ CPointer<RECT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(dwData))) }
         var rectTmp:RECT = unsafe{rectPtr.read()}
-        if(winPtInRect(lprcMonitor,unsafe{RgfPoint(rectTmp.left,rectTmp.top).toStruct()})){
+        if(winPtInRect(lprcMonitor,unsafe{Point(rectTmp.left,rectTmp.top).toStruct()})){
             let tmpMtr = unsafe{ LibC.malloc<MONITORINFO>() }
             var tmpC = MONITORINFO()
             tmpC.cbSize = 40
@@ -276,7 +276,7 @@ public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
         }
         return 0
     }, rgfUtilUIntNativeSafeToInt64(rectPtr.toUIntNative()))){
-        retv = RgfRect.toClass(unsafe{ rectPtr.read() })
+        retv = Rect.toClass(unsafe{ rectPtr.read() })
     }
     unsafe{ LibC.free<RECT>(rectPtr) }
     if(retv.isSome()){
@@ -285,10 +285,10 @@ public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
         throw WinException(winGetLastError())
     }
 }
-public func rgfGetMonitorFromPoint(pos:RgfPoint):RgfRect{
+public func rgfGetMonitorFromPoint(pos:Point):Rect{
     return rgfGetMonitorFromPoint(pos.x,pos.y)
 }
-public func rgfGetMonitorFromPoint(pos:RgfFPoint):RgfRect{
+public func rgfGetMonitorFromPoint(pos:FPoint):Rect{
     return rgfGetMonitorFromPoint(Int32(pos.x),Int32(pos.y))
 }
 
@@ -297,7 +297,7 @@ public func rgfGetMonitorFromPoint(pos:RgfFPoint):RgfRect{
 *  @param rgfWin  窗口类
 *  @return 是否为主窗口
 */
-public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
+public func rgfWinIsMainWin(rgfWin:WinCore):Bool{
     if(rgfWin.gfState >= GFState.Initialized){
         return unsafe { rApiGfClassGetMainWin(rgfWin.basePackage); }
     }
@@ -316,7 +316,7 @@ public func rgfWinIsMainWin(hWnd:RgfHwnd):Bool{
 *  @param rgfWin  窗口接口
 *  @return 是否为主窗口
 */
-public func rgfWinIsMainWin(rgfWin:IRgfBaseMethod):Bool{
+public func rgfWinIsMainWin(rgfWin:IWinMethod):Bool{
     return rgfWinIsMainWin(rgfWin.hWnd)
 }
 /**
@@ -354,7 +354,7 @@ public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
 *  @param rgfWin    窗口类
 *  @param iconPath    图标路径
 */
-public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
+public func rgfWinSetIcon(rgfWin:WinCore,iconPath:String):Unit{
     if(rgfWin.gfState >= GFState.Created){
         rgfWinSetIcon(rgfWin.hWnd,iconPath)
     }
@@ -365,7 +365,7 @@ public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
 *  @param rgfWin      窗口接口
 *  @param iconPath    图标路径
 */
-public func rgfWinSetIcon(rgfWin:IRgfBaseMethod,iconPath:String):Unit{
+public func rgfWinSetIcon(rgfWin:IWinMethod,iconPath:String):Unit{
     rgfWinSetIcon(rgfWin.hWnd,iconPath)
 }
 /**
@@ -501,7 +501,7 @@ public func rgfMoveWindow(hWnd:RgfHwnd,x: Int32, y: Int32, nWidth: Int32, nHeigh
 *  @param rect 矩形
 *  @return 是否成功
 */
-public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfRect):Bool{
+public func rgfMoveWindow(hWnd:RgfHwnd,rect: Rect):Bool{
     return rgfMoveWindow(hWnd,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
 }
 /**
@@ -510,7 +510,7 @@ public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfRect):Bool{
 *  @param rect 浮点矩形
 *  @return 是否成功
 */
-public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfFRect):Bool{
+public func rgfMoveWindow(hWnd:RgfHwnd,rect: FRect):Bool{
     return rgfMoveWindow(hWnd,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
 }
 /**
@@ -558,15 +558,15 @@ public func rgfIsChild(hWndParent:RgfHwnd,hWnd:RgfHwnd):Bool{
 /**
 *  @brief 获取客户区矩形
 *  @param hWnd      窗口句柄
-*  @return RgfRect
+*  @return Rect
 */
-public func rgfGetClientRect(hWnd:RgfHwnd):RgfRect{ 
+public func rgfGetClientRect(hWnd:RgfHwnd):Rect{ 
     let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
     let retv:Bool = winGetClientRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
     let retRect:RECT = unsafe{ lpRect.read() }
     unsafe{ LibC.free<RECT>(lpRect) }
     if(retv){
-        return RgfRect.toClass(retRect)
+        return Rect.toClass(retRect)
     }else{
         throw WinException(winGetLastError())
     }
@@ -574,17 +574,17 @@ public func rgfGetClientRect(hWnd:RgfHwnd):RgfRect{
 /**
 *  @brief 获取窗口矩形
 *  @param hWnd      窗口句柄
-*  @return RgfRect
+*  @return Rect
 */
-public func rgfGetWindowRect(hWnd:RgfHwnd):Option<RgfRect>{
+public func rgfGetWindowRect(hWnd:RgfHwnd):Option<Rect>{
     let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
     let retv:Bool = winGetWindowRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
     let retRect:RECT = unsafe{ lpRect.read() }
     unsafe{ LibC.free<RECT>(lpRect) }
     if(retv){
-        return RgfRect.toClass(retRect)
+        return Rect.toClass(retRect)
     }else{
-        return Option<RgfRect>.None
+        return Option<Rect>.None
     }
 }
 /**
@@ -646,13 +646,13 @@ public func rgfMouseLeave(hWnd:RgfHwnd,use: Bool,noNClient!: Bool = false):Bool{
 *  @param point 点
 *  @return 转换后点
 */
-public func rgfClientToScreen(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
+public func rgfClientToScreen(hWnd:RgfHwnd,point:Point):Option<Point>{ 
     let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
     let ptr = unsafe{ LibC.malloc<POINT>() }
     unsafe{ ptr.write(point.toStruct()) }
-    var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
+    var retvPt:Option<Point> = Option<Point>.None
     if(winClientToScreen(hwnd,ptr)){
-        retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
+        retvPt = Point.toClass( unsafe{ ptr.read() } )
     }
     unsafe{ LibC.free(ptr) }
     return retvPt
@@ -664,13 +664,13 @@ public func rgfClientToScreen(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{
 *  @param point 点
 *  @return 转换后点
 */
-public func rgfScreenToClient(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
+public func rgfScreenToClient(hWnd:RgfHwnd,point:Point):Option<Point>{ 
     let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
     let ptr = unsafe{ LibC.malloc<POINT>() }
     unsafe{ ptr.write(point.toStruct()) }
-    var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
+    var retvPt:Option<Point> = Option<Point>.None
     if(winScreenToClient(hwnd,ptr)){
-        retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
+        retvPt = Point.toClass( unsafe{ ptr.read() } )
     }
     unsafe{ LibC.free(ptr) }
     return retvPt
@@ -697,14 +697,14 @@ public func rgfHdcRelease(hWnd:RgfHwnd,hdc:RgfHdc):Int32{
 // ---------- 以下为矩形运算辅助函数
 
 
-public class RgfRectUtils {
+public class RectUtils {
     private init(){}
     /**
     *  @brief 转文本
     *  @return 格式化文本对象
     *  本方法将内部内容转换为格式化字符串
     */
-    public static func toString<T>(rect:RgfRect){
+    public static func toString<T>(rect:Rect){
         return "{L:" + rect.left.toString() + ",T:" + rect.top.toString() + ",R:" + rect.right.toString() + ",B:" + rect.bottom.toString() + "}"
     }
 
@@ -714,8 +714,8 @@ public class RgfRectUtils {
     *  @param rect2 矩形
     *  @return 返回相交部分
     */
-    public static func intersect(rect1:RgfRect, rect2:RgfRect):Option<RgfRect> {
-        var result:RgfRect = RgfRect(
+    public static func intersect(rect1:Rect, rect2:Rect):Option<Rect> {
+        var result:Rect = Rect(
             max(rect1.left, rect2.left),
             max(rect1.top, rect2.top),
             min(rect1.right, rect2.right),
@@ -725,7 +725,7 @@ public class RgfRectUtils {
         if((result.left < result.right) && (result.top < result.bottom)){
             return result;
         }else{
-            return Option<RgfRect>.None
+            return Option<Rect>.None
         }
     }
 
@@ -735,7 +735,7 @@ public class RgfRectUtils {
     *  @param rect2 矩形
     *  @return 0 无; 1;横向并列 2;总向并列
     */
-    public static func abreast(rect1:RgfRect, rect2:RgfRect):Int8{
+    public static func abreast(rect1:Rect, rect2:Rect):Int8{
         if(rect1.top == rect2.top && rect1.bottom == rect2.bottom){
             return 1//横向并列
         }else if(rect1.left == rect2.left && rect1.right == rect2.right){
@@ -751,27 +751,27 @@ public class RgfRectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 返回减去后的矩形数组
     */
-    public static func subtract(rect1:RgfRect, rect2:RgfRect, haveIntersect!:Option<RgfRect> = Option<RgfRect>.None): Array<RgfRect>{
-        let result:ArrayList<RgfRect> = ArrayList<RgfRect>()
+    public static func subtract(rect1:Rect, rect2:Rect, haveIntersect!:Option<Rect> = Option<Rect>.None): Array<Rect>{
+        let result:ArrayList<Rect> = ArrayList<Rect>()
     
         // 检查两个矩形是否相交
         if (let Some(intersection) <- if(haveIntersect.isNone()){ intersect(rect1, rect2) }else{ haveIntersect.getOrThrow() }) {
             // 如果相交，计算四个可能的剩余区域
-            var left:RgfRect = RgfRect();
-            var top:RgfRect = RgfRect();
-            var right:RgfRect = RgfRect();
-            var bottom:RgfRect = RgfRect();
+            var left:Rect = Rect();
+            var top:Rect = Rect();
+            var right:Rect = Rect();
+            var bottom:Rect = Rect();
     
             // 上方区域
             if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
-                result.add(RgfRect(
+                result.add(Rect(
                     rect1.left,
                     rect1.top,
                     rect1.right,
                     intersection.top,
                 ));
             }else if(intersection.top > rect2.top){
-                result.add(RgfRect(
+                result.add(Rect(
                     rect2.left,
                     rect2.top,
                     rect2.right,
@@ -781,14 +781,14 @@ public class RgfRectUtils {
     
             // 左边区域
             if (intersection.left > rect1.left) {
-                result.add(RgfRect(
+                result.add(Rect(
                     rect1.left,
                     intersection.top,
                     intersection.left,
                     intersection.bottom
                 ));
             }else if(intersection.left > rect2.left){
-                result.add(RgfRect(
+                result.add(Rect(
                     rect2.left,
                     intersection.top,
                     intersection.left,
@@ -798,14 +798,14 @@ public class RgfRectUtils {
     
             // 右边区域
             if (intersection.right < rect1.right) {
-                result.add(RgfRect(
+                result.add(Rect(
                     intersection.right,
                     intersection.top,
                     rect1.right,
                     intersection.bottom
                 ));
             }else if (intersection.right < rect2.right) {
-                result.add(RgfRect(
+                result.add(Rect(
                     intersection.right,
                     intersection.top,
                     rect2.right,
@@ -815,14 +815,14 @@ public class RgfRectUtils {
     
             // 下方区域
             if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
-                result.add(RgfRect(
+                result.add(Rect(
                     rect1.left,
                     intersection.bottom,
                     rect1.right,
                     rect1.bottom
                 ));
             }else if(intersection.bottom < rect2.bottom){
-                result.add(RgfRect(
+                result.add(Rect(
                     rect2.left,
                     intersection.bottom,
                     rect2.right,
@@ -843,10 +843,10 @@ public class RgfRectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 成功则返回相加后的矩形
     */
-    public static func addition(rect1:RgfRect, rect2:RgfRect, haveAbreast!:Option<Int8> = Option<Int8>.None):Option<RgfRect>{
+    public static func addition(rect1:Rect, rect2:Rect, haveAbreast!:Option<Int8> = Option<Int8>.None):Option<Rect>{
         if(let Some(abreast) <- if(haveAbreast.isNone()){ abreast(rect1, rect2) }else{ haveAbreast }){
             if(abreast == 1 && min(rect1.right,rect2.right) > max(rect1.left,rect2.left)){//横向并列
-                var result:RgfRect = RgfRect(
+                var result:Rect = Rect(
                     min(rect1.left,rect2.left),
                     rect1.top,
                     max(rect1.right,rect2.right),
@@ -854,7 +854,7 @@ public class RgfRectUtils {
                 )
                 return result
             }else if(abreast == 2 && min(rect1.bottom,rect2.bottom) > max(rect1.top,rect2.top)){//纵向并列
-                var result:RgfRect = RgfRect(
+                var result:Rect = Rect(
                     rect1.left,
                     min(rect1.top,rect2.top),
                     rect1.right,
@@ -863,7 +863,7 @@ public class RgfRectUtils {
                 return result
             }
         }
-        return Option<RgfRect>.None
+        return Option<Rect>.None
     }
 
     /**
@@ -871,8 +871,8 @@ public class RgfRectUtils {
     *  @param arr 矩形数组
     *  @return 成功则返回相加后的矩形
     */
-    public static func bounding(arr:Array<RgfRect>):Option<RgfRect>{
-        if(arr.size < 0){ return Option<RgfRect>.None  }
+    public static func bounding(arr:Array<Rect>):Option<Rect>{
+        if(arr.size < 0){ return Option<Rect>.None  }
         var left:Int32 = Int32.Max
         var top:Int32 = Int32.Max
         var right:Int32 = Int32.Min
@@ -883,7 +883,7 @@ public class RgfRectUtils {
             right = max(right,e.right)
             bottom = max(bottom,e.bottom)
         }
-        var result:RgfRect = RgfRect(left,top,right,bottom)
+        var result:Rect = Rect(left,top,right,bottom)
         return result
     }
 
@@ -893,7 +893,7 @@ public class RgfRectUtils {
     *  @param pos  坐标点
     *  @return 是否存在
     */
-    public static func posInRect(rect:RgfRect,pos:RgfPoint):Bool{
+    public static func posInRect(rect:Rect,pos:Point):Bool{
         if(
             pos.x >= rect.left && pos.x <= rect.right &&
             pos.y >= rect.top && pos.y <= rect.bottom
@@ -906,7 +906,7 @@ public class RgfRectUtils {
 
 // ---------- 以下为颜色运算辅助函数
 
-public class RgfColorUtils {
+public class ColorUtils {
     private init(){}
 
     /**
@@ -916,10 +916,10 @@ public class RgfColorUtils {
     *  @param t      步值 [0,1]
     *  @return 插值后的浮点色彩值
     */
-    public static func lerp(color1:RgfFColor, color2:RgfFColor, t:Float32):RgfFColor {
+    public static func lerp(color1:Color, color2:Color, t:Float32):Color {
         // 确保 t 在 [0, 1] 范围内
         let tmpv = min(max(t, 0.0), 1.0);
-        return RgfFColor(
+        return Color(
             color1.r + (color2.r - color1.r) * t,
             color1.g + (color2.g - color1.g) * t,
             color1.b + (color2.b - color1.b) * t,
