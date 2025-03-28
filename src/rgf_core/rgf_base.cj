@@ -913,8 +913,9 @@ public open class RgfCore <: ToString & Hashable & Equatable<RgfCore>{
         return builder.toString()
     }
     public func hashCode(): Int64{
-        if(gfState >= GFState.Created){
-            return rgfUtilUIntNativeSafeToInt64(hWnd)
+        let hwnd = rgfUtilUIntNativeSafeToInt64(hWnd)
+        if(hwnd != 0){
+            return hwnd
         }
         throw Exception(rgfErrorWinUncreated)
     }
