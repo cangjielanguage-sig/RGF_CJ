@@ -24,7 +24,7 @@ package rgf.rgf_core
 
 // ----------------------------- 以下为缓动函数相关
 
-public enum rgfTween {
+public enum RgfTween {
     | Linear
     | InSine
     | OutSine
@@ -50,7 +50,7 @@ public enum rgfTween {
     | InBack
     | OutBack
     | InOutBack
-    internal const static func e2Num(tk:rgfTween):UInt8{
+    internal const static func e2Num(tk:RgfTween):UInt8{
         return match (tk) {
             case Linear => 0u8
             case InSine => 1u8
@@ -79,7 +79,7 @@ public enum rgfTween {
             case InOutBack => 24u8
         }
     }
-    internal const static func num2e(num:UInt8):rgfTween{
+    internal const static func num2e(num:UInt8):RgfTween{
         return match (num) {
             case 0u8 => Linear
             case 1u8 => InSine
