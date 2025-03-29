@@ -12,9 +12,9 @@ main(): Int64 {
     let winClass:WinContext = WinContext()
     // 进入窗口处理函数
     rgfMain(
-        {context:Context=>
+        {=>
             //1. 注册窗口类
-            rgfRegisterWinClass(winClass,"GF_",context,5,
+            rgfRegisterWinClass(winClass,"GF_",
                 WinClassStyle.DblClks | 
                 WinClassStyle.HRedraw | 
                 WinClassStyle.VRedraw
@@ -24,10 +24,10 @@ main(): Int64 {
                 Int32.Min,Int32.Min,500,500,0,
                 WinStyleEx.e2n(WinStyleEx.Default),
                 WinStyle.OverlappedWindow | WinStyle.Visible,
-                context,substrate:Substrate.Direct2D,layered:false
+                substrate:Substrate.Direct2D,layered:false
             )
         },
-        {context:Context=>
+        {=>
             //3. 确保窗口被释放(安全释放)
             /*mainWin.destroyWin();*/
             //4. 注销窗口类

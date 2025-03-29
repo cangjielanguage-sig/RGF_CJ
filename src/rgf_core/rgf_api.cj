@@ -134,16 +134,20 @@ foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBa
 /**
 *  @brief RGF绘制库封装的窗口类注册方法
 *  @param className        窗口类名
-*  @param hInstance        程序实例
-*  @param hbrBackground    窗口背景画刷
 *  @param style            窗口风格
+*  @param hbrBackground    窗口背景画刷(默认 NULL_BRUSH)
 *  @note 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
 */
-public func rgfRegisterWinClass (ctxt:WinContext,className:String, hInstance:Context, hbrBackground:Int32, style:UInt32):Unit{ 
+public func rgfRegisterWinClass (ctxt:WinContext,className:String/*, hInstance:Context*/, style:UInt32, hbrBackground!:Int32 = 5/*NULL_BRUSH*/):Bool{ 
     let str:LPWSTR = unsafe{ rgfStrToWcharStr(className) }
-    ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,hInstance.hInst,hbrBackground,style) } 
-    unsafe{
-        rgfFree(CPointer<Unit>(str))
+    if(context.isSome()){
+        ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,context.getOrThrow().hInst,hbrBackground,style) } 
+        unsafe{
+            rgfFree(CPointer<Unit>(str))
+        }
+        return true
+    }else{
+        return false
     }
 }
 @CallingConv[STDCALL]

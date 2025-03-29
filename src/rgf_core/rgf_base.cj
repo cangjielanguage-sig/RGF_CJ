@@ -580,11 +580,12 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
 		dwExStyle:DWORD,
 		dwStyle:DWORD,
 		bgMod:BackGroundMod, 
-		token:Context, 
+		/*token:Context,*/
 		sdog:Substrate,
         layered:Bool,
         drawInterval:UInt32
     ):HWND{
+        //if(context.isNone()){ return HWND() } // 交由 createWin 中的卫语句处理
         if(gfState == GFState.Initialized){
             let winName:LPWSTR = unsafe{ rgfStrToWcharStr(lpWindowName) }
             // 若启动定时器定时渲染，则禁止系统渲染消息触发渲染
@@ -605,7 +606,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                         case BackGroundMod.CoverAutoDraw => 0
                         case _ => 1
                     },
-                    token.ctxtPtr,
+                    context.getOrThrow().ctxtPtr,
                     match(sdog){
                         case Substrate.Direct2D => 0
                         case _ => 1
@@ -711,25 +712,26 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @param drawInterval  绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)
     *  @return 窗口句柄
     */
-    public open func createWin(
+    public func createWin(
         winCtxt:WinContext,lpWindowName:String,
 		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
 		hWndParent:RgfHwnd,
-		dwExStyle:UInt32,
 		dwStyle:UInt32,
-		token:Context, 
-		substrate!:Substrate,
-        layered!:Bool,
-        bgMod!:BackGroundMod, 
-        drawInterval!:UInt32
+		/*token:Context,*/
+        dwExStyle!:UInt32 = WinStyleEx.e2n(WinStyleEx.Default),
+		substrate!:Substrate = Substrate.Direct2D,
+        layered!:Bool = false,
+        bgMod!:BackGroundMod = BackGroundMod.CoverNotDraw, 
+        drawInterval!:UInt32 = 0
     ):RgfHwnd{
+        if(context.isNone()){ return 0 }
         if(initialize()){
             if(rgfWinSetMainWin(this,!haveMainWin)){ 
                 if(!haveMainWin){
                     haveMainWin = true
                 } 
             }
-            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(rgfUll2Ptr(hWndParent)),dwExStyle,dwStyle,bgMod,token,substrate,layered,drawInterval).toUIntNative()
+            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(rgfUll2Ptr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,drawInterval).toUIntNative()
         }
         return 0
     }
@@ -1346,8 +1348,8 @@ public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
 
-internal var rgfCallBackCreate:Option<(context:Context)->Unit> = Option<(context:Context)->Unit>.None
-internal var rgfCallBackDestroy:Option<(context:Context)->Unit> = Option<(context:Context)->Unit>.None
+internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
+internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
 
 @C
 internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
@@ -1360,7 +1362,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 创建上下文对象
     context = Context(initAutomaton.contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
-    rgfCallBackCreate?(context.getOrThrow());
+    rgfCallBackCreate?();
     // --------------------------- }
     while(haveMainWin && winGetMessageW(msg,HWND(),0,0)){
         if(!winIsDialogMessageW(mainWinHwnd,msg)){
@@ -1371,7 +1373,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
         }
     }
     // --------------------------- 窗口相关资源销毁{
-    rgfCallBackDestroy?(context.getOrThrow());
+    rgfCallBackDestroy?();
     // --------------------------- }
     unsafe{ 
         // 销毁前方创建的消息资源
@@ -1389,8 +1391,8 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
 public func rgfMain(
-    create:(context:Context)->Unit,
-    destroy:(context:Context)->Unit
+    create:()->Unit,
+    destroy:()->Unit
 ):Unit{
     // 设置控制台为 UTF-8 输出模式，允许显示中文
     // 本部分交由开发者自己决定
@@ -1417,8 +1419,8 @@ public func rgfMain(
             // 关闭句柄
             winCloseHandle(uiThread);
             // 清理全局依赖
-            rgfCallBackCreate = Option<(context:Context)->Unit>.None
-            rgfCallBackDestroy = Option<(context:Context)->Unit>.None
+            rgfCallBackCreate = Option<()->Unit>.None
+            rgfCallBackDestroy = Option<()->Unit>.None
         } else {
             // 创建线程失败
             throw WinException(winGetLastError())

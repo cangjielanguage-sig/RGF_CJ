@@ -30,13 +30,12 @@ public open class RgfWinTest <: WinBase{
 		parent:RgfHwnd,
 		dwExStyle:UInt32,
 		dwStyle:UInt32,
-		token:Context, 
 		substrate!:Substrate,
         layered!:Bool
     ):RgfHwnd{
         // 创建窗口
         return super.createWin(
-            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwExStyle,dwStyle,token,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw,drawInterval:10
+            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwStyle,dwExStyle:dwExStyle,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw,drawInterval:10
         ) 
     }
 
