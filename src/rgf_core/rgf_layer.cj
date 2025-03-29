@@ -24,10 +24,10 @@ package rgf.rgf_core
 
 public open class Layer <: Image & IDraw{
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.Layer)
+        super(CPointer<Unit>(),SfcSubObjType.Layer)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.Layer)
+        super(oPtr,SfcSubObjType.Layer)
     }
     public override open func toString():String{
         // 未被单独列举释放的子类需要覆盖 toString 以满足类型输出
@@ -278,14 +278,14 @@ public open class Layer <: Image & IDraw{
     public func fillOpacityMask (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, mask:Image, brush:Brush, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32):Bool{
         if(!isValid() || !mask.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         var tmp:Bool = false
-        if(mask.objType == RgfSfcSubObjType.Bitmap){
+        if(mask.objType == SfcSubObjType.Bitmap){
             tmp = unsafe{ rApiDttClassFillOpacityMaskBmp (
                 objPtr,
                 destX,destY,destWidth,destHeight,
                 mask.objPtr,brush.objPtr,
                 srcX,srcY,srcWidth,srcHeight
             ) }
-        }else if(mask.objType == RgfSfcSubObjType.Layer){
+        }else if(mask.objType == SfcSubObjType.Layer){
             tmp = unsafe{ rApiDttClassFillOpacityMaskLay (
                 objPtr,
                 destX,destY,destWidth,destHeight,

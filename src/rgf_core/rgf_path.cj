@@ -22,12 +22,12 @@
  */
 package rgf.rgf_core
 
-public open class Path <: RgfSfcSubObjBase{
+public open class Path <: SfcSubObjBase{
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.Path)
+        super(CPointer<Unit>(),SfcSubObjType.Path)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.Path)
+        super(oPtr,SfcSubObjType.Path)
     }
 
     /**

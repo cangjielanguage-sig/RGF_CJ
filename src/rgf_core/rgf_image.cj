@@ -23,11 +23,11 @@
 package rgf.rgf_core
 import rgf.win_def.*
 
-public abstract class Image <: RgfSfcSubObjBase{
-    internal init(oType:RgfSfcSubObjType){
+public abstract class Image <: SfcSubObjBase{
+    internal init(oType:SfcSubObjType){
         super(CPointer<Unit>(),oType)
     }
-    internal init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType){
+    internal init(oPtr:CPointer<Unit>,oType:SfcSubObjType){
         super(oPtr,oType)
     }
 

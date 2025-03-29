@@ -24,31 +24,31 @@ package rgf.rgf_core
 import rgf.win_def.*
 import std.collection.{ArrayList}
 
-public open class TextCore <: RgfSfcSubObjBase{
+public open class TextCore <: SfcSubObjBase{
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.TextCore)
+        super(CPointer<Unit>(),SfcSubObjType.TextCore)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.TextCore)
+        super(oPtr,SfcSubObjType.TextCore)
     }
 }
-public open class TextInlineObj <: RgfSfcSubObjBase{
+public open class TextInlineObj <: SfcSubObjBase{
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.TextInlineObj)
+        super(CPointer<Unit>(),SfcSubObjType.TextInlineObj)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.TextInlineObj)
+        super(oPtr,SfcSubObjType.TextInlineObj)
     }
 }
-public open class TextFormat <: RgfSfcSubObjBase{
+public open class TextFormat <: SfcSubObjBase{
     internal var inlineObj:Option<TextInlineObj> = Option.None
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.TextFormat)
+        super(CPointer<Unit>(),SfcSubObjType.TextFormat)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,RgfSfcSubObjType.TextFormat)
+        super(oPtr,SfcSubObjType.TextFormat)
     }
-    internal init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType){
+    internal init(oPtr:CPointer<Unit>,oType:SfcSubObjType){
         super(oPtr,oType)
     }
     /**
@@ -366,7 +366,7 @@ public open class TextLayout <: TextFormat{
     var content:String
     var lins:Int64
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.TextLayout)
+        super(CPointer<Unit>(),SfcSubObjType.TextLayout)
         content = ""
         lins = 0
     }
@@ -376,7 +376,7 @@ public open class TextLayout <: TextFormat{
         lins = content.count("\n") + 1;
     }
     internal init(oPtr:CPointer<Unit>,str:String){
-        super(oPtr,RgfSfcSubObjType.TextLayout)
+        super(oPtr,SfcSubObjType.TextLayout)
         content = str
         // 计算行数
         lins = content.count("\n") + 1;

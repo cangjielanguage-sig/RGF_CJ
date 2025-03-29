@@ -23,11 +23,11 @@
 package rgf.rgf_core
 import rgf.win_def.*
 
-sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceCore <: RgfSfcSubObjBase & IDraw & ICreater{
+sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceCore <: SfcSubObjBase & IDraw & ICreater{
     internal init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.Renderer)
+        super(CPointer<Unit>(),SfcSubObjType.Renderer)
     }
-    internal init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType){
+    internal init(oPtr:CPointer<Unit>,oType:SfcSubObjType){
         super(oPtr,oType)
     }
 
@@ -270,14 +270,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func fillOpacityMask (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, mask:Image, brush:Brush, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32):Bool{
         if(!isValid() || !mask.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         var tmp:Bool = false
-        if(mask.objType == RgfSfcSubObjType.Bitmap){
+        if(mask.objType == SfcSubObjType.Bitmap){
             tmp = unsafe{ rApiDttClassFillOpacityMaskBmp (
                 objPtr,
                 destX,destY,destWidth,destHeight,
                 mask.objPtr,brush.objPtr,
                 srcX,srcY,srcWidth,srcHeight
             ) }
-        }else if(mask.objType == RgfSfcSubObjType.Layer){
+        }else if(mask.objType == SfcSubObjType.Layer){
             tmp = unsafe{ rApiDttClassFillOpacityMaskLay (
                 objPtr,
                 destX,destY,destWidth,destHeight,
@@ -591,9 +591,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
         var tmp:Bool = false
-        if(img.objType == RgfSfcSubObjType.Bitmap){
+        if(img.objType == SfcSubObjType.Bitmap){
             tmp = unsafe{ rApiSfcutsClassSaveBitmapToFile(objPtr,left,top,width,height,img.objPtr,str, ImgFormat.e2Num(format)) }
-        }else if(img.objType == RgfSfcSubObjType.Layer){
+        }else if(img.objType == SfcSubObjType.Layer){
             tmp = unsafe{ rApiSfcutsClassSaveLayerToFile(objPtr,left,top,width,height,img.objPtr,str, ImgFormat.e2Num(format)) }
         }
         unsafe{
@@ -648,9 +648,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,img:Image):Bool{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         var tmp:RgfMemBitmap = RgfMemBitmap()
-        if(img.objType == RgfSfcSubObjType.Bitmap){
+        if(img.objType == SfcSubObjType.Bitmap){
             tmp = unsafe{ rApiSfcutsClassSaveBitmapToMemory(objPtr,left,top,width,height,img.objPtr) }
-        }else if(img.objType == RgfSfcSubObjType.Layer){
+        }else if(img.objType == SfcSubObjType.Layer){
             tmp = unsafe{ rApiSfcutsClassSaveLayerToMemory(objPtr,left,top,width,height,img.objPtr) }
         }
         if(tmp.isNotNull()){
@@ -816,9 +816,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     // 创建位图画刷
     public func createBitmapBrush (img:Image):BitmapBrush{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        if(img.objType == RgfSfcSubObjType.Bitmap){
+        if(img.objType == SfcSubObjType.Bitmap){
             return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) })
-        }else if(img.objType == RgfSfcSubObjType.Layer){
+        }else if(img.objType == SfcSubObjType.Layer){
             return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrushLay(objPtr,img.objPtr) })
         }
         throw Exception(rgfErrorCpluapluaObjNotExist)
@@ -826,10 +826,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func createBitmapBrush (ref:BitmapBrush,img:Image):SurfaceCore{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        if(img.objType == RgfSfcSubObjType.Bitmap){
+        if(img.objType == SfcSubObjType.Bitmap){
             ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) }
             return this
-        }else if(img.objType == RgfSfcSubObjType.Layer){
+        }else if(img.objType == SfcSubObjType.Layer){
             ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrushLay(objPtr,img.objPtr) }
             return this
         }
@@ -1055,9 +1055,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     // 创建文本行内对象
     public func createTextInlineObject(x:Float32,y:Float32,width:Float32,height:Float32,img:Image):TextInlineObj{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        if(img.objType == RgfSfcSubObjType.Bitmap){
+        if(img.objType == SfcSubObjType.Bitmap){
             return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) })
-        }else if(img.objType == RgfSfcSubObjType.Layer){
+        }else if(img.objType == SfcSubObjType.Layer){
             return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObjectLay(objPtr,x,y,width,height,img.objPtr) })
         }
         throw Exception(rgfErrorCpluapluaObjNotExist)
@@ -1077,10 +1077,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):SurfaceCore{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        if(img.objType == RgfSfcSubObjType.Bitmap){
+        if(img.objType == SfcSubObjType.Bitmap){
             ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) }
             return this
-        }else if(img.objType == RgfSfcSubObjType.Layer){
+        }else if(img.objType == SfcSubObjType.Layer){
             ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObjectLay(objPtr,x,y,width,height,img.objPtr) }
             return this
         }

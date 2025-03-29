@@ -22,11 +22,11 @@
  */
 package rgf.rgf_core
 
-public open class StrokeStyle <: RgfSfcSubObjBase{
+public open class StrokeStyle <: SfcSubObjBase{
     internal var dashesArray:CPointer<Float32>
     internal var dashesArraySize:Int64
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.StrokeStyle)
+        super(CPointer<Unit>(),SfcSubObjType.StrokeStyle)
         dashesArray = CPointer<Float32>()
         dashesArraySize = 0
     }
@@ -35,7 +35,7 @@ public open class StrokeStyle <: RgfSfcSubObjBase{
         this.dashesArraySize = arraySize
     }
     internal init(oPtr:CPointer<Unit>,dashesArrayPtr:CPointer<Float32>,arraySize:Int64){
-        super(oPtr,RgfSfcSubObjType.StrokeStyle)
+        super(oPtr,SfcSubObjType.StrokeStyle)
         this.dashesArray = dashesArrayPtr
         this.dashesArraySize = arraySize
     }

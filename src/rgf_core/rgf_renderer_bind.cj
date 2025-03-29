@@ -28,7 +28,7 @@ public open class BindSurface <: SurfaceCore {
     private var callbackOnPaint:Option<(wRect:Rect)->Bool> = Option<(wRect:Rect)->Bool>.None
     private var callbackDestroyDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.BindRenderer)
+        super(CPointer<Unit>(),SfcSubObjType.BindRenderer)
     }
     /**
     *  @brief 绑定

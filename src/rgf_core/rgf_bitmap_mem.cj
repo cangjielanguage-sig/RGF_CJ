@@ -24,7 +24,7 @@ package rgf.rgf_core
 import rgf.win_def.*
 import std.collection.{HashMap,ArrayList}
 
-public open class MemBitmap <: RgfSfcSubObjBase{
+public open class MemBitmap <: SfcSubObjBase{
     private static let callBackArr:HashMap<UInt64,(color:Box<Color>) -> Unit> = HashMap()
     private static let cacheIdx:ArrayList<UInt64> = ArrayList()
     private static func addElement(e:(color:Box<Color>) -> Unit){
@@ -45,7 +45,7 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     public init(){
         super(unsafe{
             rApiMemBmpClassCreate()
-        },RgfSfcSubObjType.MemBitmap)
+        },SfcSubObjType.MemBitmap)
     }
 
     /**
@@ -53,7 +53,7 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     *  @param uri   文件路径
     */
     public init(uri:String){
-        super(CPointer<Unit>(),RgfSfcSubObjType.MemBitmap)
+        super(CPointer<Unit>(),SfcSubObjType.MemBitmap)
         objPtr = unsafe{ rApiMemBmpClassCreate() }
         let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
         unsafe{ rApiMemBmpClassLoadFromFile(objPtr,uriPtr) }

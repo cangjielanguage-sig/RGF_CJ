@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 
-public open class Matrix <: RgfSfcSubObjBase{
+public open class Matrix <: SfcSubObjBase{
     /** 
     *  @brief 创建变换矩阵
     *  @param m11  1行1列值
@@ -33,7 +33,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param dy   3行2列值
     */
     public init(m11!:Float32 = 1.0, m12!:Float32 = 0.0, m21!:Float32 = 0.0, m22!:Float32 = 1.0, dx!:Float32 = 0.0, dy!:Float32 = 0.0){
-        super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },RgfSfcSubObjType.Matrix)
+        super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },SfcSubObjType.Matrix)
     }
     
     /**

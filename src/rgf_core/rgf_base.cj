@@ -138,7 +138,7 @@ internal enum GFState {
     }
 }
 // ---------------------------------------------------------------------------------------------------- 全局初始化机
-internal class RgfInitAutomaton{
+internal class InitAutomaton{
     public let contextPtr:ContextPtr;
     init() {
         // 初始化RGF绘制库
@@ -149,11 +149,11 @@ internal class RgfInitAutomaton{
         rgfDestroy(contextPtr);
     }
 }
-let initAutomaton:RgfInitAutomaton = RgfInitAutomaton()
+let initAutomaton:InitAutomaton = InitAutomaton()
 var context:Option<Context> = Option<Context>.None
 
 // ---------------------------------------------------------------------------------------------------- 全基类
-internal enum RgfSfcSubObjType {
+internal enum SfcSubObjType {
     | Brush
     | StrokeStyle
     | Bitmap
@@ -171,7 +171,7 @@ internal enum RgfSfcSubObjType {
     | Renderer
     | BindRenderer
 
-    internal const static func e2Num(tk:RgfSfcSubObjType):UInt8{
+    internal const static func e2Num(tk:SfcSubObjType):UInt8{
         return match (tk) {
             case Brush => 0u8
             case StrokeStyle => 1u8
@@ -192,10 +192,10 @@ internal enum RgfSfcSubObjType {
             case _ => 255u8
         }
     }
-    internal operator func ==(right:RgfSfcSubObjType):Bool{
+    internal operator func ==(right:SfcSubObjType):Bool{
         return e2Num(this) == e2Num(right);
     }
-    internal operator func !=(right:RgfSfcSubObjType):Bool{
+    internal operator func !=(right:SfcSubObjType):Bool{
         return e2Num(this) != e2Num(right);
     }
     internal func toString():String{
@@ -244,10 +244,10 @@ public interface IObjLink{
     */
     func set(vAny:Any,vType:Int32):Bool
 }
-sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: IObjLink & ToString{
+sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLink & ToString{
     internal var objPtr:CPointer<Unit>;
-    internal var objType:RgfSfcSubObjType;
-    init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType) {
+    internal var objType:SfcSubObjType;
+    init(oPtr:CPointer<Unit>,oType:SfcSubObjType) {
         objPtr = oPtr;  
         objType = oType;
     }
@@ -265,7 +265,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: IObj
     public open func release():Bool{
         if(isValid()){
             // 释放对象
-            unsafe { rApiSfcSubObjRelease(objPtr,RgfSfcSubObjType.e2Num(objType)) }
+            unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
         }
         return true
@@ -298,7 +298,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: IObj
                 return true
             }
         }else if(vType == 1){
-            if(let Some(tp) <- (vAny as RgfSfcSubObjType)){
+            if(let Some(tp) <- (vAny as SfcSubObjType)){
                 objType = tp
                 return true
             }
