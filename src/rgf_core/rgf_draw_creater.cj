@@ -53,7 +53,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createSolidColorBrush(ref:SolidColorBrush,r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):Unit
+    func createSolidColorBrush(ref:SolidColorBrush,r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):ICreater
     /**
     *  @brief 创建纯色画刷
     *  @param ref       对象引用
@@ -62,7 +62,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createSolidColorBrush(ref:SolidColorBrush,color:Color, width:Float32):Unit
+    func createSolidColorBrush(ref:SolidColorBrush,color:Color, width:Float32):ICreater
     
     
     
@@ -105,7 +105,7 @@ public interface ICreater{
         endPoint:FPoint,
         midPctColor!:Array<ColorPct>,
         useGammaCorrection!:Bool
-    ):Unit
+    ):ICreater
     
     
     
@@ -123,7 +123,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapBrush (ref:BitmapBrush,img:Image):Unit
+    func createBitmapBrush (ref:BitmapBrush,img:Image):ICreater
     
     
     
@@ -174,7 +174,7 @@ public interface ICreater{
         dashStyle!:DashStyle,
         dashOffset!:Float32,
         dashes!:Array<Float32>
-    ):Unit
+    ):ICreater
     
     
     
@@ -201,14 +201,14 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmap(ref:Bitmap,width:Int32, height:Int32):Unit
+    func createBitmap(ref:Bitmap,width:Int32, height:Int32):ICreater
     /**
     *  @brief 创建位图
     *  @param size  尺寸
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmap(ref:Bitmap,size:Size):Unit
+    func createBitmap(ref:Bitmap,size:Size):ICreater
     
     
     
@@ -226,7 +226,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapFromFile(ref:Bitmap,uri:String):Unit
+    func createBitmapFromFile(ref:Bitmap,uri:String):ICreater
     
     
     
@@ -244,7 +244,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):Unit
+    func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):ICreater
     
     
     
@@ -260,7 +260,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createPath(ref:Path):Unit
+    func createPath(ref:Path):ICreater
     
     
     
@@ -287,7 +287,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createLayer (ref:Layer,width:Int32, height:Int32):Unit
+    func createLayer (ref:Layer,width:Int32, height:Int32):ICreater
     /**
     *  @brief 创建图层
     *  @param ref   对象引用
@@ -295,7 +295,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createLayer (ref:Layer,size:Size):Unit
+    func createLayer (ref:Layer,size:Size):ICreater
     
     
     
@@ -341,7 +341,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextCore(ref:TextCore,gamma!:Float32,enhancedContrast!:Float32,clearTypeLevel!:Float32,renderingMode!:RenderingMode):Unit
+    func createTextCore(ref:TextCore,gamma!:Float32,enhancedContrast!:Float32,clearTypeLevel!:Float32,renderingMode!:RenderingMode):ICreater
     
     
     
@@ -383,7 +383,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):Unit
+    func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):ICreater
     /**
     *  @brief 创建文本行内对象
     *  @param ref   对象引用
@@ -392,7 +392,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextInlineObject(ref:TextInlineObj,rect:FRect, img:Image):Unit
+    func createTextInlineObject(ref:TextInlineObj,rect:FRect, img:Image):ICreater
     /**
     *  @brief 创建文本行内对象
     *  @param ref   对象引用
@@ -401,7 +401,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextInlineObject(ref:TextInlineObj,rect:Rect, img:Image):Unit
+    func createTextInlineObject(ref:TextInlineObj,rect:Rect, img:Image):ICreater
     
     
     
@@ -429,7 +429,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextFormat(ref:TextFormat,size:Float32,familyName!:String,locale!:String,weight!:FontWeight,style!:FontStyle,stretch!:FontStretch):Unit;
+    func createTextFormat(ref:TextFormat,size:Float32,familyName!:String,locale!:String,weight!:FontWeight,style!:FontStyle,stretch!:FontStretch):ICreater;
     
     
     
@@ -462,7 +462,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):Unit;
+    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):ICreater;
     /**
     *  @brief 创建文本布局
     *  @param ref       对象引用
@@ -472,5 +472,5 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxSize:Size):Unit;
+    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxSize:Size):ICreater;
 }
