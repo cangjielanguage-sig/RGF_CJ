@@ -396,7 +396,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             }
                             // 内置窗口过程函数逻辑
                             if(uMsg == 0x0082/*WM_NCDESTROY*/){
-                                obj.destroy()
+                                if(obj.gfState == GFState.Created){
+                                    obj.gfState = GFState.Initialized
+                                }
                             }
                             return retv;
                         }
