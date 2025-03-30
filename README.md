@@ -16,9 +16,11 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF是一个Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。
 
-### 视频教程
+### 教程与案例
 
 本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
+
+更多案例代码与课程代码详见：[链接 RGF_CJ_Example](https://gitcode.com/raozj/RGF_CJ_Example)
 
 ### 项目特性
 
@@ -133,11 +135,11 @@ cjpm build
     import rgf.rgf_ui.*
     // 2.进入主方法
     rgfMain(
-        {context:Context=>
+        {=>
             //3. 注册窗口类
             //4. 创建窗口
         },
-        {context:Context=>
+        {=>
             //5. 释放窗口 (可省略)
             //6. 注销窗口类
         }
@@ -153,7 +155,7 @@ cjpm build
     // 此变量置于RgfMain函数之前的公共域内
     let winClass:WinContext = WinContext()
     // 此方法置入RgfMain函数第一个Lambda中
-    rgfRegisterWinClass(winClass,"窗口类名",context,/* 画刷 */,/* style */)
+    rgfRegisterWinClass(winClass,"窗口类名",/* style */)
     ```
 
 3. 创建自己的窗口类
@@ -169,9 +171,7 @@ cjpm build
     // 此变量置于RgfMain函数之前的公共域内
     let winExample:example = example()
     // 将以下创建方法置入RgfMain函数第一个Lambda中
-    winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口扩展风格,窗口风格,
-        context,substrate:Substrate.底层技术选择,layered:是否半透明
-    )
+    winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口风格)
     ```
 
 4. 释放资源

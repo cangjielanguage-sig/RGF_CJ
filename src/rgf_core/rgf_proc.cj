@@ -29,7 +29,7 @@ import std.math.*
 /*
     约定：事件以 On 开头接具体含义
     事件相关的参数类命名时，Ev+具体含义
-    事件相关的枚举命名时，RgfEm+具体含义
+    事件相关的枚举命名时，Em+具体含义
     当参数指针可能为空时，若关联的结构体过于复杂，可另外建立一个以 SubStruct 结尾的类结构
     其余遵守仓颉命名规范
 */
@@ -101,13 +101,13 @@ public open class EvMove <: EvCore{
         y = winGetLParamY(lParam)
     }
 }
-public enum RgfEmSize{
+public enum EmSize{
     | MaxHide //当其他一些窗口最大化时，消息将发送到所有弹出窗口。
     | Maximized //窗口已最大化。
     | MaxShow //当其他一些窗口还原到其之前的大小时，消息将发送到所有弹出窗口。
     | Minimized //窗口已最小化。
     | Restored //窗口已调整大小，但 Minimized 和 Maximized 值都不适用。
-    public const static func e2Num(tk:RgfEmSize):UInt8{
+    public const static func e2Num(tk:EmSize):UInt8{
         return match (tk) {
             case MaxHide => 4u8
             case Maximized => 2u8
@@ -116,7 +116,7 @@ public enum RgfEmSize{
             case Restored => 0u8
         }
     }
-    public const static func num2e(num:UInt8):RgfEmSize{
+    public const static func num2e(num:UInt8):EmSize{
         return match (num) {
             case 4u8 => MaxHide
             case 2u8 => Maximized
@@ -126,37 +126,37 @@ public enum RgfEmSize{
             case _ => Restored
         }
     }
-    public operator func ==(right:RgfEmSize):Bool{
+    public operator func ==(right:EmSize):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmSize):Bool{
+    public operator func !=(right:EmSize):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvSize <: EvCore{
     public let width:Int32;
     public let height:Int32;
-    public let state:RgfEmSize;
+    public let state:EmSize;
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0005 /*WM_SIZE*/,wParam,lParam)
-        state = RgfEmSize.num2e(UInt8(wParam))
+        state = EmSize.num2e(UInt8(wParam))
         width = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
         height = rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam)))
     }
 }
-public enum RgfEmActivate{
+public enum EmActivate{
     | InActive //正在停用窗口。
     | Active //正在通过除鼠标单击以外的某种方法激活窗口（例如，通过使用键盘接口选择窗口）。
     | ClickActive //正在通过鼠标单击激活窗口。
-    public const static func e2Num(tk:RgfEmActivate):UInt8{
+    public const static func e2Num(tk:EmActivate):UInt8{
         return match (tk) {
             case InActive => 0u8
             case Active => 1u8
             case ClickActive => 2u8
         }
     }
-    public const static func num2e(num:UInt8):RgfEmActivate{
+    public const static func num2e(num:UInt8):EmActivate{
         return match (num) {
             case 0u8 => InActive
             case 1u8 => Active
@@ -164,15 +164,15 @@ public enum RgfEmActivate{
             case _ => InActive
         }
     }
-    public operator func ==(right:RgfEmActivate):Bool{
+    public operator func ==(right:EmActivate):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmActivate):Bool{
+    public operator func !=(right:EmActivate):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvActivate <: EvCore{
-    public let state:RgfEmActivate
+    public let state:EmActivate
     // 要激活或停用的窗口的句柄
     public let hwnd:?RgfHwnd
     // 窗口是否已最小化
@@ -180,7 +180,7 @@ public open class EvActivate <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0006 /*WM_ACTIVATE*/,wParam,lParam)
-        state = RgfEmActivate.num2e(UInt8(LOWORD(wParam)))
+        state = EmActivate.num2e(UInt8(LOWORD(wParam)))
         minimized = HIWORD(wParam) != 0
         if(lParam != 0){
             hwnd = UIntNative(lParam)
@@ -309,13 +309,13 @@ public open class EvEndSession <: EvCore{
         loggingOff = (0x80000000 & lParam) != 0
     }
 }
-public enum RgfEmShow{
+public enum EmShow{
     |OtherUnzoom // 正在展示窗口，因为最大化窗口已还原或最小化。
     |OtherZoom //窗口正被已最大化的另一个窗口覆盖。
     |ParentClosing //窗口的所有者(父级)窗口正在最小化。
     |ParentOpening //正在还原窗口的所有者(父级)窗口。
     |Null // 未定义
-    public const static func e2Num(tk:RgfEmShow):UInt8{
+    public const static func e2Num(tk:EmShow):UInt8{
         return match (tk) {
             case OtherUnzoom => 4u8
             case OtherZoom => 2u8
@@ -324,7 +324,7 @@ public enum RgfEmShow{
             case Null => 0u8
         }
     }
-    public const static func num2e(num:UInt8):RgfEmShow{
+    public const static func num2e(num:UInt8):EmShow{
         return match (num) {
             case 4u8 => OtherUnzoom
             case 2u8 => OtherZoom
@@ -333,10 +333,10 @@ public enum RgfEmShow{
             case _ => Null
         }
     }
-    public operator func ==(right:RgfEmShow):Bool{
+    public operator func ==(right:EmShow):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmShow):Bool{
+    public operator func !=(right:EmShow):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -344,15 +344,15 @@ public open class EvShow <: EvCore{
     // 是否正在显示窗口。 如果正在显示窗口，则此参数为 TRUE；如果正在隐藏窗口，则为 FALSE
     public let show:Bool
     // 变化状态
-    public let state:RgfEmShow
+    public let state:EmShow
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0018 /*WM_SHOWWINDOW*/,wParam,lParam)
         show = wParam != 0
-        state = RgfEmShow.num2e(UInt8(lParam))
+        state = EmShow.num2e(UInt8(lParam))
     }
 }
-public enum RgfEmSpiFlags{
+public enum EmSpiFlags{
     | Unknow
     | GetBeep
     | SetBeep
@@ -594,7 +594,7 @@ public enum RgfEmSpiFlags{
     | SetCaretTimeout
     | GetHandedness
     | SetHandedness
-    public const static func e2Num(tk:RgfEmSpiFlags):UInt16{
+    public const static func e2Num(tk:EmSpiFlags):UInt16{
         return match (tk) {
             case Unknow => 0
             case GetBeep => 0x0001
@@ -839,7 +839,7 @@ public enum RgfEmSpiFlags{
             case SetHandedness => 0x2025
         }
     }
-    public const static func num2e(num:UInt16):RgfEmSpiFlags{
+    public const static func num2e(num:UInt16):EmSpiFlags{
         return match (num) {
             case 0x0001 => GetBeep
             case 0x0002 => SetBeep
@@ -1084,23 +1084,23 @@ public enum RgfEmSpiFlags{
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmSpiFlags):Bool{
+    public operator func ==(right:EmSpiFlags):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmSpiFlags):Bool{
+    public operator func !=(right:EmSpiFlags):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvSettingChange <: EvCore{
     // 要检索或设置的系统范围参数
-    public let flags:RgfEmSpiFlags
+    public let flags:EmSpiFlags
     public let section:String
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x001A /*WM_SETTINGCHANGE*/,wParam,lParam)
         let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         section = rgfWcharStrToCharStr(strPtr).toString()
-        flags = RgfEmSpiFlags.num2e(rgfUtilRedefBit(wParam))
+        flags = EmSpiFlags.num2e(rgfUtilRedefBit(wParam))
     }
 }
 public open class EvDevModeChange <: EvCore{
@@ -1125,7 +1125,7 @@ public open class EvActivateApp <: EvCore{
         threadID = UInt32(lParam)
     }
 }
-public enum RgfEmHitTest{
+public enum EmHitTest{
     | Border //在没有大小调整边框的窗口边框中
     | Bottom //在可调整大小的窗口的下水平边框中（用户可以单击鼠标以垂直调整窗口大小）
     | BottomLeft //在可调整大小的窗口的边框左下角（用户可以单击鼠标以对角线调整窗口大小）
@@ -1149,7 +1149,7 @@ public enum RgfEmHitTest{
     | TopRight //在窗口边框的右上角
     | Transparent //在同一线程当前由另一个窗口覆盖的窗口中（消息将发送到同一线程中的基础窗口，直到其中一个窗口返回不是 HTTRANSPARENT 的代码）
     | VScroll //在垂直滚动条中
-    public const static func e2Num(tk:RgfEmHitTest):Int8{
+    public const static func e2Num(tk:EmHitTest):Int8{
         return match (tk) {
             case Border => 18i8
             case Bottom => 15i8
@@ -1176,7 +1176,7 @@ public enum RgfEmHitTest{
             case VScroll => 7i8
         }
     }
-    public const static func num2e(num:Int8):RgfEmHitTest{
+    public const static func num2e(num:Int8):EmHitTest{
         return match (num) {
             case 18i8 => Border
             case 15i8 => Bottom
@@ -1203,19 +1203,19 @@ public enum RgfEmHitTest{
             case _ => NowHere
         }
     }
-    public operator func ==(right:RgfEmHitTest):Bool{
+    public operator func ==(right:EmHitTest):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmHitTest):Bool{
+    public operator func !=(right:EmHitTest):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
-public enum RgfEmMouseActivate{
+public enum EmMouseActivate{
     | Activate //激活窗口，并且不丢弃鼠标消息。
     | ActivateAndEat //激活窗口，并丢弃鼠标消息。
     | NoActivate //不激活窗口，并且不丢弃鼠标消息。
     | NoActivateAndEat //不激活窗口，但丢弃鼠标消息。
-    public const static func e2Num(tk:RgfEmMouseActivate):UInt8{
+    public const static func e2Num(tk:EmMouseActivate):UInt8{
         return match (tk) {
             case Activate => 1u8
             case ActivateAndEat => 2u8
@@ -1223,7 +1223,7 @@ public enum RgfEmMouseActivate{
             case NoActivateAndEat => 4u8
         }
     }
-    public const static func num2e(num:UInt8):RgfEmMouseActivate{
+    public const static func num2e(num:UInt8):EmMouseActivate{
         return match (num) {
             case 1u8 => Activate
             case 2u8 => ActivateAndEat
@@ -1231,10 +1231,10 @@ public enum RgfEmMouseActivate{
             case _ => NoActivateAndEat
         }
     }
-    public operator func ==(right:RgfEmMouseActivate):Bool{
+    public operator func ==(right:EmMouseActivate):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMouseActivate):Bool{
+    public operator func !=(right:EmMouseActivate):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -1242,13 +1242,13 @@ public open class EvSetCursor <: EvCore{
     // 包含光标的窗口的句柄
     public let hwnd:RgfHwnd
     // 光标位置的命中测试结果
-    public let hitTest:RgfEmHitTest
+    public let hitTest:EmHitTest
     // 触发此事件的鼠标窗口消息
     public let msMessage:Int32
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0020 /*WM_SETCURSOR*/,wParam,lParam)
         hwnd = UIntNative(wParam)
-        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
+        hitTest = EmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
         msMessage = rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam)))
     }
 }
@@ -1256,13 +1256,13 @@ public open class EvMouseActivate <: EvCore{
     // 包含光标的窗口的句柄
     public let parentHwnd:RgfHwnd
     // 光标位置的命中测试结果
-    public let hitTest:RgfEmHitTest
+    public let hitTest:EmHitTest
     // 触发此事件的鼠标窗口消息
     public let msMessage:Int32
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0020 /*WM_SETCURSOR*/,wParam,lParam)
         parentHwnd = UIntNative(wParam)
-        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
+        hitTest = EmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
         msMessage = rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam)))
     }
 }
@@ -1422,7 +1422,7 @@ public open class EvDeleteItem <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
-public enum RgfEmKey {
+public enum EmKey {
     | Unknow
     | LButton
     | RButton
@@ -1614,7 +1614,7 @@ public enum RgfEmKey {
     | Noname
     | Pa1
     | OemClear
-    public const static func e2Num(tk:RgfEmKey):UInt8{
+    public const static func e2Num(tk:EmKey):UInt8{
         return match (tk) {
             case Unknow => 0x00
             case LButton => 0x01
@@ -1809,7 +1809,7 @@ public enum RgfEmKey {
             case OemClear => 0xFE
         }
     }
-    public const static func num2e(num:UInt8):RgfEmKey{
+    public const static func num2e(num:UInt8):EmKey{
         return match (num) {
             case 0x01 => LButton
             case 0x02 => RButton
@@ -2004,20 +2004,20 @@ public enum RgfEmKey {
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmKey):Bool{
+    public operator func ==(right:EmKey):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmKey):Bool{
+    public operator func !=(right:EmKey):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvVKeyToItem <: EvCore{
-    public let key:RgfEmKey;
+    public let key:EmKey;
     public let listBox:RgfHwnd;
     public let index:UInt32;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x002E /*WM_VKEYTOITEM*/,wParam,lParam)
-        key =RgfEmKey.num2e(rgfUtilRedefBit(LOWORD(wParam)))
+        key =EmKey.num2e(rgfUtilRedefBit(LOWORD(wParam)))
         index = rgfUtilRedefBit(HIWORD(wParam))
         listBox = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
     }
@@ -2036,7 +2036,7 @@ public open class EvSetFont <: EvCore{
     }
 }
 public open class EvSetHotKey <: EvCore{
-    public let key:RgfEmKey;
+    public let key:EmKey;
     public let alt:Bool; // Alt 键 是否按下
     public let control:Bool; // Ctrl 键 是否按下
     public let ext:Bool; // 扩展 键 是否按下
@@ -2044,7 +2044,7 @@ public open class EvSetHotKey <: EvCore{
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0032 /*WM_SETHOTKEY*/,wParam,lParam)
         // 出于传递考虑，阻止 wParam 传递为 NULL ( “将 wParam 设置为 NULL 会删除与窗口关联的热键。” )
-        key = RgfEmKey.num2e(rgfUtilRedefBit(LOWORD(wParam)))
+        key = EmKey.num2e(rgfUtilRedefBit(LOWORD(wParam)))
         let tmpVal = HIWORD(wParam)
         alt = (tmpVal & 0x04) != 0
         control = (tmpVal & 0x02) != 0
@@ -2052,28 +2052,28 @@ public open class EvSetHotKey <: EvCore{
         shift = (tmpVal & 0x01) != 0
     }
 }
-public enum RgfEmCompare{
+public enum EmCompare{
     |Less
     |Equal
     |Greater
-    public const static func e2Num(tk:RgfEmCompare):Int8{
+    public const static func e2Num(tk:EmCompare):Int8{
         return match (tk) {
             case Less => -1
             case Equal => 0
             case Greater => 1
         }
     }
-    public const static func num2e(num:Int8):RgfEmCompare{
+    public const static func num2e(num:Int8):EmCompare{
         return match (num) {
             case -1 => Less
             case 1 => Greater
             case _ => Equal
         }
     }
-    public operator func ==(right:RgfEmCompare):Bool{
+    public operator func ==(right:EmCompare):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmCompare):Bool{
+    public operator func !=(right:EmCompare):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -2222,7 +2222,7 @@ public open class EvInputLangChange <: EvCore{
         devHandle = HIWORD(rgfUtilRedefBit(lParam))
     }
 }
-public enum RgfEmActionId{
+public enum EmActionId{
     | Unknow
     | Ok
     | Cancel
@@ -2235,7 +2235,7 @@ public enum RgfEmActionId{
     | Help
     | TryAgain
     | Continue
-    public const static func e2Num(tk:RgfEmActionId):UInt8{
+    public const static func e2Num(tk:EmActionId):UInt8{
         return match (tk) {
             case Unknow => 0
             case Ok => 1
@@ -2251,7 +2251,7 @@ public enum RgfEmActionId{
             case Continue => 11
         }
     }
-    public const static func num2e(num:UInt8):RgfEmActionId{
+    public const static func num2e(num:UInt8):EmActionId{
         return match (num) {
             case 1 => Ok
             case 2 => Cancel
@@ -2267,20 +2267,20 @@ public enum RgfEmActionId{
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmActionId):Bool{
+    public operator func ==(right:EmActionId):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmActionId):Bool{
+    public operator func !=(right:EmActionId):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvTCard <: EvCore{
-    public let actionId:RgfEmActionId
+    public let actionId:EmActionId
     public let actionData:UInt32
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0052 /*WM_TCARD*/, wParam,lParam)
-        actionId = RgfEmActionId.num2e(UInt8(wParam))
+        actionId = EmActionId.num2e(UInt8(wParam))
         actionData = UInt32(lParam)
     }
 }
@@ -2316,64 +2316,64 @@ public open class EvHelp <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
-public enum RgfEmNfCommand{
+public enum EmNfCommand{
     | Unknow
     | Query
     | ReQuery
-    public const static func e2Num(tk:RgfEmNfCommand):UInt8{
+    public const static func e2Num(tk:EmNfCommand):UInt8{
         return match (tk) {
             case Unknow => 0
             case Query => 3
             case ReQuery => 4
         }
     }
-    public const static func num2e(num:UInt8):RgfEmNfCommand{
+    public const static func num2e(num:UInt8):EmNfCommand{
         return match (num) {
             case 3 => Query
             case 4 => ReQuery
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmNfCommand):Bool{
+    public operator func ==(right:EmNfCommand):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmNfCommand):Bool{
+    public operator func !=(right:EmNfCommand):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
-public enum RgfEmNotifyRtv{
+public enum EmNotifyRtv{
     | Error
     | Ansi
     | Unicode
-    public const static func e2Num(tk:RgfEmNotifyRtv):UInt8{
+    public const static func e2Num(tk:EmNotifyRtv):UInt8{
         return match (tk) {
             case Error => 0
             case Ansi => 1
             case Unicode => 2
         }
     }
-    public const static func num2e(num:UInt8):RgfEmNotifyRtv{
+    public const static func num2e(num:UInt8):EmNotifyRtv{
         return match (num) {
             case 1 => Ansi
             case 2 => Unicode
             case _ => Error
         }
     }
-    public operator func ==(right:RgfEmNotifyRtv):Bool{
+    public operator func ==(right:EmNotifyRtv):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmNotifyRtv):Bool{
+    public operator func !=(right:EmNotifyRtv):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvNotifyFormat <: EvCore{
     public let hwnd:RgfHwnd
-    public let command:RgfEmNfCommand
+    public let command:EmNfCommand
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0055 /*WM_NOTIFYFORMAT*/, wParam,lParam)
         hwnd = UIntNative(wParam)
-        command = RgfEmNfCommand.num2e(rgfUtilRedefBit(lParam))
+        command = EmNfCommand.num2e(rgfUtilRedefBit(lParam))
     }
 }
 public open class EvContextMenu <: EvCore{
@@ -2432,52 +2432,52 @@ public open class EvDisplayChange <: EvCore{
         )
     }
 }
-public enum RgfEmIcon{
+public enum EmIcon{
     | Big
     | Small
     | Small2
-    public const static func e2Num(tk:RgfEmIcon):UInt8{
+    public const static func e2Num(tk:EmIcon):UInt8{
         return match (tk) {
             case Big => 1
             case Small => 0
             case Small2 => 2
         }
     }
-    public const static func num2e(num:UInt8):RgfEmIcon{
+    public const static func num2e(num:UInt8):EmIcon{
         return match (num) {
             case 1 => Big
             case 2 => Small2
             case _ => Small
         }
     }
-    public operator func ==(right:RgfEmIcon):Bool{
+    public operator func ==(right:EmIcon):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmIcon):Bool{
+    public operator func !=(right:EmIcon):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvGetIcon <: EvCore{
     // 请求的icon类型
-    public let iconType:RgfEmIcon
+    public let iconType:EmIcon
     // 请求的dpi
     public let dpi:UInt32
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x007F /*WM_GETICON*/, wParam,lParam)
-        iconType = RgfEmIcon.num2e(UInt8(wParam))
+        iconType = EmIcon.num2e(UInt8(wParam))
         dpi = UInt32(lParam)
     }
 }
 public open class EvSetIcon <: EvCore{
     // 请求的icon类型(值只会为 Big 或 Small)
-    public let iconType:RgfEmIcon
+    public let iconType:EmIcon
     // 请求图标句柄，有可能为空
     public let handle:CPointer<Unit>
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0080 /*WM_SETICON*/, wParam,lParam)
-        iconType = RgfEmIcon.num2e(UInt8(wParam))
+        iconType = EmIcon.num2e(UInt8(wParam))
         handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
     }
 }
@@ -2600,7 +2600,7 @@ public class EvGetDlgCodeSubStruct {
     public var pt:Point = Point();
 }
 public open class EvGetDlgCode <: EvCore{
-    public let key:RgfEmKey;
+    public let key:EmKey;
 
     public var msg:Option<EvGetDlgCodeSubStruct> = Option<EvGetDlgCodeSubStruct>.None
 
@@ -2609,7 +2609,7 @@ public open class EvGetDlgCode <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0087 /*WM_GETDLGCODE*/, wParam,lParam)
-        key = RgfEmKey.num2e(UInt8(wParam))
+        key = EmKey.num2e(UInt8(wParam))
 
         if(lParam != 0){
             let tmpObj = EvGetDlgCodeSubStruct()
@@ -2642,12 +2642,12 @@ public open class EvGetDlgCode <: EvCore{
     }
 }
 public open class EvNcMouse <: EvCore{
-    public let key:RgfEmKey;
+    public let key:EmKey;
     public let point:Point;
     @OverflowWrapping
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg, wParam,lParam)
-        key = RgfEmKey.num2e(UInt8(wParam))
+        key = EmKey.num2e(UInt8(wParam))
 
         //let pt:POINTS = unsafe{ CPointer<POINTS>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))).read() }
         //point = Point(Int32(pt.x),Int32(pt.y))
@@ -2658,13 +2658,13 @@ public open class EvNcMouse <: EvCore{
     }
 }
 public open class EvNcXMouse <: EvCore{
-    public let key:RgfEmKey;
+    public let key:EmKey;
     public let point:Point;
     public let xButton:UInt32;
     @OverflowWrapping
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg, wParam,lParam)
-        key = RgfEmKey.num2e(UInt8(LOWORD(wParam)))
+        key = EmKey.num2e(UInt8(LOWORD(wParam)))
 
         point = Point(
             winGetLParamX(lParam),
@@ -2674,81 +2674,81 @@ public open class EvNcXMouse <: EvCore{
         xButton = rgfUtilRedefBit(HIWORD(wParam))
     }
 }
-public enum RgfEmInputDeviceChange{
+public enum EmInputDeviceChange{
     | Unknow
     | Arrival
     | Removal
-    public const static func e2Num(tk:RgfEmInputDeviceChange):UInt8{
+    public const static func e2Num(tk:EmInputDeviceChange):UInt8{
         return match (tk) {
             case Arrival => 1
             case Removal => 2
             case Unknow => 0
         }
     }
-    public const static func num2e(num:UInt8):RgfEmInputDeviceChange{
+    public const static func num2e(num:UInt8):EmInputDeviceChange{
         return match (num) {
             case 1 => Arrival
             case 2 => Removal
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmInputDeviceChange):Bool{
+    public operator func ==(right:EmInputDeviceChange):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmInputDeviceChange):Bool{
+    public operator func !=(right:EmInputDeviceChange):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvInputDeviceChange <: EvCore{
-    public let flag:RgfEmInputDeviceChange;
+    public let flag:EmInputDeviceChange;
     public let handle:CPointer<Unit>;
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x00fe /*WM_INPUT_DEVICE_CHANGE*/, wParam,lParam)
-        flag = RgfEmInputDeviceChange.num2e(UInt8(wParam))
+        flag = EmInputDeviceChange.num2e(UInt8(wParam))
         handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
     }
 }
-public enum RgfEmInput{
+public enum EmInput{
     | Input
     | InputSink
-    public const static func e2Num(tk:RgfEmInput):UInt8{
+    public const static func e2Num(tk:EmInput):UInt8{
         return match (tk) {
             case Input => 0
             case InputSink => 1
         }
     }
-    public const static func num2e(num:UInt8):RgfEmInput{
+    public const static func num2e(num:UInt8):EmInput{
         return match (num) {
             case 1 => InputSink
             case _ => Input
         }
     }
-    public operator func ==(right:RgfEmInput):Bool{
+    public operator func ==(right:EmInput):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmInput):Bool{
+    public operator func !=(right:EmInput):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvInput <: EvCore{
-    public let flag:RgfEmInput;
+    public let flag:EmInput;
     public let handle:CPointer<Unit>;
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x00FF /*WM_INPUT*/, wParam,lParam)
-        flag = RgfEmInput.num2e(UInt8(wParam))
+        flag = EmInput.num2e(UInt8(wParam))
         handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
     }
 }
 public open class EvKey <: EvCore{
-    public let key:RgfEmKey;
+    public let key:EmKey;
     public let repeatCount:UInt32;
     public let flags:UInt32;
     @OverflowWrapping
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg,wParam,lParam)
-        key = RgfEmKey.num2e(UInt8(wParam))
+        key = EmKey.num2e(UInt8(wParam))
         repeatCount = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
         flags = UInt32(HIWORD(rgfUtilRedefBit(lParam)))
     }
@@ -2800,7 +2800,7 @@ public open class EvInitDialog <: EvCore{
         // 其他初始化数据。 在调用 CreateDialogIndirectParam、CreateDialogParam、DialogBoxIndirectParam 或用于创建对话框的 DialogBoxParam 函数时，此数据作为 lParam 参数传递给系统。 对于属性表，此参数是指向用于创建页面的 PROPSHEETPAGE 结构的指针。 如果使用任何其他对话框创建函数，则此参数为零
     }
 }
-public enum RgfEmSysCommand{
+public enum EmSysCommand{
     | Unknow
     | Size
     | Move
@@ -2822,7 +2822,7 @@ public enum RgfEmSysCommand{
     | MonitorPower
     | ContextHelp
     | Separator
-    public const static func e2Num(tk:RgfEmSysCommand):UInt16{
+    public const static func e2Num(tk:EmSysCommand):UInt16{
         return match (tk) {
             case Unknow => 0
             case Size => 0xF000
@@ -2847,7 +2847,7 @@ public enum RgfEmSysCommand{
             case Separator => 0xF00F
         }
     }
-    public const static func num2e(num:UInt16):RgfEmSysCommand{
+    public const static func num2e(num:UInt16):EmSysCommand{
         return match (num) {
             case 0xF000 => Size
             case 0xF010 => Move
@@ -2872,23 +2872,23 @@ public enum RgfEmSysCommand{
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmSysCommand):Bool{
+    public operator func ==(right:EmSysCommand):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmSysCommand):Bool{
+    public operator func !=(right:EmSysCommand):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvSysCommand <: EvCore{
     // 命令类型
-    public let cmd:RgfEmSysCommand;
+    public let cmd:EmSysCommand;
     // 光标位置
     public let point:?Point;
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0112/*WM_SYSCOMMAND*/,wParam,lParam)
-        cmd = RgfEmSysCommand.num2e(UInt16(wParam & 0xFFF0))
-        if(cmd == RgfEmSysCommand.MouseMenu){
+        cmd = EmSysCommand.num2e(UInt16(wParam & 0xFFF0))
+        if(cmd == EmSysCommand.MouseMenu){
             point = Point(
                 winGetLParamX(lParam),
                 winGetLParamY(lParam)
@@ -2910,7 +2910,7 @@ public open class EvTimer <: EvCore{
         idEvent = UInt32(wParam)
     }
 }
-public enum RgfEmScrollCode{
+public enum EmScrollCode{
     | LineUpOrLineLeft
     | LineDownOrLineRight
     | PageUpOrPageLeft
@@ -2920,7 +2920,7 @@ public enum RgfEmScrollCode{
     | TopOrLeft
     | BottomOrRight
     | EndScroll
-    public const static func e2Num(tk:RgfEmScrollCode):UInt8{
+    public const static func e2Num(tk:EmScrollCode):UInt8{
         return match (tk) {
             case LineUpOrLineLeft => 0
             case LineDownOrLineRight => 1
@@ -2933,7 +2933,7 @@ public enum RgfEmScrollCode{
             case EndScroll => 8
         }
     }
-    public const static func num2e(num:UInt8):RgfEmScrollCode{
+    public const static func num2e(num:UInt8):EmScrollCode{
         return match (num) {
             case 1 => LineDownOrLineRight
             case 2 => PageUpOrPageLeft
@@ -2946,16 +2946,16 @@ public enum RgfEmScrollCode{
             case _ => LineUpOrLineLeft
         }
     }
-    public operator func ==(right:RgfEmScrollCode):Bool{
+    public operator func ==(right:EmScrollCode):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmScrollCode):Bool{
+    public operator func !=(right:EmScrollCode):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvScroll <: EvCore{
     // 滚动条代码
-    public let sbCode:RgfEmScrollCode
+    public let sbCode:EmScrollCode
     // 滚动条值
     public let pos:?UInt32
     // 发送源控件句柄，可能为空
@@ -2963,7 +2963,7 @@ public open class EvScroll <: EvCore{
     @OverflowWrapping
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg,wParam,lParam)
-        sbCode = RgfEmScrollCode.num2e(UInt8(LOWORD(wParam)))
+        sbCode = EmScrollCode.num2e(UInt8(LOWORD(wParam)))
         pos = match(sbCode){
             case ThumbPosition => UInt32(HIWORD(wParam))
             case ThumbTrack => UInt32(HIWORD(wParam))
@@ -3002,7 +3002,7 @@ public open class EvInitMenuPopup <: EvCore{
     }
 }
 /*
-public enum RgfEmMenuFlags{
+public enum EmMenuFlags{
     | InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite
     | ChangeOrHiliteOrEnd
     | AppendOrOwnerDraw
@@ -3020,7 +3020,7 @@ public enum RgfEmMenuFlags{
     | SysMenu
     | HelpOrRightJustify
     | MouseSelect
-    public const static func e2Num(tk:RgfEmMenuFlags):UInt16{
+    public const static func e2Num(tk:EmMenuFlags):UInt16{
         return match (tk) {
             case InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite => 0x00000000
             case ChangeOrHiliteOrEnd => 0x00000080
@@ -3041,7 +3041,7 @@ public enum RgfEmMenuFlags{
             case MouseSelect => 0x00008000
         }
     }
-    public const static func num2e(num:UInt16):RgfEmMenuFlags{
+    public const static func num2e(num:UInt16):EmMenuFlags{
         return match (num) {
             case 0x00000080 => ChangeOrHiliteOrEnd
             case 0x00000100 => AppendOrOwnerDraw
@@ -3062,10 +3062,10 @@ public enum RgfEmMenuFlags{
             case _ => InsertOrByCommandOrEnabledOrUncheckedOrStringOrUnhilite
         }
     }
-    public operator func ==(right:RgfEmMenuFlags):Bool{
+    public operator func ==(right:EmMenuFlags):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMenuFlags):Bool{
+    public operator func !=(right:EmMenuFlags):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -3141,12 +3141,12 @@ public open class EvGestureNotify <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
-public enum RgfEmMenuCharRet{
+public enum EmMenuCharRet{
     | Ignore
     | Close
     | Execute
     | Select
-    public const static func e2Num(tk:RgfEmMenuCharRet):UInt8{
+    public const static func e2Num(tk:EmMenuCharRet):UInt8{
         return match (tk) {
             case Ignore => 0
             case Close => 1
@@ -3154,7 +3154,7 @@ public enum RgfEmMenuCharRet{
             case Select => 3
         }
     }
-    public const static func num2e(num:UInt8):RgfEmMenuCharRet{
+    public const static func num2e(num:UInt8):EmMenuCharRet{
         return match (num) {
             case 2 => Close
             case 3 => Execute
@@ -3162,10 +3162,10 @@ public enum RgfEmMenuCharRet{
             case _ => Ignore
         }
     }
-    public operator func ==(right:RgfEmMenuCharRet):Bool{
+    public operator func ==(right:EmMenuCharRet):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMenuCharRet):Bool{
+    public operator func !=(right:EmMenuCharRet):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -3185,13 +3185,13 @@ public open class EvMenuChar <: EvCore{
         handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
     }
 }
-public enum RgfEmMsgFilter{
+public enum EmMsgFilter{
     | DialogBox
     | MessageBox
     | Menu
     | ScrollBar
     | NextWindow
-    public const static func e2Num(tk:RgfEmMsgFilter):UInt8{
+    public const static func e2Num(tk:EmMsgFilter):UInt8{
         return match (tk) {
             case DialogBox => 0
             case MessageBox => 1
@@ -3200,7 +3200,7 @@ public enum RgfEmMsgFilter{
             case NextWindow => 6
         }
     }
-    public const static func num2e(num:UInt8):RgfEmMsgFilter{
+    public const static func num2e(num:UInt8):EmMsgFilter{
         return match (num) {
             case 1 => MessageBox
             case 2 => Menu
@@ -3209,22 +3209,22 @@ public enum RgfEmMsgFilter{
             case _ => DialogBox
         }
     }
-    public operator func ==(right:RgfEmMsgFilter):Bool{
+    public operator func ==(right:EmMsgFilter):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMsgFilter):Bool{
+    public operator func !=(right:EmMsgFilter):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvEnterIdle <: EvCore{
     // DialogBox 或 MessageBox
-    public let fType:RgfEmMsgFilter
+    public let fType:EmMsgFilter
     // 进入空闲态的句柄
     public let hwnd:RgfHwnd
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0121 /*WM_ENTERIDLE*/, wParam,lParam)
-        fType = RgfEmMsgFilter.num2e(UInt8(wParam))
+        fType = EmMsgFilter.num2e(UInt8(wParam))
         hwnd = rgfUtilInt64SafeToUIntNative(lParam)
     }
 }
@@ -3240,25 +3240,25 @@ public open class EvMenuIdx <: EvCore{
         handle = rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam))
     }
 }
-public enum RgfEmMenuDragRet{
+public enum EmMenuDragRet{
     | Continue
     | End
-    public const static func e2Num(tk:RgfEmMenuDragRet):UInt8{
+    public const static func e2Num(tk:EmMenuDragRet):UInt8{
         return match (tk) {
             case Continue => 0
             case End => 1
         }
     }
-    public const static func num2e(num:UInt8):RgfEmMenuDragRet{
+    public const static func num2e(num:UInt8):EmMenuDragRet{
         return match (num) {
             case 1 => End
             case _ => Continue
         }
     }
-    public operator func ==(right:RgfEmMenuDragRet):Bool{
+    public operator func ==(right:EmMenuDragRet):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMenuDragRet):Bool{
+    public operator func !=(right:EmMenuDragRet):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -3292,25 +3292,25 @@ public open class EvMenuGetObject <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
-public enum RgfEmMenuGetObjectRet{
+public enum EmMenuGetObjectRet{
     | NoInterface
     | NoError
-    public const static func e2Num(tk:RgfEmMenuGetObjectRet):UInt8{
+    public const static func e2Num(tk:EmMenuGetObjectRet):UInt8{
         return match (tk) {
             case NoInterface => 0x00000000
             case NoError => 0x00000001
         }
     }
-    public const static func num2e(num:UInt8):RgfEmMenuGetObjectRet{
+    public const static func num2e(num:UInt8):EmMenuGetObjectRet{
         return match (num) {
             case 1 => NoError
             case _ => NoInterface
         }
     }
-    public operator func ==(right:RgfEmMenuGetObjectRet):Bool{
+    public operator func ==(right:EmMenuGetObjectRet):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMenuGetObjectRet):Bool{
+    public operator func !=(right:EmMenuGetObjectRet):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -3458,7 +3458,7 @@ public open class EvMenuLoop <: EvCore{
     }
 }
 public open class EvNextMenu <: EvCore{
-    public let key:RgfEmKey
+    public let key:EmKey
 
     public var hmenuIn:CPointer<Unit>;
     public var hmenuNext:CPointer<Unit>;
@@ -3472,7 +3472,7 @@ public open class EvNextMenu <: EvCore{
         ptr = CPointer<MDINEXTMENU>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
-        key = RgfEmKey.num2e(UInt8(wParam))
+        key = EmKey.num2e(UInt8(wParam))
 
         hmenuIn = CPointer<Unit>(Obj.hmenuIn)
         hmenuNext = CPointer<Unit>(Obj.hmenuNext)
@@ -3485,7 +3485,7 @@ public open class EvNextMenu <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
-public enum RgfEmSizeEdge {
+public enum EmSizeEdge {
     | Unknow
     | Left
     | Right
@@ -3495,7 +3495,7 @@ public enum RgfEmSizeEdge {
     | Bottom
     | BottomLeft
     | BottomRight
-    public const static func e2Num(tk:RgfEmSizeEdge):UInt8{
+    public const static func e2Num(tk:EmSizeEdge):UInt8{
         return match (tk) {
             case Unknow => 0
             case Left => 1
@@ -3508,7 +3508,7 @@ public enum RgfEmSizeEdge {
             case BottomRight => 8
         }
     }
-    public const static func num2e(num:UInt8):RgfEmSizeEdge{
+    public const static func num2e(num:UInt8):EmSizeEdge{
         return match (num) {
             case 1 => Left
             case 2 => Right
@@ -3521,15 +3521,15 @@ public enum RgfEmSizeEdge {
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmSizeEdge):Bool{
+    public operator func ==(right:EmSizeEdge):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmSizeEdge):Bool{
+    public operator func !=(right:EmSizeEdge):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvSizing <: EvCore{
-    public let edge:RgfEmSizeEdge
+    public let edge:EmSizeEdge
     public var rect:Rect
 
     internal let ptr:CPointer<RECT>;
@@ -3539,7 +3539,7 @@ public open class EvSizing <: EvCore{
         ptr = CPointer<RECT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(lParam)))
         let Obj:RECT = unsafe{ ptr.read() }
 
-        edge = RgfEmSizeEdge.num2e(UInt8(wParam))
+        edge = EmSizeEdge.num2e(UInt8(wParam))
 
         rect = Rect.toClass(Obj)
     }
@@ -3573,7 +3573,7 @@ public open class EvMoving <: EvCore{
         unsafe{ ptr.write(rect.toStruct()) }
     }
 }
-public enum RgfEmPowerMsg {
+public enum EmPowerMsg {
     | ApmQuerySuspend
     | ApmQueryStandby
     | ApmQuerySuspendFailed
@@ -3588,7 +3588,7 @@ public enum RgfEmPowerMsg {
     | ApmOemEvent
     | ApmResumeAutomatic
     | PowerSettingChange
-    public const static func e2Num(tk:RgfEmPowerMsg):UInt16{
+    public const static func e2Num(tk:EmPowerMsg):UInt16{
         return match (tk) {
             case ApmQuerySuspend => 0x0000
             case ApmQueryStandby => 0x0001
@@ -3606,7 +3606,7 @@ public enum RgfEmPowerMsg {
             case PowerSettingChange => 0x8013
         }
     }
-    public const static func num2e(num:UInt16):RgfEmPowerMsg{
+    public const static func num2e(num:UInt16):EmPowerMsg{
         return match (num) {
             case 0x0001 => ApmQueryStandby
             case 0x0002 => ApmQuerySuspendFailed
@@ -3624,24 +3624,24 @@ public enum RgfEmPowerMsg {
             case _ => ApmQuerySuspend
         }
     }
-    public operator func ==(right:RgfEmPowerMsg):Bool{
+    public operator func ==(right:EmPowerMsg):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmPowerMsg):Bool{
+    public operator func !=(right:EmPowerMsg):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvPowerBroadcast <: EvCore{
-    public let powerEvent:RgfEmPowerMsg
+    public let powerEvent:EmPowerMsg
     public let ptr:CPointer<Unit>
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0218 /*WM_POWERBROADCAST*/, wParam,lParam)
-        powerEvent = RgfEmPowerMsg.num2e(UInt16(wParam))
+        powerEvent = EmPowerMsg.num2e(UInt16(wParam))
         ptr = unsafe{ rApiUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))}
     }
 }
-public enum RgfEmDeviceMsg {
+public enum EmDeviceMsg {
     | AppyBegin
     | AppyEnd
     | DevnodesChanged
@@ -3670,7 +3670,7 @@ public enum RgfEmDeviceMsg {
     | CustomEvent
     | VPowerDapi
     | UserDefined
-    public const static func e2Num(tk:RgfEmDeviceMsg):UInt16{
+    public const static func e2Num(tk:EmDeviceMsg):UInt16{
         return match (tk) {
             case AppyBegin => 0x0000
             case AppyEnd => 0x0001
@@ -3702,7 +3702,7 @@ public enum RgfEmDeviceMsg {
             case UserDefined => 0xFFFF
         }
     }
-    public const static func num2e(num:UInt16):RgfEmDeviceMsg{
+    public const static func num2e(num:UInt16):EmDeviceMsg{
         return match (num) {
             case 0x0001 => AppyEnd
             case 0x0007 => DevnodesChanged
@@ -3734,20 +3734,20 @@ public enum RgfEmDeviceMsg {
             case _ => AppyBegin
         }
     }
-    public operator func ==(right:RgfEmDeviceMsg):Bool{
+    public operator func ==(right:EmDeviceMsg):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmDeviceMsg):Bool{
+    public operator func !=(right:EmDeviceMsg):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvDeviceChange <: EvCore{
-    public let deviceEvent:RgfEmDeviceMsg
+    public let deviceEvent:EmDeviceMsg
     public let ptr:CPointer<Unit>
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0219 /*WM_DEVICECHANGE*/, wParam,lParam)
-        deviceEvent = RgfEmDeviceMsg.num2e(UInt16(wParam))
+        deviceEvent = EmDeviceMsg.num2e(UInt16(wParam))
         ptr = unsafe{ rApiUll2Ptr(UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam)))}
     }
 }
@@ -3808,12 +3808,12 @@ public open class EvMDINext <: EvCore{
         lHwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
     }
 }
-public enum RgfEmMDIDistributed {
+public enum EmMDIDistributed {
     | Vertical
     | Horizontal
     | SkipDisabled
     | ZOrder
-    public const static func e2Num(tk:RgfEmMDIDistributed):UInt8{
+    public const static func e2Num(tk:EmMDIDistributed):UInt8{
         return match (tk) {
             case Vertical => 0x0000
             case Horizontal => 0x0001
@@ -3821,7 +3821,7 @@ public enum RgfEmMDIDistributed {
             case ZOrder => 0x0004
         }
     }
-    public const static func num2e(num:UInt8):RgfEmMDIDistributed{
+    public const static func num2e(num:UInt8):EmMDIDistributed{
         return match (num) {
             case 0x0001 => Horizontal
             case 0x0002 => SkipDisabled
@@ -3829,18 +3829,18 @@ public enum RgfEmMDIDistributed {
             case _ => Vertical
         }
     }
-    public operator func ==(right:RgfEmMDIDistributed):Bool{
+    public operator func ==(right:EmMDIDistributed):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmMDIDistributed):Bool{
+    public operator func !=(right:EmMDIDistributed):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvMDIDistributed <: EvCore{
-    public let mdiType:RgfEmMDIDistributed
+    public let mdiType:EmMDIDistributed
     public init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
         super(uMsg,wParam,lParam)
-        mdiType = RgfEmMDIDistributed.num2e(UInt8(wParam & 0b1))
+        mdiType = EmMDIDistributed.num2e(UInt8(wParam & 0b1))
     }
 }
 public open class EvMDISetMenu <: EvCore{
@@ -3860,7 +3860,7 @@ public open class EvDropFiles <: EvCore{
     }
 }
 /*
-public enum RgfEmPointerDeviceChange {
+public enum EmPointerDeviceChange {
     | Unknow
     | Arrival
     | Removal
@@ -3874,7 +3874,7 @@ public enum RgfEmPointerDeviceChange {
     | Resolution
     | Origin
     | ModeAspectRatioPreserved
-    public const static func e2Num(tk:RgfEmPointerDeviceChange):UInt16{
+    public const static func e2Num(tk:EmPointerDeviceChange):UInt16{
         return match (tk) {
             case Unknow => 0
             case Arrival => 0x001
@@ -3891,7 +3891,7 @@ public enum RgfEmPointerDeviceChange {
             case ModeAspectRatioPreserved => 0x800
         }
     }
-    public const static func num2e(num:UInt16):RgfEmPointerDeviceChange{
+    public const static func num2e(num:UInt16):EmPointerDeviceChange{
         return match (num) {
             case 0x001 => Arrival
             case 0x002 => Removal
@@ -3908,10 +3908,10 @@ public enum RgfEmPointerDeviceChange {
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmPointerDeviceChange):Bool{
+    public operator func ==(right:EmPointerDeviceChange):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmPointerDeviceChange):Bool{
+    public operator func !=(right:EmPointerDeviceChange):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -3930,13 +3930,13 @@ public open class EvNcPointer <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
     // 位置的命中测试结果
-    public let hitTest:RgfEmHitTest
+    public let hitTest:EmHitTest
     // 坐标
     public let point:Point;
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg, wParam,lParam)
         pointerId = UInt32(LOWORD(wParam))
-        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(HIWORD(wParam)))
+        hitTest = EmHitTest.num2e(rgfUtilRedefBit(HIWORD(wParam)))
 
         point = Point(
             winGetLParamX(lParam),
@@ -3962,28 +3962,28 @@ public open class EvPointer <: EvCore{
         )
     }
 }
-public enum RgfEmPointerActivate {
+public enum EmPointerActivate {
     | Unknow
     | Activate
     | NoActivate
-    public const static func e2Num(tk:RgfEmPointerActivate):UInt8{
+    public const static func e2Num(tk:EmPointerActivate):UInt8{
         return match (tk) {
             case Activate => 1
             case NoActivate => 3
             case Unknow => 0
         }
     }
-    public const static func num2e(num:UInt8):RgfEmPointerActivate{
+    public const static func num2e(num:UInt8):EmPointerActivate{
         return match (num) {
             case 1 => Activate
             case 3 => NoActivate
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmPointerActivate):Bool{
+    public operator func ==(right:EmPointerActivate):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmPointerActivate):Bool{
+    public operator func !=(right:EmPointerActivate):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
@@ -3991,13 +3991,13 @@ public open class EvPointerActivate <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
     // 位置的命中测试结果
-    public let hitTest:RgfEmHitTest
+    public let hitTest:EmHitTest
     // 激活窗口句柄
     public let hwnd:RgfHwnd;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x024b/*WM_POINTERACTIVATE*/, wParam,lParam)
         pointerId = UInt32(LOWORD(wParam))
-        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(HIWORD(wParam)))
+        hitTest = EmHitTest.num2e(rgfUtilRedefBit(HIWORD(wParam)))
 
         hwnd = UIntNative(rgfUtilRedefBit<Int64,UInt64>(lParam))
     }
@@ -4084,11 +4084,11 @@ public open class EvImeSelect <: EvCore{
 }
 public open class EvNcMouseHit <: EvCore{
     // 光标位置的命中测试结果
-    public let hitTest:RgfEmHitTest
+    public let hitTest:EmHitTest
     public let point:Point;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x02A0 /*WM_NCMOUSEHOVER*/,wParam,lParam)
-        hitTest = RgfEmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
+        hitTest = EmHitTest.num2e(rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam))))
 
         point = Point(
             winGetLParamX(lParam),
@@ -4096,7 +4096,7 @@ public open class EvNcMouseHit <: EvCore{
         )
     }
 }
-public enum RgfEmWinTerminalServerState {
+public enum EmWinTerminalServerState {
     | Unknow
     | ConsoleConnect
     | ConsoleDisconnect
@@ -4109,7 +4109,7 @@ public enum RgfEmWinTerminalServerState {
     | SessionRemoteControl
     | SessionCreate
     | SessionTerminate
-    public const static func e2Num(tk:RgfEmWinTerminalServerState):UInt8{
+    public const static func e2Num(tk:EmWinTerminalServerState):UInt8{
         return match (tk) {
             case Unknow => 0x0
             case ConsoleConnect => 0x1
@@ -4125,7 +4125,7 @@ public enum RgfEmWinTerminalServerState {
             case SessionTerminate => 0xb
         }
     }
-    public const static func num2e(num:UInt8):RgfEmWinTerminalServerState{
+    public const static func num2e(num:UInt8):EmWinTerminalServerState{
         return match (num) {
             case 0x1 => ConsoleConnect
             case 0x2 => ConsoleDisconnect
@@ -4141,21 +4141,21 @@ public enum RgfEmWinTerminalServerState {
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmWinTerminalServerState):Bool{
+    public operator func ==(right:EmWinTerminalServerState):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmWinTerminalServerState):Bool{
+    public operator func !=(right:EmWinTerminalServerState):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvWtsSessionChange <: EvCore{
     // 光标位置的命中测试结果
-    public let state:RgfEmWinTerminalServerState
+    public let state:EmWinTerminalServerState
     public let sessionId:UInt32;
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x02B1 /*WM_WTSSESSION_CHANGE*/,wParam,lParam)
-        state = RgfEmWinTerminalServerState.num2e(UInt8(wParam))
+        state = EmWinTerminalServerState.num2e(UInt8(wParam))
 
         sessionId = rgfUtilRedefBit(lParam)
     }
@@ -4192,7 +4192,7 @@ public open class EvGetDpiScaledSize <: EvCore{
         unsafe{ ptr.write(size.toStruct()) }
     }
 }
-public enum RgfEmClipboardFormat {
+public enum EmClipboardFormat {
     | Unknow
     | Text
     | Bitmap
@@ -4220,7 +4220,7 @@ public enum RgfEmClipboardFormat {
     | PrivateLast
     | GdiObjFirst
     | GdiObjLast
-    public const static func e2Num(tk:RgfEmClipboardFormat):UInt16{
+    public const static func e2Num(tk:EmClipboardFormat):UInt16{
         return match (tk) {
             case Unknow => 0
             case Text => 1
@@ -4251,7 +4251,7 @@ public enum RgfEmClipboardFormat {
             case GdiObjLast => 0x03FF
         }
     }
-    public const static func num2e(num:UInt16):RgfEmClipboardFormat{
+    public const static func num2e(num:UInt16):EmClipboardFormat{
         return match (num) {
             case 1 => Text
             case 2 => Bitmap
@@ -4282,19 +4282,19 @@ public enum RgfEmClipboardFormat {
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmClipboardFormat):Bool{
+    public operator func ==(right:EmClipboardFormat):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmClipboardFormat):Bool{
+    public operator func !=(right:EmClipboardFormat):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvRenderFormat <: EvCore{
-    public let format:RgfEmClipboardFormat
+    public let format:EmClipboardFormat
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0305 /*WM_RENDERFORMAT*/,wParam,lParam)
-        format = RgfEmClipboardFormat.num2e(UInt16(wParam))
+        format = EmClipboardFormat.num2e(UInt16(wParam))
     }
 }
 public open class EvPaintClipboard <: EvCore{
@@ -4310,7 +4310,7 @@ public open class EvPaintClipboard <: EvCore{
 }
 public open class EvScrollClipboard <: EvCore{
     // 滚动条代码
-    public let sbCode:RgfEmScrollCode
+    public let sbCode:EmScrollCode
     // 滚动条值
     public let pos:?UInt32
     // 发送源控件句柄，可能为空
@@ -4320,7 +4320,7 @@ public open class EvScrollClipboard <: EvCore{
         super(uMsg,wParam,lParam)
         hwnd = UIntNative(wParam)
 
-        sbCode = RgfEmScrollCode.num2e(UInt8(LOWORD(rgfUtilRedefBit<Int64,UInt64>(lParam))))
+        sbCode = EmScrollCode.num2e(UInt8(LOWORD(rgfUtilRedefBit<Int64,UInt64>(lParam))))
         pos = match(sbCode){
             case ThumbPosition => UInt32(HIWORD(rgfUtilRedefBit<Int64,UInt64>(lParam)))
             case _ => None
@@ -4387,42 +4387,42 @@ public open class EvPallette <: EvCore{
         hwnd = UIntNative(wParam)
     }
 }
-public enum RgfEmHotKeyId {
+public enum EmHotKeyId {
     | Unknow
     | SnapWindow
     | SnapDesktop
-    public const static func e2Num(tk:RgfEmHotKeyId):Int8{
+    public const static func e2Num(tk:EmHotKeyId):Int8{
         return match (tk) {
             case Unknow => 0
             case SnapWindow => -1
             case SnapDesktop => -2
         }
     }
-    public const static func num2e(num:Int8):RgfEmHotKeyId{
+    public const static func num2e(num:Int8):EmHotKeyId{
         return match (num) {
             case -1 => SnapWindow
             case -2 => SnapDesktop
             case _ => Unknow
         }
     }
-    public operator func ==(right:RgfEmHotKeyId):Bool{
+    public operator func ==(right:EmHotKeyId):Bool{
         return e2Num(this) == e2Num(right);
     }
-    public operator func !=(right:RgfEmHotKeyId):Bool{
+    public operator func !=(right:EmHotKeyId):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 public open class EvHotKey <: EvCore{
-    public let hotKeyId:RgfEmHotKeyId
+    public let hotKeyId:EmHotKeyId
     public let keyFlags:UInt32
-    public let key:RgfEmKey
+    public let key:EmKey
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0312/*WM_HOTKEY*/, wParam,lParam)
-        hotKeyId = RgfEmHotKeyId.num2e(Int8(rgfUtilRedefBit<UInt64,Int64>(wParam)))
+        hotKeyId = EmHotKeyId.num2e(Int8(rgfUtilRedefBit<UInt64,Int64>(wParam)))
 
         keyFlags = rgfUtilRedefBit(LOWORD(rgfUtilRedefBit(lParam)))
-        key = RgfEmKey.num2e(rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam))))
+        key = EmKey.num2e(rgfUtilRedefBit(HIWORD(rgfUtilRedefBit(lParam))))
     }
 }
 public open class EvPrint <: EvCore{
@@ -4655,7 +4655,7 @@ public interface IEvent{
             }
             case 0x0021 /*WM_MOUSEACTIVATE*/ =>{=>
                 let eObj:EvMouseActivate = EvMouseActivate(wParam,lParam)
-                let retv:UInt8 = RgfEmMouseActivate.e2Num(onMouseActivate(eObj))
+                let retv:UInt8 = EmMouseActivate.e2Num(onMouseActivate(eObj))
                 return (Int64(retv),eObj.isOverride)
             }
             case 0x0022 /*WM_CHILDACTIVATE*/ =>{=>
@@ -4737,7 +4737,7 @@ public interface IEvent{
             }
             case 0x0039 /*WM_COMPAREITEM*/ =>{=>
                 let eObj:EvCompareItem = EvCompareItem(wParam,lParam)
-                let retv:Int64 = Int64(RgfEmCompare.e2Num(onCompareItem(eObj)))
+                let retv:Int64 = Int64(EmCompare.e2Num(onCompareItem(eObj)))
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -4801,7 +4801,7 @@ public interface IEvent{
             }
             case 0x0055 /*WM_NOTIFYFORMAT*/ =>{=>
                 let eObj:EvNotifyFormat = EvNotifyFormat(wParam,lParam)
-                let retv:Int64 = Int64(RgfEmNotifyRtv.e2Num(onNotifyFormat(eObj)))
+                let retv:Int64 = Int64(EmNotifyRtv.e2Num(onNotifyFormat(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x007B /*WM_CONTEXTMENU*/ =>{=>
@@ -4858,7 +4858,7 @@ public interface IEvent{
             }
             case 0x0084 /*WM_NCHITTEST*/ =>{=>
                 let eObj:EvNcHitTest = EvNcHitTest(wParam,lParam)
-                let retv = Int64(RgfEmHitTest.e2Num(onNcHitTest(eObj)))
+                let retv = Int64(EmHitTest.e2Num(onNcHitTest(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0085 /*WM_NCPAINT*/ =>{=>
@@ -5077,7 +5077,7 @@ public interface IEvent{
             }
             case 0x0120 /*WM_MENUCHAR*/ =>{=>
                 let eObj:EvMenuChar = EvMenuChar(wParam,lParam)
-                let retv = Int64(RgfEmMenuCharRet.e2Num(onMenuChar(eObj)))
+                let retv = Int64(EmMenuCharRet.e2Num(onMenuChar(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0121 /*WM_ENTERIDLE*/ =>{=>
@@ -5092,12 +5092,12 @@ public interface IEvent{
             }
             case 0x0123 /*WM_MENUDRAG*/ =>{=>
                 let eObj:EvMenuIdx = EvMenuIdx(0x0123, wParam,lParam)
-                let retv = Int64(RgfEmMenuDragRet.e2Num(onMenuDrag(eObj)))
+                let retv = Int64(EmMenuDragRet.e2Num(onMenuDrag(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x0124 /*WM_MENUGETOBJECT*/ =>{=>
                 let eObj:EvMenuGetObject = EvMenuGetObject(wParam,lParam)
-                let retv = Int64(RgfEmMenuGetObjectRet.e2Num(onMenuGetObject(eObj)))
+                let retv = Int64(EmMenuGetObjectRet.e2Num(onMenuGetObject(eObj)))
                 if(eObj.isOverride){
                     eObj.postProcess()
                 }
@@ -5429,7 +5429,7 @@ public interface IEvent{
             }
             case 0x024b /*WM_POINTERACTIVATE*/ =>{=>
                 let eObj:EvPointerActivate = EvPointerActivate(wParam,lParam)
-                let retv = Int64(RgfEmPointerActivate.e2Num(onPointerActivate(eObj)))
+                let retv = Int64(EmPointerActivate.e2Num(onPointerActivate(eObj)))
                 return (retv,eObj.isOverride)
             }
             case 0x024c /*WM_POINTERCAPTURECHANGED*/ =>{=>
@@ -5863,9 +5863,9 @@ public interface IEvent{
         e.isOverride = false
     }
     // 鼠标激活窗口
-    func onMouseActivate(e:EvMouseActivate):RgfEmMouseActivate{
+    func onMouseActivate(e:EvMouseActivate):EmMouseActivate{
         e.isOverride = false
-        return RgfEmMouseActivate.Activate
+        return EmMouseActivate.Activate
     }
     // 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
     func onChildActivate(e:EvCore):Unit{
@@ -5951,9 +5951,9 @@ public interface IEvent{
         return CPointer<Unit>()
     }
     // 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
-    func onCompareItem(e:EvCompareItem):RgfEmCompare{
+    func onCompareItem(e:EvCompareItem):EmCompare{
         e.isOverride = false
-        return RgfEmCompare.Equal
+        return EmCompare.Equal
     }
     // 请求获取对象
     func onGetObject(e:EvGetObject):Int64{
@@ -6000,9 +6000,9 @@ public interface IEvent{
         e.isOverride = false
     }
     // 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
-    func onNotifyFormat(e:EvNotifyFormat):RgfEmNotifyRtv{
+    func onNotifyFormat(e:EvNotifyFormat):EmNotifyRtv{
         e.isOverride = false
-        return RgfEmNotifyRtv.Unicode
+        return EmNotifyRtv.Unicode
     }
     // 通知窗口用户希望显示上下文菜单。 用户可能单击了鼠标右键 (在窗口中右键单击) ，按下了 Shift+F10 或按下了应用程序键， (上下文菜单键) 某些键盘上可用
     func onContextMenu(e:EvContextMenu):Unit{
@@ -6048,9 +6048,9 @@ public interface IEvent{
         return 0
     }
     // 非客户区命中测试
-    func onNcHitTest(e:EvNcHitTest):RgfEmHitTest{
+    func onNcHitTest(e:EvNcHitTest):EmHitTest{
         e.isOverride = false
-        return RgfEmHitTest.NowHere
+        return EmHitTest.NowHere
     }
     // 绘制非客户区
     func onNcPaint(e:EvNcPaint):Unit{
@@ -6240,9 +6240,9 @@ public interface IEvent{
         e.isOverride = false
     }
     // 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
-    func onMenuChar(e:EvMenuChar):RgfEmMenuCharRet{
+    func onMenuChar(e:EvMenuChar):EmMenuCharRet{
         e.isOverride = false
-        return RgfEmMenuCharRet.Ignore
+        return EmMenuCharRet.Ignore
     }
     // 对话框或消息框进入空闲状态
     func onEnterIdle(e:EvEnterIdle):Unit{
@@ -6253,14 +6253,14 @@ public interface IEvent{
         e.isOverride = false
     }
     // 当用户拖动菜单项时触发
-    func onMenuDrag(e:EvMenuIdx):RgfEmMenuDragRet{
+    func onMenuDrag(e:EvMenuIdx):EmMenuDragRet{
         e.isOverride = false
-        return RgfEmMenuDragRet.Continue
+        return EmMenuDragRet.Continue
     }
     // 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
-    func onMenuGetObject(e:EvMenuGetObject):RgfEmMenuGetObjectRet{
+    func onMenuGetObject(e:EvMenuGetObject):EmMenuGetObjectRet{
         e.isOverride = false
-        return RgfEmMenuGetObjectRet.NoInterface
+        return EmMenuGetObjectRet.NoInterface
     }
     // 在下拉菜单或子菜单已销毁时触发
     func onUnInitMenuPopup(e:EvUnInitMenuPopup):Unit{
@@ -6536,9 +6536,9 @@ public interface IEvent{
         e.isOverride = false
     }
     // 当触摸点指针激活窗口时触发
-    func onPointerActivate(e:EvPointerActivate):RgfEmPointerActivate{
+    func onPointerActivate(e:EvPointerActivate):EmPointerActivate{
         e.isOverride = false
-        return RgfEmPointerActivate.Activate
+        return EmPointerActivate.Activate
     }
     // 当触摸点指针被窗口捕获时触发
     func onPointerCaptureChanged(e:EvPointerCaptureChanged):Unit{

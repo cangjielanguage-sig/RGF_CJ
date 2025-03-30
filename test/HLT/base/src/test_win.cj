@@ -148,7 +148,7 @@ public open class RgfWinTest <: WinBase{
         //mtx.rotation(Float32(count % 360), 150.0, 150.0, MatrixOrder.Prepend);
         //surface.setTransform(mtx);
 
-        //println(TweenFun(0.7,0.0,1.0,Tween.OutQuad))
+        //println(rgfTween(0.7,0.0,1.0,Tween.OutQuad))
         surface.clear(1.0,1.0,1.0,0.5)
         surface.drawLine(10.0,10.0,210.0,10.0,brush,pStrokeStyle:strokeStyle)
         surface.drawLine(10.0,20.0,210.0,20.0,brush)
