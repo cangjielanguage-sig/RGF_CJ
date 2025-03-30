@@ -16,9 +16,11 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF是一个Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。
 
-### 视频教程
+### 教程与案例
 
 本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
+
+更多案例代码与课程代码详见：[链接 RGF_CJ_Example](https://gitcode.com/raozj/RGF_CJ_Example)
 
 ### 项目特性
 
