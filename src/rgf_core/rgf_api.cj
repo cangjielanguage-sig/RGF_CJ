@@ -102,7 +102,7 @@ foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Floa
 *  @param curveType   缓动函数类型
 *  @return 指针
 */
-public func TweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:Tween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,Tween.e2Num(curveType)) } }
+public func rgfTweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:RgfTween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,RgfTween.e2Num(curveType)) } }
 
 @CallingConv[STDCALL]
 foreign func rApiSetCurrentDirectoryToExe():Unit;
