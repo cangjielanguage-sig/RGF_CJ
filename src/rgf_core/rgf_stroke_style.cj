@@ -22,11 +22,11 @@
  */
 package rgf.rgf_core
 
-public open class StrokeStyle <: SfcSubObjBase{
+public open class StrokeStyle <: RgfSfcSubObjBase{
     internal var dashesArray:CPointer<Float32>
     internal var dashesArraySize:Int64
     public init(){
-        super(CPointer<Unit>(),SfcSubObjType.StrokeStyle)
+        super(CPointer<Unit>(),RgfSfcSubObjType.StrokeStyle)
         dashesArray = CPointer<Float32>()
         dashesArraySize = 0
     }
@@ -35,7 +35,7 @@ public open class StrokeStyle <: SfcSubObjBase{
         this.dashesArraySize = arraySize
     }
     internal init(oPtr:CPointer<Unit>,dashesArrayPtr:CPointer<Float32>,arraySize:Int64){
-        super(oPtr,SfcSubObjType.StrokeStyle)
+        super(oPtr,RgfSfcSubObjType.StrokeStyle)
         this.dashesArray = dashesArrayPtr
         this.dashesArraySize = arraySize
     }
@@ -58,45 +58,45 @@ public open class StrokeStyle <: SfcSubObjBase{
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getStartCap ():CapStyle{
+    public func getStartCap ():RgfCapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return CapStyle.num2e(unsafe{ rApiSstyClassGetStartCap(objPtr) })
+        return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetStartCap(objPtr) })
     }
     /**
     *  @brief 获取结束线条帽样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getEndCap ():CapStyle{
+    public func getEndCap ():RgfCapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return CapStyle.num2e(unsafe{ rApiSstyClassGetEndCap(objPtr) })
+        return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetEndCap(objPtr) })
     }
     /**
     *  @brief 获取虚线条帽样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getDashCap ():CapStyle{
+    public func getDashCap ():RgfCapStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return CapStyle.num2e(unsafe{ rApiSstyClassGetDashCap(objPtr) })
+        return RgfCapStyle.num2e(unsafe{ rApiSstyClassGetDashCap(objPtr) })
     }
     /**
     *  @brief 获取虚线样式
     *  @return 线条帽样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getDashStyle ():DashStyle{
+    public func getDashStyle ():RgfDashStyle{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return DashStyle.num2e(unsafe{ rApiSstyClassGetDashStyle(objPtr) })
+        return RgfDashStyle.num2e(unsafe{ rApiSstyClassGetDashStyle(objPtr) })
     }
     /**
     *  @brief 获取线条联接样式
     *  @return 联接样式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getLineJoin ():LineJoin{
+    public func getLineJoin ():RgfLineJoin{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return LineJoin.num2e(unsafe{ rApiSstyClassGetLineJoin(objPtr) })
+        return RgfLineJoin.num2e(unsafe{ rApiSstyClassGetLineJoin(objPtr) })
     }
     /**
     *  @brief 获取虚线偏移量

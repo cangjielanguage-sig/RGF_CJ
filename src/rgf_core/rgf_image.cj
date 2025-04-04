@@ -23,11 +23,11 @@
 package rgf.rgf_core
 import rgf.win_def.*
 
-public abstract class Image <: SfcSubObjBase{
-    internal init(oType:SfcSubObjType){
+public abstract class Image <: RgfSfcSubObjBase{
+    internal init(oType:RgfSfcSubObjType){
         super(CPointer<Unit>(),oType)
     }
-    internal init(oPtr:CPointer<Unit>,oType:SfcSubObjType){
+    internal init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType){
         super(oPtr,oType)
     }
 
@@ -42,8 +42,8 @@ public abstract class Image <: SfcSubObjBase{
     *  @return 矩形
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getRect():Rect{
-        return Rect.toClass(getRectInner())
+    public func getRect():RgfRect{
+        return RgfRect.toClass(getRectInner())
     }
 
     /**

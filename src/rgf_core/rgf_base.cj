@@ -33,8 +33,8 @@ var haveMainWin:Bool = false;
 var mainWinHwnd:HWND = HWND();
 // 以下为实现C类封装的映射机制
 let staticRand: Random = Random()
-let staticCacheMap:HashMap<UIntNative,WinCore> = HashMap()
-let staticMap:HashMap<UIntNative,WinCore> = HashMap()
+let staticCacheMap:HashMap<UIntNative,RgfCore> = HashMap()
+let staticMap:HashMap<UIntNative,RgfCore> = HashMap()
 func gfClassGetCacheHandle():UIntNative{
     var tmp:UIntNative = UIntNative(staticRand.nextUInt32())
     while(staticCacheMap.contains(tmp)){
@@ -42,47 +42,47 @@ func gfClassGetCacheHandle():UIntNative{
     }
     return tmp
 }
-func gfClassSetObjToCacheHandle(Obj:WinCore):UIntNative{
+func gfClassSetObjToCacheHandle(Obj:RgfCore):UIntNative{
     let handle:UIntNative = gfClassGetCacheHandle()
     staticCacheMap.add(handle, Obj)
     return handle
 }
-func gfClassGetObjFromCacheHandle(handle:UIntNative):Option<WinCore>{
+func gfClassGetObjFromCacheHandle(handle:UIntNative):Option<RgfCore>{
     if(staticCacheMap.contains(handle)){
         return staticCacheMap.get(handle)
     }
-    return Option<WinCore>.None
+    return Option<RgfCore>.None
 }
-func gfClassRmvObjFromCacheHandle(hwnd:UIntNative):Option<WinCore>{
+func gfClassRmvObjFromCacheHandle(hwnd:UIntNative):Option<RgfCore>{
     if(staticCacheMap.contains(hwnd)){
         return staticCacheMap.remove(hwnd)
     }
-    return Option<WinCore>.None
+    return Option<RgfCore>.None
 }
-func gfClassSetObjToHandle(hwnd:UIntNative,Obj:WinCore){
+func gfClassSetObjToHandle(hwnd:UIntNative,Obj:RgfCore){
     staticMap.add(hwnd, Obj)
 }
-func gfClassFromHandlePermanent(hwnd:UIntNative):Option<WinCore>{
+func gfClassFromHandlePermanent(hwnd:UIntNative):Option<RgfCore>{
     if(staticMap.contains(hwnd)){
         return staticMap.get(hwnd)
     }
-    return Option<WinCore>.None
+    return Option<RgfCore>.None
 }
-func gfClassRmvObjFromHandle(hwnd:UIntNative):Option<WinCore>{
+func gfClassRmvObjFromHandle(hwnd:UIntNative):Option<RgfCore>{
     if(staticMap.contains(hwnd)){
         return staticMap.remove(hwnd)
     }
-    return Option<WinCore>.None
+    return Option<RgfCore>.None
 }
 @C
 internal struct GFBase {
     var rgfThisId:UIntNative
     var inCache:Bool
-    init(obj:WinCore) {
+    init(obj:RgfCore) {
         inCache = true
         rgfThisId = gfClassSetObjToCacheHandle(obj)
     }
-    init(hwnd:UIntNative,obj:WinCore) {
+    init(hwnd:UIntNative,obj:RgfCore) {
         inCache = false
         rgfThisId = hwnd
         gfClassSetObjToHandle(rgfThisId,obj)
@@ -94,7 +94,7 @@ internal struct GFBase {
             gfClassRmvObjFromHandle(rgfThisId)
         }
     }
-    func getObj():Option<WinCore>{
+    func getObj():Option<RgfCore>{
         if(inCache){
             return gfClassGetObjFromCacheHandle(rgfThisId)
         }else{
@@ -138,8 +138,8 @@ internal enum GFState {
     }
 }
 // ---------------------------------------------------------------------------------------------------- 全局初始化机
-internal class InitAutomaton{
-    public let contextPtr:ContextPtr;
+internal class RgfInitAutomaton{
+    public let contextPtr:RgfContextPtr;
     init() {
         // 初始化RGF绘制库
         contextPtr = rgfInitialize()
@@ -149,11 +149,11 @@ internal class InitAutomaton{
         rgfDestroy(contextPtr);
     }
 }
-let initAutomaton:InitAutomaton = InitAutomaton()
-var context:Option<Context> = Option<Context>.None
+let initAutomaton:RgfInitAutomaton = RgfInitAutomaton()
+var context:Option<RgfContext> = Option<RgfContext>.None
 
 // ---------------------------------------------------------------------------------------------------- 全基类
-internal enum SfcSubObjType {
+internal enum RgfSfcSubObjType {
     | Brush
     | StrokeStyle
     | Bitmap
@@ -171,7 +171,7 @@ internal enum SfcSubObjType {
     | Renderer
     | BindRenderer
 
-    internal const static func e2Num(tk:SfcSubObjType):UInt8{
+    internal const static func e2Num(tk:RgfSfcSubObjType):UInt8{
         return match (tk) {
             case Brush => 0u8
             case StrokeStyle => 1u8
@@ -192,10 +192,10 @@ internal enum SfcSubObjType {
             case _ => 255u8
         }
     }
-    internal operator func ==(right:SfcSubObjType):Bool{
+    internal operator func ==(right:RgfSfcSubObjType):Bool{
         return e2Num(this) == e2Num(right);
     }
-    internal operator func !=(right:SfcSubObjType):Bool{
+    internal operator func !=(right:RgfSfcSubObjType):Bool{
         return e2Num(this) != e2Num(right);
     }
     internal func toString():String{
@@ -244,10 +244,10 @@ public interface IObjLink{
     */
     func set(vAny:Any,vType:Int32):Bool
 }
-sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLink & ToString{
+sealed /*仅包内继承*/ abstract /*抽象类*/ class RgfSfcSubObjBase <: IObjLink & ToString{
     internal var objPtr:CPointer<Unit>;
-    internal var objType:SfcSubObjType;
-    init(oPtr:CPointer<Unit>,oType:SfcSubObjType) {
+    internal var objType:RgfSfcSubObjType;
+    init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType) {
         objPtr = oPtr;  
         objType = oType;
     }
@@ -265,7 +265,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
     public open func release():Bool{
         if(isValid()){
             // 释放对象
-            unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
+            unsafe { rApiSfcSubObjRelease(objPtr,RgfSfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
         }
         return true
@@ -298,7 +298,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
                 return true
             }
         }else if(vType == 1){
-            if(let Some(tp) <- (vAny as SfcSubObjType)){
+            if(let Some(tp) <- (vAny as RgfSfcSubObjType)){
                 objType = tp
                 return true
             }
@@ -320,12 +320,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
         return builder.toString()
     }
 }
-// ---------------------------------------------------------------------------------------------------- WinCore(RGF库窗口核心)
-public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
+// ---------------------------------------------------------------------------------------------------- RgfCore(RGF库窗口核心)
+public open class RgfCore <: ToString & Hashable & Equatable<RgfCore>{
     internal   var basePtr:CPointer<GFBase>
     internal   var basePackage:PackageClass;
     internal   var gfState:GFState
-    public     let surface:Surface = Surface()
+    public     let rgfRenderer:RgfRenderer = RgfRenderer()
     private    var allowRendering:AtomicBool = AtomicBool(false) // 是否允许渲染(类方法涉及到渲染事件时，应该通过此判断能否执行)
     // 0 表示不刷新，>0 自动按照间隔刷新
     private    var refreshInterval:UInt32 = 0;
@@ -334,12 +334,12 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
     private    var callbackBeforeCreate:Option<()->Bool> = Option<()->Bool>.None
     internal func callListenBeforeCreate():Bool{ this.callbackBeforeCreate?() ?? true }
-    private    var callbackRendererCreated:Option<(cSfc:Surface)->Bool> = Option<(cSfc:Surface)->Bool>.None
-    internal func callListenRendererCreated(cSfc:Surface):Bool{ this.callbackRendererCreated?(cSfc) ?? true }
+    private    var callbackRendererCreated:Option<(cSfc:RgfRenderer)->Bool> = Option<(cSfc:RgfRenderer)->Bool>.None
+    internal func callListenRendererCreated(cSfc:RgfRenderer):Bool{ this.callbackRendererCreated?(cSfc) ?? true }
     private    var callbackCreateDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
     internal func callListenCreateDeviceResources():(Bool,Bool){ this.callbackCreateDeviceResources?() ?? (true,true) }
-    private    var callbackOnPaint:Option<(wRect:Rect)->Bool> = Option<(wRect:Rect)->Bool>.None
-    internal func callListenOnPaint(wRect:Rect):Bool{ this.callbackOnPaint?(wRect) ?? true }
+    private    var callbackOnPaint:Option<(wRect:RgfRect)->Bool> = Option<(wRect:RgfRect)->Bool>.None
+    internal func callListenOnPaint(wRect:RgfRect):Bool{ this.callbackOnPaint?(wRect) ?? true }
     private    var callbackDestroyDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
     internal func callListenDestroyDeviceResources():(Bool,Bool){ this.callbackDestroyDeviceResources?() ?? (true,true) }
     private    var callbackRendererDestroyed:Option<()->Bool> = Option<()->Bool>.None
@@ -376,9 +376,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     CPointer<Unit>(basePtr),
                     {cThis:CContext, hwnd:HWND, uMsg:UInt32, wParam:WPARAM, lParam:LPARAM=> 
                         let tmp:GFBase = CPointer<GFBase>(cThis).read()
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             if(uMsg == 0x0081/*WM_NCCREATE*/){
                                 // 更新类状态为创建完成
                                 obj.gfState = GFState.Created
@@ -407,7 +407,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 窗口创建完成函数挂载
                     {cThis:CContext, hwnd:HWND=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         tmp.release()
                         if(objOpt.isSome()){
                             CPointer<GFBase>(cThis).write(GFBase(hwnd.toUIntNative(),objOpt.getOrThrow()))
@@ -416,9 +416,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 设备创建函数挂载
                     {cThis:CContext=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
                                 // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
                                 let preRet:(Bool,Bool) = obj.callListenCreateDeviceResources();
@@ -436,9 +436,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 设备销毁函数挂载
                     {cThis:CContext=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
                                 // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
                                 let preRet:(Bool,Bool) = obj.callListenDestroyDeviceResources();
@@ -456,11 +456,11 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 窗口绘制函数挂载
                     {cThis:CContext,wRect:RECT=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
-                                let tmp:Rect = Rect(wRect.left,wRect.top,wRect.right,wRect.bottom)
+                                let tmp:RgfRect = RgfRect(wRect.left,wRect.top,wRect.right,wRect.bottom)
                                 if(obj.callListenOnPaint(tmp)){
                                     obj.onPaint(tmp)
                                 }
@@ -470,9 +470,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 窗口创建完成回调
                     {cThis:CContext,hwnd:HWND,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32 =>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             // 判断当前窗口是否为主窗口
                             if(rgfWinIsMainWin(obj)){
                                 mainWinHwnd = hwnd
@@ -490,14 +490,14 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 渲染表面就绪
                     {cThis:CContext,cSfc:RgfSfc=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             // 内部渲染表面就绪
-                            obj.surface.objPtr = cSfc
+                            obj.rgfRenderer.objPtr = cSfc
                             // 调用事件
-                            if(obj.callListenRendererCreated(obj.surface)){
-                                obj.rendererCreated(obj.surface);
+                            if(obj.callListenRendererCreated(obj.rgfRenderer)){
+                                obj.rendererCreated(obj.rgfRenderer);
                             }
                             // 表面允许渲染
                             obj.allowRendering.store(true);
@@ -506,9 +506,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 渲染表面释放
                     {cThis:CContext=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             // 释放前结束定时渲染
                             if(!obj.autoRefresh.isNone()){
                                 // 设备资源销毁之前，则窗口及时停止定时刷新
@@ -521,15 +521,15 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                                 obj.rendererDestroyed();
                             }
                             // 内部渲染表面清除
-                            obj.surface.release()
+                            obj.rgfRenderer.release()
                         }
                     },
                     // 生命周期伊始
                     {cThis:CContext=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.callListenBeforeCreate()){
                                 obj.beforeCreate();
                             }
@@ -538,9 +538,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 窗口销毁前
                     {cThis:CContext=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             if(obj.callListenBeforeDestroy()){
                                 obj.beforeDestroy();
                             }
@@ -549,9 +549,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     // 窗口已销毁
                     {cThis:CContext=>
                         let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
+                        let objOpt:Option<RgfCore> = tmp.getObj()
                         if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
+                            let obj:RgfCore = objOpt.getOrThrow()
                             // 此处自动释放主窗口标识
                             if(rgfWinIsMainWin(obj) && haveMainWin){
                                 haveMainWin = false;
@@ -574,18 +574,17 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     }
     // 创建窗口
     internal func create(
-        winCtxt:WinContext,lpWindowName:String,
+        winCtxt:RgfWinContext,lpWindowName:String,
 		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
 		hWndParent:HWND,
 		dwExStyle:DWORD,
 		dwStyle:DWORD,
-		bgMod:BackGroundMod, 
-		/*token:Context,*/
-		sdog:Substrate,
+		bgMod:RgfBackGroundMod, 
+		token:RgfContext, 
+		sdog:RgfSubstrate,
         layered:Bool,
         drawInterval:UInt32
     ):HWND{
-        //if(context.isNone()){ return HWND() } // 交由 createWin 中的卫语句处理
         if(gfState == GFState.Initialized){
             let winName:LPWSTR = unsafe{ rgfStrToWcharStr(lpWindowName) }
             // 若启动定时器定时渲染，则禁止系统渲染消息触发渲染
@@ -603,12 +602,12 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     if(layered){ dwExStyle | 0x00080000/*WS_EX_LAYERED*/ }else{ dwExStyle },
                     dwStyle,
                     match(bgMod){
-                        case BackGroundMod.CoverAutoDraw => 0
+                        case RgfBackGroundMod.CoverAutoDraw => 0
                         case _ => 1
                     },
-                    context.getOrThrow().ctxtPtr,
+                    token.ctxtPtr,
                     match(sdog){
-                        case Substrate.Direct2D => 0
+                        case RgfSubstrate.Direct2D => 0
                         case _ => 1
                     }
                 ); 
@@ -622,14 +621,14 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         return unsafe { CPointer() }
     }
     /*internal func createLayered(
-        winCtxt:WinContext,lpWindowName:String,
+        winCtxt:RgfWinContext,lpWindowName:String,
 		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
 		hWndParent:HWND,
 		dwExStyle:DWORD,
 		dwStyle:DWORD,
-		bgMod:BackGroundMod, 
-		token:Context,
-        sdog:Substrate,
+		bgMod:RgfBackGroundMod, 
+		token:RgfContext,
+        sdog:RgfSubstrate,
         drawInterval:UInt32
     ):HWND{
         if(gfState == GFState.Initialized){
@@ -647,12 +646,12 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     dwExStyle,
                     dwStyle,
                     match(bgMod){
-                        case BackGroundMod.CoverAutoDraw => 0
+                        case RgfBackGroundMod.CoverAutoDraw => 0
                         case _ => 1
                     },
                     token.ctxtPtr,
                     match(sdog){
-                        case Substrate.Direct2D => 0
+                        case RgfSubstrate.Direct2D => 0
                         case _ => 1
                     }
                 ); 
@@ -712,26 +711,25 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @param drawInterval  绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)
     *  @return 窗口句柄
     */
-    public func createWin(
-        winCtxt:WinContext,lpWindowName:String,
+    public open func createWin(
+        winCtxt:RgfWinContext,lpWindowName:String,
 		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
 		hWndParent:RgfHwnd,
+		dwExStyle:UInt32,
 		dwStyle:UInt32,
-		/*token:Context,*/
-        dwExStyle!:UInt32 = WinStyleEx.e2n(WinStyleEx.Default),
-		substrate!:Substrate = Substrate.Direct2D,
-        layered!:Bool = false,
-        bgMod!:BackGroundMod = BackGroundMod.CoverNotDraw, 
-        drawInterval!:UInt32 = 0
+		token:RgfContext, 
+		substrate!:RgfSubstrate,
+        layered!:Bool,
+        bgMod!:RgfBackGroundMod, 
+        drawInterval!:UInt32
     ):RgfHwnd{
-        if(context.isNone()){ return 0 }
         if(initialize()){
             if(rgfWinSetMainWin(this,!haveMainWin)){ 
                 if(!haveMainWin){
                     haveMainWin = true
                 } 
             }
-            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(rgfUll2Ptr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,drawInterval).toUIntNative()
+            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(rgfUll2Ptr(hWndParent)),dwExStyle,dwStyle,bgMod,token,substrate,layered,drawInterval).toUIntNative()
         }
         return 0
     }
@@ -781,10 +779,10 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     public open func beforeCreate():Unit{}
     /**
     *  @brief 事件 - 渲染表面已创建
-    *  @param cSfc      渲染表面对象 (在后续事件中通过 surface 成员变量访问)
+    *  @param cSfc      渲染表面对象 (在后续事件中通过 rgfRenderer 成员变量访问)
     *  @note 本事件触发在渲染表面创建后，但此时设备相关资源尚未创建
     */
-    public open func rendererCreated(cSfc:Surface):Unit{ surface.setAntialias(Antialias.HighQuality) }
+    public open func rendererCreated(cSfc:RgfRenderer):Unit{ rgfRenderer.setAntialiasMode(RgfAntialiasMode.HighQuality) }
     // 创建设备/渲染相关资源
     /**
     *  @brief 事件 - 创建设备相关/渲染相关资源
@@ -796,7 +794,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @param wRect     需要重绘的矩形
     *  @note 当窗口需要重新绘制时，会通过本事件传递需要重绘的部分
     */
-    public open func onPaint(wRect:Rect):Unit{}
+    public open func onPaint(wRect:RgfRect):Unit{}
     /**
     *  @brief 事件 - 销毁设备相关/渲染相关资源
     *  @note 本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源
@@ -823,11 +821,11 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     /** @brief 监听式事件 - 创建之前 */
     public func listenBeforeCreate(callback:()->Bool){callbackBeforeCreate = callback}
     /** @brief 监听式事件 - 渲染表面已创建 */
-    public func listenRendererCreated(callback:(cSfc:Surface)->Bool){callbackRendererCreated = callback}
+    public func listenRendererCreated(callback:(cSfc:RgfRenderer)->Bool){callbackRendererCreated = callback}
     /** @brief 监听式事件 - 创建设备相关/渲染相关资源 */
     public func listenCreateDeviceResources(callback:()->(Bool,Bool)){callbackCreateDeviceResources = callback}
     /** @brief 监听式事件 - 绘制 */
-    public func listenOnPaint(callback:(wRect:Rect)->Bool){callbackOnPaint = callback}
+    public func listenOnPaint(callback:(wRect:RgfRect)->Bool){callbackOnPaint = callback}
     /** @brief 监听式事件 - 销毁设备相关/渲染相关资源 */
     public func listenDestroyDeviceResources(callback:()->(Bool,Bool)){callbackDestroyDeviceResources = callback}
     /** @brief 监听式事件 - 窗口渲染表面将释放 */
@@ -849,12 +847,12 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     @When[debug]
-    public func draw(wRect!:Option<Rect> = Option.None):Bool{
+    public func draw(wRect!:Option<RgfRect> = Option.None):Bool{
         if(gfState >= GFState.Created && allowRendering.load()){
             if(wRect.isNone()){
-                unsafe { rApiGfClassCallPaint (basePackage,surface.getRectInner()); }
+                unsafe { rApiGfClassCallPaint (basePackage,rgfRenderer.getRectInner()); }
             }else{
-                let tmp:Rect = wRect.getOrThrow()
+                let tmp:RgfRect = wRect.getOrThrow()
                 unsafe { rApiGfClassCallPaint (basePackage,RECT(tmp.left,tmp.top,tmp.right,tmp.bottom)); }
             }
             return true
@@ -869,12 +867,12 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当并发渲染请求过多时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
     */
     @When[!debug]
-    public func draw(wRect!:Option<Rect> = Option.None):Bool{
+    public func draw(wRect!:Option<RgfRect> = Option.None):Bool{
         if(gfState >= GFState.Created && allowRendering.load()){
             if(wRect.isNone()){
-                unsafe { rApiGfClassCallPaint (basePackage,surface.getRectInner()); }
+                unsafe { rApiGfClassCallPaint (basePackage,rgfRenderer.getRectInner()); }
             }else{
-                let tmp:Rect = wRect.getOrThrow()
+                let tmp:RgfRect = wRect.getOrThrow()
                 unsafe { rApiGfClassCallPaint (basePackage,RECT(tmp.left,tmp.top,tmp.right,tmp.bottom)); }
             }
             return true
@@ -923,15 +921,15 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         }
         throw Exception(rgfErrorWinUncreated)
     }
-    public operator func ==(rhs: WinCore): Bool{
+    public operator func ==(rhs: RgfCore): Bool{
         return hashCode() == rhs.hashCode()
     }
-    public operator func !=(rhs: WinCore): Bool{
+    public operator func !=(rhs: RgfCore): Bool{
         return hashCode() != rhs.hashCode()
     }
 }
-// ---------------------------------------------------------------------------------------------------- WinBase(RGF库窗口类,携带窗口方法)
-public interface IWinMethod {
+// ---------------------------------------------------------------------------------------------------- RgfBase(RGF库窗口类,携带窗口方法)
+public interface IRgfBaseMethod {
     // 扩展实现 hWnd 时应该确保其中进行了窗口的有效性验证 例如：if(obj.gfState >= GFState.Created) 或 isCreated()
     prop hWnd:RgfHwnd
 
@@ -939,34 +937,34 @@ public interface IWinMethod {
 
     /**
     *  @brief 获取客户区矩形
-    *  @return Rect
+    *  @return RgfRect
     *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
     */
-    func getClientRect():Rect{ 
+    func getClientRect():RgfRect{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
         let retv:Bool = winGetClientRect(hwnd,lpRect)
         let retRect:RECT = unsafe{ lpRect.read() }
         unsafe{ LibC.free<RECT>(lpRect) }
         if(retv){
-            return Rect.toClass(retRect)
+            return RgfRect.toClass(retRect)
         }else{
             throw WinException(winGetLastError())
         }
     }
     /**
     *  @brief 获取窗口矩形
-    *  @return Rect
+    *  @return RgfRect
     *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
     */
-    func getWindowRect():Rect{
+    func getWindowRect():RgfRect{
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
         let retv:Bool = winGetWindowRect(hwnd,lpRect)
         let retRect:RECT = unsafe{ lpRect.read() }
         unsafe{ LibC.free<RECT>(lpRect) }
         if(retv){
-            return Rect.toClass(retRect)
+            return RgfRect.toClass(retRect)
         }else{
             throw WinException(winGetLastError())
         }
@@ -977,7 +975,7 @@ public interface IWinMethod {
     *  @return 是否为子窗口
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
-    func isChild(parent:WinCore):Bool{ 
+    func isChild(parent:RgfCore):Bool{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         if(parent.gfState >= GFState.Created){
             return unsafe{ winIsChild(hwnd,unsafe { rApiGfClassGetHWND (parent.basePackage) }) } 
@@ -990,7 +988,7 @@ public interface IWinMethod {
     *  @return 是否为子窗口
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
-    func isChild(parent:IWinMethod):Bool{ 
+    func isChild(parent:IRgfBaseMethod):Bool{ 
         return isChild(parent.hWnd)
     }
     /**
@@ -1017,7 +1015,7 @@ public interface IWinMethod {
     *  @return 原父窗口句柄，失败则为 0
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
-    func setParent(parent:WinCore):RgfHwnd{ 
+    func setParent(parent:RgfCore):RgfHwnd{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         if(parent.gfState >= GFState.Created){
             return unsafe{ winSetParent(hwnd,unsafe { rApiGfClassGetHWND (parent.basePackage) }).toUIntNative() } 
@@ -1030,7 +1028,7 @@ public interface IWinMethod {
     *  @return 原父窗口句柄，失败则为 0
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
-    func setParent(parent:IWinMethod):RgfHwnd{ 
+    func setParent(parent:IRgfBaseMethod):RgfHwnd{ 
         return setParent(parent.hWnd)
     }
     /**
@@ -1227,7 +1225,7 @@ public interface IWinMethod {
     *  @return 是否成功
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func move(rect: Rect):Bool{
+    func move(rect: RgfRect):Bool{
         return move(rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
     }
     /**
@@ -1236,7 +1234,7 @@ public interface IWinMethod {
     *  @return 是否成功
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func move(rect: FRect):Bool{
+    func move(rect: RgfFRect):Bool{
         return move(Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
     }
     /**
@@ -1246,13 +1244,13 @@ public interface IWinMethod {
     *  @return 转换后点
     *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
     */
-    func clientToScreen(point:Point):Point{ 
+    func clientToScreen(point:RgfPoint):RgfPoint{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let ptr = unsafe{ LibC.malloc<POINT>() }
         unsafe{ ptr.write(point.toStruct()) }
-        var retvPt:Option<Point> = Option<Point>.None
+        var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
         if(winClientToScreen(hwnd,ptr)){
-            retvPt = Point.toClass( unsafe{ ptr.read() } )
+            retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
         }
         unsafe{ LibC.free(ptr) }
         if(retvPt.isSome()){
@@ -1268,13 +1266,13 @@ public interface IWinMethod {
     *  @return 转换后点
     *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
     */
-    func screenToClient(point:Point):Point{ 
+    func screenToClient(point:RgfPoint):RgfPoint{ 
         let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
         let ptr = unsafe{ LibC.malloc<POINT>() }
         unsafe{ ptr.write(point.toStruct()) }
-        var retvPt:Option<Point> = Option<Point>.None
+        var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
         if(winScreenToClient(hwnd,ptr)){
-            retvPt = Point.toClass( unsafe{ ptr.read() } )
+            retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
         }
         unsafe{ LibC.free(ptr) }
         if(retvPt.isSome()){
@@ -1303,7 +1301,7 @@ public interface IWinMethod {
         return unsafe { winReleaseDC (hwnd,rgfUtilRgfHdcToHdc(hdc)) }
     }
 }
-public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
+public open class RgfBase <: RgfCore & IRgfBaseMethod /*& IEventMethod*/ {
     /*public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
         if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
             return retv
@@ -1348,8 +1346,8 @@ public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
 
-internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
-internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
+internal var rgfCallBackCreate:Option<(context:RgfContext)->Unit> = Option<(context:RgfContext)->Unit>.None
+internal var rgfCallBackDestroy:Option<(context:RgfContext)->Unit> = Option<(context:RgfContext)->Unit>.None
 
 @C
 internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
@@ -1358,11 +1356,11 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 消息缓存对象
     let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
     // 初始化RGF绘制库(由全局初始化自动机接管)
-    //let contextPtr:ContextPtr = rgfInitialize()
+    //let contextPtr:RgfContextPtr = rgfInitialize()
     // 创建上下文对象
-    context = Context(initAutomaton.contextPtr,hInst)
+    context = RgfContext(initAutomaton.contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
-    rgfCallBackCreate?();
+    rgfCallBackCreate?(context.getOrThrow());
     // --------------------------- }
     while(haveMainWin && winGetMessageW(msg,HWND(),0,0)){
         if(!winIsDialogMessageW(mainWinHwnd,msg)){
@@ -1373,7 +1371,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
         }
     }
     // --------------------------- 窗口相关资源销毁{
-    rgfCallBackDestroy?();
+    rgfCallBackDestroy?(context.getOrThrow());
     // --------------------------- }
     unsafe{ 
         // 销毁前方创建的消息资源
@@ -1391,8 +1389,8 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
 public func rgfMain(
-    create:()->Unit,
-    destroy:()->Unit
+    create:(context:RgfContext)->Unit,
+    destroy:(context:RgfContext)->Unit
 ):Unit{
     // 设置控制台为 UTF-8 输出模式，允许显示中文
     // 本部分交由开发者自己决定
@@ -1419,8 +1417,8 @@ public func rgfMain(
             // 关闭句柄
             winCloseHandle(uiThread);
             // 清理全局依赖
-            rgfCallBackCreate = Option<()->Unit>.None
-            rgfCallBackDestroy = Option<()->Unit>.None
+            rgfCallBackCreate = Option<(context:RgfContext)->Unit>.None
+            rgfCallBackDestroy = Option<(context:RgfContext)->Unit>.None
         } else {
             // 创建线程失败
             throw WinException(winGetLastError())

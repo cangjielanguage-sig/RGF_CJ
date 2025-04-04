@@ -1,4 +1,4 @@
-# WinCore
+# RgfCore
 
 ## 成员属性
 
@@ -30,15 +30,15 @@ public prop hWnd:RgfHwnd
 */
 
 public open func createWin(
-    winCtxt:WinContext,lpWindowName:String,
+    winCtxt:RgfWinContext,lpWindowName:String,
     x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
     hWndParent:RgfHwnd,
     dwExStyle:DWORD,
     dwStyle:DWORD,
-    token:Context, 
-    substrate!:Substrate,
+    token:RgfContext, 
+    substrate!:RgfSubstrate,
     layered!:Bool,
-    bgMod!:BackGroundMod, 
+    bgMod!:RgfBackGroundMod, 
     drawInterval!:UInt32
 ):RgfHwnd
 ```
@@ -58,7 +58,7 @@ public open func destroyWin()
 *  @return 是否成功调用
 *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当并发渲染请求过多时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
 */
-public func draw(wRect!:Option<Rect> = Option.None):Bool
+public func draw(wRect!:Option<RgfRect> = Option.None):Bool
 ```
 
 ### 窗口是否已经创建
@@ -124,10 +124,10 @@ public open func beforeCreate():Unit
 ### 渲染表面已创建
 ```cangjie
 /**
-*  @param cSfc      渲染表面对象 (在后续事件中通过 surface 成员变量访问)
+*  @param cSfc      渲染表面对象 (在后续事件中通过 rgfRenderer 成员变量访问)
 *  @note 本事件触发在渲染表面创建后，但此时设备相关资源尚未创建
 */
-public open func rendererCreated(cSfc:Surface):Unit
+public open func rendererCreated(cSfc:RgfRenderer):Unit
 ```
 
 ### 创建设备相关/渲染相关资源
@@ -144,7 +144,7 @@ public open func createDeviceResources():Bool
 *  @param wRect     需要重绘的矩形
 *  @note 当窗口需要重新绘制时，会通过本事件传递需要重绘的部分
 */
-public open func onPaint(wRect:Rect):Unit
+public open func onPaint(wRect:RgfRect):Unit
 ```
 
 ### 销毁设备相关/渲染相关资源
@@ -190,7 +190,7 @@ public func listenBeforeCreate(callback:()->Bool)
 ### 渲染表面已创建
 ```cangjie
 /** 末位返回 Bool 表示是否继续执行类自身回调函数 */
-public func listenRendererCreated(callback:(cSfc:Surface)->Bool)
+public func listenRendererCreated(callback:(cSfc:RgfRenderer)->Bool)
 ```
 
 ### 创建设备相关/渲染相关资源
@@ -202,7 +202,7 @@ public func listenCreateDeviceResources(callback:()->(Bool,Bool))
 ### 绘制
 ```cangjie
 /** 末位返回 Bool 表示是否继续执行类自身回调函数 */
-public func listenOnPaint(callback:(wRect:Rect)->Bool)
+public func listenOnPaint(callback:(wRect:RgfRect)->Bool)
 ```
 
 ### 销毁设备相关/渲染相关资源

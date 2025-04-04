@@ -22,12 +22,12 @@
  */
 package rgf.rgf_core
 
-public open class Path <: SfcSubObjBase{
+public open class Path <: RgfSfcSubObjBase{
     public init(){
-        super(CPointer<Unit>(),SfcSubObjType.Path)
+        super(CPointer<Unit>(),RgfSfcSubObjType.Path)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,SfcSubObjType.Path)
+        super(oPtr,RgfSfcSubObjType.Path)
     }
 
     /**
@@ -36,9 +36,9 @@ public open class Path <: SfcSubObjBase{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func setFillMode (mode:FillMode):Bool{
+    public func setFillMode (mode:RgfFillMode):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ rApiPathClassSetFillMode(objPtr,FillMode.e2Num(mode)) }
+        return unsafe{ rApiPathClassSetFillMode(objPtr,RgfFillMode.e2Num(mode)) }
     }
     /**
     *  @brief 开始描绘
@@ -84,9 +84,9 @@ public open class Path <: SfcSubObjBase{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func endFigure (figureEnd:FigureEnd):Bool{
+    public func endFigure (figureEnd:RgfFigureEnd):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return unsafe{ rApiPathClassEndFigure(objPtr,FigureEnd.e2Num(figureEnd)) }
+        return unsafe{ rApiPathClassEndFigure(objPtr,RgfFigureEnd.e2Num(figureEnd)) }
     }
     /**
     *  @brief 关闭

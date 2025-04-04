@@ -3,22 +3,24 @@ import rgf.rgf_core.*
 import std.time.{ DateTime }
 import std.collection.{ArrayList}
 
-public open class RgfWinTest <: WinBase{
+public open class RgfWinTest <: RgfBase{
     public init (){
     }
 
     // 创建窗口
     public open func createWin(
-        winCtxt:WinContext,lpWindowName:String,
+        winCtxt:RgfWinContext,lpWindowName:String,
 		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
 		parent:RgfHwnd,
 		dwExStyle:UInt32,
 		dwStyle:UInt32,
-		substrate!:Substrate,
+		token:RgfContext, 
+		substrate!:RgfSubstrate,
         layered!:Bool
     ):RgfHwnd{
+        // 创建窗口
         return super.createWin(
-            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwStyle,dwExStyle:dwExStyle,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw,drawInterval:0
+            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwExStyle,dwStyle,token,substrate:substrate,layered:layered,bgMod:RgfBackGroundMod.CoverNotDraw,drawInterval:0
         ) 
     }
 
@@ -43,7 +45,7 @@ public open class RgfWinTest <: WinBase{
         println("beforeCreate")
     }
     // 窗口渲染表面已创建
-    public override open func rendererCreated(cSfc:Surface):Unit{
+    public override open func rendererCreated(cSfc:RgfRenderer):Unit{
         println("rendererCreated")
     }
     // 创建设备/渲染相关资源
@@ -52,9 +54,9 @@ public open class RgfWinTest <: WinBase{
         return true;
     }
     // 绘制窗口
-    public override open func onPaint(wRect:Rect):Unit{
+    public override open func onPaint(wRect:RgfRect):Unit{
         // 绘制白色窗口
-        surface.clear(1.0,1.0,1.0,1.0)
+        rgfRenderer.clear(1.0,1.0,1.0,1.0)
     }
     // 销毁设备/渲染相关资源
     public override open func destroyDeviceResources():Bool{

@@ -23,12 +23,12 @@
 package rgf.rgf_core
 import rgf.win_def.*
 
-public enum FlowDirection{
+public enum RgfTxtFlowDirection{
     |TopToBottom
     |BottomToTop
     |LeftToRight
     |RightToLeft
-    internal const static func num2e(num:UInt8):FlowDirection{
+    internal const static func num2e(num:UInt8):RgfTxtFlowDirection{
         return match (num) {
             case 0u8 => TopToBottom
             case 1u8 => BottomToTop
@@ -36,7 +36,7 @@ public enum FlowDirection{
             case _ => RightToLeft
         }
     }
-    internal const static func e2Num(tk:FlowDirection):UInt8{
+    internal const static func e2Num(tk:RgfTxtFlowDirection):UInt8{
         return match (tk) {
             case TopToBottom => 0u8
             case BottomToTop => 1u8
@@ -45,7 +45,7 @@ public enum FlowDirection{
         }
     }
 }
-public enum RenderingMode{
+public enum RgfTxtRenderingMode{
     |Default
     |Aliased
     |GdiClassic
@@ -53,7 +53,7 @@ public enum RenderingMode{
     |Natural
     |NaturalSymmetric
     |Outline
-    internal const static func num2e(num:UInt8):RenderingMode{
+    internal const static func num2e(num:UInt8):RgfTxtRenderingMode{
         return match (num) {
             case 0u8 => Default
             case 1u8 => Aliased
@@ -64,7 +64,7 @@ public enum RenderingMode{
             case _ => Outline
         }
     }
-    internal const static func e2Num(tk:RenderingMode):UInt8{
+    internal const static func e2Num(tk:RgfTxtRenderingMode):UInt8{
         return match (tk) {
             case Default => 0u8
             case Aliased => 1u8
@@ -76,7 +76,7 @@ public enum RenderingMode{
         }
     }
 }
-public enum FontWeight{
+public enum RgfTxtFontWeight{
     |Thin
     |ExtraLight
     |Light
@@ -88,7 +88,7 @@ public enum FontWeight{
     |ExtraBold
     |Black
     |ExtraBlack
-    internal const static func num2e(num:UInt16):FontWeight{
+    internal const static func num2e(num:UInt16):RgfTxtFontWeight{
         return match (num) {
             case 100u16 => Thin
             case 200u16 => ExtraLight
@@ -103,7 +103,7 @@ public enum FontWeight{
             case _ => ExtraBlack
         }
     }
-    internal const static func e2Num(tk:FontWeight):UInt16{
+    internal const static func e2Num(tk:RgfTxtFontWeight):UInt16{
         return match (tk) {
             case Thin => 100u16
             case ExtraLight => 200u16
@@ -119,18 +119,18 @@ public enum FontWeight{
         }
     }
 }
-public enum FontStyle{
+public enum RgfTxtFontStyle{
     |Normal
     |Oblique
     |Italic
-    internal const static func num2e(num:UInt8):FontStyle{
+    internal const static func num2e(num:UInt8):RgfTxtFontStyle{
         return match (num) {
             case 0u8 => Normal
             case 1u8 => Oblique
             case _ => Italic
         }
     }
-    internal const static func e2Num(tk:FontStyle):UInt8{
+    internal const static func e2Num(tk:RgfTxtFontStyle):UInt8{
         return match (tk) {
             case Normal => 0u8
             case Oblique => 1u8
@@ -138,7 +138,7 @@ public enum FontStyle{
         }
     }
 }
-public enum FontStretch{
+public enum RgfTxtFontStretch{
     |Undefined
     |UltraCondensed
     |ExtraCondensed
@@ -149,7 +149,7 @@ public enum FontStretch{
     |Expanded
     |ExtraExpanded
     |UltraExpanded
-    internal const static func num2e(num:UInt8):FontStretch{
+    internal const static func num2e(num:UInt8):RgfTxtFontStretch{
         return match (num) {
             case 0u8 => Undefined
             case 1u8 => UltraCondensed
@@ -163,7 +163,7 @@ public enum FontStretch{
             case _ => UltraExpanded
         }
     }
-    internal const static func e2Num(tk:FontStretch):UInt8{
+    internal const static func e2Num(tk:RgfTxtFontStretch):UInt8{
         return match (tk) {
             case Undefined => 0u8
             case UltraCondensed => 1u8
@@ -178,18 +178,18 @@ public enum FontStretch{
         }
     }
 }
-public enum LineSpacingMethod{
+public enum RgfTxtLineSpacingMethod{
     |Default
     |Uniform
     |Proportional
-    internal const static func num2e(num:UInt8):LineSpacingMethod{
+    internal const static func num2e(num:UInt8):RgfTxtLineSpacingMethod{
         return match (num) {
             case 0u8 => Default
             case 1u8 => Uniform
             case _ => Proportional
         }
     }
-    internal const static func e2Num(tk:LineSpacingMethod):UInt8{
+    internal const static func e2Num(tk:RgfTxtLineSpacingMethod):UInt8{
         return match (tk) {
             case Default => 0u8
             case Uniform => 1u8
@@ -197,18 +197,18 @@ public enum LineSpacingMethod{
         }
     }
 }
-public enum ParagraphAlignment{
+public enum RgfTxtParagraphAlignment{
     |Near
     |Far
     |Center
-    internal const static func num2e(num:UInt8):ParagraphAlignment{
+    internal const static func num2e(num:UInt8):RgfTxtParagraphAlignment{
         return match (num) {
             case 0u8 => Near
             case 1u8 => Far
             case _ => Center
         }
     }
-    internal const static func e2Num(tk:ParagraphAlignment):UInt8{
+    internal const static func e2Num(tk:RgfTxtParagraphAlignment):UInt8{
         return match (tk) {
             case Near => 0u8
             case Far => 1u8
@@ -216,12 +216,12 @@ public enum ParagraphAlignment{
         }
     }
 }
-public enum ReadingDirection{
+public enum RgfTxtReadingDirection{
     |LeftToRight
     |RightToLeft
     |TopToBottom
     |BottomToTop
-    internal const static func num2e(num:UInt8):ReadingDirection{
+    internal const static func num2e(num:UInt8):RgfTxtReadingDirection{
         return match (num) {
             case 0u8 => LeftToRight
             case 1u8 => RightToLeft
@@ -229,7 +229,7 @@ public enum ReadingDirection{
             case _ => BottomToTop
         }
     }
-    internal const static func e2Num(tk:ReadingDirection):UInt8{
+    internal const static func e2Num(tk:RgfTxtReadingDirection):UInt8{
         return match (tk) {
             case LeftToRight => 0u8
             case RightToLeft => 1u8
@@ -238,12 +238,12 @@ public enum ReadingDirection{
         }
     }
 }
-public enum TextAlignment{
+public enum RgfTxtTextAlignment{
     |Leading
     |Trailing
     |Center
     |Justified
-    internal const static func num2e(num:UInt8):TextAlignment{
+    internal const static func num2e(num:UInt8):RgfTxtTextAlignment{
         return match (num) {
             case 0u8 => Leading
             case 1u8 => Trailing
@@ -251,7 +251,7 @@ public enum TextAlignment{
             case _ => Justified
         }
     }
-    internal const static func e2Num(tk:TextAlignment):UInt8{
+    internal const static func e2Num(tk:RgfTxtTextAlignment):UInt8{
         return match (tk) {
             case Leading => 0u8
             case Trailing => 1u8
@@ -260,13 +260,13 @@ public enum TextAlignment{
         }
     }
 }
-public enum WordWrapping{
+public enum RgfTxtWordWrapping{
     |Wrap
     |NoWrap
     |EmergencyBreak
     |WholeWord
     |Character
-    internal const static func num2e(num:UInt8):WordWrapping{
+    internal const static func num2e(num:UInt8):RgfTxtWordWrapping{
         return match (num) {
             case 0u8 => Wrap
             case 1u8 => NoWrap
@@ -275,7 +275,7 @@ public enum WordWrapping{
             case _ => Character
         }
     }
-    internal const static func e2Num(tk:WordWrapping):UInt8{
+    internal const static func e2Num(tk:RgfTxtWordWrapping):UInt8{
         return match (tk) {
             case Wrap => 0u8
             case NoWrap => 1u8
@@ -285,18 +285,18 @@ public enum WordWrapping{
         }
     }
 }
-public enum TrimmingGranularity{
+public enum RgfTxtTrimmingGranularity{
     |None
     |Character
     |Word
-    internal const static func num2e(num:UInt8):TrimmingGranularity{
+    internal const static func num2e(num:UInt8):RgfTxtTrimmingGranularity{
         return match (num) {
             case 0u8 => None
             case 1u8 => Character
             case _ => Word
         }
     }
-    internal const static func e2Num(tk:TrimmingGranularity):UInt8{
+    internal const static func e2Num(tk:RgfTxtTrimmingGranularity):UInt8{
         return match (tk) {
             case None => 0u8
             case Character => 1u8
@@ -306,7 +306,7 @@ public enum TrimmingGranularity{
 }
 
 @C
-internal struct TextMetrics_{
+internal struct RgfTxtTextMetrics_{
     public var left:Float32;
     public var top:Float32;
     public var width:Float32;
@@ -337,8 +337,8 @@ internal struct TextMetrics_{
         this.maxBidiReorderingDepth = maxBidiReorderingDepth;
         this.lineCount = lineCount;
     }
-    internal func toClass():TextMetrics{
-        return TextMetrics(
+    internal func toClass():RgfTxtTextMetrics{
+        return RgfTxtTextMetrics(
             left:this.left,
             top:this.top,
             width:this.width,
@@ -351,7 +351,7 @@ internal struct TextMetrics_{
         )
     }
 }
-public class TextMetrics{
+public class RgfTxtTextMetrics{
     public let left:Float32;
     public let top:Float32;
     public let width:Float32;
@@ -382,8 +382,8 @@ public class TextMetrics{
         this.maxBidiReorderingDepth = maxBidiReorderingDepth;
         this.lineCount = lineCount;
     }
-    internal func toStruct():TextMetrics_{
-        return TextMetrics_(
+    internal func toStruct():RgfTxtTextMetrics_{
+        return RgfTxtTextMetrics_(
             left:this.left,
             top:this.top,
             width:this.width,
@@ -397,7 +397,7 @@ public class TextMetrics{
     }
 }
 @C
-internal struct ClusterMetrics_{
+internal struct RgfTxtClusterMetrics_{
     public var width:Float32;
     public var length:UInt16;
     public var canWrapLineAfter:UInt16;
@@ -425,8 +425,8 @@ internal struct ClusterMetrics_{
         this.isRightToLeft = isRightToLeft;
         this.padding = padding;
     }
-    internal func toClass():ClusterMetrics{
-        return ClusterMetrics(
+    internal func toClass():RgfTxtClusterMetrics{
+        return RgfTxtClusterMetrics(
             width:this.width,
             length:this.length,
             canWrapLineAfter:this.canWrapLineAfter,
@@ -438,7 +438,7 @@ internal struct ClusterMetrics_{
         )
     }
 }
-public class ClusterMetrics{
+public class RgfTxtClusterMetrics{
     public let width:Float32;
     public let length:UInt16;
     public let canWrapLineAfter:UInt16;
@@ -466,8 +466,8 @@ public class ClusterMetrics{
         this.isRightToLeft = isRightToLeft;
         this.padding = padding;
     }
-    internal func toStruct():ClusterMetrics_{
-        return ClusterMetrics_(
+    internal func toStruct():RgfTxtClusterMetrics_{
+        return RgfTxtClusterMetrics_(
             width:this.width,
             length:this.length,
             canWrapLineAfter:this.canWrapLineAfter,
@@ -480,7 +480,7 @@ public class ClusterMetrics{
     }
 }
 @C
-internal struct LineMetrics_{
+internal struct RgfTxtLineMetrics_{
     public var length:UInt32;
     public var trailingWhitespaceLength:UInt32;
     public var newlineLength:UInt32;
@@ -502,8 +502,8 @@ internal struct LineMetrics_{
         this.baseline = baseline;
         this.isTrimmed = isTrimmed;
     }
-    internal func toClass():LineMetrics{
-        return LineMetrics(
+    internal func toClass():RgfTxtLineMetrics{
+        return RgfTxtLineMetrics(
             length:this.length,
             trailingWhitespaceLength:this.trailingWhitespaceLength,
             newlineLength:this.newlineLength,
@@ -513,7 +513,7 @@ internal struct LineMetrics_{
         )
     }
 }
-public class LineMetrics{
+public class RgfTxtLineMetrics{
     public let length:UInt32;
     public let trailingWhitespaceLength:UInt32;
     public let newlineLength:UInt32;
@@ -535,8 +535,8 @@ public class LineMetrics{
         this.baseline = baseline;
         this.isTrimmed = isTrimmed;
     }
-    internal func toStruct():LineMetrics_{
-        return LineMetrics_(
+    internal func toStruct():RgfTxtLineMetrics_{
+        return RgfTxtLineMetrics_(
             length:this.length,
             trailingWhitespaceLength:this.trailingWhitespaceLength,
             newlineLength:this.newlineLength,
@@ -547,7 +547,7 @@ public class LineMetrics{
     }
 }
 @C
-internal struct OverhangMetrics_{
+internal struct RgfTxtOverhangMetrics_{
     public var left:Float32;
     public var top:Float32;
     public var right:Float32;
@@ -563,8 +563,8 @@ internal struct OverhangMetrics_{
         this.right = right;
         this.bottom = bottom;
     }
-    internal func toClass():OverhangMetrics{
-        return OverhangMetrics(
+    internal func toClass():RgfTxtOverhangMetrics{
+        return RgfTxtOverhangMetrics(
             left:this.left,
             top:this.top,
             right:this.right,
@@ -572,7 +572,7 @@ internal struct OverhangMetrics_{
         )
     }
 }
-public class OverhangMetrics{
+public class RgfTxtOverhangMetrics{
     public let left:Float32;
     public let top:Float32;
     public let right:Float32;
@@ -588,8 +588,8 @@ public class OverhangMetrics{
         this.right = right;
         this.bottom = bottom;
     }
-    internal func toStruct():OverhangMetrics_{
-        return OverhangMetrics_(
+    internal func toStruct():RgfTxtOverhangMetrics_{
+        return RgfTxtOverhangMetrics_(
             left:this.left,
             top:this.top,
             right:this.right,
@@ -598,7 +598,7 @@ public class OverhangMetrics{
     }
 }
 @C
-internal struct TextRange_{
+internal struct RgfTxtTextRange_{
     public var startPosition:UInt32;
     public var length:UInt32;
     public init(
@@ -608,14 +608,14 @@ internal struct TextRange_{
         this.startPosition = startPosition;
         this.length = length;
     }
-    internal func toClass():TextRange{
-        return TextRange(
+    internal func toClass():RgfTxtTextRange{
+        return RgfTxtTextRange(
             startPosition:this.startPosition,
             length:this.length
         )
     }
 }
-public class TextRange{
+public class RgfTxtTextRange{
     public let startPosition:UInt32;
     public let length:UInt32;
     const public init(
@@ -625,15 +625,15 @@ public class TextRange{
         this.startPosition = startPosition;
         this.length = length;
     }
-    internal func toStruct():TextRange_{
-        return TextRange_(
+    internal func toStruct():RgfTxtTextRange_{
+        return RgfTxtTextRange_(
             startPosition:this.startPosition,
             length:this.length
         )
     }
 }
 @C
-internal struct HitTestMetrics_{
+internal struct RgfTxtHitTestMetrics_{
     public var textPosition:UInt32;
     public var length:UInt32;
     public var left:Float32;
@@ -664,8 +664,8 @@ internal struct HitTestMetrics_{
         this.isText = isText;
         this.isTrimmed = isTrimmed;
     }
-    internal func toClass():HitTestMetrics{
-        return HitTestMetrics(
+    internal func toClass():RgfTxtHitTestMetrics{
+        return RgfTxtHitTestMetrics(
             textPosition:this.textPosition,
             length:this.length,
             left:this.left,
@@ -678,7 +678,7 @@ internal struct HitTestMetrics_{
         )
     }
 }
-public class HitTestMetrics{
+public class RgfTxtHitTestMetrics{
     public let textPosition:UInt32;
     public let length:UInt32;
     public let left:Float32;
@@ -709,8 +709,8 @@ public class HitTestMetrics{
         this.isText = isText;
         this.isTrimmed = isTrimmed;
     }
-    internal func toStruct():HitTestMetrics_{
-        return HitTestMetrics_(
+    internal func toStruct():RgfTxtHitTestMetrics_{
+        return RgfTxtHitTestMetrics_(
             textPosition:this.textPosition,
             length:this.length,
             left:this.left,
@@ -724,7 +724,7 @@ public class HitTestMetrics{
     }
 }
 @C
-internal struct Trimming_{
+internal struct RgfTxtTrimming_{
     public var granularity:UInt32;
     public var delimiter:UInt32;
     public var delimiterCount:UInt32;
@@ -737,20 +737,20 @@ internal struct Trimming_{
         this.delimiter = delimiter;
         this.delimiterCount = delimiterCount;
     }
-    internal func toClass():Trimming{
-        return Trimming(
-            granularity:TrimmingGranularity.num2e(UInt8(granularity)),
+    internal func toClass():RgfTxtTrimming{
+        return RgfTxtTrimming(
+            granularity:RgfTxtTrimmingGranularity.num2e(UInt8(granularity)),
             delimiter:Rune(delimiter),
             delimiterCount:delimiterCount
         )
     }
 }
-public class Trimming{
-    public let granularity:TrimmingGranularity;
+public class RgfTxtTrimming{
+    public let granularity:RgfTxtTrimmingGranularity;
     public let delimiter:Rune;
     public let delimiterCount:UInt32;
     const public init(
-        granularity!:TrimmingGranularity = TrimmingGranularity.None,
+        granularity!:RgfTxtTrimmingGranularity = RgfTxtTrimmingGranularity.None,
         delimiter!:Rune = r"\0",
         delimiterCount!:UInt32 = 0
     ) {
@@ -758,19 +758,19 @@ public class Trimming{
         this.delimiter = delimiter;
         this.delimiterCount = delimiterCount;
     }
-    internal func toStruct():Trimming_{
-        return Trimming_(
-            granularity:UInt32(TrimmingGranularity.e2Num(granularity)),
+    internal func toStruct():RgfTxtTrimming_{
+        return RgfTxtTrimming_(
+            granularity:UInt32(RgfTxtTrimmingGranularity.e2Num(granularity)),
             delimiter:UInt32(delimiter),
             delimiterCount:delimiterCount
         )
     }
 }
-public class TrimmingPck{
-    public let trimmingOptions:Trimming
+public class RgfTxtTrimmingPck{
+    public let trimmingOptions:RgfTxtTrimming
     public let trimmingSign:Option<TextInlineObj>
     const public init(
-        trimmingOptions!:Trimming = Trimming(),
+        trimmingOptions!:RgfTxtTrimming = RgfTxtTrimming(),
         trimmingSign!:Option<TextInlineObj> = Option<TextInlineObj>.None
     ) {
         this.trimmingOptions = trimmingOptions;
@@ -778,12 +778,12 @@ public class TrimmingPck{
     }
 }
 
-public class HitTestMetricsPosPck{
-    public let hitInfo:HitTestMetrics;
+public class RgfTxtHitTestMetricsPosPck{
+    public let hitInfo:RgfTxtHitTestMetrics;
     public let isTrailingHit:Bool;
     public let isInside:Bool;
     const public init(
-        hitInfo!:HitTestMetrics = HitTestMetrics(),
+        hitInfo!:RgfTxtHitTestMetrics = RgfTxtHitTestMetrics(),
         isTrailingHit!:Bool = false,
         isInside!:Bool = false
     ) {
@@ -792,23 +792,23 @@ public class HitTestMetricsPosPck{
         this.isInside = isInside;
     }
 }
-public class HitTestMetricsTxtPck{
-    public var hitInfo:HitTestMetrics;
-    public var point:FPoint;
+public class RgfTxtHitTestMetricsTxtPck{
+    public var hitInfo:RgfTxtHitTestMetrics;
+    public var point:RgfFPoint;
     public init(
-        hitInfo!:HitTestMetrics = HitTestMetrics(),
-        point!:FPoint = FPoint()
+        hitInfo!:RgfTxtHitTestMetrics = RgfTxtHitTestMetrics(),
+        point!:RgfFPoint = RgfFPoint()
     ) {
         this.hitInfo = hitInfo;
         this.point = point;
     }
 }
-public class LineSpacing{
-    public var lineSpacingMethod:LineSpacingMethod
+public class RgfTxtLineSpacing{
+    public var lineSpacingMethod:RgfTxtLineSpacingMethod
     public var lineSpacing:Float32
     public var baseline:Float32
     public init(
-        lineSpacingMethod!:LineSpacingMethod = LineSpacingMethod.Default,
+        lineSpacingMethod!:RgfTxtLineSpacingMethod = RgfTxtLineSpacingMethod.Default,
         lineSpacing!:Float32 = 0.0,
         baseline!:Float32 = 0.0
     ) {
@@ -819,67 +819,67 @@ public class LineSpacing{
 }
 
 
-public class RangeFontWeight{
-    public var weight:FontWeight;
-    public var range:TextRange;
+public class RgfTxtRangeFontWeight{
+    public var weight:RgfTxtFontWeight;
+    public var range:RgfTxtTextRange;
     public init(
-        weight!:FontWeight = FontWeight.Normal,
-        range!:TextRange = TextRange()
+        weight!:RgfTxtFontWeight = RgfTxtFontWeight.Normal,
+        range!:RgfTxtTextRange = RgfTxtTextRange()
     ) {
         this.weight = weight;
         this.range = range;
     }
 }
-public class RangeFontStretch{
-    public var stretch:FontStretch;
-    public var range:TextRange;
+public class RgfTxtRangeFontStretch{
+    public var stretch:RgfTxtFontStretch;
+    public var range:RgfTxtTextRange;
     public init(
-        stretch!:FontStretch = FontStretch.Normal,
-        range!:TextRange = TextRange()
+        stretch!:RgfTxtFontStretch = RgfTxtFontStretch.Normal,
+        range!:RgfTxtTextRange = RgfTxtTextRange()
     ) {
         this.stretch = stretch;
         this.range = range;
     }
 }
-public class RangeFontStyle{
-    public var style:FontStyle;
-    public var range:TextRange;
+public class RgfTxtRangeFontStyle{
+    public var style:RgfTxtFontStyle;
+    public var range:RgfTxtTextRange;
     public init(
-        style!:FontStyle = FontStyle.Normal,
-        range!:TextRange = TextRange()
+        style!:RgfTxtFontStyle = RgfTxtFontStyle.Normal,
+        range!:RgfTxtTextRange = RgfTxtTextRange()
     ) {
         this.style = style;
         this.range = range;
     }
 }
-public class RangeInlineObj{
+public class RgfTxtRangeInlineObj{
     public var obj:Option<TextInlineObj>;
-    public var range:TextRange;
+    public var range:RgfTxtTextRange;
     public init(
         obj!:Option<TextInlineObj> = Option<TextInlineObj>.None,
-        range!:TextRange = TextRange()
+        range!:RgfTxtTextRange = RgfTxtTextRange()
     ) {
         this.obj = obj;
         this.range = range;
     }
 }
-public class RangeName{
+public class RgfTxtRangeName{
     public var name:String;
-    public var range:TextRange;
+    public var range:RgfTxtTextRange;
     public init(
         name!:String = "",
-        range!:TextRange = TextRange()
+        range!:RgfTxtTextRange = RgfTxtTextRange()
     ) {
         this.name = name;
         this.range = range;
     }
 }
-public class RangeTextSize{
+public class RgfTxtRangeTextSize{
     public var size:Float32;
-    public var range:TextRange;
+    public var range:RgfTxtTextRange;
     public init(
         size!:Float32 = 0.0,
-        range!:TextRange = TextRange()
+        range!:RgfTxtTextRange = RgfTxtTextRange()
     ) {
         this.size = size;
         this.range = range;
@@ -888,120 +888,120 @@ public class RangeTextSize{
 // ------------------------------------------------------------------------------------------------------------------------------------ RGF-DW库 (IDWriteTextLayout) 文本布局对象
 
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetInlineObject(textLayoutClass:Layout,object:InlineObj,startPosition:UInt32,length:UInt32):Bool
+foreign func rApiTxtLayoutSetInlineObject(textLayoutClass:RgfTxtLayout,object:RgfTxtInlineObj,startPosition:UInt32,length:UInt32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetMetrics(textLayoutClass:Layout,metrics:CPointer<TextMetrics_>):Bool
+foreign func rApiTxtLayoutGetMetrics(textLayoutClass:RgfTxtLayout,metrics:CPointer<RgfTxtTextMetrics_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutDetermineMinWidth(textLayoutClass:Layout,minWidth:CPointer<Float32>):Bool
+foreign func rApiTxtLayoutDetermineMinWidth(textLayoutClass:RgfTxtLayout,minWidth:CPointer<Float32>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetClusterMetrics(textLayoutClass:Layout,clusterMetrics:CPointer<ClusterMetrics_>,maxClusterCount:UInt32,actualClusterCount:CPointer<UInt32>):Bool
+foreign func rApiTxtLayoutGetClusterMetrics(textLayoutClass:RgfTxtLayout,clusterMetrics:CPointer<RgfTxtClusterMetrics_>,maxClusterCount:UInt32,actualClusterCount:CPointer<UInt32>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetLineMetrics(textLayoutClass:Layout,lineMetrics:CPointer<LineMetrics_>,maxLineCount:UInt32,actualLineCount:CPointer<UInt32>):Bool
+foreign func rApiTxtLayoutGetLineMetrics(textLayoutClass:RgfTxtLayout,lineMetrics:CPointer<RgfTxtLineMetrics_>,maxLineCount:UInt32,actualLineCount:CPointer<UInt32>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetMaxWidth(textLayoutClass:Layout):Float32
+foreign func rApiTxtLayoutGetMaxWidth(textLayoutClass:RgfTxtLayout):Float32
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetMaxHeight(textLayoutClass:Layout):Float32
+foreign func rApiTxtLayoutGetMaxHeight(textLayoutClass:RgfTxtLayout):Float32
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetMaxWidth(textLayoutClass:Layout,maxWidth:Float32):Bool
+foreign func rApiTxtLayoutSetMaxWidth(textLayoutClass:RgfTxtLayout,maxWidth:Float32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetMaxHeight(textLayoutClass:Layout,maxHeight:Float32):Bool
+foreign func rApiTxtLayoutSetMaxHeight(textLayoutClass:RgfTxtLayout,maxHeight:Float32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetOverhangMetrics(textLayoutClass:Layout,overhangs:CPointer<OverhangMetrics_>):Bool
+foreign func rApiTxtLayoutGetOverhangMetrics(textLayoutClass:RgfTxtLayout,overhangs:CPointer<RgfTxtOverhangMetrics_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetStrikethrough(textLayoutClass:Layout,currentPosition:UInt32,hasStrikethrough:CPointer<Bool>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetStrikethrough(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,hasStrikethrough:CPointer<Bool>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetUnderline(textLayoutClass:Layout,currentPosition:UInt32,hasUnderline:CPointer<Bool>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetUnderline(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,hasUnderline:CPointer<Bool>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutHitTestPoint(textLayoutClass:Layout,pointX:Float32,pointY:Float32,isTrailingHit:CPointer<Bool>,isInside:CPointer<Bool>,hitTestMetrics:CPointer<HitTestMetrics_>):Bool
+foreign func rApiTxtLayoutHitTestPoint(textLayoutClass:RgfTxtLayout,pointX:Float32,pointY:Float32,isTrailingHit:CPointer<Bool>,isInside:CPointer<Bool>,hitTestMetrics:CPointer<RgfTxtHitTestMetrics_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutHitTestTextPosition(textLayoutClass:Layout,textPosition:UInt32,isTrailingHit:Bool,pointX:CPointer<Float32>,pointY:CPointer<Float32>,hitTestMetrics:CPointer<HitTestMetrics_>):Bool
+foreign func rApiTxtLayoutHitTestTextPosition(textLayoutClass:RgfTxtLayout,textPosition:UInt32,isTrailingHit:Bool,pointX:CPointer<Float32>,pointY:CPointer<Float32>,hitTestMetrics:CPointer<RgfTxtHitTestMetrics_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutHitTestTextRange(textLayoutClass:Layout,textPosition:UInt32,textLength:UInt32,originX:Float32,originY:Float32,hitTestMetrics:CPointer<HitTestMetrics_>,maxHitTestMetricsCount:UInt32,actualHitTestMetricsCount:CPointer<UInt32>):Bool
+foreign func rApiTxtLayoutHitTestTextRange(textLayoutClass:RgfTxtLayout,textPosition:UInt32,textLength:UInt32,originX:Float32,originY:Float32,hitTestMetrics:CPointer<RgfTxtHitTestMetrics_>,maxHitTestMetricsCount:UInt32,actualHitTestMetricsCount:CPointer<UInt32>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetStrikethrough(textLayoutClass:Layout,hasStrikethrough:Bool,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetStrikethrough(textLayoutClass:RgfTxtLayout,hasStrikethrough:Bool,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetUnderline(textLayoutClass:Layout,hasUnderline:Bool,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetUnderline(textLayoutClass:RgfTxtLayout,hasUnderline:Bool,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetFontFamilyName(textLayoutClass:Layout,currentPosition:UInt32,fontFamilyName:CPointer<WCHAR>,nameSize:UInt32,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetFontFamilyName(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,fontFamilyName:CPointer<WCHAR>,nameSize:UInt32,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetFontFamilyNameLength(textLayoutClass:Layout,currentPosition:UInt32,nameLength:CPointer<UInt32>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetFontFamilyNameLength(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,nameLength:CPointer<UInt32>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetFontSize(textLayoutClass:Layout,currentPosition:UInt32,fontSize:CPointer<Float32>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetFontSize(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,fontSize:CPointer<Float32>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetFontStretch(textLayoutClass:Layout,currentPosition:UInt32,fontStretch:CPointer<UInt8>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetFontStretch(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,fontStretch:CPointer<UInt8>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetFontStyle(textLayoutClass:Layout,currentPosition:UInt32,fontStyle:CPointer<UInt8>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetFontStyle(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,fontStyle:CPointer<UInt8>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetFontWeight(textLayoutClass:Layout,currentPosition:UInt32,fontWeight:CPointer<UInt16>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetFontWeight(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,fontWeight:CPointer<UInt16>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetInlineObject(textLayoutClass:Layout,currentPosition:UInt32,inlineObject:CPointer<InlineObj>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetInlineObject(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,inlineObject:CPointer<RgfTxtInlineObj>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetLocaleName(textLayoutClass:Layout,currentPosition:UInt32,localeName:CPointer<WCHAR>,nameSize:UInt32,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetLocaleName(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,localeName:CPointer<WCHAR>,nameSize:UInt32,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutGetLocaleNameLength(textLayoutClass:Layout,currentPosition:UInt32,nameLength:CPointer<UInt32>,textRange:CPointer<TextRange_>):Bool
+foreign func rApiTxtLayoutGetLocaleNameLength(textLayoutClass:RgfTxtLayout,currentPosition:UInt32,nameLength:CPointer<UInt32>,textRange:CPointer<RgfTxtTextRange_>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetFontFamilyName(textLayoutClass:Layout,fontFamilyName:CPointer<WCHAR>,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetFontFamilyName(textLayoutClass:RgfTxtLayout,fontFamilyName:CPointer<WCHAR>,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetFontSize(textLayoutClass:Layout,fontSize:Float32,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetFontSize(textLayoutClass:RgfTxtLayout,fontSize:Float32,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetFontStretch(textLayoutClass:Layout,fontStretch:UInt8,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetFontStretch(textLayoutClass:RgfTxtLayout,fontStretch:UInt8,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetFontStyle(textLayoutClass:Layout,fontStyle:UInt8,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetFontStyle(textLayoutClass:RgfTxtLayout,fontStyle:UInt8,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetFontWeight(textLayoutClass:Layout,fontWeight:UInt16,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetFontWeight(textLayoutClass:RgfTxtLayout,fontWeight:UInt16,textRange:RgfTxtTextRange_):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtLayoutSetLocaleName(textLayoutClass:Layout,localeName:CPointer<WCHAR>,textRange:TextRange_):Bool
+foreign func rApiTxtLayoutSetLocaleName(textLayoutClass:RgfTxtLayout,localeName:CPointer<WCHAR>,textRange:RgfTxtTextRange_):Bool
 
 // ------------------------------------------------------------------------------------------------------------------------------------ RGF-DW库 (IDWriteTextFormat) 文本版式对象
 
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFlowDirection(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetFlowDirection(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFontFamilyName(textFormatClass:Format,fontFamilyName:CPointer<WCHAR>,nameSize:UInt32):Bool
+foreign func rApiTxtFormatGetFontFamilyName(textFormatClass:RgfTxtFormat,fontFamilyName:CPointer<WCHAR>,nameSize:UInt32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFontFamilyNameLength(textFormatClass:Format):UInt32
+foreign func rApiTxtFormatGetFontFamilyNameLength(textFormatClass:RgfTxtFormat):UInt32
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFontSize(textFormatClass:Format):Float32
+foreign func rApiTxtFormatGetFontSize(textFormatClass:RgfTxtFormat):Float32
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFontStretch(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetFontStretch(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFontStyle(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetFontStyle(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetFontWeight(textFormatClass:Format):UInt16
+foreign func rApiTxtFormatGetFontWeight(textFormatClass:RgfTxtFormat):UInt16
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetIncrementalTabStop(textFormatClass:Format):Float32
+foreign func rApiTxtFormatGetIncrementalTabStop(textFormatClass:RgfTxtFormat):Float32
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetLineSpacing(textFormatClass:Format,lineSpacingMethod:CPointer<UInt8>,lineSpacing:CPointer<Float32>,baseline:CPointer<Float32>):Bool
+foreign func rApiTxtFormatGetLineSpacing(textFormatClass:RgfTxtFormat,lineSpacingMethod:CPointer<UInt8>,lineSpacing:CPointer<Float32>,baseline:CPointer<Float32>):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetLocaleName(textFormatClass:Format,localeName:CPointer<WCHAR>,nameSize:UInt32):Bool
+foreign func rApiTxtFormatGetLocaleName(textFormatClass:RgfTxtFormat,localeName:CPointer<WCHAR>,nameSize:UInt32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetLocaleNameLength(textFormatClass:Format):UInt32
+foreign func rApiTxtFormatGetLocaleNameLength(textFormatClass:RgfTxtFormat):UInt32
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetParagraphAlignment(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetParagraphAlignment(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetReadingDirection(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetReadingDirection(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetTextAlignment(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetTextAlignment(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetWordWrapping(textFormatClass:Format):UInt8
+foreign func rApiTxtFormatGetWordWrapping(textFormatClass:RgfTxtFormat):UInt8
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetFlowDirection(textFormatClass:Format,flowDirection:UInt8):Bool
+foreign func rApiTxtFormatSetFlowDirection(textFormatClass:RgfTxtFormat,flowDirection:UInt8):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetIncrementalTabStop(textFormatClass:Format,incrementalTabStop:Float32):Bool
+foreign func rApiTxtFormatSetIncrementalTabStop(textFormatClass:RgfTxtFormat,incrementalTabStop:Float32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetLineSpacing(textFormatClass:Format,lineSpacingMethod:UInt8,lineSpacing:Float32,baseline:Float32):Bool
+foreign func rApiTxtFormatSetLineSpacing(textFormatClass:RgfTxtFormat,lineSpacingMethod:UInt8,lineSpacing:Float32,baseline:Float32):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetParagraphAlignment(textFormatClass:Format,paragraphAlignment:UInt8):Bool
+foreign func rApiTxtFormatSetParagraphAlignment(textFormatClass:RgfTxtFormat,paragraphAlignment:UInt8):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetReadingDirection(textFormatClass:Format,readingDirection:UInt8):Bool
+foreign func rApiTxtFormatSetReadingDirection(textFormatClass:RgfTxtFormat,readingDirection:UInt8):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetTextAlignment(textFormatClass:Format,textAlignment:UInt8):Bool
+foreign func rApiTxtFormatSetTextAlignment(textFormatClass:RgfTxtFormat,textAlignment:UInt8):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetWordWrapping(textFormatClass:Format,wordWrapping:UInt8):Bool
+foreign func rApiTxtFormatSetWordWrapping(textFormatClass:RgfTxtFormat,wordWrapping:UInt8):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatSetTrimming(textFormatClass:Format,trimmingOptions:CPointer<Trimming_>,trimmingSign:InlineObj):Bool
+foreign func rApiTxtFormatSetTrimming(textFormatClass:RgfTxtFormat,trimmingOptions:CPointer<RgfTxtTrimming_>,trimmingSign:RgfTxtInlineObj):Bool
 @CallingConv[STDCALL]
-foreign func rApiTxtFormatGetTrimming(textFormatClass:Format,trimmingOptions:CPointer<Trimming_>,trimmingSign:CPointer<InlineObj>):Bool
+foreign func rApiTxtFormatGetTrimming(textFormatClass:RgfTxtFormat,trimmingOptions:CPointer<RgfTxtTrimming_>,trimmingSign:CPointer<RgfTxtInlineObj>):Bool
 
 
 

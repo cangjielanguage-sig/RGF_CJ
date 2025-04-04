@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 
-public interface ICreater{
+public interface IDrawCreater{
     /**
     *  @brief 创建纯色画刷
     *  @param r         0.0~1.0 红
@@ -41,7 +41,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createSolidColorBrush(color:Color, width:Float32):SolidColorBrush
+    func createSolidColorBrush(color:RgfFColor, width:Float32):SolidColorBrush
     /**
     *  @brief 创建纯色画刷
     *  @param ref       对象引用
@@ -53,7 +53,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createSolidColorBrush(ref:SolidColorBrush,r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):ICreater
+    func createSolidColorBrush(ref:SolidColorBrush,r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):Unit
     /**
     *  @brief 创建纯色画刷
     *  @param ref       对象引用
@@ -62,7 +62,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createSolidColorBrush(ref:SolidColorBrush,color:Color, width:Float32):ICreater
+    func createSolidColorBrush(ref:SolidColorBrush,color:RgfFColor, width:Float32):Unit
     
     
     
@@ -78,11 +78,11 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func createLinearGradientBrush (
-        startColor:Color, 
-        endColor:Color, 
-        startPoint:FPoint, 
-        endPoint:FPoint,
-        midPctColor!:Array<ColorPct>,
+        startColor:RgfFColor, 
+        endColor:RgfFColor, 
+        startPoint:RgfFPoint, 
+        endPoint:RgfFPoint,
+        midPctColor!:Array<RgfPctColor>,
         useGammaCorrection!:Bool
     ):LinearGradientBrush
     /**
@@ -99,13 +99,13 @@ public interface ICreater{
     */
     func createLinearGradientBrush (
         ref:LinearGradientBrush,
-        startColor:Color, 
-        endColor:Color, 
-        startPoint:FPoint, 
-        endPoint:FPoint,
-        midPctColor!:Array<ColorPct>,
+        startColor:RgfFColor, 
+        endColor:RgfFColor, 
+        startPoint:RgfFPoint, 
+        endPoint:RgfFPoint,
+        midPctColor!:Array<RgfPctColor>,
         useGammaCorrection!:Bool
-    ):ICreater
+    ):Unit
     
     
     
@@ -123,7 +123,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapBrush (ref:BitmapBrush,img:Image):ICreater
+    func createBitmapBrush (ref:BitmapBrush,img:Image):Unit
     
     
     
@@ -141,12 +141,12 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func createStrokeStyle(
-        startCap!:CapStyle,
-        endCap!:CapStyle,
-        dashCap!:CapStyle,
-        lineJoin!:LineJoin,
+        startCap!:RgfCapStyle,
+        endCap!:RgfCapStyle,
+        dashCap!:RgfCapStyle,
+        lineJoin!:RgfLineJoin,
         miterLimit!:Float32,
-        dashStyle!:DashStyle,
+        dashStyle!:RgfDashStyle,
         dashOffset!:Float32,
         dashes!:Array<Float32>
     ):StrokeStyle
@@ -166,15 +166,15 @@ public interface ICreater{
     */
     func createStrokeStyle(
         ref:StrokeStyle,
-        startCap!:CapStyle,
-        endCap!:CapStyle,
-        dashCap!:CapStyle,
-        lineJoin!:LineJoin,
+        startCap!:RgfCapStyle,
+        endCap!:RgfCapStyle,
+        dashCap!:RgfCapStyle,
+        lineJoin!:RgfLineJoin,
         miterLimit!:Float32,
-        dashStyle!:DashStyle,
+        dashStyle!:RgfDashStyle,
         dashOffset!:Float32,
         dashes!:Array<Float32>
-    ):ICreater
+    ):Unit
     
     
     
@@ -192,7 +192,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createBitmap(size:Size):Bitmap
+    func createBitmap(size:RgfSize):Bitmap
     /**
     *  @brief 创建位图
     *  @param ref    对象引用
@@ -201,14 +201,14 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmap(ref:Bitmap,width:Int32, height:Int32):ICreater
+    func createBitmap(ref:Bitmap,width:Int32, height:Int32):Unit
     /**
     *  @brief 创建位图
     *  @param size  尺寸
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmap(ref:Bitmap,size:Size):ICreater
+    func createBitmap(ref:Bitmap,size:RgfSize):Unit
     
     
     
@@ -226,7 +226,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapFromFile(ref:Bitmap,uri:String):ICreater
+    func createBitmapFromFile(ref:Bitmap,uri:String):Unit
     
     
     
@@ -244,7 +244,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):ICreater
+    func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):Unit
     
     
     
@@ -260,7 +260,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createPath(ref:Path):ICreater
+    func createPath(ref:Path):Unit
     
     
     
@@ -278,7 +278,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createLayer (size:Size):Layer
+    func createLayer (size:RgfSize):Layer
     /**
     *  @brief 创建图层
     *  @param ref    对象引用
@@ -287,7 +287,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createLayer (ref:Layer,width:Int32, height:Int32):ICreater
+    func createLayer (ref:Layer,width:Int32, height:Int32):Unit
     /**
     *  @brief 创建图层
     *  @param ref   对象引用
@@ -295,7 +295,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createLayer (ref:Layer,size:Size):ICreater
+    func createLayer (ref:Layer,size:RgfSize):Unit
     
     
     
@@ -317,7 +317,7 @@ public interface ICreater{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func resetLayerSize (layer:Layer,size:Size, copyBitmap!:Bool):Bool
+    func resetLayerSize (layer:Layer,size:RgfSize, copyBitmap!:Bool):Bool
     
     
     
@@ -330,7 +330,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createTextCore(gamma!:Float32,enhancedContrast!:Float32,clearTypeLevel!:Float32,renderingMode!:RenderingMode):TextCore
+    func createTextCore(gamma!:Float32,enhancedContrast!:Float32,clearTypeLevel!:Float32,renderingMode!:RgfTxtRenderingMode):TextCore
     /**
     *  @brief 创建文本核心
     *  @param ref               对象引用
@@ -341,7 +341,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextCore(ref:TextCore,gamma!:Float32,enhancedContrast!:Float32,clearTypeLevel!:Float32,renderingMode!:RenderingMode):ICreater
+    func createTextCore(ref:TextCore,gamma!:Float32,enhancedContrast!:Float32,clearTypeLevel!:Float32,renderingMode!:RgfTxtRenderingMode):Unit
     
     
     
@@ -363,7 +363,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createTextInlineObject(rect:FRect, img:Image):TextInlineObj
+    func createTextInlineObject(rect:RgfFRect, img:Image):TextInlineObj
     /**
     *  @brief 创建文本行内对象
     *  @param rect  矩形
@@ -371,7 +371,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createTextInlineObject(rect:Rect, img:Image):TextInlineObj
+    func createTextInlineObject(rect:RgfRect, img:Image):TextInlineObj
     /**
     *  @brief 创建文本行内对象
     *  @param ref       对象引用
@@ -383,7 +383,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):ICreater
+    func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):Unit
     /**
     *  @brief 创建文本行内对象
     *  @param ref   对象引用
@@ -392,7 +392,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextInlineObject(ref:TextInlineObj,rect:FRect, img:Image):ICreater
+    func createTextInlineObject(ref:TextInlineObj,rect:RgfFRect, img:Image):Unit
     /**
     *  @brief 创建文本行内对象
     *  @param ref   对象引用
@@ -401,7 +401,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextInlineObject(ref:TextInlineObj,rect:Rect, img:Image):ICreater
+    func createTextInlineObject(ref:TextInlineObj,rect:RgfRect, img:Image):Unit
     
     
     
@@ -416,7 +416,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createTextFormat(size:Float32,familyName!:String,locale!:String,weight!:FontWeight,style!:FontStyle,stretch!:FontStretch):TextFormat;
+    func createTextFormat(size:Float32,familyName!:String,locale!:String,weight!:RgfTxtFontWeight,style!:RgfTxtFontStyle,stretch!:RgfTxtFontStretch):TextFormat;
     /**
     *  @brief 创建文本格式
     *  @param ref           对象引用
@@ -429,7 +429,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextFormat(ref:TextFormat,size:Float32,familyName!:String,locale!:String,weight!:FontWeight,style!:FontStyle,stretch!:FontStretch):ICreater;
+    func createTextFormat(ref:TextFormat,size:Float32,familyName!:String,locale!:String,weight!:RgfTxtFontWeight,style!:RgfTxtFontStyle,stretch!:RgfTxtFontStretch):Unit;
     
     
     
@@ -451,7 +451,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createTextLayout(string:String,format:TextFormat,maxSize:Size):TextLayout;
+    func createTextLayout(string:String,format:TextFormat,maxSize:RgfSize):TextLayout;
     /**
     *  @brief 创建文本布局
     *  @param ref       对象引用
@@ -462,7 +462,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):ICreater;
+    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):Unit;
     /**
     *  @brief 创建文本布局
     *  @param ref       对象引用
@@ -472,5 +472,5 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxSize:Size):ICreater;
+    func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxSize:RgfSize):Unit;
 }

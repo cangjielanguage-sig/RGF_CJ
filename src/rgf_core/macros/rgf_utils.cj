@@ -28,7 +28,7 @@ import std.collection.{ HashMap,ArrayList }
 func isDeviceIndependentResources(declType:String):Bool{
     match(declType){
         case "MemBitmap" => true
-        case "BindSurface" => true
+        case "RgfBindRenderer" => true
         case "Matrix" => true
         case _ => false
     }
@@ -44,7 +44,7 @@ func isDeviceResources(declType:String):Bool{
         case "Image" => true
         case "Layer" => true
         case "Path" => true
-        case "Surface" => true
+        case "RgfRenderer" => true
         case "StrokeStyle" => true
         case "TextCore" => true
         case "TextInlineObj" => true

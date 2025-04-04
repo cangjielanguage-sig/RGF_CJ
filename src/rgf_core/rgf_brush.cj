@@ -22,12 +22,12 @@
  */
 package rgf.rgf_core
 
-public open class Brush <: SfcSubObjBase{
+public open class Brush <: RgfSfcSubObjBase{
     public init(){
-        super(CPointer<Unit>(),SfcSubObjType.Brush)
+        super(CPointer<Unit>(),RgfSfcSubObjType.Brush)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,SfcSubObjType.Brush)
+        super(oPtr,RgfSfcSubObjType.Brush)
     }
 
     /**

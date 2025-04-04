@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/Preview-2.0.0-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-1.3.3-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -135,11 +135,11 @@ cjpm build
     import rgf.rgf_ui.*
     // 2.进入主方法
     rgfMain(
-        {=>
+        {context:RgfContext=>
             //3. 注册窗口类
             //4. 创建窗口
         },
-        {=>
+        {context:RgfContext=>
             //5. 释放窗口 (可省略)
             //6. 注销窗口类
         }
@@ -153,9 +153,9 @@ cjpm build
 
     ```cangjie
     // 此变量置于RgfMain函数之前的公共域内
-    let winClass:WinContext = WinContext()
+    let winClass:RgfWinContext = RgfWinContext()
     // 此方法置入RgfMain函数第一个Lambda中
-    rgfRegisterWinClass(winClass,"窗口类名",/* style */)
+    rgfRegisterWinClass(winClass,"窗口类名",context,/* 画刷 */,/* style */)
     ```
 
 3. 创建自己的窗口类
@@ -165,13 +165,15 @@ cjpm build
 
     ```cangjie
     // 窗口类
-    class example <: WinBase {
+    class example <: RgfBase {
         // 内部实现自己的逻辑
     }
     // 此变量置于RgfMain函数之前的公共域内
     let winExample:example = example()
     // 将以下创建方法置入RgfMain函数第一个Lambda中
-    winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口风格)
+    winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口扩展风格,窗口风格,
+        context,substrate:RgfSubstrate.底层技术选择,layered:是否半透明
+    )
     ```
 
 4. 释放资源

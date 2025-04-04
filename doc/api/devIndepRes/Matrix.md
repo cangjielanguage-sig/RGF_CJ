@@ -60,7 +60,7 @@ public func invert ():Bool
 *  @param ord 顺序
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord:MatrixOrder):Unit
+public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord:RgfMatrixOrder):Unit
 ```
 
 ### 缩放
@@ -71,7 +71,7 @@ public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord:Matri
 *  @param ord 顺序
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func scale (scaleX:Float32, scaleY:Float32, ord:MatrixOrder):Unit
+public func scale (scaleX:Float32, scaleY:Float32, ord:RgfMatrixOrder):Unit
 ```
 
 ### 平移
@@ -82,7 +82,7 @@ public func scale (scaleX:Float32, scaleY:Float32, ord:MatrixOrder):Unit
 *  @param ord 顺序
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func translation (offsetX:Float32, offsetY:Float32, ord:MatrixOrder):Unit
+public func translation (offsetX:Float32, offsetY:Float32, ord:RgfMatrixOrder):Unit
 ```
 
 ### 斜切
@@ -93,7 +93,7 @@ public func translation (offsetX:Float32, offsetY:Float32, ord:MatrixOrder):Unit
 *  @param ord 顺序
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func shear (shearX:Float32, shearY:Float32, ord:MatrixOrder):Unit
+public func shear (shearX:Float32, shearY:Float32, ord:RgfMatrixOrder):Unit
 ```
 
 ### 使用此矩阵转换指定的点并返回结果
@@ -104,7 +104,7 @@ public func shear (shearX:Float32, shearY:Float32, ord:MatrixOrder):Unit
 *  @return 浮点坐标值
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func transformPoint (x:Float32, y:Float32):FPoint
+public func transformPoint (x:Float32, y:Float32):RgfFPoint
 ```
 
 ### 将两个矩阵相乘，并将结果存储在此矩阵中
@@ -114,7 +114,7 @@ public func transformPoint (x:Float32, y:Float32):FPoint
 *  @param ord 顺序
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setProduct (matrix:Matrix, ord:MatrixOrder):Unit
+public func setProduct (matrix:Matrix, ord:RgfMatrixOrder):Unit
 ```
 
 ### 获取当前矩阵值
@@ -123,5 +123,5 @@ public func setProduct (matrix:Matrix, ord:MatrixOrder):Unit
 *  @return 3X3矩阵
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getMatrix ():Matrix3X3
+public func getMatrix ():Rgf3X3Matrix
 ```

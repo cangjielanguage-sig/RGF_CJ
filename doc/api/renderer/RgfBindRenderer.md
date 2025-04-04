@@ -1,5 +1,5 @@
 
-# BindSurface <: [Surface](./Surface.md)
+# RgfBindRenderer <: [RgfRenderer](./RgfRenderer.md)
 
 ## 成员方法
 
@@ -14,7 +14,7 @@
 *  @param dpiY        纵向DPI
 *  @return 是否成功
 */
-public open func bind(token:Context, hdc:RgfHdc, width:Int32, height:Int32, substrate!:Substrate,dpiX!:Float32, dpiY!:Float32):Bool
+public open func bind(token:RgfContext, hdc:RgfHdc, width:Int32, height:Int32, substrate!:RgfSubstrate,dpiX!:Float32, dpiY!:Float32):Bool
 ```
 
 ### 绑定
@@ -27,7 +27,7 @@ public open func bind(token:Context, hdc:RgfHdc, width:Int32, height:Int32, subs
 *  @param dpiY        纵向DPI
 *  @return 是否成功
 */
-public open func bind(token:Context, hdc:RgfHdc, size:Size, substrate!:Substrate,dpiX!:Float32, dpiY!:Float32):Bool
+public open func bind(token:RgfContext, hdc:RgfHdc, size:RgfSize, substrate!:RgfSubstrate,dpiX!:Float32, dpiY!:Float32):Bool
 ```
 
 ### 释放对象
@@ -53,7 +53,7 @@ public open func reset (width:Int32 , height:Int32):Bool
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public open func reset (size:Size):Bool
+public open func reset (size:RgfSize):Bool
 ```
 
 ### 调用渲染
@@ -62,7 +62,7 @@ public open func reset (size:Size):Bool
 *  @return 是否成功调用
 *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
 */
-public open func draw (wRect:Option<Rect>):Bool
+public open func draw (wRect:Option<RgfRect>):Bool
 ```
 
 ### 混合渲染
@@ -90,7 +90,7 @@ public open func blend (destX:Int32 ,destY:Int32 ,destW:Int32 ,destH:Int32 ,srcX
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note 本函数仅在调试模式下输出异常
 */
-public open func blend (destRect:Rect, srcRect:Rect, alpha!:Float32 ):Bool
+public open func blend (destRect:RgfRect, srcRect:RgfRect, alpha!:Float32 ):Bool
 ```
 
 ### 混合渲染
@@ -102,7 +102,7 @@ public open func blend (destRect:Rect, srcRect:Rect, alpha!:Float32 ):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note 本函数仅在调试模式下输出异常
 */
-public open func blend (destRect:FRect, srcRect:FRect, alpha!:Float32 ):Bool
+public open func blend (destRect:RgfFRect, srcRect:RgfFRect, alpha!:Float32 ):Bool
 ```
 
 ## 类继承式回调
@@ -122,7 +122,7 @@ public open func createDeviceResources():Bool
 *  @param wRect     需要重绘的矩形
 *  @note 当窗口需要重新绘制时，会通过本事件传递需要重绘的部分
 */
-public open func onPaint(wRect:Rect):Unit
+public open func onPaint(wRect:RgfRect):Unit
 ```
 
 ### 销毁设备相关/渲染相关资源
@@ -144,7 +144,7 @@ public func listenCreateDeviceResources(callback:()->(Bool,Bool))
 ### 绘制
 ```cangjie
 /** 末位返回 Bool 表示是否继续执行类自身回调函数 */
-public func listenOnPaint(callback:(wRect:Rect)->Bool)
+public func listenOnPaint(callback:(wRect:RgfRect)->Bool)
 ```
 
 ### 销毁设备相关/渲染相关资源

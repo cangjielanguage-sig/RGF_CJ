@@ -23,11 +23,11 @@
 package rgf.rgf_core
 import rgf.win_def.*
 
-sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceCore <: SfcSubObjBase & IDraw & ICreater{
+sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRendererCore <: RgfSfcSubObjBase & IDrawContent & IDrawCreater{
     internal init(){
-        super(CPointer<Unit>(),SfcSubObjType.Renderer)
+        super(CPointer<Unit>(),RgfSfcSubObjType.Renderer)
     }
-    internal init(oPtr:CPointer<Unit>,oType:SfcSubObjType){
+    internal init(oPtr:CPointer<Unit>,oType:RgfSfcSubObjType){
         super(oPtr,oType)
     }
 
@@ -37,8 +37,8 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiSfcutsClassGetRect(objPtr) }
     }
-    public func getRect():Rect{
-        return Rect.toClass(getRectInner())
+    public func getRect():RgfRect{
+        return RgfRect.toClass(getRectInner())
     }
 
     public func beginDraw():Bool{
@@ -59,7 +59,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassClear(objPtr,r,g,b,a) }
     }
-    public func clear(rgba:Color):Bool{
+    public func clear(rgba:RgfFColor):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassClear(objPtr,rgba.r,rgba.g,rgba.b,rgba.a) }
     }
@@ -72,14 +72,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func drawLine (pos1:FPoint, pos2:FPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawLine (pos1:RgfFPoint, pos2:RgfFPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawLine(
             pos1.x,pos1.y,
             pos2.x,pos2.y,
             pBrush,pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawLine (pos1:Point, pos2:Point, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawLine (pos1:RgfPoint, pos2:RgfPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawLine(
             Float32(pos1.x),Float32(pos1.y),
             Float32(pos2.x),Float32(pos2.y),
@@ -95,14 +95,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func drawRectangle (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRectangle (rect:RgfFRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush,
             pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawRectangle (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRectangle (rect:RgfRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush,
@@ -118,14 +118,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func drawEllipse (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipse (rect:RgfFRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipse(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush,
             pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawEllipse (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipse (rect:RgfRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipse(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush,
@@ -141,10 +141,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func drawEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
     }
-    public func drawEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
     }
     public func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
@@ -156,7 +156,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func drawRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRoundedRectangle (rect:RgfFRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRoundedRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             xRadius,yRadius,
@@ -164,7 +164,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRoundedRectangle (rect:RgfRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRoundedRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             xRadius,yRadius,
@@ -190,13 +190,13 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func fillRectangle (rect:FRect, pBrush:Brush):Bool{
+    public func fillRectangle (rect:RgfFRect, pBrush:Brush):Bool{
         return fillRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush
         )
     }
-    public func fillRectangle (rect:Rect, pBrush:Brush):Bool{
+    public func fillRectangle (rect:RgfRect, pBrush:Brush):Bool{
         return fillRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush
@@ -210,13 +210,13 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func fillEllipse (rect:FRect, pBrush:Brush):Bool{
+    public func fillEllipse (rect:RgfFRect, pBrush:Brush):Bool{
         return fillEllipse(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush
         )
     }
-    public func fillEllipse (rect:Rect, pBrush:Brush):Bool{
+    public func fillEllipse (rect:RgfRect, pBrush:Brush):Bool{
         return fillEllipse(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush
@@ -230,10 +230,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func fillEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush)
     }
-    public func fillEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush)
     }
     public func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
@@ -244,14 +244,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func fillRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillRoundedRectangle (rect:RgfFRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillRoundedRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             xRadius,yRadius,
             pBrush
         )
     }
-    public func fillRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillRoundedRectangle (rect:RgfRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillRoundedRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             xRadius,yRadius,
@@ -270,14 +270,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func fillOpacityMask (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, mask:Image, brush:Brush, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32):Bool{
         if(!isValid() || !mask.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         var tmp:Bool = false
-        if(mask.objType == SfcSubObjType.Bitmap){
+        if(mask.objType == RgfSfcSubObjType.Bitmap){
             tmp = unsafe{ rApiDttClassFillOpacityMaskBmp (
                 objPtr,
                 destX,destY,destWidth,destHeight,
                 mask.objPtr,brush.objPtr,
                 srcX,srcY,srcWidth,srcHeight
             ) }
-        }else if(mask.objType == SfcSubObjType.Layer){
+        }else if(mask.objType == RgfSfcSubObjType.Layer){
             tmp = unsafe{ rApiDttClassFillOpacityMaskLay (
                 objPtr,
                 destX,destY,destWidth,destHeight,
@@ -287,28 +287,28 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }
         return tmp
     }
-    public func fillOpacityMask (destRect:FRect, mask:Image, brush:Brush, srcRect:FRect):Bool{
+    public func fillOpacityMask (destRect:RgfFRect, mask:Image, brush:Brush, srcRect:RgfFRect):Bool{
         fillOpacityMask(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
             mask,brush,
             srcRect.left,srcRect.top,srcRect.right - srcRect.left,srcRect.bottom - srcRect.top
         )
     }
-    public func fillOpacityMask (destRect:Rect, mask:Image, brush:Brush, srcRect:Rect):Bool{
+    public func fillOpacityMask (destRect:RgfRect, mask:Image, brush:Brush, srcRect:RgfRect):Bool{
         fillOpacityMask(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
             mask,brush,
             Float32(srcRect.left),Float32(srcRect.top),Float32(srcRect.right - srcRect.left),Float32(srcRect.bottom - srcRect.top)
         )
     }
-    public func fillOpacityMask (rectDestSrc:FRect, mask:Image, brush:Brush):Bool{
+    public func fillOpacityMask (rectDestSrc:RgfFRect, mask:Image, brush:Brush):Bool{
         fillOpacityMask(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             mask,brush,
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
         )
     }
-    public func fillOpacityMask (rectDestSrc:Rect, mask:Image, brush:Brush):Bool{
+    public func fillOpacityMask (rectDestSrc:RgfRect, mask:Image, brush:Brush):Bool{
         fillOpacityMask(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             mask,brush,
@@ -338,7 +338,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             }
         }
     }
-    public func pushLayer (destRect:FRect, pLayer:Layer, srcRect:FRect, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (destRect:RgfFRect, pLayer:Layer, srcRect:RgfFRect, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
             pLayer,
@@ -346,7 +346,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             alpha:alpha
         )
     }
-    public func pushLayer (destRect:Rect, pLayer:Layer, srcRect:Rect, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (destRect:RgfRect, pLayer:Layer, srcRect:RgfRect, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
             pLayer,
@@ -354,7 +354,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             alpha:alpha
         )
     }
-    public func pushLayer (rectDestSrc:FRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (rectDestSrc:RgfFRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             pLayer,
@@ -362,7 +362,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             alpha:alpha
         )
     }
-    public func pushLayer (rectDestSrc:Rect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (rectDestSrc:RgfRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             pLayer,
@@ -386,7 +386,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
-    public func drawBitmap (destRect:FRect, bitmap:Bitmap, srcRect:FRect, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (destRect:RgfFRect, bitmap:Bitmap, srcRect:RgfFRect, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
             bitmap,
@@ -394,7 +394,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             alpha:alpha
         )
     }
-    public func drawBitmap (destRect:Rect, bitmap:Bitmap, srcRect:Rect, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (destRect:RgfRect, bitmap:Bitmap, srcRect:RgfRect, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
             bitmap,
@@ -402,7 +402,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             alpha:alpha
         )
     }
-    public func drawBitmap (rectDestSrc:FRect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (rectDestSrc:RgfFRect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             bitmap,
@@ -410,7 +410,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             alpha:alpha
         )
     }
-    public func drawBitmap (rectDestSrc:Rect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (rectDestSrc:RgfRect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             bitmap,
@@ -462,18 +462,18 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @param antialias 抗锯齿模式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func setAntialias(antialias:Antialias):Unit{
+    public func setAntialiasMode(antialias:RgfAntialiasMode):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiDttClassSetAntialiasMode(objPtr,UInt32(Antialias.e2Num(antialias))) }
+        unsafe{ rApiDttClassSetAntialiasMode(objPtr,UInt32(RgfAntialiasMode.e2Num(antialias))) }
     }
     /**
     *  @brief 获取抗锯齿模式
     *  @return 抗锯齿模式
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getAntialias():Antialias{
+    public func getAntialiasMode():RgfAntialiasMode{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return Antialias.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
+        return RgfAntialiasMode.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
     }
     /**
     *  @brief 保存当前渲染内容到文件中
@@ -487,10 +487,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,uri:String, format:ImgFormat):Bool{
+    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,uri:String, format:RgfImgFormat):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
-        let tmp:Bool = unsafe{ rApiSfcutsClassSaveSurfaceToFile(objPtr,left,top,width,height, str, ImgFormat.e2Num(format)) }
+        let tmp:Bool = unsafe{ rApiSfcutsClassSaveSurfaceToFile(objPtr,left,top,width,height, str, RgfImgFormat.e2Num(format)) }
         unsafe{
             rApiReleaseWcharStr(str)
         }
@@ -505,7 +505,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(rect:Rect,uri:String, format:ImgFormat):Bool{
+    public func saveImgToFile(rect:RgfRect,uri:String, format:RgfImgFormat):Bool{
         return saveImgToFile(
             rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
             uri,format
@@ -520,7 +520,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(rect:FRect,uri:String, format:ImgFormat):Bool{
+    public func saveImgToFile(rect:RgfFRect,uri:String, format:RgfImgFormat):Bool{
         return saveImgToFile(
             Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
             uri,format
@@ -556,7 +556,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,rect:Rect):Bool{
+    public func saveImgToMember(ref:MemBitmap,rect:RgfRect):Bool{
         return saveImgToMember(
             ref,rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top
         )
@@ -569,7 +569,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,rect:FRect):Bool{
+    public func saveImgToMember(ref:MemBitmap,rect:RgfFRect):Bool{
         return saveImgToMember(
             ref,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top)
         )
@@ -587,14 +587,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:ImgFormat):Bool{
+    public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:RgfImgFormat):Bool{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
         var tmp:Bool = false
-        if(img.objType == SfcSubObjType.Bitmap){
-            tmp = unsafe{ rApiSfcutsClassSaveBitmapToFile(objPtr,left,top,width,height,img.objPtr,str, ImgFormat.e2Num(format)) }
-        }else if(img.objType == SfcSubObjType.Layer){
-            tmp = unsafe{ rApiSfcutsClassSaveLayerToFile(objPtr,left,top,width,height,img.objPtr,str, ImgFormat.e2Num(format)) }
+        if(img.objType == RgfSfcSubObjType.Bitmap){
+            tmp = unsafe{ rApiSfcutsClassSaveBitmapToFile(objPtr,left,top,width,height,img.objPtr,str, RgfImgFormat.e2Num(format)) }
+        }else if(img.objType == RgfSfcSubObjType.Layer){
+            tmp = unsafe{ rApiSfcutsClassSaveLayerToFile(objPtr,left,top,width,height,img.objPtr,str, RgfImgFormat.e2Num(format)) }
         }
         unsafe{
             rApiReleaseWcharStr(str)
@@ -611,7 +611,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(rect:Rect,img:Image,uri:String, format:ImgFormat):Bool{
+    public func saveImgToFile(rect:RgfRect,img:Image,uri:String, format:RgfImgFormat):Bool{
         return saveImgToFile(
             rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
             img,uri,format
@@ -627,7 +627,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToFile(rect:FRect,img:Image,uri:String, format:ImgFormat):Bool{
+    public func saveImgToFile(rect:RgfFRect,img:Image,uri:String, format:RgfImgFormat):Bool{
         return saveImgToFile(
             Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
             img,uri,format
@@ -648,9 +648,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, height:Int32,img:Image):Bool{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         var tmp:RgfMemBitmap = RgfMemBitmap()
-        if(img.objType == SfcSubObjType.Bitmap){
+        if(img.objType == RgfSfcSubObjType.Bitmap){
             tmp = unsafe{ rApiSfcutsClassSaveBitmapToMemory(objPtr,left,top,width,height,img.objPtr) }
-        }else if(img.objType == SfcSubObjType.Layer){
+        }else if(img.objType == RgfSfcSubObjType.Layer){
             tmp = unsafe{ rApiSfcutsClassSaveLayerToMemory(objPtr,left,top,width,height,img.objPtr) }
         }
         if(tmp.isNotNull()){
@@ -670,7 +670,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,rect:Rect,img:Image):Bool{
+    public func saveImgToMember(ref:MemBitmap,rect:RgfRect,img:Image):Bool{
         return saveImgToMember(
             ref,rect.left,rect.top,rect.right - rect.left, rect.bottom - rect.top,
             img
@@ -685,7 +685,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note (会阻塞渲染)
     */
-    public func saveImgToMember(ref:MemBitmap,rect:FRect,img:Image):Bool{
+    public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,img:Image):Bool{
         return saveImgToMember(
             ref,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left), Int32(rect.bottom - rect.top),
             img
@@ -700,31 +700,30 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return SolidColorBrush(unsafe{ rApiDctClassCreateSolidColorBrush(objPtr,r,g,b,a,width) })
     }
-    public func createSolidColorBrush(color:Color, width:Float32):SolidColorBrush{
+    public func createSolidColorBrush(color:RgfFColor, width:Float32):SolidColorBrush{
         return createSolidColorBrush(color.r,color.g,color.b,color.a,width)
     }
-    public func createSolidColorBrush(ref:SolidColorBrush,r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):SurfaceCore{
+    public func createSolidColorBrush(ref:SolidColorBrush,r:Float32 , g:Float32, b:Float32, a:Float32, width:Float32):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         ref.objPtr = unsafe{ rApiDctClassCreateSolidColorBrush(objPtr,r,g,b,a,width) }
-        return this
     }
-    public func createSolidColorBrush(ref:SolidColorBrush,color:Color, width:Float32):SurfaceCore{
+    public func createSolidColorBrush(ref:SolidColorBrush,color:RgfFColor, width:Float32):Unit{
         createSolidColorBrush(ref,color.r,color.g,color.b,color.a,width)
     }
     // 创建线性渐变画刷
     public func createLinearGradientBrush (
-        startColor:Color, 
-        endColor:Color, 
-        startPoint:FPoint, 
-        endPoint:FPoint,
-        midPctColor!:Array<ColorPct> = Array<ColorPct>(),
+        startColor:RgfFColor, 
+        endColor:RgfFColor, 
+        startPoint:RgfFPoint, 
+        endPoint:RgfFPoint,
+        midPctColor!:Array<RgfPctColor> = Array<RgfPctColor>(),
         useGammaCorrection!:Bool = false
     ):LinearGradientBrush{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         if(midPctColor.size > 0){
             let len = midPctColor.size
-            let colorArray:CPointer<ColorF> = unsafe{ LibC.malloc<ColorF>(count:len) } 
+            let colorArray:CPointer<RgfColorF> = unsafe{ LibC.malloc<RgfColorF>(count:len) } 
             let pointArray:CPointer<Float32> = unsafe{ LibC.malloc<Float32>(count:len) } 
             for(i in 0..len : 1){
                 unsafe{ 
@@ -755,7 +754,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
                 endColor.toStruct(),
                 startPoint.toStruct(),
                 endPoint.toStruct(),
-                CPointer<ColorF>(),
+                CPointer<RgfColorF>(),
                 CPointer<Float32>(),
                 0,
                 useGammaCorrection
@@ -764,18 +763,18 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     }
     public func createLinearGradientBrush (
         ref:LinearGradientBrush,
-        startColor:Color, 
-        endColor:Color, 
-        startPoint:FPoint, 
-        endPoint:FPoint,
-        midPctColor!:Array<ColorPct> = Array<ColorPct>(),
+        startColor:RgfFColor, 
+        endColor:RgfFColor, 
+        startPoint:RgfFPoint, 
+        endPoint:RgfFPoint,
+        midPctColor!:Array<RgfPctColor> = Array<RgfPctColor>(),
         useGammaCorrection!:Bool = false
-    ):SurfaceCore{
+    ):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         if(midPctColor.size > 0){
             let len = midPctColor.size
-            let colorArray:CPointer<ColorF> = unsafe{ LibC.malloc<ColorF>(count:len) } 
+            let colorArray:CPointer<RgfColorF> = unsafe{ LibC.malloc<RgfColorF>(count:len) } 
             let pointArray:CPointer<Float32> = unsafe{ LibC.malloc<Float32>(count:len) } 
             for(i in 0..len : 1){
                 unsafe{ 
@@ -805,44 +804,43 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
                 endColor.toStruct(),
                 startPoint.toStruct(),
                 endPoint.toStruct(),
-                CPointer<ColorF>(),
+                CPointer<RgfColorF>(),
                 CPointer<Float32>(),
                 0,
                 useGammaCorrection
             ) }
         }
-        return this
     }
     // 创建位图画刷
     public func createBitmapBrush (img:Image):BitmapBrush{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        if(img.objType == SfcSubObjType.Bitmap){
+        if(img.objType == RgfSfcSubObjType.Bitmap){
             return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) })
-        }else if(img.objType == SfcSubObjType.Layer){
+        }else if(img.objType == RgfSfcSubObjType.Layer){
             return BitmapBrush(unsafe{ rApiDctClassCreateBitmapBrushLay(objPtr,img.objPtr) })
         }
         throw Exception(rgfErrorCpluapluaObjNotExist)
     }
-    public func createBitmapBrush (ref:BitmapBrush,img:Image):SurfaceCore{
+    public func createBitmapBrush (ref:BitmapBrush,img:Image):Unit{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        if(img.objType == SfcSubObjType.Bitmap){
+        if(img.objType == RgfSfcSubObjType.Bitmap){
             ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrush(objPtr,img.objPtr) }
-            return this
-        }else if(img.objType == SfcSubObjType.Layer){
+            return
+        }else if(img.objType == RgfSfcSubObjType.Layer){
             ref.objPtr = unsafe{ rApiDctClassCreateBitmapBrushLay(objPtr,img.objPtr) }
-            return this
+            return
         }
         throw Exception(rgfErrorCpluapluaObjNotExist)
     }
     // 创建线段风格
     public func createStrokeStyle(
-        startCap!:CapStyle = CapStyle.Flat,
-        endCap!:CapStyle = CapStyle.Flat,
-        dashCap!:CapStyle = CapStyle.Flat,
-        lineJoin!:LineJoin = LineJoin.Miter,
+        startCap!:RgfCapStyle = RgfCapStyle.Flat,
+        endCap!:RgfCapStyle = RgfCapStyle.Flat,
+        dashCap!:RgfCapStyle = RgfCapStyle.Flat,
+        lineJoin!:RgfLineJoin = RgfLineJoin.Miter,
         miterLimit!:Float32 = 1.0,
-        dashStyle!:DashStyle = DashStyle.Solid,
+        dashStyle!:RgfDashStyle = RgfDashStyle.Solid,
         dashOffset!:Float32 = 0.0,
         dashes!:Array<Float32> = Array<Float32>()// inout VArray<Float32, $*>
     ):StrokeStyle{
@@ -856,12 +854,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             let objTmp = StrokeStyle(
                 unsafe{ rApiDctClassCreateStrokeStyle(
                     objPtr,
-                    CapStyle.e2Num(startCap),
-                    CapStyle.e2Num(endCap),
-                    CapStyle.e2Num(dashCap),
-                    LineJoin.e2Num(lineJoin),
+                    RgfCapStyle.e2Num(startCap),
+                    RgfCapStyle.e2Num(endCap),
+                    RgfCapStyle.e2Num(dashCap),
+                    RgfLineJoin.e2Num(lineJoin),
                     miterLimit,
-                    DashStyle.e2Num(DashStyle.Custom),
+                    RgfDashStyle.e2Num(RgfDashStyle.Custom),
                     dashOffset,
                     dashesArray,
                     UInt32(len)
@@ -880,12 +878,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             return StrokeStyle(
                 unsafe{ rApiDctClassCreateStrokeStyle(
                     objPtr,
-                    CapStyle.e2Num(startCap),
-                    CapStyle.e2Num(endCap),
-                    CapStyle.e2Num(dashCap),
-                    LineJoin.e2Num(lineJoin),
+                    RgfCapStyle.e2Num(startCap),
+                    RgfCapStyle.e2Num(endCap),
+                    RgfCapStyle.e2Num(dashCap),
+                    RgfLineJoin.e2Num(lineJoin),
                     miterLimit,
-                    DashStyle.e2Num(dashStyle),
+                    RgfDashStyle.e2Num(dashStyle),
                     dashOffset,
                     CPointer<Float32>(),
                     0,
@@ -896,15 +894,15 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     }
     public func createStrokeStyle(
         ref:StrokeStyle,
-        startCap!:CapStyle = CapStyle.Flat,
-        endCap!:CapStyle = CapStyle.Flat,
-        dashCap!:CapStyle = CapStyle.Flat,
-        lineJoin!:LineJoin = LineJoin.Miter,
+        startCap!:RgfCapStyle = RgfCapStyle.Flat,
+        endCap!:RgfCapStyle = RgfCapStyle.Flat,
+        dashCap!:RgfCapStyle = RgfCapStyle.Flat,
+        lineJoin!:RgfLineJoin = RgfLineJoin.Miter,
         miterLimit!:Float32 = 1.0,
-        dashStyle!:DashStyle = DashStyle.Solid,
+        dashStyle!:RgfDashStyle = RgfDashStyle.Solid,
         dashOffset!:Float32 = 0.0,
         dashes!:Array<Float32> = Array<Float32>()// inout VArray<Float32, $*>
-    ):SurfaceCore{
+    ):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         if(dashes.size > 0){
@@ -915,12 +913,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             }
             ref.objPtr = unsafe{ rApiDctClassCreateStrokeStyle(
                     objPtr,
-                    CapStyle.e2Num(startCap),
-                    CapStyle.e2Num(endCap),
-                    CapStyle.e2Num(dashCap),
-                    LineJoin.e2Num(lineJoin),
+                    RgfCapStyle.e2Num(startCap),
+                    RgfCapStyle.e2Num(endCap),
+                    RgfCapStyle.e2Num(dashCap),
+                    RgfLineJoin.e2Num(lineJoin),
                     miterLimit,
-                    DashStyle.e2Num(DashStyle.Custom),
+                    RgfDashStyle.e2Num(RgfDashStyle.Custom),
                     dashOffset,
                     dashesArray,
                     UInt32(len)
@@ -935,12 +933,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }else{
             ref.objPtr = unsafe{ rApiDctClassCreateStrokeStyle(
                     objPtr,
-                    CapStyle.e2Num(startCap),
-                    CapStyle.e2Num(endCap),
-                    CapStyle.e2Num(dashCap),
-                    LineJoin.e2Num(lineJoin),
+                    RgfCapStyle.e2Num(startCap),
+                    RgfCapStyle.e2Num(endCap),
+                    RgfCapStyle.e2Num(dashCap),
+                    RgfLineJoin.e2Num(lineJoin),
                     miterLimit,
-                    DashStyle.e2Num(dashStyle),
+                    RgfDashStyle.e2Num(dashStyle),
                     dashOffset,
                     CPointer<Float32>(),
                     0,
@@ -949,23 +947,21 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ref.dashesArray = CPointer<Float32>()
             ref.dashesArraySize = 0*/
         }
-        return this
     }
     // 创建位图
     public func createBitmap(width:Int32, height:Int32):Bitmap{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return Bitmap(unsafe{ rApiDctClassCreateBitmap(objPtr,width,height) })
     }
-    public func createBitmap(size:Size):Bitmap{
+    public func createBitmap(size:RgfSize):Bitmap{
         return createBitmap(size.width,size.height)
     }
-    public func createBitmap(ref:Bitmap,width:Int32, height:Int32):SurfaceCore{
+    public func createBitmap(ref:Bitmap,width:Int32, height:Int32):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release();
         ref.objPtr = unsafe{ rApiDctClassCreateBitmap(objPtr,width,height) }
-        return this
     }
-    public func createBitmap(ref:Bitmap,size:Size):SurfaceCore{
+    public func createBitmap(ref:Bitmap,size:RgfSize):Unit{
         return createBitmap(ref,size.width,size.height)
     }
     // 创建位图(从文件)
@@ -978,7 +974,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }
         return tmp;
     }
-    public func createBitmapFromFile(ref:Bitmap,uri:String):SurfaceCore{
+    public func createBitmapFromFile(ref:Bitmap,uri:String):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
@@ -986,45 +982,41 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         unsafe{
             rApiReleaseWcharStr(uriPtr)
         }
-        return this
     }
     public func createBitmapFromMemory (pMemBmp:MemBitmap):Bitmap{
         if(!isValid() || !pMemBmp.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let tmp:Bitmap = Bitmap(unsafe{ rApiDctClassCreateBitmapFromMemory(objPtr,pMemBmp.objPtr) })
         return tmp;
     }
-    public func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):SurfaceCore{
+    public func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):Unit{
         if(!isValid() || !pMemBmp.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         ref.objPtr = unsafe{ rApiDctClassCreateBitmapFromMemory(objPtr,pMemBmp.objPtr) }
-        return this
     }
     // 创建路径
     public func createPath():Path{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return Path(unsafe{ rApiDctClassCreatePath(objPtr) })
     }
-    public func createPath(ref:Path):SurfaceCore{
+    public func createPath(ref:Path):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         ref.objPtr = unsafe{ rApiDctClassCreatePath(objPtr) }
-        return this
     }
     // 创建图层
     public func createLayer (width:Int32, height:Int32):Layer{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return Layer(unsafe{ rApiDctClassCreateLayer(objPtr,width,height) })
     }
-    public func createLayer (size:Size):Layer{
+    public func createLayer (size:RgfSize):Layer{
         return createLayer(size.width,size.height) 
     }
-    public func createLayer (ref:Layer,width:Int32, height:Int32):SurfaceCore{
+    public func createLayer (ref:Layer,width:Int32, height:Int32):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         ref.objPtr = unsafe{ rApiDctClassCreateLayer(objPtr,width,height) }
-        return this
     }
-    public func createLayer (ref:Layer,size:Size):SurfaceCore{
+    public func createLayer (ref:Layer,size:RgfSize):Unit{
         createLayer(ref,size.width,size.height) 
     }
     // 重置图层尺寸
@@ -1038,62 +1030,61 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             return false
         }
     }
-    public func resetLayerSize (layer:Layer,size:Size, copyBitmap!:Bool = true):Bool{
+    public func resetLayerSize (layer:Layer,size:RgfSize, copyBitmap!:Bool = true):Bool{
         return resetLayerSize(layer,size.width,size.height,copyBitmap:copyBitmap)
     }
     // 创建文本核心
-    public func createTextCore(gamma!:Float32 = 1.8,enhancedContrast!:Float32 = 0.5,clearTypeLevel!:Float32 = 0.5,renderingMode!:RenderingMode = RenderingMode.Default):TextCore{
+    public func createTextCore(gamma!:Float32 = 1.8,enhancedContrast!:Float32 = 0.5,clearTypeLevel!:Float32 = 0.5,renderingMode!:RgfTxtRenderingMode = RgfTxtRenderingMode.Default):TextCore{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return TextCore(unsafe{ rApiDctClassCreateTextCore(objPtr,gamma,enhancedContrast,clearTypeLevel,RenderingMode.e2Num(renderingMode)) })
+        return TextCore(unsafe{ rApiDctClassCreateTextCore(objPtr,gamma,enhancedContrast,clearTypeLevel,RgfTxtRenderingMode.e2Num(renderingMode)) })
     }
-    public func createTextCore(ref:TextCore,gamma!:Float32 = 1.8,enhancedContrast!:Float32 = 0.5,clearTypeLevel!:Float32 = 0.5,renderingMode!:RenderingMode = RenderingMode.Default):SurfaceCore{
+    public func createTextCore(ref:TextCore,gamma!:Float32 = 1.8,enhancedContrast!:Float32 = 0.5,clearTypeLevel!:Float32 = 0.5,renderingMode!:RgfTxtRenderingMode = RgfTxtRenderingMode.Default):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        ref.objPtr = unsafe{ rApiDctClassCreateTextCore(objPtr,gamma,enhancedContrast,clearTypeLevel,RenderingMode.e2Num(renderingMode)) }
-        return this
+        ref.objPtr = unsafe{ rApiDctClassCreateTextCore(objPtr,gamma,enhancedContrast,clearTypeLevel,RgfTxtRenderingMode.e2Num(renderingMode)) }
     }
     // 创建文本行内对象
     public func createTextInlineObject(x:Float32,y:Float32,width:Float32,height:Float32,img:Image):TextInlineObj{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        if(img.objType == SfcSubObjType.Bitmap){
+        if(img.objType == RgfSfcSubObjType.Bitmap){
             return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) })
-        }else if(img.objType == SfcSubObjType.Layer){
+        }else if(img.objType == RgfSfcSubObjType.Layer){
             return TextInlineObj(unsafe{ rApiDctClassCreateTextInlineObjectLay(objPtr,x,y,width,height,img.objPtr) })
         }
         throw Exception(rgfErrorCpluapluaObjNotExist)
     }
-    public func createTextInlineObject(rect:FRect, img:Image):TextInlineObj{
+    public func createTextInlineObject(rect:RgfFRect, img:Image):TextInlineObj{
         return createTextInlineObject(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             img
         )
     }
-    public func createTextInlineObject(rect:Rect, img:Image):TextInlineObj{
+    public func createTextInlineObject(rect:RgfRect, img:Image):TextInlineObj{
         return createTextInlineObject(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             img
         )
     }
-    public func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):SurfaceCore{
+    public func createTextInlineObject(ref:TextInlineObj,x:Float32,y:Float32,width:Float32,height:Float32,img:Image):Unit{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        if(img.objType == SfcSubObjType.Bitmap){
+        if(img.objType == RgfSfcSubObjType.Bitmap){
             ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObject(objPtr,x,y,width,height,img.objPtr) }
-            return this
-        }else if(img.objType == SfcSubObjType.Layer){
+            return
+        }else if(img.objType == RgfSfcSubObjType.Layer){
             ref.objPtr = unsafe{ rApiDctClassCreateTextInlineObjectLay(objPtr,x,y,width,height,img.objPtr) }
-            return this
+            return
         }
         throw Exception(rgfErrorCpluapluaObjNotExist)
     }
-    public func createTextInlineObject(ref:TextInlineObj,rect:FRect, img:Image):SurfaceCore{
+    public func createTextInlineObject(ref:TextInlineObj,rect:RgfFRect, img:Image):Unit{
         createTextInlineObject(
             ref,
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             img
         )
     }
-    public func createTextInlineObject(ref:TextInlineObj,rect:Rect, img:Image):SurfaceCore{
+    public func createTextInlineObject(ref:TextInlineObj,rect:RgfRect, img:Image):Unit{
         createTextInlineObject(
             ref,
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
@@ -1101,7 +1092,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         )
     }
     // 创建文本格式
-    public func createTextFormat(size:Float32,familyName!:String = "",locale!:String = "",weight!:FontWeight = FontWeight.Normal,style!:FontStyle = FontStyle.Normal,stretch!:FontStretch = FontStretch.Normal):TextFormat{
+    public func createTextFormat(size:Float32,familyName!:String = "",locale!:String = "",weight!:RgfTxtFontWeight = RgfTxtFontWeight.Normal,style!:RgfTxtFontStyle = RgfTxtFontStyle.Normal,stretch!:RgfTxtFontStretch = RgfTxtFontStretch.Normal):TextFormat{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let fName:LPWSTR = unsafe{ rgfStrToWcharStr(familyName) }
         let locName:LPWSTR = unsafe{ rgfStrToWcharStr(locale) }
@@ -1110,9 +1101,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
                 objPtr,
                 fName,
                 CPointer<Unit>(),
-                FontWeight.e2Num(weight),
-                FontStyle.e2Num(style),
-                FontStretch.e2Num(stretch),
+                RgfTxtFontWeight.e2Num(weight),
+                RgfTxtFontStyle.e2Num(style),
+                RgfTxtFontStretch.e2Num(stretch),
                 size,
                 locName
             )
@@ -1123,7 +1114,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }
         return tmp
     }
-    public func createTextFormat(ref:TextFormat,size:Float32,familyName!:String = "",locale!:String = "",weight!:FontWeight = FontWeight.Normal,style!:FontStyle = FontStyle.Normal,stretch!:FontStretch = FontStretch.Normal):SurfaceCore{
+    public func createTextFormat(ref:TextFormat,size:Float32,familyName!:String = "",locale!:String = "",weight!:RgfTxtFontWeight = RgfTxtFontWeight.Normal,style!:RgfTxtFontStyle = RgfTxtFontStyle.Normal,stretch!:RgfTxtFontStretch = RgfTxtFontStretch.Normal):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         let fName:LPWSTR = unsafe{ rgfStrToWcharStr(familyName) }
@@ -1133,9 +1124,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
                 objPtr,
                 fName,
                 CPointer<Unit>(),
-                FontWeight.e2Num(weight),
-                FontStyle.e2Num(style),
-                FontStretch.e2Num(stretch),
+                RgfTxtFontWeight.e2Num(weight),
+                RgfTxtFontStyle.e2Num(style),
+                RgfTxtFontStretch.e2Num(stretch),
                 size,
                 locName
             )
@@ -1144,7 +1135,6 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             rApiReleaseWcharStr(fName)
             rApiReleaseWcharStr(locName)
         }
-        return this
     }
     // 创建文本布局
     public func createTextLayout(string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):TextLayout{
@@ -1162,10 +1152,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }
         return tmp
     }
-    public func createTextLayout(string:String,format:TextFormat,maxSize:Size):TextLayout{
+    public func createTextLayout(string:String,format:TextFormat,maxSize:RgfSize):TextLayout{
         return createTextLayout(string,format,Float32(maxSize.width),Float32(maxSize.height))
     }
-    public func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):SurfaceCore{
+    public func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):Unit{
         if(!isValid() || !format.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         let str:LPWSTR = unsafe{ rgfStrToWcharStr(string) }
@@ -1178,10 +1168,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         unsafe{
             rApiReleaseWcharStr(str)
         }
-        return this
     }
-    public func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxSize:Size):SurfaceCore{
+    public func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxSize:RgfSize):Unit{
         createTextLayout(ref,string,format,Float32(maxSize.width),Float32(maxSize.height))
     }
 }
-public open class Surface <: SurfaceCore{  }
+public open class RgfRenderer <: RgfRendererCore{  }

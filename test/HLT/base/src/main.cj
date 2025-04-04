@@ -12,25 +12,25 @@ import rgf.rgf_core.macros.*
 func TestCall(): Int64 {
     rgfSetCurrentDirectoryToModule()
     let mainWin:RgfWinTest = RgfWinTest()
-    let winClass:WinContext = WinContext()
+    let winClass:RgfWinContext = RgfWinContext()
     rgfMain(
-        {=>
+        {context:RgfContext=>
             //1. 注册窗口类
-            rgfRegisterWinClass(winClass,"GF_",
-                WinClassStyle.DblClks | 
-                WinClassStyle.HRedraw | 
-                WinClassStyle.VRedraw
+            rgfRegisterWinClass(winClass,"GF_",context,5,
+                RgfWinClassStyle.DblClks | 
+                RgfWinClassStyle.HRedraw | 
+                RgfWinClassStyle.VRedraw
             )
             //2. 创建窗口
             //2. 创建窗口
             mainWin.createWin(winClass,"test",
                 Int32.Min,Int32.Min,500,500,0,
-                WinStyleEx.e2n(WinStyleEx.Default),
-                WinStyle.e2n(WinStyle.OverlappedWindow),
-                substrate:Substrate.Direct2D,layered:false
+                RgfWinStyleEx.e2n(RgfWinStyleEx.Default),
+                RgfWinStyle.e2n(RgfWinStyle.OverlappedWindow),
+                context,substrate:RgfSubstrate.Direct2D,layered:false
             )
         },
-        {=>
+        {context:RgfContext=>
             //3. 确保窗口被释放(安全释放)
             /*mainWin.destroyWin();*/
             //4. 注销窗口类

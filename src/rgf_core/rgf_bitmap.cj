@@ -24,10 +24,10 @@ package rgf.rgf_core
 
 public open class Bitmap <: Image{
     public init(){
-        super(CPointer<Unit>(),SfcSubObjType.Bitmap)
+        super(CPointer<Unit>(),RgfSfcSubObjType.Bitmap)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,SfcSubObjType.Bitmap)
+        super(oPtr,RgfSfcSubObjType.Bitmap)
     }
     /**
     *  @brief 转文本

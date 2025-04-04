@@ -22,12 +22,12 @@
  */
 package rgf.rgf_core
 
-public open class Layer <: Image & IDraw{
+public open class Layer <: Image & IDrawContent{
     public init(){
-        super(CPointer<Unit>(),SfcSubObjType.Layer)
+        super(CPointer<Unit>(),RgfSfcSubObjType.Layer)
     }
     internal init(oPtr:CPointer<Unit>){
-        super(oPtr,SfcSubObjType.Layer)
+        super(oPtr,RgfSfcSubObjType.Layer)
     }
     public override open func toString():String{
         // 未被单独列举释放的子类需要覆盖 toString 以满足类型输出
@@ -67,7 +67,7 @@ public open class Layer <: Image & IDraw{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassClear(objPtr,r,g,b,a) }
     }
-    public func clear(rgba:Color):Bool{
+    public func clear(rgba:RgfFColor):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassClear(objPtr,rgba.r,rgba.g,rgba.b,rgba.a) }
     }
@@ -80,14 +80,14 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func drawLine (pos1:FPoint, pos2:FPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawLine (pos1:RgfFPoint, pos2:RgfFPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawLine(
             pos1.x,pos1.y,
             pos2.x,pos2.y,
             pBrush,pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawLine (pos1:Point, pos2:Point, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawLine (pos1:RgfPoint, pos2:RgfPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawLine(
             Float32(pos1.x),Float32(pos1.y),
             Float32(pos2.x),Float32(pos2.y),
@@ -103,14 +103,14 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func drawRectangle (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRectangle (rect:RgfFRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush,
             pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawRectangle (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRectangle (rect:RgfRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush,
@@ -126,14 +126,14 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func drawEllipse (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipse (rect:RgfFRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipse(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush,
             pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawEllipse (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipse (rect:RgfRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipse(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush,
@@ -149,10 +149,10 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func drawEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
     }
-    public func drawEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
     }
     public func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
@@ -164,7 +164,7 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func drawRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRoundedRectangle (rect:RgfFRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRoundedRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             xRadius,yRadius,
@@ -172,7 +172,7 @@ public open class Layer <: Image & IDraw{
             pStrokeStyle:pStrokeStyle
         )
     }
-    public func drawRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public func drawRoundedRectangle (rect:RgfRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRoundedRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             xRadius,yRadius,
@@ -198,13 +198,13 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func fillRectangle (rect:FRect, pBrush:Brush):Bool{
+    public func fillRectangle (rect:RgfFRect, pBrush:Brush):Bool{
         return fillRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush
         )
     }
-    public func fillRectangle (rect:Rect, pBrush:Brush):Bool{
+    public func fillRectangle (rect:RgfRect, pBrush:Brush):Bool{
         return fillRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush
@@ -218,13 +218,13 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func fillEllipse (rect:FRect, pBrush:Brush):Bool{
+    public func fillEllipse (rect:RgfFRect, pBrush:Brush):Bool{
         return fillEllipse(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             pBrush
         )
     }
-    public func fillEllipse (rect:Rect, pBrush:Brush):Bool{
+    public func fillEllipse (rect:RgfRect, pBrush:Brush):Bool{
         return fillEllipse(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             pBrush
@@ -238,10 +238,10 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func fillEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillEllipseRadius (point:RgfFPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush)
     }
-    public func fillEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillEllipseRadius (point:RgfPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush)
     }
     public func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
@@ -252,14 +252,14 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func fillRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillRoundedRectangle (rect:RgfFRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillRoundedRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             xRadius,yRadius,
             pBrush
         )
     }
-    public func fillRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public func fillRoundedRectangle (rect:RgfRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
         return fillRoundedRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             xRadius,yRadius,
@@ -278,14 +278,14 @@ public open class Layer <: Image & IDraw{
     public func fillOpacityMask (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, mask:Image, brush:Brush, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32):Bool{
         if(!isValid() || !mask.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         var tmp:Bool = false
-        if(mask.objType == SfcSubObjType.Bitmap){
+        if(mask.objType == RgfSfcSubObjType.Bitmap){
             tmp = unsafe{ rApiDttClassFillOpacityMaskBmp (
                 objPtr,
                 destX,destY,destWidth,destHeight,
                 mask.objPtr,brush.objPtr,
                 srcX,srcY,srcWidth,srcHeight
             ) }
-        }else if(mask.objType == SfcSubObjType.Layer){
+        }else if(mask.objType == RgfSfcSubObjType.Layer){
             tmp = unsafe{ rApiDttClassFillOpacityMaskLay (
                 objPtr,
                 destX,destY,destWidth,destHeight,
@@ -295,28 +295,28 @@ public open class Layer <: Image & IDraw{
         }
         return tmp
     }
-    public func fillOpacityMask (destRect:FRect, mask:Image, brush:Brush, srcRect:FRect):Bool{
+    public func fillOpacityMask (destRect:RgfFRect, mask:Image, brush:Brush, srcRect:RgfFRect):Bool{
         fillOpacityMask(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
             mask,brush,
             srcRect.left,srcRect.top,srcRect.right - srcRect.left,srcRect.bottom - srcRect.top
         )
     }
-    public func fillOpacityMask (destRect:Rect, mask:Image, brush:Brush, srcRect:Rect):Bool{
+    public func fillOpacityMask (destRect:RgfRect, mask:Image, brush:Brush, srcRect:RgfRect):Bool{
         fillOpacityMask(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
             mask,brush,
             Float32(srcRect.left),Float32(srcRect.top),Float32(srcRect.right - srcRect.left),Float32(srcRect.bottom - srcRect.top)
         )
     }
-    public func fillOpacityMask (rectDestSrc:FRect, mask:Image, brush:Brush):Bool{
+    public func fillOpacityMask (rectDestSrc:RgfFRect, mask:Image, brush:Brush):Bool{
         fillOpacityMask(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             mask,brush,
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
         )
     }
-    public func fillOpacityMask (rectDestSrc:Rect, mask:Image, brush:Brush):Bool{
+    public func fillOpacityMask (rectDestSrc:RgfRect, mask:Image, brush:Brush):Bool{
         fillOpacityMask(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             mask,brush,
@@ -346,7 +346,7 @@ public open class Layer <: Image & IDraw{
             }
         }
     }
-    public func pushLayer (destRect:FRect, pLayer:Layer, srcRect:FRect, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (destRect:RgfFRect, pLayer:Layer, srcRect:RgfFRect, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
             pLayer,
@@ -354,7 +354,7 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public func pushLayer (destRect:Rect, pLayer:Layer, srcRect:Rect, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (destRect:RgfRect, pLayer:Layer, srcRect:RgfRect, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
             pLayer,
@@ -362,7 +362,7 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public func pushLayer (rectDestSrc:FRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (rectDestSrc:RgfFRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             pLayer,
@@ -370,7 +370,7 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public func pushLayer (rectDestSrc:Rect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public func pushLayer (rectDestSrc:RgfRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             pLayer,
@@ -394,7 +394,7 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
-    public func drawBitmap (destRect:FRect, bitmap:Bitmap, srcRect:FRect, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (destRect:RgfFRect, bitmap:Bitmap, srcRect:RgfFRect, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
             bitmap,
@@ -402,7 +402,7 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public func drawBitmap (destRect:Rect, bitmap:Bitmap, srcRect:Rect, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (destRect:RgfRect, bitmap:Bitmap, srcRect:RgfRect, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
             bitmap,
@@ -410,7 +410,7 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public func drawBitmap (rectDestSrc:FRect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (rectDestSrc:RgfFRect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             bitmap,
@@ -418,7 +418,7 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public func drawBitmap (rectDestSrc:Rect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
+    public func drawBitmap (rectDestSrc:RgfRect, bitmap:Bitmap, alpha!:Float32 = 1.0):Bool{
         drawBitmap(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             bitmap,
@@ -450,12 +450,12 @@ public open class Layer <: Image & IDraw{
         if(!isValid() || !transform.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiDttClassGetTransform(objPtr,transform.objPtr) }
     }
-    public func setAntialias(antialias:Antialias):Unit{
+    public func setAntialiasMode(antialias:RgfAntialiasMode):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiDttClassSetAntialiasMode(objPtr,UInt32(Antialias.e2Num(antialias))) }
+        unsafe{ rApiDttClassSetAntialiasMode(objPtr,UInt32(RgfAntialiasMode.e2Num(antialias))) }
     }
-    public func getAntialias():Antialias{
+    public func getAntialiasMode():RgfAntialiasMode{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        return Antialias.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
+        return RgfAntialiasMode.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
     }
 }

@@ -26,7 +26,7 @@ import std.collection.{ ArrayList }
 
 /**
 *  @HookProc 事件钩子宏
-*  本宏可实现在Rgf窗口类不扩展接口 IEvent 的同时按需扩展所需的事件方法
+*  本宏可实现在Rgf窗口类不扩展接口 IEventMethod 的同时按需扩展所需的事件方法
 */
 public macro HookProc(input: Tokens): Tokens {
     // 获取一个 Decl 声明节点

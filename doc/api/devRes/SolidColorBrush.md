@@ -8,7 +8,7 @@
 *  @return 颜色
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getColor ():Color
+public func getColor ():RgfFColor
 ```
 
 ### 设置画刷颜色
@@ -31,7 +31,7 @@ public func setColor (r:Float32 , g:Float32, b:Float32, a:Float32):Bool
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setColor (color:Color):Bool
+public func setColor (color:RgfFColor):Bool
 ```
 
 ### 转文本

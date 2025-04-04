@@ -102,7 +102,7 @@ foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Floa
 *  @param curveType   缓动函数类型
 *  @return 指针
 */
-public func TweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:Tween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,Tween.e2Num(curveType)) } }
+public func rgfTweenFun(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:RgfTween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,RgfTween.e2Num(curveType)) } }
 
 @CallingConv[STDCALL]
 foreign func rApiSetCurrentDirectoryToExe():Unit;
@@ -114,40 +114,36 @@ public func rgfSetCurrentDirectoryToModule():Unit{ unsafe{ rApiSetCurrentDirecto
 
 
 @CallingConv[STDCALL]
-foreign func rApiInitialize ():ContextPtr;
+foreign func rApiInitialize ():RgfContextPtr;
 /**
 *  @brief RGF绘制库全局初始化
 *  @return Token RGF全局上下文
 *  本函数创建的上下文环境需要使用 rgfDestroy() 方法释放
 */
-public func rgfInitialize():ContextPtr{ unsafe{ rApiInitialize() } };
+public func rgfInitialize():RgfContextPtr{ unsafe{ rApiInitialize() } };
 @CallingConv[STDCALL]
-foreign func rApiDestroy (token:ContextPtr):Bool;
+foreign func rApiDestroy (token:RgfContextPtr):Bool;
 /**
 *  @brief RGF绘制库全局释放
 *  @param token RGF库全局上下文
 *  @return 是否成功释放
 */
-public func rgfDestroy (token:ContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
+public func rgfDestroy (token:RgfContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
 @CallingConv[STDCALL]
 foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBackground:INT, style:UINT):RgfWinCtxt;
 /**
 *  @brief RGF绘制库封装的窗口类注册方法
 *  @param className        窗口类名
+*  @param hInstance        程序实例
+*  @param hbrBackground    窗口背景画刷
 *  @param style            窗口风格
-*  @param hbrBackground    窗口背景画刷(默认 NULL_BRUSH)
 *  @note 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
 */
-public func rgfRegisterWinClass (ctxt:WinContext,className:String/*, hInstance:Context*/, style:UInt32, hbrBackground!:Int32 = 5/*NULL_BRUSH*/):Bool{ 
+public func rgfRegisterWinClass (ctxt:RgfWinContext,className:String, hInstance:RgfContext, hbrBackground:Int32, style:UInt32):Unit{ 
     let str:LPWSTR = unsafe{ rgfStrToWcharStr(className) }
-    if(context.isSome()){
-        ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,context.getOrThrow().hInst,hbrBackground,style) } 
-        unsafe{
-            rgfFree(CPointer<Unit>(str))
-        }
-        return true
-    }else{
-        return false
+    ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,hInstance.hInst,hbrBackground,style) } 
+    unsafe{
+        rgfFree(CPointer<Unit>(str))
     }
 }
 @CallingConv[STDCALL]
@@ -158,7 +154,7 @@ foreign func rApiUnregisterWinClass (winClass:RgfWinCtxt):Bool;
 *  @param hInstance        程序实例
 *  @note 凡注册的窗口类都应该由本方法注销
 */
-public func rgfUnregisterWinClass (ctxt:WinContext):Bool{ return unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } }
+public func rgfUnregisterWinClass (ctxt:RgfWinContext):Bool{ return unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } }
 
 // 以下为 类 相关函数
 
@@ -190,7 +186,7 @@ foreign func rApiGfClassCreateWin (
     dwExStyle:DWORD,
     dwStyle:DWORD,
     bgMod:INT, 
-    token:ContextPtr, 
+    token:RgfContextPtr, 
     sdog:INT
 ):HWND;
 @CallingConv[STDCALL]
@@ -219,7 +215,7 @@ foreign func rApiBSfcClassRelease (bindSfcClass:RgfBSfc):Bool;
 foreign func rApiSfccorClassBlendDraw (bindSfcClass:RgfBSfc,destX:INT ,destY:INT ,destW:INT ,destH:INT ,srcX:INT ,srcY:INT ,srcW:INT ,srcH:INT , alpha:Float32 ):Bool;
 // (SurfaceCore) 表面核心类相关
 @CallingConv[STDCALL]
-foreign func rApiSfccorClassGlobalInheritance (sfccorClass:RgfSfccor, token:ContextPtr):Bool;
+foreign func rApiSfccorClassGlobalInheritance (sfccorClass:RgfSfccor, token:RgfContextPtr):Bool;
 @CallingConv[STDCALL]
 foreign func rApiSfccorClassCreateDeviceIndependentResources_ (sfccorClass:RgfSfccor):Bool;
 @CallingConv[STDCALL]
@@ -268,11 +264,11 @@ foreign func rApiDctClassCreateStrokeStyle (dctClass:RgfDct,
     ):RgfStrokeStyle;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateLinearGradientBrush (dctClass:RgfDct,
-    startColor:ColorF, 
-    endColor:ColorF, 
-    startPoint:PointF, 
-    endPoint:PointF,
-    midColors:CPointer<ColorF>,
+    startColor:RgfColorF, 
+    endColor:RgfColorF, 
+    startPoint:RgfPointF, 
+    endPoint:RgfPointF,
+    midColors:CPointer<RgfColorF>,
     midPercentage:CPointer<Float32>,
     count:INT,
     useGammaCorrection:Bool
@@ -294,15 +290,15 @@ foreign func rApiDctClassCreateLayer (dctClass:RgfDct, Width:INT, Height:INT):Rg
 @CallingConv[STDCALL]
 foreign func rApiDctClassReSetLayerSize (dctClass:RgfDct, rLayerPtr:RgfLayer, Width:INT, Height:INT , Copybitmap:Bool):RgfLayer;
 @CallingConv[STDCALL]
-foreign func rApiDctClassCreateTextCore(dctClass:RgfDct, gamma:Float32,enhancedContrast:Float32,clearTypeLevel:Float32,renderingMode:UInt8):Core
+foreign func rApiDctClassCreateTextCore(dctClass:RgfDct, gamma:Float32,enhancedContrast:Float32,clearTypeLevel:Float32,renderingMode:UInt8):RgfTxtCore
 @CallingConv[STDCALL]
-foreign func rApiDctClassCreateTextInlineObject(dctClass:RgfDct,x:Float32,y:Float32,width:Float32,height:Float32,bmp:RgfImage):InlineObj
+foreign func rApiDctClassCreateTextInlineObject(dctClass:RgfDct,x:Float32,y:Float32,width:Float32,height:Float32,bmp:RgfImage):RgfTxtInlineObj
 @CallingConv[STDCALL]
-foreign func rApiDctClassCreateTextInlineObjectLay(dctClass:RgfDct,x:Float32,y:Float32,width:Float32,height:Float32,bmp:RgfImage):InlineObj
+foreign func rApiDctClassCreateTextInlineObjectLay(dctClass:RgfDct,x:Float32,y:Float32,width:Float32,height:Float32,bmp:RgfImage):RgfTxtInlineObj
 @CallingConv[STDCALL]
-foreign func rApiDctClassCreateTextFormat(dctClass:RgfDct,family_name:LPCTSTR,collection:RgfFontColtion,weight:UInt16,style:UInt8,stretch:UInt8,size:Float32,locale:LPCTSTR):Format
+foreign func rApiDctClassCreateTextFormat(dctClass:RgfDct,family_name:LPCTSTR,collection:RgfFontColtion,weight:UInt16,style:UInt8,stretch:UInt8,size:Float32,locale:LPCTSTR):RgfTxtFormat
 @CallingConv[STDCALL]
-foreign func rApiDctClassCreateTextLayout(dctClass:RgfDct,string:LPCTSTR,len:UInt32,format:Format,max_width:Float32,max_height:Float32):Layout
+foreign func rApiDctClassCreateTextLayout(dctClass:RgfDct,string:LPCTSTR,len:UInt32,format:RgfTxtFormat,max_width:Float32,max_height:Float32):RgfTxtLayout
 
 // (DrawContent) 绘制类相关
 @CallingConv[STDCALL]
@@ -352,7 +348,7 @@ foreign func rApiDttClassFillOpacityMaskBmp (dttClass:RgfDtt,targetX:Float32, ta
 @CallingConv[STDCALL]
 foreign func rApiDttClassDrawBitmap (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, bmp:RgfBitmap, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32, alpha:Float32):Bool;
 @CallingConv[STDCALL]
-foreign func rApiDttClassDrawTexts(dttClass:RgfDtt,pTcore:Core,pBrush:RgfBrh,pDwTxtLy:Layout,originX:Float32,originY:Float32):Bool
+foreign func rApiDttClassDrawTexts(dttClass:RgfDtt,pTcore:RgfTxtCore,pBrush:RgfBrh,pDwTxtLy:RgfTxtLayout,originX:Float32,originY:Float32):Bool
 @CallingConv[STDCALL]
 foreign func rApiDttClassSetTransform (dttClass:RgfDtt, transform:RgfMatrix):Unit;
 @CallingConv[STDCALL]
@@ -383,11 +379,11 @@ foreign func rApiMtxClassTranslation (mtxClass:RgfMatrix,offsetX:Float32, offset
 @CallingConv[STDCALL]
 foreign func rApiMtxClassShear (mtxClass:RgfMatrix,shearX:Float32, shearY:Float32, ord:UInt8):Unit;
 @CallingConv[STDCALL]
-foreign func rApiMtxClassTransformPoint (mtxClass:RgfMatrix,x:Float32, y:Float32):PointF;
+foreign func rApiMtxClassTransformPoint (mtxClass:RgfMatrix,x:Float32, y:Float32):RgfPointF;
 @CallingConv[STDCALL]
 foreign func rApiMtxClassSetProduct (mtxClass:RgfMatrix, matrix:RgfMatrix, ord:UInt8):Unit;
 @CallingConv[STDCALL]
-foreign func rApiMtxClassGetMatrix (mtxClass:RgfMatrix):Matrix33;
+foreign func rApiMtxClassGetMatrix (mtxClass:RgfMatrix):RgfMatrix3X3;
 
 // (Layer) 图层相关
 
@@ -455,12 +451,12 @@ foreign func rApiBrhClassSetLineWidth (brhClass:RgfBrh, width:Float32):Bool;
 @CallingConv[STDCALL]
 foreign func rApiLinGdtBrhClassGetGammaCorrection (linGdtbrhClass:RgfLinGdtBrh):Bool;
 @CallingConv[STDCALL]
-foreign func rApiLinGdtBrhClassGetRectangle (linGdtbrhClass:RgfLinGdtBrh):RectF;
+foreign func rApiLinGdtBrhClassGetRectangle (linGdtbrhClass:RgfLinGdtBrh):RgfRectF;
 
 // (SolidColorBrush) 纯色画刷相关
 
 @CallingConv[STDCALL]
-foreign func rApiSolidBrhClassGetColor (solidBrhClass:RgfSolidColorBrh):ColorF;
+foreign func rApiSolidBrhClassGetColor (solidBrhClass:RgfSolidColorBrh):RgfColorF;
 @CallingConv[STDCALL]
 foreign func rApiSolidBrhClassSetColor (solidBrhClass:RgfSolidColorBrh, r:Float32, g:Float32, b:Float32, a:Float32):Bool;
 

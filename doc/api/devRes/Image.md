@@ -8,7 +8,7 @@
 *  @return 矩形
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getRect():Rect
+public func getRect():RgfRect
 ```
 
 ### 获取图像宽度

@@ -24,7 +24,7 @@ package rgf.rgf_core
 
 // ----------------------------- 以下为缓动函数相关
 
-public enum Tween {
+public enum RgfTween {
     | Linear
     | InSine
     | OutSine
@@ -50,7 +50,7 @@ public enum Tween {
     | InBack
     | OutBack
     | InOutBack
-    internal const static func e2Num(tk:Tween):UInt8{
+    internal const static func e2Num(tk:RgfTween):UInt8{
         return match (tk) {
             case Linear => 0u8
             case InSine => 1u8
@@ -79,7 +79,7 @@ public enum Tween {
             case InOutBack => 24u8
         }
     }
-    internal const static func num2e(num:UInt8):Tween{
+    internal const static func num2e(num:UInt8):RgfTween{
         return match (num) {
             case 0u8 => Linear
             case 1u8 => InSine
@@ -112,46 +112,46 @@ public enum Tween {
 
 // ----------------------------- 窗口配置相关
 
-public enum BackGroundMod{
+public enum RgfBackGroundMod{
     // 自动绘制背景（出现背景擦除事件时，也调用onPaint）
 	| CoverAutoDraw
     // 不自动绘制背景（默认）
 	| CoverNotDraw
 }
-public enum Substrate{
+public enum RgfSubstrate{
     // 基于 Direct2D 技术栈
     | Direct2D
     // 基于 GDI/GDIPlua 技术栈
     | GdiPlus
-    internal const static func e2Num(tk:Substrate):UInt8{
+    internal const static func e2Num(tk:RgfSubstrate):UInt8{
         return match (tk) {
             case Direct2D => 0u8
             case GdiPlus => 1u8
         }
     }
-    internal const static func num2e(num:UInt8):Substrate{
+    internal const static func num2e(num:UInt8):RgfSubstrate{
         return match (num) {
             case 0u8 => Direct2D
             case _ => GdiPlus
         }
     }
-    internal operator func ==(right:Substrate):Bool{
+    internal operator func ==(right:RgfSubstrate):Bool{
         return e2Num(this) == e2Num(right);
     }
-    internal operator func !=(right:Substrate):Bool{
+    internal operator func !=(right:RgfSubstrate):Bool{
         return e2Num(this) != e2Num(right);
     }
 }
 
 // ----------------------------- 线段风格相关
 
-public enum CapStyle {
+public enum RgfCapStyle {
     |Flat               //扁平
     |Square             //方形
     |Round              //圆形
     |Triangle           //三角形
 
-    internal const static func e2Num(tk:CapStyle):UInt8{
+    internal const static func e2Num(tk:RgfCapStyle):UInt8{
         return match (tk) {
             case Flat => 0u8
             case Square => 1u8
@@ -159,7 +159,7 @@ public enum CapStyle {
             case Triangle => 3u8
         }
     }
-    internal const static func num2e(num:UInt8):CapStyle{
+    internal const static func num2e(num:UInt8):RgfCapStyle{
         return match (num) {
             case 0u8 => Flat
             case 1u8 => Square
@@ -168,13 +168,13 @@ public enum CapStyle {
         }
     }
 }
-public enum LineJoin {
+public enum RgfLineJoin {
     |Miter              //常规角
     |Bevel              //斜角
     |Round              //圆角
     |MiterOrBevel       //斜角和常规角
 
-    internal const static func e2Num(tk:LineJoin):UInt8{
+    internal const static func e2Num(tk:RgfLineJoin):UInt8{
         return match (tk) {
             case Miter => 0u8
             case Bevel => 1u8
@@ -182,7 +182,7 @@ public enum LineJoin {
             case MiterOrBevel => 3u8
         }
     }
-    internal const static func num2e(num:UInt8):LineJoin{
+    internal const static func num2e(num:UInt8):RgfLineJoin{
         return match (num) {
             case 0u8 => Miter
             case 1u8 => Bevel
@@ -191,7 +191,7 @@ public enum LineJoin {
         }
     }
 }
-public enum DashStyle {
+public enum RgfDashStyle {
     |Solid              //实线
     |Dash               //划线
     |Dot                //点
@@ -199,7 +199,7 @@ public enum DashStyle {
     |DashDotDot         //双点划线
     |Custom             //自定义
 
-    internal const static func e2Num(tk:DashStyle):UInt8{
+    internal const static func e2Num(tk:RgfDashStyle):UInt8{
         return match (tk) {
             case Solid => 0u8
             case Dash => 1u8
@@ -209,7 +209,7 @@ public enum DashStyle {
             case Custom => 5u8
         }
     }
-    internal const static func num2e(num:UInt8):DashStyle{
+    internal const static func num2e(num:UInt8):RgfDashStyle{
         return match (num) {
             case 0u8 => Solid
             case 1u8 => Dash
@@ -220,17 +220,17 @@ public enum DashStyle {
         }
     }
 }
-public enum FillMode {
+public enum RgfFillMode {
     |Alternate     //交替
     |Winding       //环绕
 
-    internal const static func e2Num(tk:FillMode):UInt8{
+    internal const static func e2Num(tk:RgfFillMode):UInt8{
         return match (tk) {
             case Alternate => 0u8
             case Winding => 1u8
         }
     }
-    internal const static func num2e(num:UInt8):FillMode{
+    internal const static func num2e(num:UInt8):RgfFillMode{
         return match (num) {
             case 0u8 => Alternate
             case _ => Winding
@@ -241,17 +241,17 @@ public enum FillMode {
     |FIGURE_BEGIN_FILLED//填充
     |FIGURE_BEGIN_HOLLOW //中空
 }*/
-public enum FigureEnd {
+public enum RgfFigureEnd {
     |Open    //开放
     |Closed  //闭合
 
-    internal const static func e2Num(tk:FigureEnd):UInt8{
+    internal const static func e2Num(tk:RgfFigureEnd):UInt8{
         return match (tk) {
             case Open => 0u8
             case Closed => 1u8
         }
     }
-    internal const static func num2e(num:UInt8):FigureEnd{
+    internal const static func num2e(num:UInt8):RgfFigureEnd{
         return match (num) {
             case 0u8 => Open
             case _ => Closed
@@ -261,17 +261,17 @@ public enum FigureEnd {
 
 // ----------------------------- 矩阵相关
 
-public enum MatrixOrder {
+public enum RgfMatrixOrder {
     |Prepend //新矩阵在左，原矩阵在右
     |Append  //新矩阵在右，原矩阵在左
 
-    internal const static func e2Num(tk:MatrixOrder):UInt8{
+    internal const static func e2Num(tk:RgfMatrixOrder):UInt8{
         return match (tk) {
             case Prepend => 0u8
             case Append => 1u8
         }
     }
-    internal const static func num2e(num:UInt8):MatrixOrder{
+    internal const static func num2e(num:UInt8):RgfMatrixOrder{
         return match (num) {
             case 0u8 => Prepend
             case _ => Append
@@ -281,17 +281,17 @@ public enum MatrixOrder {
 
 // ----------------------------- 图像质量
 
-public enum Antialias {
+public enum RgfAntialiasMode {
     |Unused             //未使用
     |HighQuality        //高质量
 
-    internal const static func e2Num(tk:Antialias):UInt8{
+    internal const static func e2Num(tk:RgfAntialiasMode):UInt8{
         return match (tk) {
             case Unused => 0u8
             case HighQuality => 1u8
         }
     }
-    internal const static func num2e(num:UInt8):Antialias{
+    internal const static func num2e(num:UInt8):RgfAntialiasMode{
         return match (num) {
             case 0u8 => Unused
             case _ => HighQuality
@@ -302,13 +302,13 @@ public enum Antialias {
 // ----------------------------- 文件格式
 
 
-public enum ImgFormat {
+public enum RgfImgFormat {
     |Png
 	|Jpeg
 	|Gif
 	|Bmp
 
-    internal const static func e2Num(tk:ImgFormat):UInt8{
+    internal const static func e2Num(tk:RgfImgFormat):UInt8{
         return match (tk) {
             case Png => 0u8
             case Jpeg => 1u8
@@ -316,7 +316,7 @@ public enum ImgFormat {
             case Bmp => 3u8
         }
     }
-    internal const static func num2e(num:UInt8):ImgFormat{
+    internal const static func num2e(num:UInt8):RgfImgFormat{
         return match (num) {
             case 1u8 => Jpeg
             case 2u8 => Gif
@@ -328,19 +328,19 @@ public enum ImgFormat {
 
 // ----------------------------- 读写模式（图像锁）
 
-public enum ImgLock {
+public enum RgfImgLockMod {
     | Read
 	| Write
 	| ReadAndWrite
 
-    internal const static func e2Num(tk:ImgLock):UInt8{
+    internal const static func e2Num(tk:RgfImgLockMod):UInt8{
         return match (tk) {
             case Read => 1u8
             case Write => 2u8
             case ReadAndWrite => 3u8
         }
     }
-    internal const static func num2e(num:UInt8):ImgLock{
+    internal const static func num2e(num:UInt8):RgfImgLockMod{
         return match (num) {
             case 1u8 => Read
             case 2u8 => Write
@@ -353,7 +353,7 @@ public enum ImgLock {
 
 // --------------------------- 窗口样式
 
-public enum WinStyle {
+public enum RgfWinStyle {
     | Overlapped
     | Popup
     | Child
@@ -375,7 +375,7 @@ public enum WinStyle {
     
     | OverlappedWindow
     | PopupWindow
-    public const static func e2n(tk:WinStyle):UInt32{
+    public const static func e2n(tk:RgfWinStyle):UInt32{
         return match (tk) {
             case Overlapped => 0x00000000
             case Popup => 0x80000000
@@ -400,7 +400,7 @@ public enum WinStyle {
             case PopupWindow => 0x80880000
         }
     }
-    public const static func n2e(num:UInt32):WinStyle{
+    public const static func n2e(num:UInt32):RgfWinStyle{
         return match (num) {
             case 0x80000000 => Popup
             case 0x40000000 => Child
@@ -426,13 +426,13 @@ public enum WinStyle {
             case _ => Overlapped
         }
     }
-    public operator func |(right:WinStyle):UInt32{
+    public operator func |(right:RgfWinStyle):UInt32{
         return e2n(this) | e2n(right);
     }
     public operator func |(right:UInt32):UInt32{
         return e2n(this) | right;
     }
-    public operator func &(right:WinStyle):UInt32{
+    public operator func &(right:RgfWinStyle):UInt32{
         return e2n(this) & e2n(right);
     }
     public operator func &(right:UInt32):UInt32{
@@ -440,7 +440,7 @@ public enum WinStyle {
     }
 }
 
-public enum WinStyleEx {
+public enum RgfWinStyleEx {
     | Default
     | DlgModalFrame
     | NoParentNotify
@@ -467,7 +467,7 @@ public enum WinStyleEx {
     | LayoutRtl
     | Composited
     | NoActivate
-    public const static func e2n(tk:WinStyleEx):UInt32{
+    public const static func e2n(tk:RgfWinStyleEx):UInt32{
         return match (tk) {
             case Default => 0
             case DlgModalFrame => 0x00000001
@@ -497,7 +497,7 @@ public enum WinStyleEx {
             case NoActivate => 0x08000000
         }
     }
-    public const static func n2e(num:UInt32):WinStyleEx{
+    public const static func n2e(num:UInt32):RgfWinStyleEx{
         return match (num) {
             case 0x00000001 => DlgModalFrame
             case 0x00000004 => NoParentNotify
@@ -528,13 +528,13 @@ public enum WinStyleEx {
             case _ => Default
         }
     }
-    public operator func |(right:WinStyleEx):UInt32{
+    public operator func |(right:RgfWinStyleEx):UInt32{
         return e2n(this) | e2n(right);
     }
     public operator func |(right:UInt32):UInt32{
         return e2n(this) | right;
     }
-    public operator func &(right:WinStyleEx):UInt32{
+    public operator func &(right:RgfWinStyleEx):UInt32{
         return e2n(this) & e2n(right);
     }
     public operator func &(right:UInt32):UInt32{
@@ -542,7 +542,7 @@ public enum WinStyleEx {
     }
 }
 
-public enum WinClassStyle {
+public enum RgfWinClassStyle {
     | Default
     | VRedraw
     | HRedraw
@@ -557,7 +557,7 @@ public enum WinClassStyle {
     | GlobalClass
     | Ime
     | DropShadow
-    public const static func e2n(tk:WinClassStyle):UInt32{
+    public const static func e2n(tk:RgfWinClassStyle):UInt32{
         return match (tk) {
             case VRedraw => 0x0001
             case HRedraw => 0x0002
@@ -575,7 +575,7 @@ public enum WinClassStyle {
             case Default => 0
         }
     }
-    public const static func n2e(num:UInt32):WinClassStyle{
+    public const static func n2e(num:UInt32):RgfWinClassStyle{
         return match (num) {
             case 0x0001 => VRedraw
             case 0x0002 => HRedraw
@@ -593,13 +593,13 @@ public enum WinClassStyle {
             case _ => Default
         }
     }
-    public operator func |(right:WinClassStyle):UInt32{
+    public operator func |(right:RgfWinClassStyle):UInt32{
         return e2n(this) | e2n(right);
     }
     public operator func |(right:UInt32):UInt32{
         return e2n(this) | right;
     }
-    public operator func &(right:WinClassStyle):UInt32{
+    public operator func &(right:RgfWinClassStyle):UInt32{
         return e2n(this) & e2n(right);
     }
     public operator func &(right:UInt32):UInt32{

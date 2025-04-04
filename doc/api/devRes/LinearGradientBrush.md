@@ -17,7 +17,7 @@ public func getGammaCorrection ():Bool
 *  @return 矩形
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getRectangle ():FRect
+public func getRectangle ():RgfFRect
 ```
 
 ### 转文本

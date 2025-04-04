@@ -1,4 +1,4 @@
-# ColorUtils
+# RgfColorUtils
 
 ## 成员方法
 
@@ -9,5 +9,5 @@
 *  @param t      步值 [0,1]
 *  @return 插值后的浮点色彩值
 */
-public static func lerp(color1:Color, color2:Color, t:Float32):Color
+public static func lerp(color1:RgfFColor, color2:RgfFColor, t:Float32):RgfFColor
 ```
