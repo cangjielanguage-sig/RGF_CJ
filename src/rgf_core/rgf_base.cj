@@ -1352,6 +1352,7 @@ internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
 internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
 
 @C
+@CallingConv[STDCALL]
 internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 获取程序模块句柄
     let hInst:HINSTANCE = winGetModuleHandleW(LPCWSTR());
