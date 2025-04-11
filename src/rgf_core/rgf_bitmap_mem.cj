@@ -105,12 +105,12 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     *  @param y             顶边
     *  @param width         宽度
     *  @param height        高度
-    *  @param callback      像素色彩回调函数
     *  @param lockMod       访问模式
+    *  @param callback      像素色彩回调函数
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+    public func traversePixels(x:UInt32, y:UInt32, width:UInt32 , height:UInt32,lockMod:RgfImgLockMod,callback:(color:Box<RgfFColor>) -> Unit):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let thisIdx:UInt64 = MemBitmap.addElement(callback)
         
@@ -147,23 +147,23 @@ public open class MemBitmap <: RgfSfcSubObjBase{
     /**
     *  @brief 根据指定模式遍历像素
     *  @param rect          矩形
-    *  @param callback      像素色彩回调函数
     *  @param lockMod       访问模式
+    *  @param callback      像素色彩回调函数
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func traversePixels(rect:RgfRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+    public func traversePixels(rect:RgfRect,lockMod:RgfImgLockMod,callback:(color:Box<RgfFColor>) -> Unit):Bool{
         return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
     }
     /**
     *  @brief 根据指定模式遍历像素
     *  @param rect          浮点矩形
-    *  @param callback      像素色彩回调函数
     *  @param lockMod       访问模式
+    *  @param callback      像素色彩回调函数
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func traversePixels(rect:RgfFRect,callback:(color:Box<RgfFColor>) -> Unit,lockMod:RgfImgLockMod):Bool{
+    public func traversePixels(rect:RgfFRect,lockMod:RgfImgLockMod,callback:(color:Box<RgfFColor>) -> Unit):Bool{
         return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
     }
 }
