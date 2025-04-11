@@ -55,6 +55,14 @@ public open class Layer <: Image & IDraw{
         return unsafe{ rApiLayClassGetDpiY(objPtr) }
     }
 
+    public func draw(callback:()->Unit):Bool{
+        if(beginDraw()){
+            callback()
+            endDraw()
+        }else{
+            false
+        }
+    }
     public func beginDraw():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassBeginDraw(objPtr) }

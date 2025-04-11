@@ -122,10 +122,10 @@ public open class RgfWinTest <: WinBase{
         let img:Bitmap = surface.createBitmapFromFile("./res/test.png");
 
         imgBrush = surface.createBitmapBrush(img);
-        if(layer.beginDraw()){
+        // 可以使用尾随lambda绘制
+        layer.draw(){=>
             layer.drawPath(path,slbbrush)
             layer.drawBitmap(0.0, 0.0, 210.0, 210.0, img, 0.0, 0.0, 210.0, 210.0,alpha:0.5)
-            layer.endDraw()
         }
         surface.resetLayerSize(layer,200,200)
         
