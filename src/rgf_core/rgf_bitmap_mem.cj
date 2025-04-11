@@ -153,7 +153,7 @@ public open class MemBitmap <: SfcSubObjBase{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     public func traversePixels(rect:Rect,lockMod:ImgLock,callback:(color:Box<Color>) -> Unit):Bool{
-        return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
+        return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),lockMod,callback)
     }
     /**
     *  @brief 根据指定模式遍历像素
@@ -164,6 +164,6 @@ public open class MemBitmap <: SfcSubObjBase{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     public func traversePixels(rect:FRect,lockMod:ImgLock,callback:(color:Box<Color>) -> Unit):Bool{
-        return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),callback,lockMod)
+        return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),lockMod,callback)
     }
 }
