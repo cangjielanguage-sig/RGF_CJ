@@ -41,6 +41,14 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class RgfRende
         return RgfRect.toClass(getRectInner())
     }
 
+    public func draw(callback:()->Unit):Bool{
+        if(beginDraw()){
+            callback()
+            endDraw()
+        }else{
+            false
+        }
+    }
     public func beginDraw():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassBeginDraw(objPtr) }

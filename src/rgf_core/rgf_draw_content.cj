@@ -24,6 +24,13 @@ package rgf.rgf_core
 
 public interface IDrawContent{
     /**
+    *  @brief 绘制内容
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 本方法内包含 beginDraw() 和 endDraw() 方法，直接在内部进行绘制操作即可
+    */
+    func draw(callback:()->Unit):Bool
+    /**
     *  @brief 开始绘制
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
