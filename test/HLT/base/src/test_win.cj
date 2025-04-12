@@ -61,11 +61,11 @@ public open class RgfWinTest <: WinBase{
         }else if(uMsg == 0x0206/*WM_RBUTTONDBLCLK*/){
             let bmp:MemBitmap = MemBitmap()
             bmp.loadFromScreen()
-            bmp.traversePixels(0,0,100,100,{color:Box<Color>=>
+            bmp.traversePixels(0,0,100,100,ImgLock.ReadAndWrite,{color:Box<Color>=>
                 color.value = Color(
                     1.0,0.0,0.0,1.0
                 )
-            },ImgLock.ReadAndWrite)
+            })
             bmp.saveToFile("./s2.png",ImgFormat.Png)
         }
         return super.wndProc(hwnd,uMsg,wParam,lParam);
