@@ -62,11 +62,11 @@ public open class RgfWinTest <: RgfBase{
         }else if(uMsg == 0x0206/*WM_RBUTTONDBLCLK*/){
             let bmp:MemBitmap = MemBitmap()
             bmp.loadFromScreen()
-            bmp.traversePixels(0,0,100,100,{color:Box<RgfFColor>=>
+            bmp.traversePixels(0,0,100,100,RgfImgLockMod.ReadAndWrite,{color:Box<RgfFColor>=>
                 color.value = RgfFColor(
                     1.0,0.0,0.0,1.0
                 )
-            },RgfImgLockMod.ReadAndWrite)
+            })
             bmp.saveToFile("./s2.png",RgfImgFormat.Png)
         }
         return super.wndProc(hwnd,uMsg,wParam,lParam);
