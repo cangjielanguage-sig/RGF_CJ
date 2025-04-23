@@ -131,7 +131,7 @@ public func rgfStrToCStr<T>(str:String,callback:(cStr:LPWSTR)->T){
     rApiReleaseWcharStr(cStr)
     return tmp
 }
-// 字符串编码转换与自动释放
+// 自动创建CType内存，并且自动释放
 public func rgfSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) where T <: CType{
     let tmp = unsafe{ LibC.malloc<T>(count:count) }
     let retv:RT = callback(tmp)

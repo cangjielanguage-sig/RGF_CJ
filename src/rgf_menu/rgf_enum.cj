@@ -62,3 +62,8 @@ public enum MenuNotify{
     | NoNotify
     | ReturnCmd
 }
+public enum MenuSearch{
+    | None
+    | UseDisabled
+    | GoIntoPopups
+}

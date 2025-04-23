@@ -91,7 +91,6 @@ public open class Menu <: IObjLink {
         }
         return 0
     }
-
     /**
     *  @brief 添加 文本 菜单项
     *  @param itemId 菜单标识
@@ -292,7 +291,7 @@ public open class Menu <: IObjLink {
                 retv.value = MenuInfo.toClass(unsafe{ ptr.read() })
             }
         }
-        retv.value
+        return retv.value
     }
     /**
     *  @brief 设置 菜单 信息
@@ -311,6 +310,178 @@ public open class Menu <: IObjLink {
     */
     public func end():Bool{
         return winEndMenu()
+    }
+    /**
+    *  @brief 插入 菜单项
+    *  @param itemId 菜单ID 或 偏移量
+    *  @param lpmi 信息
+    *  @param useId 使用 ID 还是 偏移量
+    *  @return 是否成功
+    */
+    public func insertItem(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
+        return rgfSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
+            unsafe{ ptr.write(lpmi.toStruct()) }
+            winInsertMenuItem(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+        }
+    }
+    /**
+    *  @brief 获取 菜单项信息
+    *  @param itemId 菜单ID 或 偏移量
+    *  @param useId 使用 ID 还是 偏移量
+    *  @return 成功返回菜单项信息
+    */
+    public func getItemInfo(itemId:UInt32,useId!:Bool = true):Option<MenuItemInfo>{
+        let retv:Box<Option<MenuItemInfo>> = Box(Option.None)
+        rgfSafeCStruct<MENUITEMINFOW,Unit>(1){ptr=>
+            if(winGetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)){
+                retv.value = MenuItemInfo.toClass(unsafe{ ptr.read() })
+            }
+        }
+        return retv.value
+    }
+    /**
+    *  @brief 设置 菜单项信息
+    *  @param itemId 菜单ID 或 偏移量
+    *  @param lpmi 信息
+    *  @param useId 使用 ID 还是 偏移量
+    *  @return 是否成功
+    */
+    public func setItemInfo(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
+        return rgfSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
+            unsafe{ ptr.write(lpmi.toStruct()) }
+            winSetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+        }
+    }
+    /**
+    *  @brief 搜索默认项
+    *  @param goIntoPopups 是否进入子菜单
+    *  @param useDisabled 是否忽视禁用和灰度
+    *  @param useId 返回 ID 还是 偏移量
+    *  @return 返回 菜单ID 或 偏移量
+    */
+    public func getDefaultItem(goIntoPopups!:Bool = false,useDisabled!:Bool = false,useId!:Bool = true):UInt32{
+        return winGetMenuDefaultItem(
+            hMenu,if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/},
+            if(goIntoPopups){0x0002/*GMDI_GOINTOPOPUPS*/}else{0} |
+            if(useDisabled){0x0001/*GMDI_USEDISABLED*/}else{0}
+        )
+    }
+    /**
+    *  @brief 设置默认项
+    *  @param itemId 菜单ID 或 偏移量
+    *  @param useId 使用 ID 还是 偏移量
+    *  @return 是否成功
+    */
+    public func setDefaultItem(itemId:UInt32,useId!:Bool = true):Bool{
+        return winSetMenuDefaultItem(
+            hMenu,itemId,
+            if(useId){0/*使用标识*/}else{1/*使用偏移量*/}
+        )
+    }
+    /**
+    *  @brief 获取菜单项矩形
+    *  @param hWnd 窗口句柄
+    *  @param itemPos 菜单项偏移量
+    *  @return 返回矩形
+    */
+    public func getItemRect(hWnd:Option<HWND>,itemPos:UInt32):Option<Rect>{
+        let retv:Box<Option<Rect>> = Box(Option.None)
+        rgfSafeCStruct<RECT,Unit>(1){ptr=>
+            if(winGetMenuItemRect(
+                if(hWnd.isNone()){HWND()}else{hWnd.getOrThrow()},
+                hMenu,itemPos,ptr)
+            ){
+                retv.value = Rect.toClass(unsafe{ ptr.read() })
+            }
+        }
+        return retv.value
+    }
+    /**
+    *  @brief 获取菜单项矩形
+    *  @param hWnd Rgf窗口句柄
+    *  @param itemPos 菜单项偏移量
+    *  @return 返回矩形
+    */
+    public func getItemRect(hWnd:Option<RgfHwnd>,itemPos:UInt32):Option<Rect>{
+        let retv:Box<Option<Rect>> = Box(Option.None)
+        rgfSafeCStruct<RECT,Unit>(1){ptr=>
+            if(winGetMenuItemRect(
+                if(hWnd.isNone()){HWND()}else{rgfUtilRgfHwndToHwnd(hWnd.getOrThrow())},
+                hMenu,itemPos,ptr)
+            ){
+                retv.value = Rect.toClass(unsafe{ ptr.read() })
+            }
+        }
+        return retv.value
+    }
+    /**
+    *  @brief 获取菜单项矩形
+    *  @param win 窗口类
+    *  @param itemPos 菜单项偏移量
+    *  @return 返回矩形
+    */
+    public func getItemRect(win:Option<WinCore>,itemPos:UInt32):Option<Rect>{
+        let retv:Box<Option<Rect>> = Box(Option.None)
+        rgfSafeCStruct<RECT,Unit>(1){ptr=>
+            if(winGetMenuItemRect(
+                if(win.isNone()){HWND()}else{rgfUtilRgfHwndToHwnd(win.getOrThrow().hWnd)},
+                hMenu,itemPos,ptr)
+            ){
+                retv.value = Rect.toClass(unsafe{ ptr.read() })
+            }
+        }
+        return retv.value
+    }
+    /**
+    *  @brief 获取点位菜单项
+    *  @param hWnd 窗口句柄
+    *  @param screenPos 点坐标
+    *  @return 返回偏移量位置
+    */
+    public func itemFromPoint(hWnd:Option<HWND>,screenPos:Point):Option<Int32>{
+        let retv = winMenuItemFromPoint(
+            if(hWnd.isNone()){HWND()}else{hWnd.getOrThrow()},
+            hMenu,screenPos.toStruct()
+        )
+        if(retv == -1){
+            return Option<Int32>.None
+        }else{
+            return retv
+        }
+    }
+    /**
+    *  @brief 获取点位菜单项
+    *  @param hWnd Rgf窗口句柄
+    *  @param screenPos 点坐标
+    *  @return 返回偏移量位置
+    */
+    public func itemFromPoint(hWnd:Option<RgfHwnd>,screenPos:Point):Option<Int32>{
+        let retv = winMenuItemFromPoint(
+            if(hWnd.isNone()){HWND()}else{rgfUtilRgfHwndToHwnd(hWnd.getOrThrow())},
+            hMenu,screenPos.toStruct()
+        )
+        if(retv == -1){
+            return Option<Int32>.None
+        }else{
+            return retv
+        }
+    }
+    /**
+    *  @brief 获取点位菜单项
+    *  @param win 窗口类
+    *  @param screenPos 点坐标
+    *  @return 返回偏移量位置
+    */
+    public func itemFromPoint(win:Option<WinCore>,screenPos:Point):Option<Int32>{
+        let retv = winMenuItemFromPoint(
+            if(win.isNone()){HWND()}else{rgfUtilRgfHwndToHwnd(win.getOrThrow().hWnd)},
+            hMenu,screenPos.toStruct()
+        )
+        if(retv == -1){
+            return Option<Int32>.None
+        }else{
+            return retv
+        }
     }
 
     /**
@@ -489,6 +660,40 @@ public open class WinMenu {
         return Menu(winCreatePopupMenu())
     }
 
+    /**
+    *  @brief 获取菜单项矩形
+    *  @param itemPos 菜单项偏移量
+    *  @return 返回矩形
+    */
+    public func getItemRect(itemPos:UInt32):Option<Rect>{
+        if(menu.isValid()){
+            let retv:Box<Option<Rect>> = Box(Option.None)
+            rgfSafeCStruct<RECT,Unit>(1){ptr=>
+                if(winGetMenuItemRect(hWnd,menu.hMenu,itemPos,ptr)){
+                    retv.value = Rect.toClass(unsafe{ ptr.read() })
+                }
+            }
+            return retv.value
+        }
+        return Option<Rect>.None
+    }
+
+    /**
+    *  @brief 获取点位菜单项
+    *  @param screenPos 点坐标
+    *  @return 返回偏移量位置
+    */
+    public func itemFromPoint(screenPos:Point):Option<Int32>{
+        if(menu.isValid()){
+            let retv = winMenuItemFromPoint(hWnd,menu.hMenu,screenPos.toStruct())
+            if(retv == -1){
+                return Option<Int32>.None
+            }else{
+                return retv
+            }
+        }
+        return Option<Int32>.None
+    }
 
     /**
     *  @brief 释放菜单

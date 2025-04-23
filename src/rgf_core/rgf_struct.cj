@@ -34,10 +34,10 @@ public class Size <: ToString{
         width = w
         height = h
     }
-    internal func toStruct():tagSIZE{
+    protected func toStruct():tagSIZE{
         return tagSIZE(width,height)
     }
-    internal static func toClass(val:tagSIZE):Size{
+    protected static func toClass(val:tagSIZE):Size{
         return Size(val.cx,val.cy)
     }
     public override func toString():String{
@@ -67,10 +67,10 @@ public class Rect <: ToString{
         right = r
         bottom = b
     }
-    internal func toStruct():tagRECT{
+    protected func toStruct():tagRECT{
         return tagRECT(left,top,right,bottom)
     }
-    internal static func toClass(val:tagRECT):Rect{
+    protected static func toClass(val:tagRECT):Rect{
         return Rect(val.left,val.top,val.right,val.bottom)
     }
     public override func toString():String{
@@ -98,10 +98,10 @@ public class Point <: ToString{
         this.x = x
         this.y = y
     }
-    func toStruct():tagPOINT{
+    protected func toStruct():tagPOINT{
         return tagPOINT(x,y)
     }
-    internal static func toClass(val:tagPOINT):Point{
+    protected static func toClass(val:tagPOINT):Point{
         return Point(val.x,val.y)
     }
     public override func toString():String{
@@ -116,7 +116,7 @@ public class Point <: ToString{
 }
 
 @C
-internal struct RectF {
+protected struct RectF {
     public var left:Float32;
     public var top:Float32;
     public var right:Float32;
@@ -154,7 +154,7 @@ public class FRect <: ToString{
         right = r
         bottom = b
     }
-    internal func toStruct():RectF{
+    protected func toStruct():RectF{
         return RectF(left,top,right,bottom)
     }
     public override func toString():String{
@@ -172,7 +172,7 @@ public class FRect <: ToString{
     }
 }
 @C
-internal struct ColorF {
+protected struct ColorF {
     public var r:Float32;
     public var g:Float32;
     public var b:Float32;
@@ -228,7 +228,7 @@ public class Color <: ToString{
         this.b = Float32(b) / 255.0
         this.a = 1.0
     }
-    internal func toStruct():ColorF{
+    protected func toStruct():ColorF{
         return ColorF(r,g,b,a)
     }
     public override func toString():String{
@@ -246,7 +246,7 @@ public class Color <: ToString{
     }
 }
 @C
-internal struct PointF {
+protected struct PointF {
     public var x:Float32;
     public var y:Float32;
     public init() { 
@@ -272,7 +272,7 @@ public class FPoint <: ToString{
         this.x = x
         this.y = y
     }
-    internal func toStruct():PointF{
+    protected func toStruct():PointF{
         return PointF(x,y)
     }
     public override func toString():String{
@@ -286,7 +286,7 @@ public class FPoint <: ToString{
     }
 }
 @C
-internal struct Matrix33 {
+protected struct Matrix33 {
     public var m11:Float32;
     public var m12:Float32;
     public var m21:Float32;
@@ -336,7 +336,7 @@ public class Matrix3X3 <: ToString{
         this.m31 = m31
         this.m32 = m32
     }
-    internal func toStruct():Matrix33{
+    protected func toStruct():Matrix33{
         return Matrix33(m11,m12,m21,m22,m31,m32)
     }
     public override func toString():String{

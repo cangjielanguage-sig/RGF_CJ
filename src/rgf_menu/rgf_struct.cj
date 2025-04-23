@@ -24,14 +24,15 @@ package rgf.rgf_menu
 import rgf.rgf_core.*
 import rgf.win_def.*
 
+/* 菜单信息类 */
 public class MenuInfo <: ToString{
     public let fMask:UInt32;
     public let dwStyle:UInt32;
     public let cyMax:UInt32;
-    public let hbrBack:CPointer<Unit>;
+    public let hbrBack:HBRUSH;
     public let dwContextHelpID:UInt32;
     public let dwMenuData:UInt64;
-    const public init(hbrBack:CPointer<Unit>,fMask:UInt32,dwStyle:UInt32,cyMax:UInt32,dwContextHelpID:UInt32,dwMenuData:UInt64) { 
+    const public init(hbrBack:HBRUSH,fMask:UInt32,dwStyle:UInt32,cyMax:UInt32,dwContextHelpID:UInt32,dwMenuData:UInt64) { 
         this.hbrBack = hbrBack
         this.fMask = fMask
         this.dwStyle = dwStyle
@@ -52,7 +53,7 @@ public class MenuInfo <: ToString{
     }
     internal static func toClass(val:MENUINFO):MenuInfo{
         return MenuInfo(
-            CPointer<Unit>(val.hbrBack),val.fMask,val.dwStyle,val.cyMax,val.dwContextHelpID,val.dwMenuData
+            val.hbrBack,val.fMask,val.dwStyle,val.cyMax,val.dwContextHelpID,val.dwMenuData
         )
     }
     public override func toString():String{
@@ -69,6 +70,91 @@ public class MenuInfo <: ToString{
         builder.append(dwContextHelpID);
         builder.append(",\"dwMenuData\":");
         builder.append(dwMenuData);
+        builder.append("}");
+        return builder.toString()
+    }
+}
+
+/* 菜单项信息类 */
+public class MenuItemInfo <: ToString{
+    public let fMask:UINT;
+    public let fType:UINT;
+    public let fState:UINT;
+    public let wID:UINT;
+    public let hSubMenu:HMENU;
+    public let hbmpChecked:HBITMAP;
+    public let hbmpUnchecked:HBITMAP;
+    public let dwItemData:ULONG_PTR;
+    public let dwTypeData:String;
+    public let cch:UINT;
+    public let hbmpItem:HBITMAP;
+    const public init(
+        fMask:UINT,fType:UINT,fState:UINT,
+        wID:UINT,hSubMenu:HMENU,hbmpChecked:HBITMAP,
+        hbmpUnchecked:HBITMAP,dwItemData:ULONG_PTR,
+        dwTypeData:String,cch:UINT,hbmpItem:HBITMAP
+    ){
+        this.fMask = fMask
+        this.fType = fType
+        this.fState = fState
+        this.wID = wID
+        this.hSubMenu = hSubMenu
+        this.hbmpChecked = hbmpChecked
+        this.hbmpUnchecked = hbmpUnchecked
+        this.dwItemData = dwItemData
+        this.dwTypeData = dwTypeData
+        this.cch = cch
+        this.hbmpItem = hbmpItem
+    }
+
+    internal func toStruct():MENUITEMINFOW{
+        var tmp = MENUITEMINFOW()
+        tmp.fMask = fMask
+        tmp.fType = fType
+        tmp.fState = fState
+        tmp.wID = wID
+        tmp.hSubMenu = hSubMenu
+        tmp.hbmpChecked = hbmpChecked
+        tmp.hbmpUnchecked = hbmpUnchecked
+        tmp.dwItemData = dwItemData
+        let box:Box<MENUITEMINFOW> = Box(tmp)
+        rgfStrToCStr<Unit>(dwTypeData){str=>
+            box.value.dwTypeData = str
+        }
+        tmp.cch = cch
+        tmp.hbmpItem = hbmpItem
+        tmp.cbSize = UInt32(sizeOf<MENUITEMINFOW>())
+        return tmp
+    }
+    internal static func toClass(val:MENUITEMINFOW):MenuItemInfo{
+        return MenuItemInfo(
+            val.fMask,val.fType,val.fState,val.wID,val.hSubMenu,val.hbmpChecked,
+            val.hbmpUnchecked,val.dwItemData,rgfWcharStrToCharStr(val.dwTypeData),val.cch,val.hbmpItem
+        )
+    }
+    public override func toString():String{
+        let builder:StringBuilder = StringBuilder();
+        builder.append("\"menuItemInfo\":{\"fMask\":");
+        builder.append(fMask);
+        builder.append(",\"fType\":");
+        builder.append(fType);
+        builder.append(",\"fState\":");
+        builder.append(fState);
+        builder.append(",\"wID\":");
+        builder.append(wID);
+        builder.append(",\"hSubMenu\":");
+        builder.append(hSubMenu.toUIntNative());
+        builder.append(",\"hbmpChecked\":");
+        builder.append(hbmpChecked.toUIntNative());
+        builder.append(",\"dwItemData\":");
+        builder.append(dwItemData);
+        builder.append(",\"dwTypeData\":\"");
+        builder.append(dwTypeData.replace("\"","\\\""));
+        builder.append("\"");
+        builder.append(",\"cch\":");
+        builder.append(cch);
+        builder.append(",\"hbmpItem\":");
+        builder.append(hbmpItem.toUIntNative());
         builder.append("}");
         return builder.toString()
     }
