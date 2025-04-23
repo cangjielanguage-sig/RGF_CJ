@@ -124,6 +124,20 @@ internal func rgfWinSetMainWin(rgfWin:WinCore,isMainWin:Bool):Bool{
     }
     return false
 }
+// 字符串编码转换与自动释放
+public func rgfStrToCStr<T>(str:String,callback:(cStr:LPWSTR)->T){
+    let cStr = rgfStrToWcharStr(str)
+    let tmp:T = callback(cStr)
+    rApiReleaseWcharStr(cStr)
+    return tmp
+}
+// 字符串编码转换与自动释放
+public func rgfSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) where T <: CType{
+    let tmp = unsafe{ LibC.malloc<T>(count:count) }
+    let retv:RT = callback(tmp)
+    unsafe{ LibC.free<T>(tmp) }
+    return retv
+}
 
 // ---------- 以下为公开方法
 /**
