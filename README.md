@@ -195,7 +195,7 @@ cjpm build
 
 <table>
 	<tr>
-		<th>Windows 7</th>
+		<th>Windows 7<br/>(仓颉不支持)</th>
 		<th>Windows 8</th>
 		<th>Windows 10</th>
 		<th>Windows 11</th>
