@@ -512,6 +512,16 @@ public open class Menu <: IObjLink {
         }
         return false
     }
+    /**
+    *  @brief 获取菜单句柄
+    *  @return 菜单句柄
+    *  @attention 不推荐直接访问句柄，可能导致意料之外的问题
+    */
+    public prop menu:RgfMenu{
+        get() { 
+            return hMenu.toUIntNative()
+        }
+    }
 }
 
 /** 窗口菜单栏 */
