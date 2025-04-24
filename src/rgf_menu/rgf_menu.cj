@@ -24,6 +24,7 @@ package rgf.rgf_menu
 import rgf.rgf_core.*
 import rgf.win_def.*
 
+/** 基础菜单 */
 public open class Menu <: IObjLink {
     internal var hMenu:HMENU
     internal init (){
@@ -513,12 +514,17 @@ public open class Menu <: IObjLink {
     }
 }
 
-public open class WinMenu {
+/** 窗口菜单栏 */
+public open class WinMenu <: Menu {
     internal var hWnd:HWND = HWND()
-    public var menu:Menu = Menu()
 
+    /**
+    *  @brief 创建窗口菜单
+    *  @param hwnd Rgf窗口句柄
+    *  @return 是否成功创建
+    */
     public func create(hwnd:RgfHwnd):Bool{
-        if(menu.isValid()){ return true }
+        if(this.isValid()){ return true }
         hWnd = rgfUtilRgfHwndToHwnd(hwnd)
         if(winIsWindow(hWnd)){
             let parent = winGetParent(hWnd)
@@ -526,7 +532,7 @@ public open class WinMenu {
                 var menu = winGetMenu(hWnd)
                 if(menu.isNull()){ menu = winCreateMenu() }
                 if(winSetMenu(hWnd,menu)){
-                    this.menu.set(menu,0)
+                    this.set(menu,0)
                     return true
                 }else{
                     throw WinException(winGetLastError())
@@ -535,8 +541,13 @@ public open class WinMenu {
         }
         return false
     }
+    /**
+    *  @brief 创建窗口菜单
+    *  @param hwnd 窗口句柄
+    *  @return 是否成功创建
+    */
     public func create(hwnd:HWND):Bool{
-        if(menu.isValid()){ return true }
+        if(this.isValid()){ return true }
         hWnd = hwnd
         if(winIsWindow(hWnd)){
             let parent = winGetParent(hWnd)
@@ -544,7 +555,7 @@ public open class WinMenu {
                 var menu = winGetMenu(hWnd)
                 if(menu.isNull()){ menu = winCreateMenu() }
                 if(winSetMenu(hWnd,menu)){
-                    this.menu.set(menu,0)
+                    this.set(menu,0)
                     return true
                 }else{
                     throw WinException(winGetLastError())
@@ -553,8 +564,13 @@ public open class WinMenu {
         }
         return false
     }
+    /**
+    *  @brief 创建窗口菜单
+    *  @param win 窗口类
+    *  @return 是否成功创建
+    */
     public func create(win:WinCore):Bool{
-        if(menu.isValid()){ return true }
+        if(this.isValid()){ return true }
         if(win.isCreated()){
             hWnd = rgfUtilRgfHwndToHwnd(win.hWnd)
             if(winIsWindow(hWnd)){
@@ -563,7 +579,7 @@ public open class WinMenu {
                     var menu = winGetMenu(hWnd)
                     if(menu.isNull()){ menu = winCreateMenu() }
                     if(winSetMenu(hWnd,menu)){
-                        this.menu.set(menu,0)
+                        this.set(menu,0)
                         return true
                     }else{
                         throw WinException(winGetLastError())
@@ -630,9 +646,9 @@ public open class WinMenu {
     *  @return Bool 是否设置成功
     */
     public func hiliteItem(itemId:UInt32,hilite:Bool,useId!:Bool = true):Bool{
-        if(menu.isValid()){
+        if(this.isValid()){
             return winHiliteMenuItem(
-                hWnd,menu.hMenu,itemId,
+                hWnd,this.hMenu,itemId,
                 if(hilite){0x00000080/*MF_HILITE*/}else{0x00000000/*MF_UNHILITE*/} |
                 if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/}
             )
@@ -646,7 +662,7 @@ public open class WinMenu {
     *  @attention 如果菜单栏在系统创建窗口后发生更改，则必须调用此函数来绘制更改后的菜单栏
     */
     public func drawBar():Bool{
-        if(menu.isValid()){
+        if(this.isValid()){
             return winDrawMenuBar(hWnd)
         }
         return false
@@ -666,10 +682,10 @@ public open class WinMenu {
     *  @return 返回矩形
     */
     public func getItemRect(itemPos:UInt32):Option<Rect>{
-        if(menu.isValid()){
+        if(this.isValid()){
             let retv:Box<Option<Rect>> = Box(Option.None)
             rgfSafeCStruct<RECT,Unit>(1){ptr=>
-                if(winGetMenuItemRect(hWnd,menu.hMenu,itemPos,ptr)){
+                if(winGetMenuItemRect(hWnd,this.hMenu,itemPos,ptr)){
                     retv.value = Rect.toClass(unsafe{ ptr.read() })
                 }
             }
@@ -684,8 +700,8 @@ public open class WinMenu {
     *  @return 返回偏移量位置
     */
     public func itemFromPoint(screenPos:Point):Option<Int32>{
-        if(menu.isValid()){
-            let retv = winMenuItemFromPoint(hWnd,menu.hMenu,screenPos.toStruct())
+        if(this.isValid()){
+            let retv = winMenuItemFromPoint(hWnd,this.hMenu,screenPos.toStruct())
             if(retv == -1){
                 return Option<Int32>.None
             }else{
@@ -694,15 +710,4 @@ public open class WinMenu {
         }
         return Option<Int32>.None
     }
-
-    /**
-    *  @brief 释放菜单
-    */
-    public func destroy(){
-        if(menu.isValid()){
-            menu.release()
-            menu.set(HMENU(),0)
-        }
-    }
-
 }
