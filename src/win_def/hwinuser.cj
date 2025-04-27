@@ -1684,7 +1684,7 @@ public struct tagMENUINFO {
 }
 public type MENUINFO = tagMENUINFO;
 public type LPMENUINFO = CPointer<tagMENUINFO>;
-public type LPCMENUINFO = LPTPMPARAMS;
+public type LPCMENUINFO = LPMENUINFO;
 
 @CallingConv[STDCALL]
 foreign func GetMenu(hWnd:HWND):HMENU
