@@ -45,6 +45,10 @@ public type LPTHREAD_START_ROUTINE = PTHREAD_START_ROUTINE
 foreign func CreateThread (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE
 @CallingConv[STDCALL]
 foreign func _beginthreadex (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE
-public func winCreateThread (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE { unsafe { _beginthreadex(lpThreadAttributes,dwStackSize,lpStartAddress,lpParameter,dwCreationFlags,lpThreadId) } }
-
-
+public func winCreateThread (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE { unsafe { CreateThread(lpThreadAttributes,dwStackSize,lpStartAddress,lpParameter,dwCreationFlags,lpThreadId) } }
+@CallingConv[STDCALL]
+foreign func TerminateThread(hThread:HANDLE,dwExitCode:DWORD):BOOL;
+public func winTerminateThread(hThread:HANDLE,dwExitCode:DWORD):Bool{ unsafe{ TerminateThread(hThread,dwExitCode) } != 0 }
+@CallingConv[STDCALL]
+foreign func ExitThread(dwExitCode:DWORD):VOID;
+public func winExitThread(dwExitCode:DWORD):Unit{ unsafe{ ExitThread(dwExitCode) } }

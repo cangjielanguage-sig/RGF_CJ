@@ -138,7 +138,7 @@ internal enum GFState {
     }
 }
 // ---------------------------------------------------------------------------------------------------- 全局初始化机
-internal class InitAutomaton{
+/*internal class InitAutomaton{
     public let contextPtr:ContextPtr;
     init() {
         // 初始化RGF绘制库
@@ -149,7 +149,7 @@ internal class InitAutomaton{
         rgfDestroy(contextPtr);
     }
 }
-let initAutomaton:InitAutomaton = InitAutomaton()
+let initAutomaton:InitAutomaton = InitAutomaton()*/
 var context:Option<Context> = Option<Context>.None
 
 // ---------------------------------------------------------------------------------------------------- 全基类
@@ -1350,6 +1350,7 @@ public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
 
 internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
 internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
+var inInner:AtomicBool = AtomicBool(false)
 
 @C
 @CallingConv[STDCALL]
@@ -1358,10 +1359,10 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     let hInst:HINSTANCE = winGetModuleHandleW(LPCWSTR());
     // 消息缓存对象
     let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
-    // 初始化RGF绘制库(由全局初始化自动机接管)
-    //let contextPtr:ContextPtr = rgfInitialize()
+    // 初始化RGF绘制库
+    let contextPtr:ContextPtr = rgfInitialize()
     // 创建上下文对象
-    context = Context(initAutomaton.contextPtr,hInst)
+    context = Context(contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
     rgfCallBackCreate?();
     // --------------------------- }
@@ -1376,12 +1377,22 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // --------------------------- 窗口相关资源销毁{
     rgfCallBackDestroy?();
     // --------------------------- }
+    // 释放上下文
+    context = None
+    // 释放RGF绘制库
+    rgfDestroy(contextPtr);
     unsafe{ 
         // 销毁前方创建的消息资源
         LibC.free<MSG>(msg)
     }
     // 关闭初始化的资源(由全局初始化自动机接管)
     //rgfDestroy(contextPtr);
+
+    // 清理全局依赖
+    rgfCallBackCreate = Option<()->Unit>.None
+    rgfCallBackDestroy = Option<()->Unit>.None
+    // 允许再次进入
+    inInner.store(false)
     return 0
 }
 
@@ -1400,7 +1411,7 @@ public func rgfMain(
     //winSetConsoleOutputCP(CP_UTF8)
 
     // 开始建立 UI 线程
-    if(rgfCallBackCreate.isNone() && rgfCallBackDestroy.isNone()){
+    if(inInner.compareAndSwap(false, true)){
         rgfCallBackCreate = create
         rgfCallBackDestroy = destroy
 
@@ -1415,13 +1426,16 @@ public func rgfMain(
         )
 
         if (uiThread.toUIntNative() != 0) {
-            // 等待线程结束
-            winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
+            // 等待线程结束（由于仓颉内部对线程的安全处理，系统API会导致内存安全验证回调触发(RtlRegisterSecureMemoryCacheCallback)）
+            //winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
+            // 实测，任何形式的主线程阻塞等待，都会在程序结束时触发(RtlRegisterSecureMemoryCacheCallback)，因此 rgfMain 不再阻塞
+            //while(inInner.load()){
+            //    sleep(Duration.second * 2)
+            //}
+            // GC(heavy:true)
+
             // 关闭句柄
             winCloseHandle(uiThread);
-            // 清理全局依赖
-            rgfCallBackCreate = Option<()->Unit>.None
-            rgfCallBackDestroy = Option<()->Unit>.None
         } else {
             // 创建线程失败
             throw WinException(winGetLastError())
