@@ -22,6 +22,7 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
+import std.collection.{HashMap}
 
 @CallingConv[STDCALL]
 foreign func rApiCharStrToWcharStr (content:CString):LPWSTR;
@@ -129,6 +130,11 @@ foreign func rApiDestroy (token:ContextPtr):Bool;
 *  @return 是否成功释放
 */
 public func rgfDestroy (token:ContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
+
+// -------------------------------------------------------------------------------------------------------- 窗口类管理
+
+let staticWinClassMap:HashMap<String,WinContext> = HashMap()
+
 @CallingConv[STDCALL]
 foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBackground:INT, style:UINT):RgfWinCtxt;
 /**
@@ -145,6 +151,9 @@ public func rgfRegisterWinClass (ctxt:WinContext,className:String/*, hInstance:C
         unsafe{
             rgfFree(CPointer<Unit>(str))
         }
+        // 记录窗口类
+        ctxt._className = className
+        staticWinClassMap.add(className,ctxt)
         return true
     }else{
         return false
@@ -158,7 +167,25 @@ foreign func rApiUnregisterWinClass (winClass:RgfWinCtxt):Bool;
 *  @param hInstance        程序实例
 *  @note 凡注册的窗口类都应该由本方法注销
 */
-public func rgfUnregisterWinClass (ctxt:WinContext):Bool{ return unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } }
+public func rgfUnregisterWinClass (ctxt:WinContext):Bool{
+    let retv = unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } 
+    if(retv && staticWinClassMap.contains(ctxt._className)){
+        staticWinClassMap.remove(ctxt._className)
+    }
+    return retv
+}
+
+/**
+* 清理所有被注册的、记录在案的窗口类
+*/
+internal func rgfClearAllWinClass():Unit{
+    let tmp = staticWinClassMap.clone()
+    staticWinClassMap.clear()
+    for(e in tmp){
+        // 返回false代表窗口类已释放，此时结构体本就无效，无关心
+        rgfUnregisterWinClass(e[1])
+    }
+}
 
 // 以下为 类 相关函数
 

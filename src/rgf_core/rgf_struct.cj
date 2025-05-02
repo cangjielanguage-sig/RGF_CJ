@@ -391,7 +391,13 @@ public struct Context {
 
 public class WinContext {
     internal var winClassCTxtPtr:RgfWinCtxt
+    internal var _className:String = ""
     public init() { 
         winClassCTxtPtr = RgfWinCtxt()
+    }
+    public prop className:String{
+        get(){
+            return _className
+        }
     }
 }

@@ -1352,6 +1352,19 @@ internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
 internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
 var inInner:AtomicBool = AtomicBool(false)
 
+/** RGF创建调用 */
+internal func rgfCreateFunc():Unit{
+    rgfCallBackCreate?();
+}
+/** RGF销毁调用 */
+internal func rgfDestroyFunc():Unit{
+    rgfCallBackDestroy?();
+    // 开始善后
+    
+    // 清理所有记录在案，未被释放的窗口类
+    rgfClearAllWinClass()
+}
+
 @C
 @CallingConv[STDCALL]
 internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
@@ -1364,7 +1377,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 创建上下文对象
     context = Context(contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
-    rgfCallBackCreate?();
+    rgfCreateFunc()
     // --------------------------- }
     while(haveMainWin && winGetMessageW(msg,HWND(),0,0)){
         if(!winIsDialogMessageW(mainWinHwnd,msg)){
@@ -1375,7 +1388,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
         }
     }
     // --------------------------- 窗口相关资源销毁{
-    rgfCallBackDestroy?();
+    rgfDestroyFunc()
     // --------------------------- }
     // 释放上下文
     context = None
@@ -1444,4 +1457,14 @@ public func rgfMain(
         // 主UI线程已被初始化
         throw Exception(rgfErrorMainUiThreadinited)
     }
+}
+/**
+*  @brief RGF库主入口函数
+*  @param create 用于创建窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
+public func rgfMain(
+    create:()->Unit
+):Unit{
+    rgfMain(create,{=>})
 }
