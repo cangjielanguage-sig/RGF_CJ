@@ -280,6 +280,66 @@ public open class Menu <: IObjLink {
     ){
         return trackPopup(x,y,rgfUtilRgfHwndToHwnd(win.hWnd),horizontal:horizontal,vertical:vertical,anmH:anmH,anmV:anmV,notify:notify,rButton:rButton)
     }
+    /**
+    *  @brief 弹出菜单
+    *  @param pos           屏幕坐标系位置
+    *  @param hWnd          窗口句柄
+    *  @param horizontal    菜单水平定位点
+    *  @param vertical      菜单垂直定位点
+    *  @param anmH          菜单水平动画
+    *  @param anmV          菜单垂直动画
+    *  @param notify        消息通知
+    *  @param rButton       右键触发
+    *  @return 是否成功
+    */
+    public func trackPopup(
+        pos:Point,hWnd:HWND,
+        horizontal!:MenuAlignH=MenuAlignH.Left,vertical!:MenuAlignV=MenuAlignV.Top,
+        anmH!:MenuAnimationH=MenuAnimationH.None,anmV!:MenuAnimationV=MenuAnimationV.None,
+        notify!:MenuNotify = MenuNotify.None,rButton!:Bool= false
+    ){
+        return trackPopup(pos.x,pos.y,hWnd,horizontal:horizontal,vertical:vertical,anmH:anmH,anmV:anmV,notify:notify,rButton:rButton)
+    }
+    /**
+    *  @brief 弹出菜单
+    *  @param pos           屏幕坐标系位置
+    *  @param hWnd          Rgf窗口句柄
+    *  @param horizontal    菜单水平定位点
+    *  @param vertical      菜单垂直定位点
+    *  @param anmH          菜单水平动画
+    *  @param anmV          菜单垂直动画
+    *  @param notify        消息通知
+    *  @param rButton       右键触发
+    *  @return 是否成功
+    */
+    public func trackPopup(
+        pos:Point,hWnd:RgfHwnd,
+        horizontal!:MenuAlignH=MenuAlignH.Left,vertical!:MenuAlignV=MenuAlignV.Top,
+        anmH!:MenuAnimationH=MenuAnimationH.None,anmV!:MenuAnimationV=MenuAnimationV.None,
+        notify!:MenuNotify = MenuNotify.None,rButton!:Bool= false
+    ){
+        return trackPopup(pos.x,pos.y,rgfUtilRgfHwndToHwnd(hWnd),horizontal:horizontal,vertical:vertical,anmH:anmH,anmV:anmV,notify:notify,rButton:rButton)
+    }
+    /**
+    *  @brief 弹出菜单
+    *  @param pos           屏幕坐标系位置
+    *  @param hWnd          窗口类
+    *  @param horizontal    菜单水平定位点
+    *  @param vertical      菜单垂直定位点
+    *  @param anmH          菜单水平动画
+    *  @param anmV          菜单垂直动画
+    *  @param notify        消息通知
+    *  @param rButton       右键触发
+    *  @return 是否成功
+    */
+    public func trackPopup(
+        pos:Point,win:WinCore,
+        horizontal!:MenuAlignH=MenuAlignH.Left,vertical!:MenuAlignV=MenuAlignV.Top,
+        anmH!:MenuAnimationH=MenuAnimationH.None,anmV!:MenuAnimationV=MenuAnimationV.None,
+        notify!:MenuNotify = MenuNotify.None,rButton!:Bool= false
+    ){
+        return trackPopup(pos.x,pos.y,rgfUtilRgfHwndToHwnd(win.hWnd),horizontal:horizontal,vertical:vertical,anmH:anmH,anmV:anmV,notify:notify,rButton:rButton)
+    }
     // TODO TrackPopupMenuEx 暂不扩展
     /**
     *  @brief 获取 菜单 信息
