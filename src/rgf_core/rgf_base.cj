@@ -22,8 +22,6 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-// Cangjie未开源，目前已知必须引入此包才能确保自行创建系统线程后，调试程序退出不会随机出现异常
-import std.runtime.*
 
 import std.collection.{HashMap}
 import std.random.*
@@ -1350,6 +1348,15 @@ public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
 
+public enum RunMode {
+    // 默认模式
+    | Default
+    // 新建系统线程，并且异步不阻塞
+    | SysThreadAndAsyn
+    // 新建系统线程，并等待执行结束
+    | SysThreadAndWait
+}
+
 internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
 internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
 var inInner:AtomicBool = AtomicBool(false)
@@ -1419,7 +1426,8 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
 */
 public func rgfMain(
     create:()->Unit,
-    destroy:()->Unit
+    destroy:()->Unit,
+    mode!:RunMode = RunMode.Default
 ):Unit{
     // 设置控制台为 UTF-8 输出模式，允许显示中文
     // 本部分交由开发者自己决定
@@ -1430,27 +1438,39 @@ public func rgfMain(
         rgfCallBackCreate = create
         rgfCallBackDestroy = destroy
 
-        // 创建专属于UI的UI线程
-        let uiThread:HANDLE = winCreateThread(
-            CPointer<SECURITY_ATTRIBUTES>(),
-            0,
-            rgfMainInner,
-            CPointer<Unit>(),
-            0,
-            CPointer<UInt32>()
-        )
+        match(mode){
+            case RunMode.Default => {=>
+                unsafe{ rgfMainInner(CPointer<Unit>()) }
+            }()
+            case RunMode.SysThreadAndAsyn | RunMode.SysThreadAndWait =>{=>
+                // 创建专属于UI的UI线程
+                let uiThread:HANDLE = winCreateThread(
+                    CPointer<SECURITY_ATTRIBUTES>(),
+                    0,
+                    rgfMainInner,
+                    CPointer<Unit>(),
+                    0,
+                    CPointer<UInt32>()
+                )
 
-        if (uiThread.toUIntNative() != 0) {
-            // 等待线程结束
-            // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
-            winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
-            // 强制结束系统线程
-            winTerminateThread(uiThread,0);
-            // 关闭句柄
-            winCloseHandle(uiThread);
-        } else {
-            // 创建线程失败
-            throw WinException(winGetLastError())
+                if (uiThread.toUIntNative() != 0) {
+                    match(mode){
+                        case RunMode.SysThreadAndWait =>{=>
+                            // 等待线程结束
+                            // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
+                            winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
+                            // 强制结束系统线程
+                            winTerminateThread(uiThread,0);
+                        }()
+                        case _ => ()
+                    }
+                    // 关闭句柄
+                    winCloseHandle(uiThread);
+                } else {
+                    // 创建线程失败
+                    throw WinException(winGetLastError())
+                }
+            }()
         }
     }else{
         // 主UI线程已被初始化
