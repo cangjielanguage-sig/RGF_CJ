@@ -382,7 +382,9 @@ public open class Menu <: IObjLink {
     public func insertItem(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
         return rgfSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
             unsafe{ ptr.write(lpmi.toStruct()) }
-            winInsertMenuItem(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            let retv = winInsertMenuItem(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            lpmi.postProcess(unsafe{ptr.read()}) // 释放缓存指针
+            return retv
         }
     }
     /**
@@ -410,7 +412,9 @@ public open class Menu <: IObjLink {
     public func setItemInfo(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
         return rgfSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
             unsafe{ ptr.write(lpmi.toStruct()) }
-            winSetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            let retv = winSetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            lpmi.postProcess(unsafe{ptr.read()}) // 释放缓存指针
+            return retv
         }
     }
     /**

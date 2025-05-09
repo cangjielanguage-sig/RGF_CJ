@@ -106,7 +106,7 @@ public class MenuItemInfo <: ToString{
         this.cch = cch
         this.hbmpItem = hbmpItem
     }
-
+    
     internal func toStruct():MENUITEMINFOW{
         var tmp = MENUITEMINFOW()
         tmp.fMask = fMask
@@ -118,13 +118,16 @@ public class MenuItemInfo <: ToString{
         tmp.hbmpUnchecked = hbmpUnchecked
         tmp.dwItemData = dwItemData
         let box:Box<MENUITEMINFOW> = Box(tmp)
-        rgfStrToCStr<Unit>(dwTypeData){str=>
-            box.value.dwTypeData = str
-        }
+        let cStr = rgfStrToWcharStr(dwTypeData)
+        tmp.dwTypeData = cStr
         tmp.cch = cch
         tmp.hbmpItem = hbmpItem
         tmp.cbSize = UInt32(sizeOf<MENUITEMINFOW>())
         return tmp
+    }
+    internal func postProcess(ref:MENUITEMINFOW){
+        // 上方申请的空间在此释放
+        rgfFree(CPointer<Unit>(ref.dwTypeData))
     }
     internal static func toClass(val:MENUITEMINFOW):MenuItemInfo{
         return MenuItemInfo(
