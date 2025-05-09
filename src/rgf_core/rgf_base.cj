@@ -1465,7 +1465,9 @@ public func rgfMain(
                         case RunMode.SysThreadAndWait =>{=>
                             // 等待线程结束
                             // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
-                            winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
+                            while(inInner.load()){
+                                sleep(Duration.second)
+                            }
                             // 强制结束系统线程
                             winTerminateThread(uiThread,0);
                         }()
