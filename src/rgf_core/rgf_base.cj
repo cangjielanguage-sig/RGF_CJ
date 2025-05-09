@@ -22,6 +22,8 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
+// Cangjie未开源，目前已知必须引入此包才能确保自行创建系统线程后，调试程序退出不会随机出现异常
+import std.runtime.*
 
 import std.collection.{HashMap}
 import std.random.*
@@ -1439,14 +1441,11 @@ public func rgfMain(
         )
 
         if (uiThread.toUIntNative() != 0) {
-            // 等待线程结束（由于仓颉内部对线程的安全处理，系统API会导致内存安全验证回调触发(RtlRegisterSecureMemoryCacheCallback)）
-            //winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
-            // 实测，任何形式的主线程阻塞等待，都会在程序结束时触发(RtlRegisterSecureMemoryCacheCallback)，因此 rgfMain 不再阻塞
-            //while(inInner.load()){
-            //    sleep(Duration.second * 2)
-            //}
-            // GC(heavy:true)
-
+            // 等待线程结束
+            // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
+            winWaitForSingleObject(uiThread, 0xffffffff/*INFINITE*/);
+            // 强制结束系统线程
+            winTerminateThread(uiThread,0);
             // 关闭句柄
             winCloseHandle(uiThread);
         } else {
