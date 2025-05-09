@@ -27,6 +27,12 @@ import std.collection.{HashMap}
 import std.random.*
 import std.sync.{ Timer,CatchupStyle,AtomicBool }
 // import std.time.{ Duration }
+/* 
+*  这是一个仓颉的诡异问题，由于仓颉尚未开源，因此无法了解根因。
+*  当 rgfMain 启用异步执行并阻塞时，若在调试模式下不引入 std.runtime，
+*  则会随机触发内核函数级别的回调错误
+*/
+import std.runtime
 
 // 全局唯一主窗口依据
 var haveMainWin:Bool = false;
@@ -1422,6 +1428,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
 *  @brief RGF库主入口函数
 *  @param create 用于创建窗口相关资源
 *  @param destroy 用于释放窗口相关资源
+*  @param mode 主函数运行模式， 默认阻塞当前线程；
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
 public func rgfMain(
@@ -1486,4 +1493,13 @@ public func rgfMain(
     create:()->Unit
 ):Unit{
     rgfMain(create,{=>})
+}
+
+/**
+*  @brief 判断RGF库是否执行完成
+*  @return true 正在执行;false 执行完成
+*  @note 本函数一般用于 rgfMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
+*/
+public func rgfFinished():Bool{
+    return inInner.load()
 }
