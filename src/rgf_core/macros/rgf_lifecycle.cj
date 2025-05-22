@@ -134,7 +134,7 @@ public macro Abbr(input: Tokens): Tokens {
     for(e in input){
         if(e.kind == TokenKind.STRING_LITERAL){
             var strLen = e.value.size
-            if(strLen > 0 && Rune(e.value[0]) == r'#'){
+            if(strLen > 0 && e.value.startsWith("#")){
                 let tmpStr = e.value[1..strLen]
                 strLen--
                 var r:Option<Float32> = Option<Float32>.None
