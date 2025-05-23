@@ -1364,7 +1364,17 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // --------------------------- 窗口相关资源创建{
     rgfCallBackCreate?(context.getOrThrow());
     // --------------------------- }
-    while(haveMainWin && winGetMessageW(msg,HWND(),0,0)){
+    while(haveMainWin){
+        let bRet = winGetMessageW(msg,HWND(),0,0)
+        // 错误处理
+        if(bRet < 0){ throw WinException(winGetLastError());break;/*形式跳出*/ }
+        // WM_QUIT
+        else if(bRet == 0){ break; }
+        // 过滤无效窗口消息
+        if (unsafe{msg.read().hwnd.toUIntNative() != 0 && !winIsWindow(msg.read().hwnd)}) { continue; }
+        // 加速键翻译（本部分不由框架直接提供）
+        //if (hAccelTable && TranslateAcceleratorW(msg.hwnd, hAccelTable, &msg)) { continue; }
+
         if(!winIsDialogMessageW(mainWinHwnd,msg)){
             //转换键盘消息
             winTranslateMessage(msg);
