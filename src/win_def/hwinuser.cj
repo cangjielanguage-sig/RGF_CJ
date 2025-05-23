@@ -1377,7 +1377,9 @@ public func winGetLParamY/*GET_Y_LPARAM*/(l:Int64):Int32{
         return Int32(tmp & 0x7fff)
     }
 }
-
+@CallingConv[STDCALL]
+foreign func IsWindow(hWnd:HWND):BOOL;
+public func winIsWindow(hwnd:HWND):Bool{ unsafe { IsWindow(hwnd) } != 0 }
 @CallingConv[STDCALL]
 foreign func ShowWindow(hwnd:HWND,nCmdShow:UInt32):WINBOOL
 public func winShowWindow(hwnd:HWND,nCmdShow:UInt32):Bool{ unsafe { ShowWindow(hwnd,nCmdShow) } != 0 }
