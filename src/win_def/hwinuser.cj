@@ -1382,7 +1382,7 @@ foreign func ShowWindow(hwnd:HWND,nCmdShow:UInt32):WINBOOL
 public func winShowWindow(hwnd:HWND,nCmdShow:UInt32):Bool{ unsafe { ShowWindow(hwnd,nCmdShow) } != 0 }
 @CallingConv[STDCALL]
 foreign func GetMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT):WINBOOL
-public func winGetMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT):Bool{ unsafe { GetMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax) } != 0 }
+public func winGetMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT):Int32{ unsafe { GetMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax) } }
 @CallingConv[STDCALL]
 foreign func PeekMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT,wRemoveMsg:UINT):WINBOOL
 public func winPeekMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT,wRemoveMsg:UINT):Bool{ unsafe { PeekMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax,wRemoveMsg) } != 0 }
@@ -1392,6 +1392,9 @@ public func winIsDialogMessageW (hDlg:HWND, lpMsg:LPMSG):Bool{ unsafe { IsDialog
 @CallingConv[STDCALL]
 foreign func TranslateMessage (lpMsg:LPMSG):WINBOOL
 public func winTranslateMessage (lpMsg:LPMSG):Bool{ unsafe { TranslateMessage(lpMsg) } != 0 }
+@CallingConv[STDCALL]
+foreign func TranslateAcceleratorW(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT;
+public func winTranslateAccelerator(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT{ unsafe{ TranslateAcceleratorW(hWnd,hAccTable,lpMsg) } }
 @CallingConv[STDCALL]
 foreign func DispatchMessageW (lpMsg:LPMSG):WINBOOL
 public func winDispatchMessageW (lpMsg:LPMSG):Bool{ unsafe { DispatchMessageW(lpMsg) } != 0 }
