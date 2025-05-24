@@ -1371,16 +1371,16 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
         // WM_QUIT
         else if(bRet == 0){ break; }
         // 过滤无效窗口消息
-        if (unsafe{msg.read().hwnd.toUIntNative() != 0 && !winIsWindow(msg.read().hwnd)}) { continue; }
+        if (unsafe{msg.read().hwnd.toUIntNative() == 0 || !winIsWindow(msg.read().hwnd)}) { continue; }
+        // 对话框处理（本部分不由框架直接提供）
+        //if (dlgWinHwnd && winIsDialogMessageW(dlgWinHwnd,msg)) { continue; }
         // 加速键翻译（本部分不由框架直接提供）
         //if (hAccelTable && TranslateAcceleratorW(msg.hwnd, hAccelTable, &msg)) { continue; }
 
-        if(!winIsDialogMessageW(mainWinHwnd,msg)){
-            //转换键盘消息
-            winTranslateMessage(msg);
-            //将消息分发给窗口过程函数处理
-            winDispatchMessageW(msg);
-        }
+        //转换键盘消息
+        winTranslateMessage(msg);
+        //将消息分发给窗口过程函数处理
+        winDispatchMessageW(msg);
     }
     // --------------------------- 窗口相关资源销毁{
     rgfCallBackDestroy?(context.getOrThrow());
