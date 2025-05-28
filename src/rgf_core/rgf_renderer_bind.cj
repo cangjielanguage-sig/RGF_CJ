@@ -22,13 +22,13 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-public open class RgfBindRenderer <: RgfRendererCore {
+public open class BindSurface <: SurfaceCore {
     private var reCreate = false
     private var callbackCreateDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
-    private var callbackOnPaint:Option<(wRect:RgfRect)->Bool> = Option<(wRect:RgfRect)->Bool>.None
+    private var callbackOnPaint:Option<(wRect:Rect)->Bool> = Option<(wRect:Rect)->Bool>.None
     private var callbackDestroyDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
     public init(){
-        super(CPointer<Unit>(),RgfSfcSubObjType.BindRenderer)
+        super(CPointer<Unit>(),SfcSubObjType.BindRenderer)
     }
     /**
     *  @brief 绑定
@@ -41,7 +41,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @param dpiY        纵向DPI
     *  @return 是否成功
     */
-    public open func bind(token:RgfContext, hdc:RgfHdc, width:Int32, height:Int32, substrate!:RgfSubstrate,dpiX!:Float32, dpiY!:Float32):Bool{
+    public open func bind(token:Context, hdc:RgfHdc, width:Int32, height:Int32, substrate!:Substrate,dpiX!:Float32, dpiY!:Float32):Bool{
         if(isValid()){ return true }
         this.objPtr = unsafe { 
             rApiBSfcClassCreate (
@@ -49,7 +49,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
                 width , height ,
                 dpiX , dpiY , 
                 match(substrate){
-                    case RgfSubstrate.Direct2D => 0
+                    case Substrate.Direct2D => 0
                     case _ => 1
                 }
             )
@@ -75,7 +75,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @param dpiY        纵向DPI
     *  @return 是否成功
     */
-    public open func bind(token:RgfContext, hdc:RgfHdc, size:RgfSize, substrate!:RgfSubstrate,dpiX!:Float32, dpiY!:Float32):Bool{
+    public open func bind(token:Context, hdc:RgfHdc, size:Size, substrate!:Substrate,dpiX!:Float32, dpiY!:Float32):Bool{
         return bind(token,hdc,size.width,size.height,substrate:substrate,dpiX:dpiX,dpiY:dpiY)
     }
     /**
@@ -118,7 +118,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public open func reset (size:RgfSize):Bool{
+    public open func reset (size:Size):Bool{
         return reset(size.width,size.height)
     }
     /**
@@ -129,9 +129,9 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     @When[debug]
-    public open func draw (wRect:Option<RgfRect>):Bool{
+    public open func draw (wRect:Option<Rect>):Bool{
         if (isValid()) {
-            let rect:RgfRect = wRect ?? getRect()
+            let rect:Rect = wRect ?? getRect()
             if(rect.right - rect.left > 0 && rect.bottom - rect.top > 0 && super.beginDraw()){
 				if (reCreate) {
 					reCreate = false;
@@ -161,9 +161,9 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @note 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
     */
     @When[!debug]
-    public open func draw (wRect:Option<RgfRect>):Bool{
+    public open func draw (wRect:Option<Rect>):Bool{
         if (isValid()) {
-            let rect:RgfRect = wRect ?? getRect()
+            let rect:Rect = wRect ?? getRect()
             if(rect.right - rect.left > 0 && rect.bottom - rect.top > 0 && super.beginDraw()){
 				if (reCreate) {
 					reCreate = false;
@@ -236,7 +236,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note 本函数仅在调试模式下输出异常
     */
-    public open func blend (destRect:RgfRect, srcRect:RgfRect, alpha!:Float32 ):Bool{
+    public open func blend (destRect:Rect, srcRect:Rect, alpha!:Float32 ):Bool{
         return blend(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom-destRect.top,
             srcRect.left,srcRect.top,srcRect.right - srcRect.left,srcRect.bottom-srcRect.top,
@@ -252,7 +252,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @note 本函数仅在调试模式下输出异常
     */
-    public open func blend (destRect:RgfFRect, srcRect:RgfFRect, alpha!:Float32 ):Bool{
+    public open func blend (destRect:FRect, srcRect:FRect, alpha!:Float32 ):Bool{
         return blend(
             Int32(destRect.left),Int32(destRect.top),Int32(destRect.right - destRect.left),Int32(destRect.bottom-destRect.top),
             Int32(srcRect.left),Int32(srcRect.top),Int32(srcRect.right - srcRect.left),Int32(srcRect.bottom-srcRect.top),
@@ -274,7 +274,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
         return retv; 
     }
     // 绘制窗口
-    private func onPaint_(wRect:RgfRect):Unit{
+    private func onPaint_(wRect:Rect):Unit{
         if(callbackOnPaint?(wRect) ?? true){
             onPaint(wRect)
         }
@@ -292,7 +292,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     }
 
 
-    public prop rgfRenderer:RgfRendererCore{
+    public prop surface:SurfaceCore{
         get() { 
             return this
         }
@@ -302,7 +302,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     // 创建设备/渲染相关资源
     public open func createDeviceResources():Bool{ return true; }
     // 绘制窗口
-    public open func onPaint(wRect:RgfRect):Unit{}
+    public open func onPaint(wRect:Rect):Unit{}
     // 销毁设备/渲染相关资源
     public open func destroyDeviceResources():Bool{ return true; }
 
@@ -311,7 +311,7 @@ public open class RgfBindRenderer <: RgfRendererCore {
     /** @brief 监听式事件 - 创建设备相关/渲染相关资源 */
     public func listenCreateDeviceResources(callback:()->(Bool,Bool)){callbackCreateDeviceResources = callback}
     /** @brief 监听式事件 - 绘制 */
-    public func listenOnPaint(callback:(wRect:RgfRect)->Bool){callbackOnPaint = callback}
+    public func listenOnPaint(callback:(wRect:Rect)->Bool){callbackOnPaint = callback}
     /** @brief 监听式事件 - 销毁设备相关/渲染相关资源 */
     public func listenDestroyDeviceResources(callback:()->(Bool,Bool)){callbackDestroyDeviceResources = callback}
 }

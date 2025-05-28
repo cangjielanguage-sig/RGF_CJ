@@ -8,7 +8,7 @@
 *  @return 字体权重
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontWeight(currentPosition:UInt32):Option<RgfTxtRangeFontWeight>
+public func getFontWeight(currentPosition:UInt32):Option<RangeFontWeight>
 ```
 
 ### 设置字体权重
@@ -18,7 +18,7 @@ public func getFontWeight(currentPosition:UInt32):Option<RgfTxtRangeFontWeight>
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFontWeight(fontWeight:RgfTxtFontWeight,textRange:RgfTxtTextRange):Bool
+public func setFontWeight(fontWeight:FontWeight,textRange:TextRange):Bool
 ```
 
 ### 获取区域名
@@ -27,7 +27,7 @@ public func setFontWeight(fontWeight:RgfTxtFontWeight,textRange:RgfTxtTextRange)
 *  @return 区域名
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getLocaleName(currentPosition:UInt32):Option<RgfTxtRangeName>
+public func getLocaleName(currentPosition:UInt32):Option<RangeName>
 ```
 
 ### 设置区域名
@@ -37,7 +37,7 @@ public func getLocaleName(currentPosition:UInt32):Option<RgfTxtRangeName>
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setLocaleName(localeName:String,textRange:RgfTxtTextRange):Bool
+public func setLocaleName(localeName:String,textRange:TextRange):Bool
 ```
 
 ### 获取字体族名
@@ -46,7 +46,7 @@ public func setLocaleName(localeName:String,textRange:RgfTxtTextRange):Bool
 *  @return 字体族名
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontFamilyName(currentPosition:UInt32):Option<RgfTxtRangeName>
+public func getFontFamilyName(currentPosition:UInt32):Option<RangeName>
 ```
 
 ### 设置字体族名
@@ -56,7 +56,7 @@ public func getFontFamilyName(currentPosition:UInt32):Option<RgfTxtRangeName>
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFontFamilyName(fontFamilyName:String,textRange:RgfTxtTextRange):Bool
+public func setFontFamilyName(fontFamilyName:String,textRange:TextRange):Bool
 ```
 
 ### 设置字号
@@ -66,7 +66,7 @@ public func setFontFamilyName(fontFamilyName:String,textRange:RgfTxtTextRange):B
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFontSize(fontSize:Float32,textRange:RgfTxtTextRange):Bool
+public func setFontSize(fontSize:Float32,textRange:TextRange):Bool
 ```
 
 ### 获取字号
@@ -75,7 +75,7 @@ public func setFontSize(fontSize:Float32,textRange:RgfTxtTextRange):Bool
 *  @return 字号
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontSize(currentPosition:UInt32):Option<RgfTxtRangeTextSize>
+public func getFontSize(currentPosition:UInt32):Option<RangeTextSize>
 ```
 
 ### 设置字体延展
@@ -85,7 +85,7 @@ public func getFontSize(currentPosition:UInt32):Option<RgfTxtRangeTextSize>
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFontStretch(fontStretch:RgfTxtFontStretch,textRange:RgfTxtTextRange):Bool
+public func setFontStretch(fontStretch:FontStretch,textRange:TextRange):Bool
 ```
 
 ### 获取字体延展
@@ -94,7 +94,7 @@ public func setFontStretch(fontStretch:RgfTxtFontStretch,textRange:RgfTxtTextRan
 *  @return 字体延展
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontStretch(currentPosition:UInt32):Option<RgfTxtRangeFontStretch>
+public func getFontStretch(currentPosition:UInt32):Option<RangeFontStretch>
 ```
 
 ### 设置字体风格
@@ -104,7 +104,7 @@ public func getFontStretch(currentPosition:UInt32):Option<RgfTxtRangeFontStretch
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setFontStyle(fontStyle:RgfTxtFontStyle,textRange:RgfTxtTextRange):Bool
+public func setFontStyle(fontStyle:FontStyle,textRange:TextRange):Bool
 ```
 
 ### 获取字体风格
@@ -113,7 +113,7 @@ public func setFontStyle(fontStyle:RgfTxtFontStyle,textRange:RgfTxtTextRange):Bo
 *  @return 字体风格
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getFontStyle(currentPosition:UInt32):Option<RgfTxtRangeFontStyle>
+public func getFontStyle(currentPosition:UInt32):Option<RangeFontStyle>
 ```
 
 ### 获取布局可以设置的最小宽度
@@ -129,7 +129,7 @@ public func determineMinWidth():Option<Float32>
 *  @return 文本测量数据
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getMetrics():Option<RgfTxtTextMetrics>
+public func getMetrics():Option<TextMetrics>
 ```
 
 ### 获取每个字符的测量数据
@@ -137,7 +137,7 @@ public func getMetrics():Option<RgfTxtTextMetrics>
 *  @return 字符测量数据
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getClusterMetrics():Option<Array<RgfTxtClusterMetrics>>
+public func getClusterMetrics():Option<Array<ClusterMetrics>>
 ```
 
 ### 获取每一行的测量数据
@@ -145,7 +145,7 @@ public func getClusterMetrics():Option<Array<RgfTxtClusterMetrics>>
 *  @return 行测量数据
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getLineMetrics():Option<Array<RgfTxtLineMetrics>>
+public func getLineMetrics():Option<Array<LineMetrics>>
 ```
 
 ### 获取最大宽度
@@ -191,7 +191,7 @@ public func setMaxHeight(maxHeight:Float32):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note 悬垂 (Overhangs)：指的是对象超出其指定边界框的部分。在文本渲染中，某些字符可能会有部分区域延伸到它们的主要边界之外。
 */
-public func getOverhangMetrics():Option<RgfTxtOverhangMetrics>
+public func getOverhangMetrics():Option<OverhangMetrics>
 ```
 
 ### 获取删除线
@@ -200,7 +200,7 @@ public func getOverhangMetrics():Option<RgfTxtOverhangMetrics>
 *  @return 删除线
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getStrikethrough(currentPosition:UInt32):Option<RgfTxtTextRange>
+public func getStrikethrough(currentPosition:UInt32):Option<TextRange>
 ```
 
 ### 获取下划线
@@ -209,7 +209,7 @@ public func getStrikethrough(currentPosition:UInt32):Option<RgfTxtTextRange>
 *  @return 下划线
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getUnderline(currentPosition:UInt32):Option<RgfTxtTextRange>
+public func getUnderline(currentPosition:UInt32):Option<TextRange>
 ```
 
 ### 测试坐标
@@ -220,7 +220,7 @@ public func getUnderline(currentPosition:UInt32):Option<RgfTxtTextRange>
 *  @return 测试结果
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func hitTestPoint(pointX:Float32,pointY:Float32):Option<RgfTxtHitTestMetricsPosPck>
+public func hitTestPoint(pointX:Float32,pointY:Float32):Option<HitTestMetricsPosPck>
 ```
 
 ### 测试文本位置
@@ -231,7 +231,7 @@ public func hitTestPoint(pointX:Float32,pointY:Float32):Option<RgfTxtHitTestMetr
 *  @return 测试结果
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func hitTestTextPosition(textPosition:UInt32,isTrailingHit:Bool):Option<RgfTxtHitTestMetricsTxtPck>
+public func hitTestTextPosition(textPosition:UInt32,isTrailingHit:Bool):Option<HitTestMetricsTxtPck>
 ```
 
 ### 测试文本范围
@@ -244,7 +244,7 @@ public func hitTestTextPosition(textPosition:UInt32,isTrailingHit:Bool):Option<R
 *  @return 测试结果
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func hitTestTextRange(textPosition:UInt32,textLength:UInt32,originX:Float32,originY:Float32):Option<Array<RgfTxtHitTestMetrics>>
+public func hitTestTextRange(textPosition:UInt32,textLength:UInt32,originX:Float32,originY:Float32):Option<Array<HitTestMetrics>>
 ```
 
 ### 设置删除线
@@ -254,7 +254,7 @@ public func hitTestTextRange(textPosition:UInt32,textLength:UInt32,originX:Float
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setStrikethrough(hasStrikethrough:Bool,textRange:RgfTxtTextRange):Bool
+public func setStrikethrough(hasStrikethrough:Bool,textRange:TextRange):Bool
 ```
 
 ### 设置删除线
@@ -275,7 +275,7 @@ public func setStrikethrough(hasStrikethrough:Bool,startPosition:UInt32,length:U
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setUnderline(hasUnderline:Bool,textRange:RgfTxtTextRange):Bool
+public func setUnderline(hasUnderline:Bool,textRange:TextRange):Bool
 ```
 
 ### 设置下划线
@@ -307,7 +307,7 @@ public func setInlineObject(object:TextInlineObj,startPosition:UInt32,length:UIn
 *  @return 是否成功
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setInlineObject(object:TextInlineObj,textRange:RgfTxtTextRange):Bool
+public func setInlineObject(object:TextInlineObj,textRange:TextRange):Bool
 ```
 
 ### 获取行内对象
@@ -316,5 +316,5 @@ public func setInlineObject(object:TextInlineObj,textRange:RgfTxtTextRange):Bool
 *  @return 行内对象
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getInlineObject(currentPosition:UInt32):Option<RgfTxtRangeInlineObj>
+public func getInlineObject(currentPosition:UInt32):Option<RangeInlineObj>
 ```

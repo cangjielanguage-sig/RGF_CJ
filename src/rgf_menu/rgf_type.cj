@@ -20,5 +20,8 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_imm
-import rgf.win_imm.*
+package rgf.rgf_menu
+
+// 窗口句柄
+public type RgfMenu = UIntNative
+

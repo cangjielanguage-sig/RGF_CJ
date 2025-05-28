@@ -4,8 +4,8 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-1.4.4-red" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.60.5-yellow" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/Preview-2.0.0-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Computer_Graphics-8A2BE2" style="display: inline-block;" />
@@ -19,6 +19,8 @@
 ### 教程与案例
 
 本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
+
+GUI控件可见仓库：[链接 RGF_UI](https://gitcode.com/raozj/RGF_UI)
 
 更多案例代码与课程代码详见：[链接 RGF_CJ_Example](https://gitcode.com/raozj/RGF_CJ_Example)
 
@@ -135,11 +137,11 @@ cjpm build
     import rgf.rgf_ui.*
     // 2.进入主方法
     rgfMain(
-        {context:RgfContext=>
+        {=>
             //3. 注册窗口类
             //4. 创建窗口
         },
-        {context:RgfContext=>
+        {=>
             //5. 释放窗口 (可省略)
             //6. 注销窗口类
         }
@@ -153,9 +155,9 @@ cjpm build
 
     ```cangjie
     // 此变量置于RgfMain函数之前的公共域内
-    let winClass:RgfWinContext = RgfWinContext()
+    let winClass:WinContext = WinContext()
     // 此方法置入RgfMain函数第一个Lambda中
-    rgfRegisterWinClass(winClass,"窗口类名",context,/* 画刷 */,/* style */)
+    rgfRegisterWinClass(winClass,"窗口类名",/* style */)
     ```
 
 3. 创建自己的窗口类
@@ -165,15 +167,13 @@ cjpm build
 
     ```cangjie
     // 窗口类
-    class example <: RgfBase {
+    class example <: WinBase {
         // 内部实现自己的逻辑
     }
     // 此变量置于RgfMain函数之前的公共域内
     let winExample:example = example()
     // 将以下创建方法置入RgfMain函数第一个Lambda中
-    winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口扩展风格,窗口风格,
-        context,substrate:RgfSubstrate.底层技术选择,layered:是否半透明
-    )
+    winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口风格)
     ```
 
 4. 释放资源
@@ -197,7 +197,7 @@ cjpm build
 
 <table>
 	<tr>
-		<th>Windows 7</th>
+		<th>Windows 7<br/>(仓颉不支持)</th>
 		<th>Windows 8</th>
 		<th>Windows 10</th>
 		<th>Windows 11</th>

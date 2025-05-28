@@ -22,7 +22,6 @@
  */
 package rgf.win_def
 
-/*
 public const DBT_APPYBEGIN:UInt32 = 0x0000
 public const DBT_APPYEND:UInt32 = 0x0001
 public const DBT_DEVNODES_CHANGED:UInt32 = 0x0007
@@ -59,4 +58,3 @@ public const DBT_DEVTYP_PORT:UInt32 = 0x00000003
 public const DBT_DEVTYP_NET:UInt32 = 0x00000004
 public const DBT_DEVTYP_DEVICEINTERFACE:UInt32 = 0x00000005
 public const DBT_DEVTYP_HANDLE:UInt32 = 0x00000006
-*/

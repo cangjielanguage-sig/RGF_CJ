@@ -30,23 +30,23 @@ import std.ast.*
 public macro Dependent(input: Tokens): Tokens {
     return quote(
 extend UInt32{
-    public operator func &(right:RgfWinStyleEx):UInt32{
-        return this & RgfWinStyleEx.e2n(right);
+    public operator func &(right:WinStyleEx):UInt32{
+        return this & WinStyleEx.e2n(right);
     }
-    public operator func |(right:RgfWinStyleEx):UInt32{
-        return this | RgfWinStyleEx.e2n(right);
+    public operator func |(right:WinStyleEx):UInt32{
+        return this | WinStyleEx.e2n(right);
     }
-    public operator func &(right:RgfWinStyle):UInt32{
-        return this & RgfWinStyle.e2n(right);
+    public operator func &(right:WinStyle):UInt32{
+        return this & WinStyle.e2n(right);
     }
-    public operator func |(right:RgfWinStyle):UInt32{
-        return this | RgfWinStyle.e2n(right);
+    public operator func |(right:WinStyle):UInt32{
+        return this | WinStyle.e2n(right);
     }
-    public operator func &(right:RgfWinClassStyle):UInt32{
-        return this & RgfWinClassStyle.e2n(right);
+    public operator func &(right:WinClassStyle):UInt32{
+        return this & WinClassStyle.e2n(right);
     }
-    public operator func |(right:RgfWinClassStyle):UInt32{
-        return this | RgfWinClassStyle.e2n(right);
+    public operator func |(right:WinClassStyle):UInt32{
+        return this | WinClassStyle.e2n(right);
     }
 }
     )

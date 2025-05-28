@@ -1,4 +1,4 @@
-# RgfRenderer <: [IDrawContent](../interface/IDrawContent.md) & [IDrawCreater](../interface/IDrawCreater.md)
+# Surface <: [IDraw](../interface/IDraw.md) & [ICreater](../interface/ICreater.md)
 
 ## 成员方法
 
@@ -29,7 +29,7 @@ public func getTransform(transform:Matrix):Unit
 *  @param antialias 抗锯齿模式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func setAntialiasMode(antialias:RgfAntialiasMode):Unit
+public func setAntialias(antialias:Antialias):Unit
 ```
 
 ### 获取抗锯齿模式
@@ -39,7 +39,7 @@ public func setAntialiasMode(antialias:RgfAntialiasMode):Unit
 *  @return 抗锯齿模式
 *  @exception 若请求时底层对象未创建，则抛出异常
 */
-public func getAntialiasMode():RgfAntialiasMode
+public func getAntialias():Antialias
 ```
 
 ### 保存当前渲染内容到文件中
@@ -56,7 +56,7 @@ public func getAntialiasMode():RgfAntialiasMode
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,uri:String, format:ImgFormat):Bool
 ```
 
 ### 保存当前渲染内容到文件中
@@ -70,7 +70,7 @@ public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,uri:S
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(rect:RgfRect,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(rect:Rect,uri:String, format:ImgFormat):Bool
 ```
 
 ### 保存当前渲染内容到文件中
@@ -84,7 +84,7 @@ public func saveImgToFile(rect:RgfRect,uri:String, format:RgfImgFormat):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(rect:RgfFRect,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(rect:FRect,uri:String, format:ImgFormat):Bool
 ```
 
 ### 保存当前渲染内容到内存位图中
@@ -113,7 +113,7 @@ public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, he
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,rect:RgfRect):Bool
+public func saveImgToMember(ref:MemBitmap,rect:Rect):Bool
 ```
 
 ### 保存当前渲染内容到内存位图中
@@ -126,7 +126,7 @@ public func saveImgToMember(ref:MemBitmap,rect:RgfRect):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,rect:RgfFRect):Bool
+public func saveImgToMember(ref:MemBitmap,rect:FRect):Bool
 ```
 
 ### 保存 图像内容 到文件中
@@ -144,7 +144,7 @@ public func saveImgToMember(ref:MemBitmap,rect:RgfFRect):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:ImgFormat):Bool
 ```
 
 ### 保存 图像内容 到文件中
@@ -159,7 +159,7 @@ public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:I
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(rect:RgfRect,img:Image,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(rect:Rect,img:Image,uri:String, format:ImgFormat):Bool
 ```
 
 ### 保存 图像内容 到文件中
@@ -174,7 +174,7 @@ public func saveImgToFile(rect:RgfRect,img:Image,uri:String, format:RgfImgFormat
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToFile(rect:RgfFRect,img:Image,uri:String, format:RgfImgFormat):Bool
+public func saveImgToFile(rect:FRect,img:Image,uri:String, format:ImgFormat):Bool
 ```
 
 ### 保存 图像内容 到内存位图中
@@ -205,7 +205,7 @@ public func saveImgToMember(ref:MemBitmap,left:Int32, top:Int32, width:Int32, he
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,rect:RgfRect,img:Image):Bool
+public func saveImgToMember(ref:MemBitmap,rect:Rect,img:Image):Bool
 ```
 
 ### 保存 图像内容 到内存位图中
@@ -219,5 +219,5 @@ public func saveImgToMember(ref:MemBitmap,rect:RgfRect,img:Image):Bool
 *  @exception 若请求时底层对象未创建，则抛出异常
 *  @note (会阻塞渲染)
 */
-public func saveImgToMember(ref:MemBitmap,rect:RgfFRect,img:Image):Bool
+public func saveImgToMember(ref:MemBitmap,rect:FRect,img:Image):Bool
 ```

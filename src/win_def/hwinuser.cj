@@ -22,9 +22,6 @@
  */
 package rgf.win_def
 
-/*
-* 以下值仅做参考
-
 public const TME_HOVER:UInt32 = 0x00000001
 public const TME_LEAVE:UInt32 = 0x00000002
 public const TME_NONCLIENT:UInt32 = 0x00000010
@@ -157,7 +154,7 @@ public const WM_NCXBUTTONUP:UInt32 = 0x00AC
 public const WM_NCXBUTTONDBLCLK:UInt32 = 0x00AD
 public const WM_INPUT_DEVICE_CHANGE:UInt32 = 0x00fe
 public const WM_INPUT:UInt32 = 0x00FF
-public const WM_KEYFIRST
+//public const WM_KEYFIRST
 public const WM_KEYDOWN:UInt32 = 0x0100
 public const WM_KEYUP:UInt32 = 0x0101
 public const WM_CHAR:UInt32 = 0x0102
@@ -167,7 +164,7 @@ public const WM_SYSKEYUP:UInt32 = 0x0105
 public const WM_SYSCHAR:UInt32 = 0x0106
 public const WM_SYSDEADCHAR:UInt32 = 0x0107
 public const WM_UNICHAR:UInt32 = 0x0109
-public const WM_KEYLAST
+//public const WM_KEYLAST
 public const WM_IME_STARTCOMPOSITION:UInt32 = 0x010D
 public const WM_IME_ENDCOMPOSITION:UInt32 = 0x010E
 public const WM_IME_COMPOSITION:UInt32 = 0x010F
@@ -200,7 +197,7 @@ public const WM_CTLCOLORBTN:UInt32 = 0x0135
 public const WM_CTLCOLORDLG:UInt32 = 0x0136
 public const WM_CTLCOLORSCROLLBAR:UInt32 = 0x0137
 public const WM_CTLCOLORSTATIC:UInt32 = 0x0138
-public const WM_MOUSEFIRST
+//public const WM_MOUSEFIRST
 public const WM_MOUSEMOVE:UInt32 = 0x0200
 public const WM_LBUTTONDOWN:UInt32 = 0x0201
 public const WM_LBUTTONUP:UInt32 = 0x0202
@@ -216,7 +213,7 @@ public const WM_XBUTTONDOWN:UInt32 = 0x020B
 public const WM_XBUTTONUP:UInt32 = 0x020C
 public const WM_XBUTTONDBLCLK:UInt32 = 0x020D
 public const WM_MOUSEHWHEEL:UInt32 = 0x020e
-public const WM_MOUSELAST
+//public const WM_MOUSELAST
 public const WM_PARENTNOTIFY:UInt32 = 0x0210
 public const WM_ENTERMENULOOP:UInt32 = 0x0211
 public const WM_EXITMENULOOP:UInt32 = 0x0212
@@ -276,8 +273,8 @@ public const WM_MOUSELEAVE:UInt32 = 0x02A3
 public const WM_NCMOUSEHOVER:UInt32 = 0x02A0
 public const WM_NCMOUSELEAVE:UInt32 = 0x02A2
 public const WM_WTSSESSION_CHANGE:UInt32 = 0x02B1
-public const WM_TABLET_FIRST
-public const WM_TABLET_LAST
+//public const WM_TABLET_FIRST
+//public const WM_TABLET_LAST
 public const WM_DPICHANGED:UInt32 = 0x02e0
 public const WM_DPICHANGED_BEFOREPARENT:UInt32 = 0x02e2
 public const WM_DPICHANGED_AFTERPARENT:UInt32 = 0x02e3
@@ -1071,7 +1068,7 @@ public const CF_PRIVATEFIRST:UInt32 = 0x0200
 public const CF_PRIVATELAST:UInt32 = 0x02FF
 public const CF_GDIOBJFIRST:UInt32 = 0x0300
 public const CF_GDIOBJLAST:UInt32 = 0x03FF
-*/
+
 
 
 
@@ -1337,13 +1334,13 @@ public type TITLEBARINFOEX = tagTITLEBARINFOEX
 public type PTITLEBARINFOEX = CPointer<tagTITLEBARINFOEX>
 public type LPTITLEBARINFOEX = CPointer<tagTITLEBARINFOEX>
 
-/*
-public type WNDPROC = CFunc<(hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM) -> LRESULT>
+
+public type WNDPROC = CFunc<(HWND, UINT, WPARAM, LPARAM) -> LRESULT>
 @C
 public struct tagWNDCLASSEXW {
     public var cbSize:UINT = 0;
     public var style:UINT = 0;
-    public var lpfnWndProc:WNDPROC = WNDPROC();
+    public var lpfnWndProc:WNDPROC = DefWindowProcW;
     public var cbClsExtra:INT = 0;
     public var cbWndExtra:INT = 0;
     public var hInstance:HINSTANCE = HINSTANCE();
@@ -1361,7 +1358,7 @@ public type NPWNDCLASSEXW = CPointer<WNDCLASSEXW>
 @CallingConv[STDCALL]
 foreign func RegisterClassExW(unnamedParam1:CPointer<WNDCLASSEXW>):ATOM;
 public func winRegisterClassExW(unnamedParam1:CPointer<WNDCLASSEXW>):ATOM{ unsafe { RegisterClassExW(unnamedParam1) } }
-*/
+
 public func winGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){
         return -Int32(l & 0x7fff)
@@ -1423,13 +1420,13 @@ foreign func SetWindowWord (hWnd:HWND, nIndex:INT, wNewWord:WORD):WORD;
 public func winSetWindowWord (hWnd:HWND, nIndex:INT, wNewWord:WORD):WORD{ unsafe { SetWindowWord(hWnd,nIndex,wNewWord) } }
 @CallingConv[STDCALL]
 foreign func GetWindowLongW (hWnd:HWND, nIndex:INT):LONG;
-public func winGetWindowLongW (hWnd:HWND, nIndex:INT):LONG{ unsafe { GetWindowLongW(hWnd,nIndex) } }
+public func winGetWindowLong (hWnd:HWND, nIndex:INT):LONG{ unsafe { GetWindowLongW(hWnd,nIndex) } }
 @CallingConv[STDCALL]
 foreign func SetWindowLongW (hWnd:HWND, nIndex:INT, dwNewLong:LONG):LONG;
-public func winSetWindowLongW (hWnd:HWND, nIndex:INT, dwNewLong:LONG):LONG{ unsafe { SetWindowLongW(hWnd,nIndex,dwNewLong) } }
+public func winSetWindowLong (hWnd:HWND, nIndex:INT, dwNewLong:LONG):LONG{ unsafe { SetWindowLongW(hWnd,nIndex,dwNewLong) } }
 @CallingConv[STDCALL]
 foreign func GetWindowLongPtrW (hWnd:HWND, nIndex:INT):LONG_PTR;
-public func winGetWindowLongPtrW (hWnd:HWND, nIndex:INT):LONG_PTR{ unsafe { GetWindowLongPtrW(hWnd,nIndex) } }
+public func winGetWindowLongPtr (hWnd:HWND, nIndex:INT):LONG_PTR{ unsafe { GetWindowLongPtrW(hWnd,nIndex) } }
 @CallingConv[STDCALL]
 foreign func SetWindowLongPtrW (hWnd:HWND, nIndex:INT, dwNewLong:LONG_PTR):LONG_PTR;
 public func winSetWindowWord (hWnd:HWND, nIndex:INT, dwNewLong:LONG_PTR):LONG_PTR{ unsafe { SetWindowLongPtrW(hWnd,nIndex,dwNewLong) } }
@@ -1442,16 +1439,16 @@ foreign func SetClassWord (hWnd:HWND, nIndex:INT, wNewWord:WORD):WORD;
 public func winSetClassWord (hWnd:HWND, nIndex:INT, wNewWord:WORD):WORD{ unsafe { SetClassWord(hWnd,nIndex,wNewWord) } }
 @CallingConv[STDCALL]
 foreign func GetClassLongW (hWnd:HWND, nIndex:INT):DWORD;
-public func winGetClassLongW (hWnd:HWND, nIndex:INT):DWORD{ unsafe { GetClassLongW(hWnd,nIndex) } }
+public func winGetClassLong (hWnd:HWND, nIndex:INT):DWORD{ unsafe { GetClassLongW(hWnd,nIndex) } }
 @CallingConv[STDCALL]
 foreign func SetClassLongW (hWnd:HWND, nIndex:INT, dwNewLong:LONG):DWORD;
 public func winSetClassWord (hWnd:HWND, nIndex:INT, dwNewLong:LONG):DWORD{ unsafe { SetClassLongW(hWnd,nIndex,dwNewLong) } }
 @CallingConv[STDCALL]
 foreign func GetClassLongPtrW (hWnd:HWND, nIndex:INT):ULONG_PTR;
-public func winGetClassLongPtrW (hWnd:HWND, nIndex:INT):ULONG_PTR{ unsafe { GetClassLongPtrW(hWnd,nIndex) } }
+public func winGetClassLongPtr (hWnd:HWND, nIndex:INT):ULONG_PTR{ unsafe { GetClassLongPtrW(hWnd,nIndex) } }
 @CallingConv[STDCALL]
 foreign func SetClassLongPtrW (hWnd:HWND, nIndex:INT, dwNewLong:LONG_PTR):ULONG_PTR;
-public func winSetClassWord (hWnd:HWND, nIndex:INT, dwNewLong:LONG_PTR):ULONG_PTR{ unsafe { SetClassLongPtrW(hWnd,nIndex,dwNewLong) } }
+public func winSetClassLongPtr (hWnd:HWND, nIndex:INT, dwNewLong:LONG_PTR):ULONG_PTR{ unsafe { SetClassLongPtrW(hWnd,nIndex,dwNewLong) } }
 @CallingConv[STDCALL]
 foreign func SetWindowPos(hWnd:HWND,hWndInsertAfter:HWND,x:INT,y:INT,cx:INT,cy:INT,uFlags:UINT):WINBOOL
 public func winSetWindowPos(hWnd:HWND,hWndInsertAfter:HWND,x:INT,y:INT,cx:INT,cy:INT,uFlags:UINT):Bool{ unsafe{ SetWindowPos(hWnd,hWndInsertAfter,x,y,cx,cy,uFlags) } != 0 }
@@ -1628,3 +1625,247 @@ public func winPtInRect(lprc:LPCRECT,pt:POINT):Bool{ unsafe{ PtInRect(lprc,pt) }
 @CallingConv[STDCALL]
 foreign func GetDCEx( hWnd:HWND, hrgnClip:HRGN, flags:DWORD ):HDC;
 public func winGetDCEx(hWnd:HWND, hrgnClip:HRGN, flags:DWORD):HDC{ unsafe{ GetDCEx(hWnd,hrgnClip,flags) } }
+
+public const TPM_LEFTBUTTON: UInt32 = 0x0000
+public const TPM_RIGHTBUTTON: UInt32 = 0x0002
+public const TPM_LEFTALIGN: UInt32 = 0x0000
+public const TPM_CENTERALIGN: UInt32 = 0x0004
+public const TPM_RIGHTALIGN: UInt32 = 0x0008
+public const TPM_TOPALIGN: UInt32 = 0x0000
+public const TPM_VCENTERALIGN: UInt32 = 0x0010
+public const TPM_BOTTOMALIGN: UInt32 = 0x0020
+
+public const TPM_HORIZONTAL: UInt32 = 0x0000
+public const TPM_VERTICAL: UInt32 = 0x0040
+public const TPM_NONOTIFY: UInt32 = 0x0080
+public const TPM_RETURNCMD: UInt32 = 0x0100
+public const TPM_RECURSE: UInt32 = 0x0001
+public const TPM_HORPOSANIMATION: UInt32 = 0x0400
+public const TPM_HORNEGANIMATION: UInt32 = 0x0800
+public const TPM_VERPOSANIMATION: UInt32 = 0x1000
+public const TPM_VERNEGANIMATION: UInt32 = 0x2000
+public const TPM_NOANIMATION: UInt32 = 0x4000
+public const TPM_LAYOUTRTL: UInt32 = 0x8000
+public const TPM_WORKAREA: UInt32 = 0x10000
+
+@C
+public struct tagMENUITEMINFOW {
+    public var cbSize:UINT = 0;
+    public var fMask:UINT = 0;
+    public var fType:UINT = 0;
+    public var fState:UINT = 0;
+    public var wID:UINT = 0;
+    public var hSubMenu:HMENU = HMENU();
+    public var hbmpChecked:HBITMAP = HBITMAP();
+    public var hbmpUnchecked:HBITMAP = HBITMAP();
+    public var dwItemData:ULONG_PTR = 0;
+    public var dwTypeData:LPWSTR  = LPWSTR ();
+    public var cch:UINT = 0;
+    public var hbmpItem:HBITMAP = HBITMAP();
+}
+public type MENUITEMINFOW = tagMENUITEMINFOW
+public type LPMENUITEMINFOW = CPointer<tagMENUITEMINFOW>
+public type LPCMENUITEMINFOW = LPMENUITEMINFOW
+
+@C
+public struct tagTPMPARAMS {
+    public var cbSize:UINT = 0;
+    public var rcExclude:RECT = RECT();
+}
+public type TPMPARAMS = tagTPMPARAMS;
+public type LPTPMPARAMS = CPointer<tagTPMPARAMS>;
+public type LPCTPMPARAMS = LPTPMPARAMS;
+@C
+public struct tagMENUINFO {
+    public var cbSize:DWORD = 0;
+    public var fMask:DWORD = 0;
+    public var dwStyle:DWORD = 0;
+    public var cyMax:UINT = 0;
+    public var hbrBack:HBRUSH = HBRUSH();
+    public var dwContextHelpID:DWORD = 0;
+    public var dwMenuData:ULONG_PTR = 0;
+}
+public type MENUINFO = tagMENUINFO;
+public type LPMENUINFO = CPointer<tagMENUINFO>;
+public type LPCMENUINFO = LPMENUINFO;
+
+@CallingConv[STDCALL]
+foreign func GetMenu(hWnd:HWND):HMENU
+public func winGetMenu(hWnd:HWND):HMENU{ unsafe{ GetMenu(hWnd) } }
+@CallingConv[STDCALL]
+foreign func SetMenu(hWnd:HWND,hMenu:HMENU):Int32
+public func winSetMenu(hWnd:HWND,hMenu:HMENU):Bool{ unsafe{ SetMenu(hWnd,hMenu) } != 0 }
+@CallingConv[STDCALL]
+foreign func ChangeMenuW(hMenu:HMENU,cmd:UINT,lpszNewItem:LPWSTR ,cmdInsert:UINT,flags:UINT):Int32
+public func winChangeMenu(hMenu:HMENU,cmd:UINT,lpszNewItem:LPWSTR ,cmdInsert:UINT,flags:UINT):Bool{ unsafe{ ChangeMenuW(hMenu,cmd,lpszNewItem,cmdInsert,flags) } != 0 }
+@CallingConv[STDCALL]
+foreign func HiliteMenuItem(hWnd:HWND,hMenu:HMENU,uIDHiliteItem:UINT,uHilite:UINT):Int32
+public func winHiliteMenuItem(hWnd:HWND,hMenu:HMENU,uIDHiliteItem:UINT,uHilite:UINT):Bool{ unsafe{ HiliteMenuItem(hWnd,hMenu,uIDHiliteItem,uHilite) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetMenuStringW(hMenu:HMENU,uIDItem:UINT,lpString:LPWSTR ,cchMax:INT,flags:UINT):INT
+public func winGetMenuString(hMenu:HMENU,uIDItem:UINT,lpString:LPWSTR ,cchMax:INT,flags:UINT):INT{ unsafe{ GetMenuStringW(hMenu,uIDItem,lpString,cchMax,flags) } }
+@CallingConv[STDCALL]
+foreign func GetMenuState(hMenu:HMENU,uId:UINT,uFlags:UINT):UINT
+public func winGetMenuState(hMenu:HMENU,uId:UINT,uFlags:UINT):UINT{ unsafe{ GetMenuState(hMenu,uId,uFlags) } }
+@CallingConv[STDCALL]
+foreign func DrawMenuBar(hWnd:HWND):Int32
+public func winDrawMenuBar(hWnd:HWND):Bool{ unsafe{ DrawMenuBar(hWnd) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetSystemMenu(hWnd:HWND,bRevert:Int32):HMENU
+public func winGetSystemMenu(hWnd:HWND,bRevert:Bool):HMENU{ unsafe{ GetSystemMenu(hWnd,if(bRevert){1}else{0}) } }
+@CallingConv[STDCALL]
+foreign func CreateMenu():HMENU
+public func winCreateMenu():HMENU{ unsafe{ CreateMenu() } }
+@CallingConv[STDCALL]
+foreign func CreatePopupMenu():HMENU
+public func winCreatePopupMenu():HMENU{ unsafe{ CreatePopupMenu() } }
+@CallingConv[STDCALL]
+foreign func DestroyMenu(hMenu:HMENU):Int32
+public func winDestroyMenu(hMenu:HMENU):Bool{ unsafe{ DestroyMenu(hMenu) } != 0 }
+@CallingConv[STDCALL]
+foreign func CheckMenuItem(hMenu:HMENU,uIDCheckItem:UINT,uCheck:UINT):DWORD
+public func winCheckMenuItem(hMenu:HMENU,uIDCheckItem:UINT,uCheck:UINT):DWORD{ unsafe{ CheckMenuItem(hMenu,uIDCheckItem,uCheck) } }
+@CallingConv[STDCALL]
+foreign func EnableMenuItem(hMenu:HMENU,uIDEnableItem:UINT,uEnable:UINT):Int32
+public func winEnableMenuItem(hMenu:HMENU,uIDEnableItem:UINT,uEnable:UINT):Bool{ unsafe{ EnableMenuItem(hMenu,uIDEnableItem,uEnable) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetSubMenu(hMenu:HMENU,nPos:INT):HMENU
+public func winGetSubMenu(hMenu:HMENU,nPos:INT):HMENU{ unsafe{ GetSubMenu(hMenu,nPos) } }
+@CallingConv[STDCALL]
+foreign func GetMenuItemID(hMenu:HMENU,nPos:INT):UINT
+public func winGetMenuItemID(hMenu:HMENU,nPos:INT):UINT{ unsafe{ GetMenuItemID(hMenu,nPos) } }
+@CallingConv[STDCALL]
+foreign func GetMenuItemCount(hMenu:HMENU):INT
+public func winGetMenuItemCount(hMenu:HMENU):INT{ unsafe{ GetMenuItemCount(hMenu) } }
+@CallingConv[STDCALL]
+foreign func InsertMenuW(hMenu:HMENU,uPosition:UINT,uFlags:UINT,uIDNewItem:UINT_PTR,lpNewItem:LPWSTR ):Int32
+public func winInsertMenu(hMenu:HMENU,uPosition:UINT,uFlags:UINT,uIDNewItem:UINT_PTR,lpNewItem:LPWSTR ):Bool{ unsafe{ InsertMenuW(hMenu,uPosition,uFlags,uIDNewItem,lpNewItem) } != 0 }
+@CallingConv[STDCALL]
+foreign func AppendMenuW(hMenu:HMENU,uFlags:UINT,uIDNewItem:UINT_PTR,lpNewItem:LPWSTR ):Int32
+public func winAppendMenu(hMenu:HMENU,uFlags:UINT,uIDNewItem:UINT_PTR,lpNewItem:LPWSTR ):Bool{ unsafe{ AppendMenuW(hMenu,uFlags,uIDNewItem,lpNewItem) } != 0 }
+@CallingConv[STDCALL]
+foreign func ModifyMenuW(hMnu:HMENU,uPosition:UINT,uFlags:UINT,uIDNewItem:UINT_PTR,lpNewItem:LPWSTR ):Int32
+public func winModifyMenu(hMnu:HMENU,uPosition:UINT,uFlags:UINT,uIDNewItem:UINT_PTR,lpNewItem:LPWSTR ):Bool{ unsafe{ ModifyMenuW(hMnu,uPosition,uFlags,uIDNewItem,lpNewItem) } != 0 }
+@CallingConv[STDCALL]
+foreign func RemoveMenu(hMenu:HMENU,uPosition:UINT,uFlags:UINT):Int32
+public func winRemoveMenu(hMenu:HMENU,uPosition:UINT,uFlags:UINT):Bool{ unsafe{ RemoveMenu(hMenu,uPosition,uFlags) } != 0 }
+@CallingConv[STDCALL]
+foreign func DeleteMenu(hMenu:HMENU,uPosition:UINT,uFlags:UINT):Int32
+public func winDeleteMenu(hMenu:HMENU,uPosition:UINT,uFlags:UINT):Bool{ unsafe{ DeleteMenu(hMenu,uPosition,uFlags) } != 0 }
+@CallingConv[STDCALL]
+foreign func SetMenuItemBitmaps(hMenu:HMENU,uPosition:UINT,uFlags:UINT,hBitmapUnchecked:HBITMAP,hBitmapChecked:HBITMAP):Int32
+public func winSetMenuItemBitmaps(hMenu:HMENU,uPosition:UINT,uFlags:UINT,hBitmapUnchecked:HBITMAP,hBitmapChecked:HBITMAP):Bool{ unsafe{ SetMenuItemBitmaps(hMenu,uPosition,uFlags,hBitmapUnchecked,hBitmapChecked) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetMenuCheckMarkDimensions():LONG
+public func winGetMenuCheckMarkDimensions():LONG{ unsafe{ GetMenuCheckMarkDimensions() } }
+@CallingConv[STDCALL]
+foreign func TrackPopupMenu(hMenu:HMENU,uFlags:UINT,x:INT,y:INT,nReserved:INT,hWnd:HWND,prcRect:CPointer<RECT>):Int32
+public func winTrackPopupMenu(hMenu:HMENU,uFlags:UINT,x:INT,y:INT,nReserved:INT,hWnd:HWND,prcRect:RECT):Bool{ 
+    var tmp = prcRect
+    unsafe{ TrackPopupMenu(hMenu,uFlags,x,y,nReserved,hWnd,inout tmp) 
+} != 0 }
+@CallingConv[STDCALL]
+foreign func TrackPopupMenuEx(hMenu:HMENU,uFlags:UINT,x:INT,y:INT,hWnd:HWND,lptpm:LPTPMPARAMS):Int32
+public func winTrackPopupMenuEx(hMenu:HMENU,uFlags:UINT,x:INT,y:INT,hWnd:HWND,lptpm:LPTPMPARAMS):Bool{ unsafe{ TrackPopupMenuEx(hMenu,uFlags,x,y,hWnd,lptpm) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetMenuInfo(unnamedParam1:HMENU,unnamedParam2:LPMENUINFO):Int32
+public func winGetMenuInfo(unnamedParam1:HMENU,unnamedParam2:LPMENUINFO):Bool{ unsafe{ GetMenuInfo(unnamedParam1,unnamedParam2) } != 0 }
+@CallingConv[STDCALL]
+foreign func SetMenuInfo(unnamedParam1:HMENU,unnamedParam2:LPMENUINFO):Int32
+public func winSetMenuInfo(unnamedParam1:HMENU,unnamedParam2:LPMENUINFO):Bool{ unsafe{ SetMenuInfo(unnamedParam1,unnamedParam2) } != 0 }
+@CallingConv[STDCALL]
+foreign func EndMenu():Int32
+public func winEndMenu():Bool{ unsafe{ EndMenu() } != 0 }
+@CallingConv[STDCALL]
+foreign func InsertMenuItemW(hmenu:HMENU,item:UINT,fByPosition:Int32,lpmi:LPCMENUITEMINFOW):Int32
+public func winInsertMenuItem(hmenu:HMENU,item:UINT,fByPosition:Int32,lpmi:LPCMENUITEMINFOW):Bool{ unsafe{ InsertMenuItemW(hmenu,item,fByPosition,lpmi) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetMenuItemInfoW(hmenu:HMENU,item:UINT,fByPosition:Int32,lpmii:LPMENUITEMINFOW):Int32
+public func winGetMenuItemInfo(hmenu:HMENU,item:UINT,fByPosition:Int32,lpmii:LPMENUITEMINFOW):Bool{ unsafe{ GetMenuItemInfoW(hmenu,item,fByPosition,lpmii) } != 0 }
+@CallingConv[STDCALL]
+foreign func SetMenuItemInfoW(hmenu:HMENU,item:UINT,fByPositon:Int32,lpmii:LPCMENUITEMINFOW):Int32
+public func winSetMenuItemInfo(hmenu:HMENU,item:UINT,fByPositon:Int32,lpmii:LPCMENUITEMINFOW):Bool{ unsafe{ SetMenuItemInfoW(hmenu,item,fByPositon,lpmii) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetMenuDefaultItem(hMenu:HMENU,fByPos:UINT,gmdiFlags:UINT):UINT
+public func winGetMenuDefaultItem(hMenu:HMENU,fByPos:UINT,gmdiFlags:UINT):UINT{ unsafe{ GetMenuDefaultItem(hMenu,fByPos,gmdiFlags) } }
+@CallingConv[STDCALL]
+foreign func SetMenuDefaultItem(hMenu:HMENU,uItem:UINT,fByPos:UINT):Int32
+public func winSetMenuDefaultItem(hMenu:HMENU,uItem:UINT,fByPos:UINT):Bool{ unsafe{ SetMenuDefaultItem(hMenu,uItem,fByPos) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetMenuItemRect(hWnd:HWND,hMenu:HMENU,uItem:UINT,lprcItem:LPRECT):Int32
+public func winGetMenuItemRect(hWnd:HWND,hMenu:HMENU,uItem:UINT,lprcItem:LPRECT):Bool{ unsafe{ GetMenuItemRect(hWnd,hMenu,uItem,lprcItem) } != 0 }
+@CallingConv[STDCALL]
+foreign func MenuItemFromPoint(hWnd:HWND,hMenu:HMENU,ptScreen:POINT):INT
+public func winMenuItemFromPoint(hWnd:HWND,hMenu:HMENU,ptScreen:POINT):INT{ unsafe{ MenuItemFromPoint(hWnd,hMenu,ptScreen) } }
+
+const GWL_WNDPROC:Int32 = -4
+const GWL_HINSTANCE:Int32 = -6
+const GWL_HWNDPARENT:Int32 = -8
+const GWL_STYLE:Int32 = -16
+const GWL_EXSTYLE:Int32 = -20
+const GWL_USERDATA:Int32 = -21
+const GWL_ID:Int32 = -12
+
+const GWLP_WNDPROC:Int32 = -4
+const GWLP_HINSTANCE:Int32 = -6
+const GWLP_HWNDPARENT:Int32 = -8
+const GWLP_USERDATA:Int32 = -21
+const GWLP_ID:Int32 = -12
+
+const GCL_MENUNAME:Int32 = -8
+const GCL_HBRBACKGROUND:Int32 = -10
+const GCL_HCURSOR:Int32 = -12
+const GCL_HICON:Int32 = -14
+const GCL_HMODULE:Int32 = -16
+const GCL_CBWNDEXTRA:Int32 = -18
+const GCL_CBCLSEXTRA:Int32 = -20
+const GCL_WNDPROC:Int32 = -24
+const GCL_STYLE:Int32 = -26
+const GCW_ATOM:Int32 = -32
+const GCL_HICONSM:Int32 = -34
+
+const GCLP_MENUNAME:Int32 = -8
+const GCLP_HBRBACKGROUND:Int32 = -10
+const GCLP_HCURSOR:Int32 = -12
+const GCLP_HICON:Int32 = -14
+const GCLP_HMODULE:Int32 = -16
+const GCLP_WNDPROC:Int32 = -24
+const GCLP_HICONSM:Int32 = -34
+
+@CallingConv[STDCALL]
+foreign func CallWindowProcW (lpPrevWndFunc:WNDPROC, hWnd:HWND, Msg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT;
+public func winCallWindowProc(lpPrevWndFunc:WNDPROC, hWnd:HWND, Msg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe{ CallWindowProcW(lpPrevWndFunc,hWnd,Msg,wParam,lParam) } }
+
+@CallingConv[STDCALL]
+foreign func GetClassInfoExW(hInstance:HINSTANCE, lpszClass:LPCWSTR, lpwcx:LPWNDCLASSEXW):WINBOOL;
+public func winGetClassInfoEx(hInstance:HINSTANCE, lpszClass:LPCWSTR, lpwcx:LPWNDCLASSEXW):Bool{ unsafe{ GetClassInfoExW(hInstance,lpszClass,lpwcx) } != 0 }
+
+public type TIMERPROC = CFunc<(hWnd:HWND, uMsg:UINT, idEvent:UINT_PTR, dwTime:DWORD) -> Unit>
+@CallingConv[STDCALL]
+foreign func SetTimer(hWnd:HWND, nIDEvent:UINT_PTR, uElapse:UINT, lpTimerFunc:TIMERPROC):UINT_PTR;
+public func winSetTimer(hWnd:HWND, nIDEvent:UINT_PTR, uElapse:UINT, lpTimerFunc:TIMERPROC):UINT_PTR{
+    unsafe{ SetTimer(hWnd,nIDEvent,uElapse,lpTimerFunc) }
+}
+
+@CallingConv[STDCALL]
+foreign func KillTimer(hWnd:HWND, uIDEvent:UINT_PTR):WINBOOL;
+public func winKillTimer(hWnd:HWND, uIDEvent:UINT_PTR):Bool{unsafe{ KillTimer(hWnd,uIDEvent) } != 0}
+
+@CallingConv[STDCALL]
+foreign func GetNextDlgTabItem(hDlg:HWND, hCtl:HWND, bPrevious:WINBOOL):HWND;
+public func winGetNextDlgTabItem(hDlg:HWND, hCtl:HWND, bPrevious:Bool):HWND{ unsafe{ GetNextDlgTabItem(hDlg,hCtl,if(bPrevious){1}else{0}) } }
+
+@CallingConv[STDCALL]
+foreign func GetNextDlgGroupItem(hDlg:HWND, hCtl:HWND, bPrevious:WINBOOL):HWND;
+public func winGetNextDlgGroupItem(hDlg:HWND, hCtl:HWND, bPrevious:Bool):HWND{ unsafe{ GetNextDlgGroupItem(hDlg,hCtl,if(bPrevious){1}else{0}) } }
+
+public type HDWP = CPointer<Unit>
+@CallingConv[STDCALL]
+foreign func BeginDeferWindowPos (nNumWindows:INT):HDWP;
+public func winBeginDeferWindowPos(nNumWindows:INT):HDWP{ unsafe{ BeginDeferWindowPos(nNumWindows) } }
+@CallingConv[STDCALL]
+foreign func DeferWindowPos (hWinPosInfo:HDWP, hWnd:HWND, hWndInsertAfter:HWND, x:INT, y:INT, cx:INT, cy:INT, uFlags:UINT):HDWP;
+public func winDeferWindowPos (hWinPosInfo:HDWP, hWnd:HWND, hWndInsertAfter:HWND, x:INT, y:INT, cx:INT, cy:INT, uFlags:UINT):HDWP{ unsafe{ DeferWindowPos(hWinPosInfo,hWnd,hWndInsertAfter,x,y,cx,cy,uFlags) } }
+@CallingConv[STDCALL]
+foreign func EndDeferWindowPos (hWinPosInfo:HDWP):WINBOOL;
+public func winEndDeferWindowPos(hWinPosInfo:HDWP):Bool{ unsafe{ EndDeferWindowPos(hWinPosInfo) } != 0 }

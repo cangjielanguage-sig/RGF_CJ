@@ -27,27 +27,27 @@ import std.binary.*
 
 import std.collection.{ArrayList}
 /*
-    约定：方法名始终以 rgf 开头
-    方法主要作用于或主要相关于窗口时，rgfWin+方法名
-    方法主要作用于或主要相关于系统时，rgfSys+方法名
-    方法主要作用于或主要相关于辅助时，rgfUtil+方法名
-    定义辅助类时，Rgf + 辅助相关名 + Utils
+    约定：方法名始终以 r 开头
+    方法主要作用于或主要相关于窗口时，rw(Win)+方法名
+    方法主要作用于或主要相关于系统时，rs(Sys)+方法名
+    方法主要作用于或主要相关于辅助时，ru(Util)+方法名
+    定义辅助类时，辅助相关名 + Utils
     其余遵守仓颉命名规范
 */
 
 // ---------- 以下为内部方法
 
-internal func refTagRECT2FRect(c:RECT):RgfFRect{
-    return RgfFRect(Float32(c.left),Float32(c.top),Float32(c.right),Float32(c.bottom))
+internal func refTagRECT2FRect(c:RECT):FRect{
+    return FRect(Float32(c.left),Float32(c.top),Float32(c.right),Float32(c.bottom))
 }
-internal func refFRect2TagREC(c:RgfFRect):RECT{
+internal func refFRect2TagREC(c:FRect):RECT{
     return RECT(Int32(c.left),Int32(c.top),Int32(c.right),Int32(c.bottom))
 }
 
 // 仓颉平台数值安全转UInt64(适用于 32/64平台)
 // ! 将内存数据按照内存bit解释为另一种格式，符号位自动转换，自动进行原码、反码、补码转换
 @When[debug]
-internal func rgfUtilUIntNativeSafeToInt64(native:UIntNative):Int64{
+internal func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
     var uint64:UInt64 = UInt64(native)
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
@@ -65,7 +65,7 @@ internal func rgfUtilUIntNativeSafeToInt64(native:UIntNative):Int64{
     return Int64(uint64)
 }
 @When[debug]
-internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
+internal func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
         if(i64 < 0){
@@ -84,7 +84,7 @@ internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
     return UIntNative(i64)
 }
 @When[!debug]
-internal func rgfUtilUIntNativeSafeToInt64(native:UIntNative):Int64{
+internal func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
     var uint64:UInt64 = UInt64(native)
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
@@ -100,7 +100,7 @@ internal func rgfUtilUIntNativeSafeToInt64(native:UIntNative):Int64{
     return Int64(uint64)
 }
 @When[!debug]
-internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
+internal func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
         if(i64 < 0){
@@ -117,80 +117,94 @@ internal func rgfUtilInt64SafeToUIntNative(i64:Int64):UIntNative{
     return UIntNative(i64)
 }
 // 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
-internal func rgfWinSetMainWin(rgfWin:RgfCore,isMainWin:Bool):Bool{
-    if(rgfWin.gfState >= GFState.Initialized){
-        unsafe { rApiGfClassSetMainWin(rgfWin.basePackage,isMainWin); }
+internal func rwSetMainWin(rw:WinCore,isMainWin:Bool):Bool{
+    if(rw.gfState >= GFState.Initialized){
+        unsafe { rApiGfClassSetMainWin(rw.basePackage,isMainWin); }
         return true
     }
     return false
+}
+// 字符串编码转换与自动释放
+public func ruStrToCStr<T>(str:String,callback:(cStr:LPWSTR)->T){
+    let cStr = rgfStrToWcharStr(str)
+    let tmp:T = callback(cStr)
+    rApiReleaseWcharStr(cStr)
+    return tmp
+}
+// 自动创建CType内存，并且自动释放
+public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) where T <: CType{
+    let tmp = unsafe{ LibC.malloc<T>(count:count) }
+    let retv:RT = callback(tmp)
+    unsafe{ LibC.free<T>(tmp) }
+    return retv
 }
 
 // ---------- 以下为公开方法
 /**
  * DefWindowProc 包装函数
  */
-public func rgfDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
-    return winDefWindowProcW(rgfUtilRgfHwndToHwnd(hWnd),uMsg,wParam,lParam)
+public func rwDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
+    return winDefWindowProcW(ruToHwnd(hWnd),uMsg,wParam,lParam)
 }
 /**
 *  @brief 从内存比特层面重解释数据值(类似C++的联合体类型)
 *  @param T1 需要重解释的值
 *  @return T2 重新解释后的值
 */
-public func rgfUtilRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType,T2 <: LittleEndianOrder<T2> & CType{
+public func ruRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType,T2 <: LittleEndianOrder<T2> & CType{
     let minSize = Int64(max(Int64(sizeOf<T1>()),Int64(sizeOf<T2>())))
     let buffer: Array<Byte> = Array<Byte>(minSize,repeat:0)/*ArrayList<Byte>(minSize,{idx=>0}).toArray()*/ // <-- 此处是为了兼容 Cangjie 0.53.4 
     v.writeLittleEndian(buffer)
     return T2.readLittleEndian(buffer)
 }
 /*
-public func rgfUtilInt64InterToUInt64(v:Int64):UInt64{
+public func ruInt64InterToUInt64(v:Int64):UInt64{
     if(v < 0){
         return UInt64(!(-v - 1) & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) +
             0b10000000_00000000_00000000_00000000_00000000_00000000_00000000_00000000
     }
     return UInt64(v)
 }
-public func rgfUtilUInt64InterToInt64(v:UInt64):Int64{
+public func ruUInt64InterToInt64(v:UInt64):Int64{
     if(v > UInt64(Int64.Max)){
         return -Int64((!v & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) + 1)
     }
     return Int64(v)
 }
-public func rgfUtilInt32InterToUInt32(v:Int32):UInt32{
+public func ruInt32InterToUInt32(v:Int32):UInt32{
     if(v < 0){
         return UInt32(!(-v - 1) & 0b01111111_11111111_11111111_11111111) +
             0b10000000_00000000_00000000_00000000
     }
     return UInt32(v)
 }
-public func rgfUtilUInt32InterToInt32(v:UInt32):Int32{
+public func ruUInt32InterToInt32(v:UInt32):Int32{
     if(v > UInt32(Int32.Max)){
         return -Int32((!v & 0b01111111_11111111_11111111_11111111) + 1)
     }
     return Int32(v)
 }
-public func rgfUtilInt16InterToUInt16(v:Int16):UInt16{
+public func ruInt16InterToUInt16(v:Int16):UInt16{
     if(v < 0){
         return UInt16(!(-v - 1) & 0b01111111_11111111) +
             0b10000000_00000000
     }
     return UInt16(v)
 }
-public func rgfUtilUInt16InterToInt16(v:UInt16):Int16{
+public func ruUInt16InterToInt16(v:UInt16):Int16{
     if(v > UInt16(Int16.Max)){
         return -Int16((!v & 0b01111111_11111111) + 1)
     }
     return Int16(v)
 }
-public func rgfUtilInt8InterToUInt8(v:Int8):UInt8{
+public func ruInt8InterToUInt8(v:Int8):UInt8{
     if(v < 0){
         return UInt8(!(-v - 1) & 0b01111111) +
             0b10000000
     }
     return UInt8(v)
 }
-public func rgfUtilUInt8InterToInt8(v:UInt8):Int8{
+public func ruUInt8InterToInt8(v:UInt8):Int8{
     if(v > UInt8(Int8.Max)){
         return -Int8((!v & 0b01111111) + 1)
     }
@@ -204,7 +218,7 @@ public func rgfUtilUInt8InterToInt8(v:UInt8):Int8{
 *  @param rgfHwnd  Rgf窗口句柄
 *  @return windows Hwnd窗口句柄
 */
-public func rgfUtilRgfHwndToHwnd(rgfHwnd:RgfHwnd):HWND{
+public func ruToHwnd(rgfHwnd:RgfHwnd):HWND{
     return HWND(rgfUll2Ptr(rgfHwnd))
 }
 /**
@@ -212,7 +226,7 @@ public func rgfUtilRgfHwndToHwnd(rgfHwnd:RgfHwnd):HWND{
 *  @param rgfHwnd  RgfHdc设备上下文
 *  @return windows HDC设备上下文
 */
-public func rgfUtilRgfHdcToHdc(rgfHdc:RgfHdc):HDC{
+public func ruRgfHdcToHdc(rgfHdc:RgfHdc):HDC{
     return HDC(rgfUll2Ptr(rgfHdc))
 }
 /**
@@ -220,26 +234,26 @@ public func rgfUtilRgfHdcToHdc(rgfHdc:RgfHdc):HDC{
 *  @param rgfHwnd  Rgf窗口句柄
 *  @return 对应句柄的窗口类
 */
-public func rgfGetRgfClass(rgfHwnd:RgfHwnd):Option<RgfCore>{
+public func rwGetRgfClass(rgfHwnd:RgfHwnd):Option<WinCore>{
     gfClassFromHandlePermanent(rgfHwnd)
 }
 /**
 *  @brief 获取全局上下文
-*  @return RgfContext
+*  @return Context
 */
-public func rgfGetContext():Option<RgfContext>{
+public func rsGetContext():Option<Context>{
     return context
 }
 
 /**
 *  @brief 获取鼠标光标在桌面坐标系下的位置
-*  @return RgfPoint
+*  @return Point
 */
-public func rgfGetCursorPos():RgfPoint{
+public func rsGetCursorPos():Point{
     let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
-    var retv:Option<RgfPoint> = Option<RgfPoint>.None
+    var retv:Option<Point> = Option<Point>.None
     if(winGetCursorPos(pos)){
-        retv = RgfPoint.toClass(unsafe{ pos.read() })
+        retv = Point.toClass(unsafe{ pos.read() })
     }
     unsafe{ LibC.free<POINT>(pos) }
     if(retv.isSome()){
@@ -253,16 +267,16 @@ public func rgfGetCursorPos():RgfPoint{
 *  @brief 获取点所在的显示器工作区宽高
 *  @param x  桌面坐标系下的X轴值
 *  @param Y  桌面坐标系下的Y轴值
-*  @return RgfRect
+*  @return Rect
 */
-public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
+public func rsGetMonitorFromPoint(x:Int32,y:Int32):Rect{
     let rectPtr:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
-    unsafe{ rectPtr.write(RgfRect(x,y,0,0).toStruct()) }
-    var retv:Option<RgfRect> = Option<RgfRect>.None
+    unsafe{ rectPtr.write(Rect(x,y,0,0).toStruct()) }
+    var retv:Option<Rect> = Option<Rect>.None
     if(winEnumDisplayMonitors(CPointer(), CPointer(), {hMonitor:HMONITOR, hdcMonitor:HDC, lprcMonitor:LPRECT, dwData:LPARAM=>
-        let rectPtr:CPointer<RECT> = unsafe{ CPointer<RECT>(rgfUll2Ptr(rgfUtilInt64SafeToUIntNative(dwData))) }
+        let rectPtr:CPointer<RECT> = unsafe{ CPointer<RECT>(rgfUll2Ptr(ruInt64SafeToUIntNative(dwData))) }
         var rectTmp:RECT = unsafe{rectPtr.read()}
-        if(winPtInRect(lprcMonitor,unsafe{RgfPoint(rectTmp.left,rectTmp.top).toStruct()})){
+        if(winPtInRect(lprcMonitor,unsafe{Point(rectTmp.left,rectTmp.top).toStruct()})){
             let tmpMtr = unsafe{ LibC.malloc<MONITORINFO>() }
             var tmpC = MONITORINFO()
             tmpC.cbSize = 40
@@ -275,8 +289,8 @@ public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
             }
         }
         return 0
-    }, rgfUtilUIntNativeSafeToInt64(rectPtr.toUIntNative()))){
-        retv = RgfRect.toClass(unsafe{ rectPtr.read() })
+    }, ruUIntNativeSafeToInt64(rectPtr.toUIntNative()))){
+        retv = Rect.toClass(unsafe{ rectPtr.read() })
     }
     unsafe{ LibC.free<RECT>(rectPtr) }
     if(retv.isSome()){
@@ -285,21 +299,21 @@ public func rgfGetMonitorFromPoint(x:Int32,y:Int32):RgfRect{
         throw WinException(winGetLastError())
     }
 }
-public func rgfGetMonitorFromPoint(pos:RgfPoint):RgfRect{
-    return rgfGetMonitorFromPoint(pos.x,pos.y)
+public func rsGetMonitorFromPoint(pos:Point):Rect{
+    return rsGetMonitorFromPoint(pos.x,pos.y)
 }
-public func rgfGetMonitorFromPoint(pos:RgfFPoint):RgfRect{
-    return rgfGetMonitorFromPoint(Int32(pos.x),Int32(pos.y))
+public func rsGetMonitorFromPoint(pos:FPoint):Rect{
+    return rsGetMonitorFromPoint(Int32(pos.x),Int32(pos.y))
 }
 
 /**
 *  @brief 判断窗口是否为主窗口
-*  @param rgfWin  窗口类
+*  @param rw  窗口类
 *  @return 是否为主窗口
 */
-public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
-    if(rgfWin.gfState >= GFState.Initialized){
-        return unsafe { rApiGfClassGetMainWin(rgfWin.basePackage); }
+public func rwIsMainWin(rw:WinCore):Bool{
+    if(rw.gfState >= GFState.Initialized){
+        return unsafe { rApiGfClassGetMainWin(rw.basePackage); }
     }
     return false
 }
@@ -308,23 +322,23 @@ public func rgfWinIsMainWin(rgfWin:RgfCore):Bool{
 *  @param hWnd      窗口句柄
 *  @return 是否为主窗口
 */
-public func rgfWinIsMainWin(hWnd:RgfHwnd):Bool{
+public func rwIsMainWin(hWnd:RgfHwnd):Bool{
     return haveMainWin && hWnd == mainWinHwnd.toUIntNative()
 }
 /**
 *  @brief 判断窗口是否为主窗口
-*  @param rgfWin  窗口接口
+*  @param rw  窗口接口
 *  @return 是否为主窗口
 */
-public func rgfWinIsMainWin(rgfWin:IRgfBaseMethod):Bool{
-    return rgfWinIsMainWin(rgfWin.hWnd)
+public func rwIsMainWin(rw:IWinMethod):Bool{
+    return rwIsMainWin(rw.hWnd)
 }
 /**
 *  @brief 设置窗口Icon图标
 *  @param hWnd      窗口句柄
 *  @param iconPath    图标路径
 */
-public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
+public func rwSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
     let path:LPWSTR = unsafe{ rgfStrToWcharStr(iconPath) }
     let hIcon:HICON = unsafe{ HICON(
             winLoadImageW(
@@ -343,30 +357,30 @@ public func rgfWinSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
         if(!hIcon.isNull()){
             let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
             // 设置大图标
-            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
+            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
             // 设置小图标
-            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), rgfUtilUIntNativeSafeToInt64(hIcon.toUIntNative()));
+            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
         }
     }
 }
 /**
 *  @brief 设置窗口Icon图标
-*  @param rgfWin    窗口类
+*  @param rw    窗口类
 *  @param iconPath    图标路径
 */
-public func rgfWinSetIcon(rgfWin:RgfCore,iconPath:String):Unit{
-    if(rgfWin.gfState >= GFState.Created){
-        rgfWinSetIcon(rgfWin.hWnd,iconPath)
+public func rwSetIcon(rw:WinCore,iconPath:String):Unit{
+    if(rw.gfState >= GFState.Created){
+        rwSetIcon(rw.hWnd,iconPath)
     }
     throw Exception(rgfErrorWinUncreated)
 }
 /**
 *  @brief 设置窗口Icon图标
-*  @param rgfWin      窗口接口
+*  @param rw      窗口接口
 *  @param iconPath    图标路径
 */
-public func rgfWinSetIcon(rgfWin:IRgfBaseMethod,iconPath:String):Unit{
-    rgfWinSetIcon(rgfWin.hWnd,iconPath)
+public func rwSetIcon(rw:IWinMethod,iconPath:String):Unit{
+    rwSetIcon(rw.hWnd,iconPath)
 }
 /**
 *  @brief 设置一个定时器
@@ -377,7 +391,7 @@ public func rgfWinSetIcon(rgfWin:IRgfBaseMethod,iconPath:String):Unit{
 *  @return 成功返回定时器句柄
 *  @note 凡是本函数创建的定时器，都需要销毁
 */
-public func rgfCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,parameter:CPointer<Unit>,dueTime:UInt32,period:UInt32):RgfTimer{
+public func rsCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,parameter:CPointer<Unit>,dueTime:UInt32,period:UInt32):RgfTimer{
     let phNewTimer:PHANDLE = unsafe{ LibC.malloc<HANDLE>() }
     var hde:?HANDLE = None
     let retv:Bool = winCreateTimerQueueTimer(
@@ -403,308 +417,65 @@ public func rgfCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,pa
 * @brief 注销一个定时器
 * @param timer    定时器句柄
 */
-public func rgfDestroySysTimer(timer:RgfTimer):Unit{
+public func rsDestroySysTimer(timer:RgfTimer):Unit{
     if(!winDeleteTimerQueueTimer(rgfUll2Ptr(0),timer,rgfUll2Ptr(0)) == 0){
         throw WinException(winGetLastError())
     }
 }
-
-// ---- 以下方法在窗口类中也存在
-
-
 /**
-*  @brief 捕获鼠标
-*  @param hWnd      窗口句柄
-*  @return 是否成功
+* @brief 批量移动窗口
+* @param batch 移动对象信息数组 [0]:句柄;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
+* @return 返回是否成功
 */
-public func rgfCaptureMouse(hWnd:RgfHwnd):Bool{ 
-    let ChWnd:HWND  = unsafe { winGetCapture() };
-    let hwnd:HWND = rgfUtilRgfHwndToHwnd(hWnd)
-    if (ChWnd.toUIntNative() != hwnd.toUIntNative()) {
-        return unsafe{ winSetCapture(hwnd) } 
+public func batchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
+    var hdwp = winBeginDeferWindowPos(Int32(batch.size))
+    if(hdwp.isNull()){ return false }
+    for(e in batch){
+        hdwp = winDeferWindowPos(hdwp, ruToHwnd(e[0]), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
+        if (hdwp.isNull()){ return false }
     }
-    return false
+    return winEndDeferWindowPos(hdwp)
 }
 /**
-*  @brief 释放鼠标
-*  @param hWnd      窗口句柄
-*  @return 是否成功
+* @brief 批量移动窗口
+* @param batch 移动对象信息数组 [0]:窗口类;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
+* @return 返回是否成功
 */
-public func rgfReleaseMouse(hWnd:RgfHwnd):Bool{ 
-    let ChWnd:HWND  = unsafe { winGetCapture() };
-    let hwnd:HWND = rgfUtilRgfHwndToHwnd(hWnd)
-    if (ChWnd.toUIntNative() == hwnd.toUIntNative()) {
-        return unsafe{ winReleaseCapture(hwnd) } 
+public func batchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
+    var hdwp = winBeginDeferWindowPos(Int32(batch.size))
+    if(hdwp.isNull()){ return false }
+    for(e in batch){
+        hdwp = winDeferWindowPos(hdwp, ruToHwnd(e[0].hWnd), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
+        if (hdwp.isNull()){ return false }
     }
-    return false
+    return winEndDeferWindowPos(hdwp)
 }
 /**
-*  @brief 设置窗口获得焦点
-*  @param hWnd      窗口句柄
-*  @return 原持有焦点的窗口句柄
+* @brief 批量移动窗口
+* @param batch 移动对象信息数组 [0]:窗口接口;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
+* @return 返回是否成功
 */
-public func rgfSetFocus(hWnd:RgfHwnd):RgfHwnd{ 
-    unsafe{ winSetFocus(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
-}
-/**
-*  @brief 获取当前持有焦点的窗口
-*  @return 窗口句柄
-*/
-public func rgfGetFocus():RgfHwnd{ 
-    unsafe{ winGetFocus().toUIntNative() } 
-}
-/**
-*  @brief 设置窗口激活
-*  @param hWnd      窗口句柄
-*  @return 原激活窗口句柄
-*/
-public func rgfSetActiveWindow(hWnd:RgfHwnd):RgfHwnd{ 
-    unsafe{ winSetActiveWindow(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
-}
-/**
-*  @brief 获取当前激活的窗口句柄
-*  @return 窗口句柄
-*/
-public func rgfGetActiveWindow():RgfHwnd{ 
-    return unsafe{ winGetActiveWindow().toUIntNative() } 
-}
-/**
-*  @brief 设置窗口是否可用
-*  @param hWnd      窗口句柄
-*  @param bEnable 是否可用
-*/
-public func rgfEnableWindow(hWnd:RgfHwnd,bEnable:Bool):Bool{ 
-    unsafe{ winEnableWindow(rgfUtilRgfHwndToHwnd(hWnd),bEnable) } 
-}
-/**
-*  @brief 获取窗口是否可用
-*  @return 是否可用
-*/
-public func rgfIsWindowEnabled(hWnd:RgfHwnd):Bool{ 
-    unsafe{ winIsWindowEnabled(rgfUtilRgfHwndToHwnd(hWnd)) } 
-}
-/**
-*  @brief 移动窗口
-*  @param hWnd      窗口句柄
-*  @param x         左边
-*  @param y         顶边
-*  @param nWidth    宽度
-*  @param nHeight   高度
-*  @return 是否成功
-*/
-public func rgfMoveWindow(hWnd:RgfHwnd,x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool{
-    return winMoveWindow(rgfUtilRgfHwndToHwnd(hWnd),x,y,nWidth,nHeight,true);
-}
-/**
-*  @brief 移动窗口
-*  @param hWnd      窗口句柄
-*  @param rect 矩形
-*  @return 是否成功
-*/
-public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfRect):Bool{
-    return rgfMoveWindow(hWnd,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
-}
-/**
-*  @brief 移动窗口
-*  @param hWnd      窗口句柄
-*  @param rect 浮点矩形
-*  @return 是否成功
-*/
-public func rgfMoveWindow(hWnd:RgfHwnd,rect: RgfFRect):Bool{
-    return rgfMoveWindow(hWnd,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top))
-}
-/**
-*  @brief 设置窗口是否显示
-*  @param hWnd      窗口句柄
-*  @param show 是否显示
-*/
-public func rgfShowWindow(hWnd:RgfHwnd,show:Bool):Bool{
-    return unsafe{ winShowWindow(rgfUtilRgfHwndToHwnd(hWnd),if(show){ 1/*SW_SHOWNORMAL*/ }else{ 0/*SW_HIDE*/ }) } 
-}
-/**
-*  @brief 获取窗口是否显示
-*  @param hWnd      窗口句柄
-*  @return 是否显示
-*/
-public func rgfIsShowWindow(hWnd:RgfHwnd):Bool{
-    return unsafe{ winIsWindowVisible(rgfUtilRgfHwndToHwnd(hWnd)) } 
-}
-/**
-*  @brief 获取当前窗口的父窗口
-*  @param hWnd      窗口句柄
-*  @return 父窗口句柄
-*/
-public func rgfGetParent(hWnd:RgfHwnd):RgfHwnd{ 
-    return unsafe{ winGetParent(rgfUtilRgfHwndToHwnd(hWnd)).toUIntNative() } 
-}
-/**
-*  @brief 为窗口设置新父窗口
-*  @param hWndChild      窗口句柄
-*  @param hWndNewParent 父窗口句柄
-*  @return 原父窗口句柄，失败则为 0
-*/
-public func rgfSetParent(hWndChild:RgfHwnd,hWndNewParent:RgfHwnd):RgfHwnd{ 
-    return unsafe{ winSetParent(rgfUtilRgfHwndToHwnd(hWndChild),rgfUtilRgfHwndToHwnd(hWndNewParent)).toUIntNative() } 
-}
-/**
-*  @brief 判断当前窗口是否为指定窗口的子窗口
-*  @param hWndParent 父窗口句柄
-*  @param hWnd 窗口句柄
-*  @return 是否为子窗口
-*/
-public func rgfIsChild(hWndParent:RgfHwnd,hWnd:RgfHwnd):Bool{ 
-    return unsafe{ winIsChild(rgfUtilRgfHwndToHwnd(hWndParent),rgfUtilRgfHwndToHwnd(hWnd)) } 
-}
-/**
-*  @brief 获取客户区矩形
-*  @param hWnd      窗口句柄
-*  @return RgfRect
-*/
-public func rgfGetClientRect(hWnd:RgfHwnd):RgfRect{ 
-    let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
-    let retv:Bool = winGetClientRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
-    let retRect:RECT = unsafe{ lpRect.read() }
-    unsafe{ LibC.free<RECT>(lpRect) }
-    if(retv){
-        return RgfRect.toClass(retRect)
-    }else{
-        throw WinException(winGetLastError())
+public func batchMove(batch:Array<(IWinMethod,Int32,Int32,Int32,Int32)>):Bool{
+    var hdwp = winBeginDeferWindowPos(Int32(batch.size))
+    if(hdwp.isNull()){ return false }
+    for(e in batch){
+        hdwp = winDeferWindowPos(hdwp, ruToHwnd(e[0].hWnd), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
+        if (hdwp.isNull()){ return false }
     }
+    return winEndDeferWindowPos(hdwp)
 }
-/**
-*  @brief 获取窗口矩形
-*  @param hWnd      窗口句柄
-*  @return RgfRect
-*/
-public func rgfGetWindowRect(hWnd:RgfHwnd):Option<RgfRect>{
-    let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
-    let retv:Bool = winGetWindowRect(rgfUtilRgfHwndToHwnd(hWnd),lpRect)
-    let retRect:RECT = unsafe{ lpRect.read() }
-    unsafe{ LibC.free<RECT>(lpRect) }
-    if(retv){
-        return RgfRect.toClass(retRect)
-    }else{
-        return Option<RgfRect>.None
-    }
-}
-/**
-*  @brief 设置监听鼠标悬停
-*  @param hWnd      窗口句柄
-*  @param noNClient 是否为非客户区
-*  @param hoverTime 悬停触发时间
-*  @return 是否成功
-*/
-public func rgfMouseHover(hWnd:RgfHwnd,hoverTime: UInt32,noNClient!: Bool = false):Bool{
-    // 悬停时间为0则取消悬停
-    let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
-    var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
-    tmpObj.hwndTrack = rgfUtilRgfHwndToHwnd(hWnd)
-    if(hoverTime == 0){
-        tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000001/*TME_HOVER*/
-        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
-        tmpObj.dwHoverTime = 0xFFFFFFFF/*HOVER_DEFAULT*/
-    }else{
-        tmpObj.dwFlags = 0x00000001/*TME_HOVER*/
-        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
-        tmpObj.dwHoverTime = hoverTime
-    }
-    tmpObj.cbSize = 24
-    unsafe{ tmp.write(tmpObj) }
-    let retv = winTrackMouseEvent(tmp)
-    unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
-    return retv
-}
-/**
-*  @brief 设置监听鼠标离开
-*  @param hWnd      窗口句柄
-*  @param use       是否监听
-*  @param noNClient 是否为非客户区
-*  @return 是否成功
-*/
-public func rgfMouseLeave(hWnd:RgfHwnd,use: Bool,noNClient!: Bool = false):Bool{
-    // 悬停时间为0则取消悬停
-    let tmp:LPTRACKMOUSEEVENT = unsafe{ LibC.malloc<TRACKMOUSEEVENT>() }
-    var tmpObj:TRACKMOUSEEVENT = TRACKMOUSEEVENT()
-    tmpObj.hwndTrack = rgfUtilRgfHwndToHwnd(hWnd)
-    if(use){
-        tmpObj.dwFlags = 0x00000002/*TME_LEAVE*/
-        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
-    }else{
-        tmpObj.dwFlags = 0x80000000/*TME_CANCEL*/ | 0x00000002/*TME_LEAVE*/
-        if(noNClient){ tmpObj.dwFlags |= 0x00000010/*TME_NONCLIENT*/ }
-    }
-    tmpObj.cbSize = 24
-    unsafe{ tmp.write(tmpObj) }
-    let retv = winTrackMouseEvent(tmp)
-    unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
-    return retv
-}
-/**
-*  @brief 客户区转屏幕
-*  将当前客户区坐标转换为屏幕坐标
-*  @param hWnd      窗口句柄
-*  @param point 点
-*  @return 转换后点
-*/
-public func rgfClientToScreen(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
-    let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
-    let ptr = unsafe{ LibC.malloc<POINT>() }
-    unsafe{ ptr.write(point.toStruct()) }
-    var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
-    if(winClientToScreen(hwnd,ptr)){
-        retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
-    }
-    unsafe{ LibC.free(ptr) }
-    return retvPt
-}
-/**
-*  @brief 屏幕转客户区
-*  将当前屏幕坐标转换为客户区坐标
-*  @param hWnd      窗口句柄
-*  @param point 点
-*  @return 转换后点
-*/
-public func rgfScreenToClient(hWnd:RgfHwnd,point:RgfPoint):Option<RgfPoint>{ 
-    let hwnd = rgfUtilRgfHwndToHwnd(hWnd)
-    let ptr = unsafe{ LibC.malloc<POINT>() }
-    unsafe{ ptr.write(point.toStruct()) }
-    var retvPt:Option<RgfPoint> = Option<RgfPoint>.None
-    if(winScreenToClient(hwnd,ptr)){
-        retvPt = RgfPoint.toClass( unsafe{ ptr.read() } )
-    }
-    unsafe{ LibC.free(ptr) }
-    return retvPt
-}
-/**
-*  @brief 获取窗口DC
-*  @param hWnd      窗口句柄
-*  @return 窗口DC
-*  @attention 凡是获取的窗口DC都一定要通过 hdcRelease 释放
-*/
-public func rgfHdcAcquire(hWnd:RgfHwnd):RgfHdc{
-    return unsafe { winGetWindowDC (rgfUtilRgfHwndToHwnd(hWnd)) }.toUIntNative()
-}
-/**
-*  @brief 释放窗口DC
-*  @param hWnd      窗口句柄
-*  @param 窗口DC
-*/
-public func rgfHdcRelease(hWnd:RgfHwnd,hdc:RgfHdc):Int32{
-    return unsafe { winReleaseDC (rgfUtilRgfHwndToHwnd(hWnd),rgfUtilRgfHdcToHdc(hdc)) }
-}
-
 
 // ---------- 以下为矩形运算辅助函数
 
 
-public class RgfRectUtils {
+public class RectUtils {
     private init(){}
     /**
     *  @brief 转文本
     *  @return 格式化文本对象
     *  本方法将内部内容转换为格式化字符串
     */
-    public static func toString<T>(rect:RgfRect){
+    public static func toString<T>(rect:Rect){
         return "{L:" + rect.left.toString() + ",T:" + rect.top.toString() + ",R:" + rect.right.toString() + ",B:" + rect.bottom.toString() + "}"
     }
 
@@ -714,8 +485,8 @@ public class RgfRectUtils {
     *  @param rect2 矩形
     *  @return 返回相交部分
     */
-    public static func intersect(rect1:RgfRect, rect2:RgfRect):Option<RgfRect> {
-        var result:RgfRect = RgfRect(
+    public static func intersect(rect1:Rect, rect2:Rect):Option<Rect> {
+        var result:Rect = Rect(
             max(rect1.left, rect2.left),
             max(rect1.top, rect2.top),
             min(rect1.right, rect2.right),
@@ -725,7 +496,7 @@ public class RgfRectUtils {
         if((result.left < result.right) && (result.top < result.bottom)){
             return result;
         }else{
-            return Option<RgfRect>.None
+            return Option<Rect>.None
         }
     }
 
@@ -735,7 +506,7 @@ public class RgfRectUtils {
     *  @param rect2 矩形
     *  @return 0 无; 1;横向并列 2;总向并列
     */
-    public static func abreast(rect1:RgfRect, rect2:RgfRect):Int8{
+    public static func abreast(rect1:Rect, rect2:Rect):Int8{
         if(rect1.top == rect2.top && rect1.bottom == rect2.bottom){
             return 1//横向并列
         }else if(rect1.left == rect2.left && rect1.right == rect2.right){
@@ -751,27 +522,27 @@ public class RgfRectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 返回减去后的矩形数组
     */
-    public static func subtract(rect1:RgfRect, rect2:RgfRect, haveIntersect!:Option<RgfRect> = Option<RgfRect>.None): Array<RgfRect>{
-        let result:ArrayList<RgfRect> = ArrayList<RgfRect>()
+    public static func subtract(rect1:Rect, rect2:Rect, haveIntersect!:Option<Rect> = Option<Rect>.None): Array<Rect>{
+        let result:ArrayList<Rect> = ArrayList<Rect>()
     
         // 检查两个矩形是否相交
         if (let Some(intersection) <- if(haveIntersect.isNone()){ intersect(rect1, rect2) }else{ haveIntersect.getOrThrow() }) {
             // 如果相交，计算四个可能的剩余区域
-            var left:RgfRect = RgfRect();
-            var top:RgfRect = RgfRect();
-            var right:RgfRect = RgfRect();
-            var bottom:RgfRect = RgfRect();
+            var left:Rect = Rect();
+            var top:Rect = Rect();
+            var right:Rect = Rect();
+            var bottom:Rect = Rect();
     
             // 上方区域
             if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
-                result.add(RgfRect(
+                result.add(Rect(
                     rect1.left,
                     rect1.top,
                     rect1.right,
                     intersection.top,
                 ));
             }else if(intersection.top > rect2.top){
-                result.add(RgfRect(
+                result.add(Rect(
                     rect2.left,
                     rect2.top,
                     rect2.right,
@@ -781,14 +552,14 @@ public class RgfRectUtils {
     
             // 左边区域
             if (intersection.left > rect1.left) {
-                result.add(RgfRect(
+                result.add(Rect(
                     rect1.left,
                     intersection.top,
                     intersection.left,
                     intersection.bottom
                 ));
             }else if(intersection.left > rect2.left){
-                result.add(RgfRect(
+                result.add(Rect(
                     rect2.left,
                     intersection.top,
                     intersection.left,
@@ -798,14 +569,14 @@ public class RgfRectUtils {
     
             // 右边区域
             if (intersection.right < rect1.right) {
-                result.add(RgfRect(
+                result.add(Rect(
                     intersection.right,
                     intersection.top,
                     rect1.right,
                     intersection.bottom
                 ));
             }else if (intersection.right < rect2.right) {
-                result.add(RgfRect(
+                result.add(Rect(
                     intersection.right,
                     intersection.top,
                     rect2.right,
@@ -815,14 +586,14 @@ public class RgfRectUtils {
     
             // 下方区域
             if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
-                result.add(RgfRect(
+                result.add(Rect(
                     rect1.left,
                     intersection.bottom,
                     rect1.right,
                     rect1.bottom
                 ));
             }else if(intersection.bottom < rect2.bottom){
-                result.add(RgfRect(
+                result.add(Rect(
                     rect2.left,
                     intersection.bottom,
                     rect2.right,
@@ -843,10 +614,10 @@ public class RgfRectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 成功则返回相加后的矩形
     */
-    public static func addition(rect1:RgfRect, rect2:RgfRect, haveAbreast!:Option<Int8> = Option<Int8>.None):Option<RgfRect>{
+    public static func addition(rect1:Rect, rect2:Rect, haveAbreast!:Option<Int8> = Option<Int8>.None):Option<Rect>{
         if(let Some(abreast) <- if(haveAbreast.isNone()){ abreast(rect1, rect2) }else{ haveAbreast }){
             if(abreast == 1 && min(rect1.right,rect2.right) > max(rect1.left,rect2.left)){//横向并列
-                var result:RgfRect = RgfRect(
+                var result:Rect = Rect(
                     min(rect1.left,rect2.left),
                     rect1.top,
                     max(rect1.right,rect2.right),
@@ -854,7 +625,7 @@ public class RgfRectUtils {
                 )
                 return result
             }else if(abreast == 2 && min(rect1.bottom,rect2.bottom) > max(rect1.top,rect2.top)){//纵向并列
-                var result:RgfRect = RgfRect(
+                var result:Rect = Rect(
                     rect1.left,
                     min(rect1.top,rect2.top),
                     rect1.right,
@@ -863,7 +634,7 @@ public class RgfRectUtils {
                 return result
             }
         }
-        return Option<RgfRect>.None
+        return Option<Rect>.None
     }
 
     /**
@@ -871,8 +642,8 @@ public class RgfRectUtils {
     *  @param arr 矩形数组
     *  @return 成功则返回相加后的矩形
     */
-    public static func bounding(arr:Array<RgfRect>):Option<RgfRect>{
-        if(arr.size < 0){ return Option<RgfRect>.None  }
+    public static func bounding(arr:Array<Rect>):Option<Rect>{
+        if(arr.size < 0){ return Option<Rect>.None  }
         var left:Int32 = Int32.Max
         var top:Int32 = Int32.Max
         var right:Int32 = Int32.Min
@@ -883,7 +654,7 @@ public class RgfRectUtils {
             right = max(right,e.right)
             bottom = max(bottom,e.bottom)
         }
-        var result:RgfRect = RgfRect(left,top,right,bottom)
+        var result:Rect = Rect(left,top,right,bottom)
         return result
     }
 
@@ -893,7 +664,7 @@ public class RgfRectUtils {
     *  @param pos  坐标点
     *  @return 是否存在
     */
-    public static func posInRect(rect:RgfRect,pos:RgfPoint):Bool{
+    public static func posInRect(rect:Rect,pos:Point):Bool{
         if(
             pos.x >= rect.left && pos.x <= rect.right &&
             pos.y >= rect.top && pos.y <= rect.bottom
@@ -906,7 +677,7 @@ public class RgfRectUtils {
 
 // ---------- 以下为颜色运算辅助函数
 
-public class RgfColorUtils {
+public class ColorUtils {
     private init(){}
 
     /**
@@ -916,10 +687,10 @@ public class RgfColorUtils {
     *  @param t      步值 [0,1]
     *  @return 插值后的浮点色彩值
     */
-    public static func lerp(color1:RgfFColor, color2:RgfFColor, t:Float32):RgfFColor {
+    public static func lerp(color1:Color, color2:Color, t:Float32):Color {
         // 确保 t 在 [0, 1] 范围内
         let tmpv = min(max(t, 0.0), 1.0);
-        return RgfFColor(
+        return Color(
             color1.r + (color2.r - color1.r) * t,
             color1.g + (color2.g - color1.g) * t,
             color1.b + (color2.b - color1.b) * t,

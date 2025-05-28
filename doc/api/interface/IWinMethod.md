@@ -1,4 +1,4 @@
-# IRgfBaseMethod
+# IWinMethod
 
 ## 成员属性
 
@@ -12,19 +12,19 @@ public prop hWnd:RgfHwnd
 ### 获取客户区矩形
 ```cangjie
 /**
-*  @return RgfRect
+*  @return Rect
 *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 */
-func getClientRect():RgfRect
+func getClientRect():Rect
 ```
 
 ### 获取窗口矩形
 ```cangjie
 /**
-*  @return RgfRect
+*  @return Rect
 *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 */
-func getWindowRect():RgfRect
+func getWindowRect():Rect
 ```
 
 ### 判断当前窗口是否为指定窗口的子窗口
@@ -34,7 +34,7 @@ func getWindowRect():RgfRect
 *  @return 是否为子窗口
 *  @exception 若请求时窗口或父窗口未创建，则抛出异常
 */
-func isChild(parent:RgfCore):Bool
+func isChild(parent:WinCore):Bool
 ```
 
 ### 判断当前窗口是否为指定窗口的子窗口
@@ -44,7 +44,7 @@ func isChild(parent:RgfCore):Bool
 *  @return 是否为子窗口
 *  @exception 若请求时窗口或父窗口未创建，则抛出异常
 */
-func isChild(parent:IRgfBaseMethod):Bool
+func isChild(parent:IWinMethod):Bool
 ```
 
 ### 判断当前窗口是否为指定窗口的子窗口
@@ -73,7 +73,7 @@ func getParent():RgfHwnd
 *  @return 原父窗口句柄，失败则为 0
 *  @exception 若请求时窗口或父窗口未创建，则抛出异常
 */
-func setParent(parent:RgfCore):RgfHwnd
+func setParent(parent:WinCore):RgfHwnd
 ```
 
 ### 为窗口设置新父窗口
@@ -83,7 +83,7 @@ func setParent(parent:RgfCore):RgfHwnd
 *  @return 原父窗口句柄，失败则为 0
 *  @exception 若请求时窗口或父窗口未创建，则抛出异常
 */
-func setParent(parent:IRgfBaseMethod):RgfHwnd
+func setParent(parent:IWinMethod):RgfHwnd
 ```
 
 ### 为窗口设置新父窗口
@@ -109,8 +109,19 @@ func setFocus():RgfHwnd
 ```cangjie
 /**
 *  @return 窗口句柄
+*  @exception 若请求时窗口未创建，则抛出异常
 */
 func getFocus():RgfHwnd
+```
+
+### 获取应该持有焦点的下一个窗口句柄
+```cangjie
+/**
+*  @param previous 是否向前找
+*  @return 窗口句柄
+*  @exception 若请求时窗口未创建，则抛出异常
+*/
+func getNextFocus(previous:Bool):Option<RgfHwnd>
 ```
 
 ### 捕获鼠标
@@ -238,7 +249,7 @@ func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool
 *  @return 是否成功
 *  @exception 若请求时窗口未创建，则抛出异常
 */
-func move(rect: RgfRect):Bool
+func move(rect: Rect):Bool
 ```
 
 ### 移动窗口
@@ -248,7 +259,7 @@ func move(rect: RgfRect):Bool
 *  @return 是否成功
 *  @exception 若请求时窗口未创建，则抛出异常
 */
-func move(rect: RgfFRect):Bool
+func move(rect: FRect):Bool
 ```
 
 ### 客户区转屏幕
@@ -259,7 +270,7 @@ func move(rect: RgfFRect):Bool
 *  @return 转换后点
 *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 */
-func clientToScreen(point:RgfPoint):RgfPoint
+func clientToScreen(point:Point):Point
 ```
 
 ### 屏幕转客户区
@@ -270,7 +281,7 @@ func clientToScreen(point:RgfPoint):RgfPoint
 *  @return 转换后点
 *  @exception 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 */
-func screenToClient(point:RgfPoint):RgfPoint
+func screenToClient(point:Point):Point
 ```
 
 ### 获取窗口DC
@@ -290,4 +301,24 @@ func hdcAcquire():RgfHdc
 *  @exception 若请求时窗口未创建，则抛出异常
 */
 func hdcRelease(hdc:RgfHdc):Int32
+```
+
+### 创建一个窗口时钟
+```cangjie
+/**
+*  @param id 时钟ID
+*  @param elapse 时间间隔
+*  @param lpTimerFunc 回调函数
+*  @exception 若请求时窗口未创建，则抛出异常
+*/
+func setTimer(id:UInt64, elapse:UInt32, lpTimerFunc:Option<CFunc<(HWND, UINT, UINT_PTR, DWORD) -> Unit>>)
+```
+
+### 销毁一个窗口时钟
+```cangjie
+/**
+*  @param id 时钟ID
+*  @exception 若请求时窗口未创建，则抛出异常
+*/
+func killTimer(id:UInt64):Bool
 ```

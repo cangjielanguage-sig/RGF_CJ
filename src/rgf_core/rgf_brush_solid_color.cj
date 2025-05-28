@@ -43,7 +43,7 @@ public open class SolidColorBrush <: Brush{
     *  @return 颜色
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getColor ():RgfFColor{
+    public func getColor ():Color{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiSolidBrhClassGetColor(objPtr) }.toClass()
     }
@@ -66,7 +66,7 @@ public open class SolidColorBrush <: Brush{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func setColor (color:RgfFColor):Bool{
+    public func setColor (color:Color):Bool{
         setColor(color.r,color.g,color.b,color.a);
     }
 }

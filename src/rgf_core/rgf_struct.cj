@@ -23,7 +23,7 @@
 package rgf.rgf_core
 import rgf.win_def.*
 
-public class RgfSize <: ToString{
+public class Size <: ToString{
     public let width:LONG;
     public let height:LONG;
     const public init() { 
@@ -34,11 +34,19 @@ public class RgfSize <: ToString{
         width = w
         height = h
     }
-    internal func toStruct():tagSIZE{
+    public init(rect:Rect){
+        width = rect.left - rect.right
+        height = rect.bottom - rect.top
+    }
+    public init(rect:FRect){
+        width = Int32(rect.left - rect.right)
+        height = Int32(rect.bottom - rect.top)
+    }
+    protected func toStruct():tagSIZE{
         return tagSIZE(width,height)
     }
-    internal static func toClass(val:tagSIZE):RgfSize{
-        return RgfSize(val.cx,val.cy)
+    protected static func toClass(val:tagSIZE):Size{
+        return Size(val.cx,val.cy)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -50,7 +58,7 @@ public class RgfSize <: ToString{
         return builder.toString()
     }
 }
-public class RgfRect <: ToString{
+public class Rect <: ToString{
     public let left:LONG;
     public let top:LONG;
     public let right:LONG;
@@ -67,11 +75,17 @@ public class RgfRect <: ToString{
         right = r
         bottom = b
     }
-    internal func toStruct():tagRECT{
+    public init(rect:FRect){
+        left = Int32(rect.left)
+        top = Int32(rect.top)
+        right = Int32(rect.right)
+        bottom = Int32(rect.bottom)
+    }
+    protected func toStruct():tagRECT{
         return tagRECT(left,top,right,bottom)
     }
-    internal static func toClass(val:tagRECT):RgfRect{
-        return RgfRect(val.left,val.top,val.right,val.bottom)
+    protected static func toClass(val:tagRECT):Rect{
+        return Rect(val.left,val.top,val.right,val.bottom)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -87,7 +101,7 @@ public class RgfRect <: ToString{
         return builder.toString()
     }
 }
-public class RgfPoint <: ToString{
+public class Point <: ToString{
     public let x:LONG;
     public let y:LONG;
     const public init() { 
@@ -98,11 +112,15 @@ public class RgfPoint <: ToString{
         this.x = x
         this.y = y
     }
-    func toStruct():tagPOINT{
+    public init(point:FPoint){
+        x = Int32(point.x)
+        y = Int32(point.y)
+    }
+    protected func toStruct():tagPOINT{
         return tagPOINT(x,y)
     }
-    internal static func toClass(val:tagPOINT):RgfPoint{
-        return RgfPoint(val.x,val.y)
+    protected static func toClass(val:tagPOINT):Point{
+        return Point(val.x,val.y)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -116,7 +134,7 @@ public class RgfPoint <: ToString{
 }
 
 @C
-internal struct RgfRectF {
+protected struct RectF {
     public var left:Float32;
     public var top:Float32;
     public var right:Float32;
@@ -133,11 +151,17 @@ internal struct RgfRectF {
         right = r
         bottom = b
     }
-    internal func toClass():RgfFRect{
-        return RgfFRect(left,top,right,bottom)
+    public init(rect:Rect){
+        left = Float32(rect.left)
+        top = Float32(rect.top)
+        right = Float32(rect.right)
+        bottom = Float32(rect.bottom)
+    }
+    internal func toClass():FRect{
+        return FRect(left,top,right,bottom)
     }
 }
-public class RgfFRect <: ToString{
+public class FRect <: ToString{
     public let left:Float32;
     public let top:Float32;
     public let right:Float32;
@@ -154,8 +178,14 @@ public class RgfFRect <: ToString{
         right = r
         bottom = b
     }
-    internal func toStruct():RgfRectF{
-        return RgfRectF(left,top,right,bottom)
+    public init(rect:Rect){
+        left = Float32(rect.left)
+        top = Float32(rect.top)
+        right = Float32(rect.right)
+        bottom = Float32(rect.bottom)
+    }
+    protected func toStruct():RectF{
+        return RectF(left,top,right,bottom)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -172,7 +202,7 @@ public class RgfFRect <: ToString{
     }
 }
 @C
-internal struct RgfColorF {
+protected struct ColorF {
     public var r:Float32;
     public var g:Float32;
     public var b:Float32;
@@ -189,11 +219,11 @@ internal struct RgfColorF {
         this.b = b
         this.a = a
     }
-    internal func toClass():RgfFColor{
-        return RgfFColor(r,g,b,a)
+    internal func toClass():Color{
+        return Color(r,g,b,a)
     }
 }
-public class RgfFColor <: ToString{
+public class Color <: ToString{
     public let r:Float32;
     public let g:Float32;
     public let b:Float32;
@@ -228,8 +258,8 @@ public class RgfFColor <: ToString{
         this.b = Float32(b) / 255.0
         this.a = 1.0
     }
-    internal func toStruct():RgfColorF{
-        return RgfColorF(r,g,b,a)
+    protected func toStruct():ColorF{
+        return ColorF(r,g,b,a)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -246,7 +276,7 @@ public class RgfFColor <: ToString{
     }
 }
 @C
-internal struct RgfPointF {
+protected struct PointF {
     public var x:Float32;
     public var y:Float32;
     public init() { 
@@ -257,11 +287,11 @@ internal struct RgfPointF {
         this.x = x
         this.y = y
     }
-    internal func toClass():RgfFPoint{
-        return RgfFPoint(x,y)
+    internal func toClass():FPoint{
+        return FPoint(x,y)
     }
 }
-public class RgfFPoint <: ToString{
+public class FPoint <: ToString{
     public let x:Float32;
     public let y:Float32;
     const public init() { 
@@ -272,8 +302,12 @@ public class RgfFPoint <: ToString{
         this.x = x
         this.y = y
     }
-    internal func toStruct():RgfPointF{
-        return RgfPointF(x,y)
+    public init(point:Point){
+        x = Float32(point.x)
+        y = Float32(point.y)
+    }
+    protected func toStruct():PointF{
+        return PointF(x,y)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -286,7 +320,7 @@ public class RgfFPoint <: ToString{
     }
 }
 @C
-internal struct RgfMatrix3X3 {
+protected struct Matrix33 {
     public var m11:Float32;
     public var m12:Float32;
     public var m21:Float32;
@@ -309,11 +343,11 @@ internal struct RgfMatrix3X3 {
         this.m31 = m31
         this.m32 = m32
     }
-    internal func toClass():Rgf3X3Matrix{
-        return Rgf3X3Matrix(m11,m12,m21,m22,m31,m32)
+    internal func toClass():Matrix3X3{
+        return Matrix3X3(m11,m12,m21,m22,m31,m32)
     }
 };
-public class Rgf3X3Matrix <: ToString{
+public class Matrix3X3 <: ToString{
     public let m11:Float32;
     public let m12:Float32;
     public let m21:Float32;
@@ -336,8 +370,8 @@ public class Rgf3X3Matrix <: ToString{
         this.m31 = m31
         this.m32 = m32
     }
-    internal func toStruct():RgfMatrix3X3{
-        return RgfMatrix3X3(m11,m12,m21,m22,m31,m32)
+    protected func toStruct():Matrix33{
+        return Matrix33(m11,m12,m21,m22,m31,m32)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
@@ -358,15 +392,15 @@ public class Rgf3X3Matrix <: ToString{
     }
 };
 
-public struct RgfPctColor <: ToString{
-    public let color:RgfFColor
+public struct ColorPct <: ToString{
+    public let color:Color
     public let percentage:Float32
-    const public init(color:RgfFColor,percentage:Float32) { 
+    const public init(color:Color,percentage:Float32) { 
         this.color = color
         this.percentage = percentage
     }
     const public init(r:Float32 , g:Float32, b:Float32, a:Float32, percentage:Float32) { 
-        this.color = RgfFColor(r,g,b,a)
+        this.color = Color(r,g,b,a)
         this.percentage = percentage
     }
     public override func toString():String{
@@ -380,18 +414,24 @@ public struct RgfPctColor <: ToString{
     }
 }
 
-public struct RgfContext {
-    internal let ctxtPtr:RgfContextPtr
+public struct Context {
+    internal let ctxtPtr:ContextPtr
     internal let hInst:HINSTANCE
-    internal init(ptr:RgfContextPtr,inst:HINSTANCE) { 
+    internal init(ptr:ContextPtr,inst:HINSTANCE) { 
         this.ctxtPtr = ptr
         this.hInst = inst
     }
 }
 
-public class RgfWinContext {
-    internal var winClassCTxtPtr:RgfWinCtxt
+public class WinContext {
+    internal var winClassCTxtPtr:rwCtxt
+    internal var _className:String = ""
     public init() { 
-        winClassCTxtPtr = RgfWinCtxt()
+        winClassCTxtPtr = rwCtxt()
+    }
+    public prop className:String{
+        get(){
+            return _className
+        }
     }
 }

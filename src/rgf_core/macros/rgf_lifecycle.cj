@@ -127,7 +127,7 @@ public macro Skip(input: Tokens): Tokens {
 
 /**
 *  @brief 替换 - 色彩字面量
-*  本宏 @Abbr 会将关联的内容中 "#FFF" "#FFFF" "#FFFFFF" "#FFFFFFFF" 替换为 RgfFColor 对象
+*  本宏 @Abbr 会将关联的内容中 "#FFF" "#FFFF" "#FFFFFF" "#FFFFFFFF" 替换为 Color 对象
 */
 public macro Abbr(input: Tokens): Tokens {
     let tmp = Tokens()
@@ -171,7 +171,7 @@ public macro Abbr(input: Tokens): Tokens {
                 }
                 if(r.isSome() && g.isSome() && b.isSome() && a.isSome()){
                     tmp.append(quote(
-                    RgfFColor(
+                    Color(
                         $(Token(TokenKind.FLOAT_LITERAL,r.getOrThrow().toString() + "f32")),
                         $(Token(TokenKind.FLOAT_LITERAL,g.getOrThrow().toString() + "f32")),
                         $(Token(TokenKind.FLOAT_LITERAL,b.getOrThrow().toString() + "f32")),

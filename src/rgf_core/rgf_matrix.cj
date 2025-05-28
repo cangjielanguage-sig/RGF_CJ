@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 
-public open class Matrix <: RgfSfcSubObjBase{
+public open class Matrix <: SfcSubObjBase{
     /** 
     *  @brief 创建变换矩阵
     *  @param m11  1行1列值
@@ -33,7 +33,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param dy   3行2列值
     */
     public init(m11!:Float32 = 1.0, m12!:Float32 = 0.0, m21!:Float32 = 0.0, m22!:Float32 = 1.0, dx!:Float32 = 0.0, dy!:Float32 = 0.0){
-        super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },RgfSfcSubObjType.Matrix)
+        super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },SfcSubObjType.Matrix)
     }
     
     /**
@@ -79,9 +79,9 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
+    public func rotation (angle:Float32, centerX:Float32, centerY:Float32, ord!:MatrixOrder = MatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiMtxClassRotation(objPtr,angle,centerX,centerY,RgfMatrixOrder.e2Num(ord)) }
+        unsafe{ rApiMtxClassRotation(objPtr,angle,centerX,centerY,MatrixOrder.e2Num(ord)) }
     }
     /**
     *  @brief 缩放
@@ -90,9 +90,9 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func scale (scaleX:Float32, scaleY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
+    public func scale (scaleX:Float32, scaleY:Float32, ord!:MatrixOrder = MatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiMtxClassScale(objPtr,scaleX,scaleY,RgfMatrixOrder.e2Num(ord)) }
+        unsafe{ rApiMtxClassScale(objPtr,scaleX,scaleY,MatrixOrder.e2Num(ord)) }
     }
     /**
     *  @brief 平移
@@ -101,9 +101,9 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func translation (offsetX:Float32, offsetY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
+    public func translation (offsetX:Float32, offsetY:Float32, ord!:MatrixOrder = MatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiMtxClassTranslation(objPtr,offsetX,offsetY,RgfMatrixOrder.e2Num(ord)) }
+        unsafe{ rApiMtxClassTranslation(objPtr,offsetX,offsetY,MatrixOrder.e2Num(ord)) }
     }
     /**
     *  @brief 斜切
@@ -112,9 +112,9 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func shear (shearX:Float32, shearY:Float32, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
+    public func shear (shearX:Float32, shearY:Float32, ord!:MatrixOrder = MatrixOrder.Append):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiMtxClassShear(objPtr,shearX,shearY,RgfMatrixOrder.e2Num(ord)) }
+        unsafe{ rApiMtxClassShear(objPtr,shearX,shearY,MatrixOrder.e2Num(ord)) }
     }
     /**
     *  @brief 使用此矩阵转换指定的点并返回结果
@@ -123,7 +123,7 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @return 浮点坐标值
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func transformPoint (x:Float32, y:Float32):RgfFPoint{
+    public func transformPoint (x:Float32, y:Float32):FPoint{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMtxClassTransformPoint(objPtr,x,y) }.toClass()
     }
@@ -133,16 +133,16 @@ public open class Matrix <: RgfSfcSubObjBase{
     *  @param ord 顺序
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func setProduct (matrix:Matrix, ord!:RgfMatrixOrder = RgfMatrixOrder.Append):Unit{
+    public func setProduct (matrix:Matrix, ord!:MatrixOrder = MatrixOrder.Append):Unit{
         if(!isValid() || !matrix.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        unsafe{ rApiMtxClassSetProduct(objPtr,matrix.objPtr,RgfMatrixOrder.e2Num(ord)) }
+        unsafe{ rApiMtxClassSetProduct(objPtr,matrix.objPtr,MatrixOrder.e2Num(ord)) }
     }
     /**
     *  @brief 获取当前矩阵值
     *  @return 3X3矩阵
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    public func getMatrix ():Rgf3X3Matrix{
+    public func getMatrix ():Matrix3X3{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMtxClassGetMatrix(objPtr) }.toClass()
     }
