@@ -144,7 +144,7 @@ public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) whe
  * DefWindowProc 包装函数
  */
 public func rwDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
-    return winDefWindowProcW(ruToHwnd(hWnd),uMsg,wParam,lParam)
+    return winDefWindowProc(ruToHwnd(hWnd),uMsg,wParam,lParam)
 }
 /**
 *  @brief 从内存比特层面重解释数据值(类似C++的联合体类型)
@@ -341,7 +341,7 @@ public func rwIsMainWin(rw:IWinMethod):Bool{
 public func rwSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
     let path:LPWSTR = unsafe{ rgfStrToWcharStr(iconPath) }
     let hIcon:HICON = unsafe{ HICON(
-            winLoadImageW(
+            winLoadImage(
                 CPointer<UNUSED>(),
                 path,
                 1/*IMAGE_ICON*/,
@@ -357,9 +357,9 @@ public func rwSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
         if(!hIcon.isNull()){
             let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
             // 设置大图标
-            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
+            winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
             // 设置小图标
-            winSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
+            winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
         }
     }
 }

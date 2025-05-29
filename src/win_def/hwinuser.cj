@@ -1382,13 +1382,13 @@ foreign func ShowWindow(hwnd:HWND,nCmdShow:UInt32):WINBOOL
 public func winShowWindow(hwnd:HWND,nCmdShow:UInt32):Bool{ unsafe { ShowWindow(hwnd,nCmdShow) } != 0 }
 @CallingConv[STDCALL]
 foreign func GetMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT):WINBOOL
-public func winGetMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT):Int32{ unsafe { GetMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax) } }
+public func winGetMessage (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT):Int32{ unsafe { GetMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax) } }
 @CallingConv[STDCALL]
 foreign func PeekMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT,wRemoveMsg:UINT):WINBOOL
-public func winPeekMessageW (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT,wRemoveMsg:UINT):Bool{ unsafe { PeekMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax,wRemoveMsg) } != 0 }
+public func winPeekMessage (lpMsg:LPMSG, hWnd:HWND, wMsgFilterMin:UINT, wMsgFilterMax:UINT,wRemoveMsg:UINT):Bool{ unsafe { PeekMessageW(lpMsg,hWnd,wMsgFilterMin,wMsgFilterMax,wRemoveMsg) } != 0 }
 @CallingConv[STDCALL]
 foreign func IsDialogMessageW (hDlg:HWND, lpMsg:LPMSG):WINBOOL
-public func winIsDialogMessageW (hDlg:HWND, lpMsg:LPMSG):Bool{ unsafe { IsDialogMessageW(hDlg,lpMsg) } != 0 }
+public func winIsDialogMessage (hDlg:HWND, lpMsg:LPMSG):Bool{ unsafe { IsDialogMessageW(hDlg,lpMsg) } != 0 }
 @CallingConv[STDCALL]
 foreign func TranslateMessage (lpMsg:LPMSG):WINBOOL
 public func winTranslateMessage (lpMsg:LPMSG):Bool{ unsafe { TranslateMessage(lpMsg) } != 0 }
@@ -1397,16 +1397,16 @@ foreign func TranslateAcceleratorW(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT;
 public func winTranslateAccelerator(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT{ unsafe{ TranslateAcceleratorW(hWnd,hAccTable,lpMsg) } }
 @CallingConv[STDCALL]
 foreign func DispatchMessageW (lpMsg:LPMSG):WINBOOL
-public func winDispatchMessageW (lpMsg:LPMSG):Bool{ unsafe { DispatchMessageW(lpMsg) } != 0 }
+public func winDispatchMessage (lpMsg:LPMSG):Bool{ unsafe { DispatchMessageW(lpMsg) } != 0 }
 @CallingConv[STDCALL]
 foreign func DefWindowProcW (hWnd:HWND , uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT
-public func winDefWindowProcW (hWnd:HWND , uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe { DefWindowProcW(hWnd,uMsg,wParam,lParam) } }
+public func winDefWindowProc (hWnd:HWND , uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe { DefWindowProcW(hWnd,uMsg,wParam,lParam) } }
 @CallingConv[STDCALL]
 foreign func LoadImageW (hInst:HINSTANCE, name:LPCWSTR, typeVal:UINT, cx:INT, cy:INT, fuLoad:UINT):HANDLE
-public func winLoadImageW (hInst:HINSTANCE, name:LPCWSTR, typeVal:UINT, cx:INT, cy:INT, fuLoad:UINT):HANDLE{ unsafe { LoadImageW(hInst,name,typeVal,cx,cy,fuLoad) } }
+public func winLoadImage (hInst:HINSTANCE, name:LPCWSTR, typeVal:UINT, cx:INT, cy:INT, fuLoad:UINT):HANDLE{ unsafe { LoadImageW(hInst,name,typeVal,cx,cy,fuLoad) } }
 @CallingConv[STDCALL]
 foreign func SendMessageW (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT;
-public func winSendMessageW (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe { SendMessageW(hwnd,uMsg,wParam,lParam) } }
+public func winSendMessage (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe { SendMessageW(hwnd,uMsg,wParam,lParam) } }
 @CallingConv[STDCALL]
 foreign func PostMessageW (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT;
 public func winPostMessageW (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe { PostMessageW(hwnd,uMsg,wParam,lParam) } }

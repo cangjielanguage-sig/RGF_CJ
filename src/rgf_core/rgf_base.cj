@@ -408,7 +408,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             }
                             return retv;
                         }
-                        return winDefWindowProcW(hwnd,uMsg,wParam,lParam);
+                        return winDefWindowProc(hwnd,uMsg,wParam,lParam);
                     },
                     // 窗口创建完成函数挂载
                     {cThis:CContext, hwnd:HWND=>
@@ -1443,7 +1443,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     rgfCreateFunc()
     // --------------------------- }
     while(haveMainWin){
-        let bRet = winGetMessageW(msg,HWND(),0,0)
+        let bRet = winGetMessage(msg,HWND(),0,0)
         // 错误处理
         if(bRet < 0){ throw WinException(winGetLastError());break;/*形式跳出*/ }
         // WM_QUIT
@@ -1451,14 +1451,14 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
         // 过滤无效窗口消息
         if (unsafe{msg.read().hwnd.toUIntNative() == 0 || !winIsWindow(msg.read().hwnd)}) { continue; }
         // 对话框处理（本部分不由框架直接提供）
-        //if (dlgWinHwnd && winIsDialogMessageW(dlgWinHwnd,msg)) { continue; }
+        //if (dlgWinHwnd && winIsDialogMessage(dlgWinHwnd,msg)) { continue; }
         // 加速键翻译（本部分不由框架直接提供）
         //if (hAccelTable && TranslateAcceleratorW(msg.hwnd, hAccelTable, &msg)) { continue; }
 
         //转换键盘消息
         winTranslateMessage(msg);
         //将消息分发给窗口过程函数处理
-        winDispatchMessageW(msg);
+        winDispatchMessage(msg);
     }
     // --------------------------- 窗口相关资源销毁{
     rgfDestroyFunc()
