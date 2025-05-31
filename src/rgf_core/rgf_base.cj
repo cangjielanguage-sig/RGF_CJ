@@ -144,7 +144,7 @@ internal enum GFState {
     }
 }
 // ---------------------------------------------------------------------------------------------------- 全局初始化机
-/*internal class InitAutomaton{
+internal class InitAutomaton{
     public let contextPtr:ContextPtr;
     init() {
         // 初始化RGF绘制库
@@ -152,10 +152,13 @@ internal enum GFState {
     }
     ~init(){
         // 关闭初始化的资源
+        // GC释放具有不确定性，以下部分大概率不会被执行
+        // 显式释放是一个好习惯，不过为了让设备无关资源能更好的加载
+        // 选择此处全局只使用一次的资源交由系统释放
         rgfDestroy(contextPtr);
     }
 }
-let initAutomaton:InitAutomaton = InitAutomaton()*/
+let initAutomaton:InitAutomaton = InitAutomaton()
 var context:Option<Context> = Option<Context>.None
 
 // ---------------------------------------------------------------------------------------------------- 全基类
@@ -1436,9 +1439,9 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 消息缓存对象
     let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
     // 初始化RGF绘制库
-    let contextPtr:ContextPtr = rgfInitialize()
+    // let contextPtr:ContextPtr = rgfInitialize()
     // 创建上下文对象
-    context = Context(contextPtr,hInst)
+    context = Context(initAutomaton.contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
     rgfCreateFunc()
     // --------------------------- }
@@ -1466,7 +1469,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 释放上下文
     context = None
     // 释放RGF绘制库
-    rgfDestroy(contextPtr);
+    // rgfDestroy(contextPtr);
     unsafe{ 
         // 销毁前方创建的消息资源
         LibC.free<MSG>(msg)

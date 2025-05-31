@@ -1,9 +1,11 @@
 [dependencies]
-rgf = { path = "../../../", version = "1.0.1" }
+  [dependencies.rgf]
+    path = "../../../"
+    version = "1.0.1"
 
 [package]
   cjc-version = "0.57.3"
-  compile-option = "-Woff unused --debug-macro -g -O0"
+  compile-option = "-Woff unused  -g -O0"
   description = "RGF GUI Test"
   link-option = ""
   name = "rgfTest"
@@ -12,7 +14,8 @@ rgf = { path = "../../../", version = "1.0.1" }
   src-dir = ""
   target-dir = ""
   version = "1.0.0"
-
   [package.package-configuration]
+
+[target]
   [target.x86_64-w64-mingw32]
     link-option = "-L ../../../libs -l:libRgf.dll -l user32"
