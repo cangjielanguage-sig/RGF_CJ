@@ -1869,10 +1869,6 @@ public func winDeferWindowPos (hWinPosInfo:HDWP, hWnd:HWND, hWndInsertAfter:HWND
 foreign func EndDeferWindowPos (hWinPosInfo:HDWP):WINBOOL;
 public func winEndDeferWindowPos(hWinPosInfo:HDWP):Bool{ unsafe{ EndDeferWindowPos(hWinPosInfo) } != 0 }
 
-//
-// 剪切板
-//
-
 public type PUINT = CPointer<UINT>
 
 @CallingConv[STDCALL]
@@ -1940,10 +1936,6 @@ public func winGetUpdatedClipboardFormats (lpuiFormats:PUINT, cFormats:UINT,  pc
 }
 // }
 
-//
-//  热键
-//
-
 public let MOD_ALT:UINT32 = 0x0001
 public let MOD_CONTROL:UINT32 = 0x0002
 public let MOD_SHIFT:UINT32 = 0x0004
@@ -1957,10 +1949,6 @@ public func winRegisterHotKey(hWnd:HWND,id:INT,fsModifiers:UINT,vk:UINT):Bool{ u
 @CallingConv[STDCALL]
 foreign func UnregisterHotKey(hWnd:HWND,id:INT):WINBOOL;
 public func winUnregisterHotKey(hWnd:HWND,id:INT):Bool{ unsafe{ UnregisterHotKey(hWnd,id) } != 0 }
-
-//
-// 加速键
-//
 
 @C
 public struct tagACCEL {
@@ -1982,3 +1970,46 @@ public func winTranslateAccelerator(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT{
 @CallingConv[STDCALL]
 foreign func DestroyAcceleratorTable(hAccel:HACCEL):WINBOOL;
 public func winDestroyAcceleratorTable(hAccel:HACCEL):Bool{ unsafe{ DestroyAcceleratorTable(hAccel) } != 0 }
+
+@CallingConv[STDCALL]
+foreign func DestroyIcon(hIcon:HICON):WINBOOL;
+public func winDestroyIcon(hIcon:HICON):Bool{ unsafe{ DestroyIcon(hIcon) } != 0 }
+
+@CallingConv[STDCALL]
+foreign func DestroyCursor(hCursor:HCURSOR):WINBOOL;
+public func winDestroyCursor(hCursor:HCURSOR):Bool{ unsafe{ DestroyCursor(hCursor) } != 0 }
+
+public type HGDIOBJ = CPointer<Unit>
+
+@CallingConv[STDCALL]
+foreign func DeleteObject(ho:HGDIOBJ):WINBOOL;
+public func winDeleteObject(ho:HGDIOBJ):Bool{ unsafe{ DeleteObject(ho) } != 0 }
+
+const FLASHW_STOP:UInt32 = 0
+const FLASHW_CAPTION:UInt32 = 0x00000001
+const FLASHW_TRAY:UInt32 = 0x00000002
+const FLASHW_ALL:UInt32 = (FLASHW_CAPTION | FLASHW_TRAY)
+const FLASHW_TIMER:UInt32 = 0x00000004
+const FLASHW_TIMERNOFG:UInt32 = 0x0000000c
+@C
+public struct FLASHWINFO {
+    public FLASHWINFO(
+        let cbSize!:UINT = UInt32(sizeOf<FLASHWINFO>()),
+        let hwnd!:HWND = HWND(),
+        let dwFlags!:DWORD = 0,
+        let uCount!:UINT = 0,
+        let dwTimeout!:DWORD = 0
+    ) {}
+}
+public type PFLASHWINFO = CPointer<FLASHWINFO>
+@C
+@CallingConv[STDCALL]
+foreign func FlashWindow (hWnd:HWND, bInvert:WINBOOL):WINBOOL;
+public func winFlashWindow(hWnd:HWND, bInvert:Bool):Bool{ unsafe{ FlashWindow(hWnd,if(bInvert){1}else{0}) } != 0 }
+@C
+@CallingConv[STDCALL]
+foreign func FlashWindowEx (pfwi:PFLASHWINFO):WINBOOL;
+public func winFlashWindowEx(pfwi:FLASHWINFO):Bool{ 
+    var tmp = pfwi
+    unsafe{ FlashWindowEx(inout tmp) } != 0
+}
