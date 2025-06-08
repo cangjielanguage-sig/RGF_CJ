@@ -1393,9 +1393,6 @@ public func winIsDialogMessage (hDlg:HWND, lpMsg:LPMSG):Bool{ unsafe { IsDialogM
 foreign func TranslateMessage (lpMsg:LPMSG):WINBOOL
 public func winTranslateMessage (lpMsg:LPMSG):Bool{ unsafe { TranslateMessage(lpMsg) } != 0 }
 @CallingConv[STDCALL]
-foreign func TranslateAcceleratorW(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT;
-public func winTranslateAccelerator(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT{ unsafe{ TranslateAcceleratorW(hWnd,hAccTable,lpMsg) } }
-@CallingConv[STDCALL]
 foreign func DispatchMessageW (lpMsg:LPMSG):WINBOOL
 public func winDispatchMessage (lpMsg:LPMSG):Bool{ unsafe { DispatchMessageW(lpMsg) } != 0 }
 @CallingConv[STDCALL]
@@ -1410,7 +1407,9 @@ public func winSendMessage (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):
 @CallingConv[STDCALL]
 foreign func PostMessageW (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT;
 public func winPostMessageW (hwnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe { PostMessageW(hwnd,uMsg,wParam,lParam) } }
-
+@CallingConv[STDCALL]
+foreign func DestroyWindow(hWnd:HWND):WINBOOL;
+public func winDestroyWindow(hWnd:HWND):Bool{ unsafe{ DestroyWindow(hWnd) } != 0 }
 
 @CallingConv[STDCALL]
 foreign func GetWindowWord (hWnd:HWND, nIndex:INT):WORD;
@@ -1869,3 +1868,117 @@ public func winDeferWindowPos (hWinPosInfo:HDWP, hWnd:HWND, hWndInsertAfter:HWND
 @CallingConv[STDCALL]
 foreign func EndDeferWindowPos (hWinPosInfo:HDWP):WINBOOL;
 public func winEndDeferWindowPos(hWinPosInfo:HDWP):Bool{ unsafe{ EndDeferWindowPos(hWinPosInfo) } != 0 }
+
+//
+// 剪切板
+//
+
+public type PUINT = CPointer<UINT>
+
+@CallingConv[STDCALL]
+foreign func OpenClipboard(hWndNewOwner:HWND):WINBOOL;
+public func winOpenClipboard(hWndNewOwner:HWND):Bool{ unsafe{ OpenClipboard(hWndNewOwner) } != 0 }
+@CallingConv[STDCALL]
+foreign func CloseClipboard():WINBOOL;
+public func winCloseClipboard():Bool{ unsafe{ CloseClipboard() } != 0 }
+@CallingConv[STDCALL]
+foreign func GetClipboardSequenceNumber():DWORD;
+public func winGetClipboardSequenceNumber():DWORD{ unsafe{ GetClipboardSequenceNumber() } }
+@CallingConv[STDCALL]
+foreign func GetClipboardOwner():HWND;
+public func winGetClipboardOwner():HWND{ unsafe{ GetClipboardOwner() } }
+@CallingConv[STDCALL]
+foreign func SetClipboardViewer(hWndNewViewer:HWND):HWND;
+public func winSetClipboardViewer(hWndNewViewer:HWND):HWND{ unsafe{ SetClipboardViewer(hWndNewViewer) } }
+@CallingConv[STDCALL]
+foreign func GetClipboardViewer():HWND;
+public func winGetClipboardViewer():HWND{ unsafe{ GetClipboardViewer() } }
+@CallingConv[STDCALL]
+foreign func ChangeClipboardChain(hWndRemove:HWND, hWndNewNext:HWND):WINBOOL;
+public func winChangeClipboardChain(hWndRemove:HWND, hWndNewNext:HWND):Bool{ unsafe{ ChangeClipboardChain(hWndRemove,hWndNewNext) } != 0 }
+@CallingConv[STDCALL]
+foreign func SetClipboardData(uFormat:UINT, hMem:HANDLE):HANDLE;
+public func winSetClipboardData(uFormat:UINT, hMem:HANDLE):HANDLE{ unsafe{ SetClipboardData(uFormat,hMem) } }
+@CallingConv[STDCALL]
+foreign func GetClipboardData(uFormat:UINT):HANDLE;
+public func winGetClipboardData(uFormat:UINT):HANDLE{ unsafe{ GetClipboardData(uFormat) } }
+@CallingConv[STDCALL]
+foreign func RegisterClipboardFormatW(lpszFormat:LPCWSTR):UINT;
+public func winRegisterClipboardFormat(lpszFormat:LPCWSTR):UINT{ unsafe{ RegisterClipboardFormatW(lpszFormat) } }
+@CallingConv[STDCALL]
+foreign func CountClipboardFormats():INT;
+public func winCountClipboardFormats():INT{ unsafe{ CountClipboardFormats() } }
+@CallingConv[STDCALL]
+foreign func EnumClipboardFormats(format:UINT):UINT;
+public func winEnumClipboardFormats(format:UINT):UINT{ unsafe{ EnumClipboardFormats(format) } }
+@CallingConv[STDCALL]
+foreign func GetClipboardFormatNameW(format:UINT, lpszFormatName:LPWSTR, cchMaxCount:INT):INT;
+public func winGetClipboardFormatNameW(format:UINT, lpszFormatName:LPWSTR, cchMaxCount:INT):INT{ unsafe { GetClipboardFormatNameW(format,lpszFormatName,cchMaxCount) } }
+@CallingConv[STDCALL]
+foreign func EmptyClipboard():WINBOOL;
+public func winEmptyClipboard():Bool{ unsafe{ EmptyClipboard() } != 0 }
+@CallingConv[STDCALL]
+foreign func IsClipboardFormatAvailable(format:UINT):WINBOOL;
+public func winIsClipboardFormatAvailable(format:UINT):Bool{ unsafe{ IsClipboardFormatAvailable(format) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetPriorityClipboardFormat(paFormatPriorityList:CPointer<UINT>, cFormats:INT):INT;
+public func winGetPriorityClipboardFormat(paFormatPriorityList:CPointer<UINT>, cFormats:INT):INT{ unsafe{ GetPriorityClipboardFormat(paFormatPriorityList,cFormats) } }
+@CallingConv[STDCALL]
+foreign func GetOpenClipboardWindow():HWND;
+public func winGetOpenClipboardWindow():HWND{ unsafe{ GetOpenClipboardWindow() } }
+// 此成员要求 NTDDI_VERSION >= 0x060 {
+@CallingConv[STDCALL]
+foreign func AddClipboardFormatListener (hwnd:HWND):WINBOOL;
+public func winAddClipboardFormatListener (hwnd:HWND):Bool{ unsafe{ AddClipboardFormatListener(hwnd) } != 0 }
+@CallingConv[STDCALL]
+foreign func RemoveClipboardFormatListener (hwnd:HWND):WINBOOL;
+public func winRemoveClipboardFormatListener (hwnd:HWND):Bool{ unsafe{ RemoveClipboardFormatListener(hwnd) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetUpdatedClipboardFormats (lpuiFormats:PUINT, cFormats:UINT,  pcFormatsOut:PUINT):WINBOOL;
+public func winGetUpdatedClipboardFormats (lpuiFormats:PUINT, cFormats:UINT,  pcFormatsOut:PUINT):Bool{
+    unsafe{ GetUpdatedClipboardFormats(lpuiFormats,cFormats,pcFormatsOut) } != 0
+}
+// }
+
+//
+//  热键
+//
+
+public let MOD_ALT:UINT32 = 0x0001
+public let MOD_CONTROL:UINT32 = 0x0002
+public let MOD_SHIFT:UINT32 = 0x0004
+public let MOD_WIN:UINT32 = 0x0008
+// 此成员要求 NTDDI_VERSION >= 0x0601
+public let MOD_NOREPEAT:UINT32 = 0x4000
+
+@CallingConv[STDCALL]
+foreign func RegisterHotKey(hWnd:HWND,id:INT,fsModifiers:UINT,vk:UINT):WINBOOL;
+public func winRegisterHotKey(hWnd:HWND,id:INT,fsModifiers:UINT,vk:UINT):Bool{ unsafe{ RegisterHotKey(hWnd,id,fsModifiers,vk) } != 0 }
+@CallingConv[STDCALL]
+foreign func UnregisterHotKey(hWnd:HWND,id:INT):WINBOOL;
+public func winUnregisterHotKey(hWnd:HWND,id:INT):Bool{ unsafe{ UnregisterHotKey(hWnd,id) } != 0 }
+
+//
+// 加速键
+//
+
+@C
+public struct tagACCEL {
+    public tagACCEL(
+        let fVirt:BYTE,
+        let key:WORD,
+        let cmd:WORD
+    ){}
+}
+public type ACCEL = tagACCEL
+public type LPACCEL = CPointer<tagACCEL>
+
+@CallingConv[STDCALL]
+foreign func CreateAcceleratorTableW(paccel:LPACCEL,cAccel:INT):HACCEL;
+public func winCreateAcceleratorTable(paccel:LPACCEL,cAccel:INT):HACCEL{ unsafe{ CreateAcceleratorTableW(paccel,cAccel) } }
+@CallingConv[STDCALL]
+foreign func TranslateAcceleratorW(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT;
+public func winTranslateAccelerator(hWnd:HWND,hAccTable:HACCEL,lpMsg:LPMSG):INT{ unsafe{ TranslateAcceleratorW(hWnd,hAccTable,lpMsg) } }
+@CallingConv[STDCALL]
+foreign func DestroyAcceleratorTable(hAccel:HACCEL):WINBOOL;
+public func winDestroyAcceleratorTable(hAccel:HACCEL):Bool{ unsafe{ DestroyAcceleratorTable(hAccel) } != 0 }
