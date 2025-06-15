@@ -41,6 +41,12 @@ public const rgfErrorMainUiThreadinited:String = "\n[RGF]>> The main UI thread o
 @When[RGF_LANG == "zh-cn"]
 public const rgfErrorMainUiThreadinited:String = "\n[RGF]>> “RGF”的主UI线程已被初始化！"
 
+//数组长度超出最大限额！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfErrorArrLenOverflow:String = "\n[RGF]>> Maximum limit for array length overflow!"
+@When[RGF_LANG == "zh-cn"]
+public const rgfErrorArrLenOverflow:String = "\n[RGF]>> 数组长度超出最大限额！"
+
 //Windows Api 出现错误！错误码：
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
 public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows API encountered an error! Error code: "

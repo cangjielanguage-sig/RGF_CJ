@@ -98,4 +98,24 @@ public open class Path <: SfcSubObjBase{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiPathClassClose(objPtr) }
     }
+    /**
+    *  @brief 计算贝塞尔位置
+    *  @param controlPoints 控制点数组
+    *  @param t             计算点位置百分比 0.0~1.0
+    *  @return 结果点位置
+    *  @exception 若传入的数组长度超出 Int32.Max 则抛出溢出异常
+    */
+    public static func bezierPoint (controlPoints:Array<FPoint>, t:Float64):FPoint{
+        let len = controlPoints.size
+        if(len > Int64(Int32.Max)){ throw OverflowException(rgfErrorArrLenOverflow) }
+        let tmpArr:CPointer<PointF> = unsafe{ LibC.malloc<PointF>(count:controlPoints.size) }
+        for(i in 0..len){
+            unsafe{ tmpArr.write(i,controlPoints[i].toStruct()) }
+        }
+        let ret = unsafe{ rApiPathBezierPoint(tmpArr,Int32(len),t) }
+        unsafe{
+            LibC.free(tmpArr)
+        }
+        return ret.toClass()
+    }
 }

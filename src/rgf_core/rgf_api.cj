@@ -437,6 +437,9 @@ foreign func rApiImgClassGetHeight (imgClass:RgfImage):Float32;
 foreign func rApiImgClassGetDpiX (imgClass:RgfImage):Float32;
 @CallingConv[STDCALL]
 foreign func rApiImgClassGetDpiY (imgClass:RgfImage):Float32;
+@CallingConv[STDCALL]
+foreign func rApiPathBezierPoint (controlPoints:CPointer<PointF>, numPoints:INT, t:Float64):PointF;
+
 
 // (Path) 路径相关
 

@@ -63,3 +63,14 @@ public func endFigure (figureEnd:FigureEnd):Bool
 */
 public func close ():Bool
 ```
+
+### 计算贝塞尔位置
+```cangjie
+/**
+*  @param controlPoints 控制点数组
+*  @param t             计算点位置百分比 0.0~1.0
+*  @return 结果点位置
+*  @exception 若传入的数组长度超出 Int32.Max 则抛出溢出异常
+*/
+public static func bezierPoint (controlPoints:Array<FPoint>, t:Float64):FPoint
+```
