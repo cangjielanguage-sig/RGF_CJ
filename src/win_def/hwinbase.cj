@@ -25,3 +25,28 @@ package rgf.win_def
 
 public const IGNORE:UInt32 = 0
 public const INFINITE:UInt32 = 0xffffffff
+
+public type HGLOBAL = HANDLE
+public type HLOCAL = HANDLE
+
+@CallingConv[STDCALL]
+foreign func GlobalAlloc(uFlags:UINT,dwBytes:SIZE_T):HGLOBAL;
+public func winGlobalAlloc(uFlags:UINT,dwBytes:SIZE_T):HGLOBAL{ unsafe{ GlobalAlloc(uFlags,dwBytes) } }
+@CallingConv[STDCALL]
+foreign func GlobalReAlloc(hMem:HGLOBAL,dwBytes:SIZE_T,uFlags:UINT):HGLOBAL;
+public func winGlobalReAlloc(hMem:HGLOBAL,dwBytes:SIZE_T,uFlags:UINT):HGLOBAL{ unsafe{ GlobalReAlloc(hMem,dwBytes,uFlags) } }
+@CallingConv[STDCALL]
+foreign func GlobalSize(hMem:HGLOBAL):SIZE_T;
+public func winGlobalSize(hMem:HGLOBAL):SIZE_T{ unsafe{ GlobalSize(hMem) } }
+@CallingConv[STDCALL]
+foreign func GlobalLock(hMem:HGLOBAL):LPVOID;
+public func winGlobalLock(hMem:HGLOBAL):LPVOID{ unsafe{ GlobalLock(hMem) } }
+@CallingConv[STDCALL]
+foreign func GlobalUnlock(hMem:HGLOBAL):WINBOOL;
+public func winGlobalUnlock(hMem:HGLOBAL):Bool{ unsafe{ GlobalUnlock(hMem) } != 0 }
+@CallingConv[STDCALL]
+foreign func GlobalFree(hMem:HGLOBAL):HGLOBAL;
+public func winGlobalFree(hMem:HGLOBAL):HGLOBAL{ unsafe{ GlobalFree(hMem) } }
+@CallingConv[STDCALL]
+foreign func LocalReAlloc(hMem:HLOCAL, uBytes:SIZE_T, uFlags:UINT):HLOCAL;
+public func winLocalReAlloc(hMem:HLOCAL, uBytes:SIZE_T, uFlags:UINT):HLOCAL{ unsafe{ LocalReAlloc(hMem,uBytes,uFlags) } }
