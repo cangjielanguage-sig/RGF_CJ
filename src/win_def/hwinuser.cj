@@ -1981,9 +1981,10 @@ public func winDestroyCursor(hCursor:HCURSOR):Bool{ unsafe{ DestroyCursor(hCurso
 
 public type HGDIOBJ = CPointer<Unit>
 
+/* 本函数依赖 Gdi32.lib/dll/a
 @CallingConv[STDCALL]
 foreign func DeleteObject(ho:HGDIOBJ):WINBOOL;
-public func winDeleteObject(ho:HGDIOBJ):Bool{ unsafe{ DeleteObject(ho) } != 0 }
+public func winDeleteObject(ho:HGDIOBJ):Bool{ unsafe{ DeleteObject(ho) } != 0 }*/
 
 const FLASHW_STOP:UInt32 = 0
 const FLASHW_CAPTION:UInt32 = 0x00000001
