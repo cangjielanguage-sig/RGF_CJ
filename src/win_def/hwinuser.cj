@@ -2013,3 +2013,53 @@ public func winFlashWindowEx(pfwi:FLASHWINFO):Bool{
     var tmp = pfwi
     unsafe{ FlashWindowEx(inout tmp) } != 0
 }
+
+
+
+public const HKL_PREV:UInt32 = 0
+public const HKL_NEXT:UInt32 = 1
+
+public const KLF_ACTIVATE:UInt32 = 0x00000001
+public const KLF_SUBSTITUTE_OK:UInt32 = 0x00000002
+public const KLF_REORDER:UInt32 = 0x00000008
+public const KLF_REPLACELANG:UInt32 = 0x00000010
+public const KLF_NOTELLSHELL:UInt32 = 0x00000080
+public const KLF_SETFORPROCESS:UInt32 = 0x00000100
+public const KLF_SHIFTLOCK:UInt32 = 0x00010000
+public const KLF_RESET:UInt32 = 0x40000000
+
+public const INPUTLANGCHANGE_SYSCHARSET:UInt32 = 0x0001
+public const INPUTLANGCHANGE_FORWARD:UInt32 = 0x0002
+public const INPUTLANGCHANGE_BACKWARD:UInt32 = 0x0004
+
+public const KL_NAMELENGTH:UInt32 = 9
+
+@CallingConv[STDCALL]
+foreign func LoadKeyboardLayoutA(pwszKLID:LPCSTR, Flags:UINT):HKL;
+public func winLoadKeyboardLayoutA(pwszKLID:LPCSTR, Flags:UINT):HKL{ unsafe{ LoadKeyboardLayoutA(pwszKLID,Flags) } }
+@CallingConv[STDCALL]
+foreign func LoadKeyboardLayoutW(pwszKLID:LPCWSTR, Flags:UINT):HKL;
+public func winLoadKeyboardLayoutW(pwszKLID:LPCWSTR, Flags:UINT):HKL{ unsafe{ LoadKeyboardLayoutW(pwszKLID,Flags) } }
+@CallingConv[STDCALL]
+foreign func ActivateKeyboardLayout(hkl:HKL, Flags:UINT):HKL;
+public func winActivateKeyboardLayout(hkl:HKL, Flags:UINT):HKL{ unsafe{ ActivateKeyboardLayout(hkl,Flags) } }
+@CallingConv[STDCALL]
+foreign func ToUnicodeEx(wVirtKey:UINT, wScanCode:UINT,lpKeyState:CPointer<BYTE>, pwszBuff:LPWSTR, cchBuff:INT, wFlags:UINT, dwhkl:HKL):INT;
+public func winToUnicodeEx(wVirtKey:UINT, wScanCode:UINT,lpKeyState:CPointer<BYTE>, pwszBuff:LPWSTR, cchBuff:INT, wFlags:UINT, dwhkl:HKL):INT{
+    unsafe{ ToUnicodeEx(wVirtKey,wScanCode,lpKeyState,pwszBuff,cchBuff,wFlags,dwhkl) }
+}
+@CallingConv[STDCALL]
+foreign func UnloadKeyboardLayout(hkl:HKL):WINBOOL;
+public func winUnloadKeyboardLayout(hkl:HKL):Bool{ unsafe{ UnloadKeyboardLayout(hkl) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetKeyboardLayoutNameA(pwszKLID:LPSTR):WINBOOL;
+public func winGetKeyboardLayoutNameA(pwszKLID:LPSTR):Bool{ unsafe{ GetKeyboardLayoutNameA(pwszKLID) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetKeyboardLayoutNameW(pwszKLID:LPWSTR):WINBOOL;
+public func winGetKeyboardLayoutNameW(pwszKLID:LPWSTR):Bool{ unsafe{ GetKeyboardLayoutNameW(pwszKLID) } != 0 }
+@CallingConv[STDCALL]
+foreign func GetKeyboardLayoutList(nBuff:INT, lpList:CPointer<HKL>):INT;
+public func winGetKeyboardLayoutList(nBuff:INT, lpList:CPointer<HKL>):INT{ unsafe{ GetKeyboardLayoutList(nBuff,lpList) } }
+@CallingConv[STDCALL]
+foreign func GetKeyboardLayout(idThread:DWORD):HKL;
+public func winGetKeyboardLayout(idThread:DWORD):HKL{ unsafe{ GetKeyboardLayout(idThread) } }
