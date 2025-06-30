@@ -1,3 +1,9 @@
+# [2.0.4]
+
+## Feature
+
++ 新增Cursor类和rgf_cursor包
+
 # [2.0.3]
 
 ## Feature

@@ -1328,7 +1328,7 @@ public interface IWinMethod {
     */
     func hdcRelease(hdc:RgfHdc):Int32{
         let hwnd = ruToHwnd(hWnd)
-        return unsafe { winReleaseDC (hwnd,ruRgfHdcToHdc(hdc)) }
+        return unsafe { winReleaseDC (hwnd,ruToHdc(hdc)) }
     }
     /**
     *  @brief 创建一个窗口时钟

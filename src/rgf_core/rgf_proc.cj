@@ -1348,7 +1348,7 @@ public open class EvDrawItem <: EvCore{
         Obj.itemAction = itemAction
         Obj.itemState = itemState
         //Obj.hwndItem = ruToHwnd(hwndItem)
-        //Obj.hDC = ruRgfHdcToHdc(hDC)
+        //Obj.hDC = ruToHdc(hDC)
         Obj.rcItem = rcItem.toStruct()
         Obj.itemData = itemData
         unsafe{ ptr.write(Obj) }
@@ -1417,7 +1417,7 @@ public open class EvDeleteItem <: EvCore{
         Obj.CtlID = ctlID
         Obj.itemID = itemID
         //Obj.hwndItem = ruToHwnd(hwndItem)
-        //Obj.hDC = ruRgfHdcToHdc(hDC)
+        //Obj.hDC = ruToHdc(hDC)
         Obj.itemData = itemData
         unsafe{ ptr.write(Obj) }
     }
@@ -2580,7 +2580,7 @@ public open class EvNcPaint <: EvCore{
     }
     public func postProcess(hwnd:RgfHwnd){
         if(hdc != 0){
-            winReleaseDC(ruToHwnd(hwnd),ruRgfHdcToHdc(hdc))
+            winReleaseDC(ruToHwnd(hwnd),ruToHdc(hdc))
         }
     }
 }

@@ -226,7 +226,7 @@ public func ruToHwnd(rgfHwnd:RgfHwnd):HWND{
 *  @param rgfHwnd  RgfHdc设备上下文
 *  @return windows HDC设备上下文
 */
-public func ruRgfHdcToHdc(rgfHdc:RgfHdc):HDC{
+public func ruToHdc(rgfHdc:RgfHdc):HDC{
     return HDC(rgfUll2Ptr(rgfHdc))
 }
 /**
@@ -248,7 +248,7 @@ public func rsGetContext():Option<Context>{
 /**
 *  @brief 获取鼠标光标在桌面坐标系下的位置
 *  @return Point
-*/
+*  @deprecated 已弃用，请使用Cursor类处理
 public func rsGetCursorPos():Point{
     let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
     var retv:Option<Point> = Option<Point>.None
@@ -262,6 +262,7 @@ public func rsGetCursorPos():Point{
         throw WinException(winGetLastError())
     }
 }
+*/
 
 /**
 *  @brief 获取点所在的显示器工作区宽高
