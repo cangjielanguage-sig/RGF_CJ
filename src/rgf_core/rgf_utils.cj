@@ -246,25 +246,6 @@ public func rsGetContext():Option<Context>{
 }
 
 /**
-*  @brief 获取鼠标光标在桌面坐标系下的位置
-*  @return Point
-*  @deprecated 已弃用，请使用Cursor类处理
-public func rsGetCursorPos():Point{
-    let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
-    var retv:Option<Point> = Option<Point>.None
-    if(winGetCursorPos(pos)){
-        retv = Point.toClass(unsafe{ pos.read() })
-    }
-    unsafe{ LibC.free<POINT>(pos) }
-    if(retv.isSome()){
-        return retv.getOrThrow()
-    }else{
-        throw WinException(winGetLastError())
-    }
-}
-*/
-
-/**
 *  @brief 获取点所在的显示器工作区宽高
 *  @param x  桌面坐标系下的X轴值
 *  @param Y  桌面坐标系下的Y轴值
