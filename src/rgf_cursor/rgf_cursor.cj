@@ -24,8 +24,6 @@ package rgf.rgf_cursor
 import rgf.rgf_core.*
 import rgf.win_def.*
 
-public type RgfHCursor = UIntNative /*HCURSOR*/
-
 public open class Cursor{
     /**
     *  @brief 光标显示状态修改
@@ -105,5 +103,14 @@ public open class Cursor{
     */
     public static func setCursor(h:RgfHCursor):RgfHCursor{
         winSetCursor(ruToHCursor(h)).toUIntNative()
+    }
+    /**
+    *  @brief 替代系统光标
+    *  @param h 新光标句柄
+    *  @param id 光标标识
+    *  @return 是否成功
+    */
+    public static func setSystemCursor(h:RgfHCursor,id:SysCursorId){
+        winSetSystemCursor(ruToHCursor(h),SysCursorId.e2Num(id))
     }
 }
