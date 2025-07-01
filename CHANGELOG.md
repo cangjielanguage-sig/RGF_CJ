@@ -1,8 +1,14 @@
+# [2.0.5]
+
+## Feature
+
++ 新增 Icon 类和 rgf_Icon 包
+
 # [2.0.4]
 
 ## Feature
 
-+ 新增Cursor类和rgf_cursor包
++ 新增Cursor类和 rgf_cursor 包
 
 # [2.0.3]
 

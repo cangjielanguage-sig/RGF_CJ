@@ -61,7 +61,7 @@ foreign func rApiFree (cPtr:CPointer<Unit>):Unit;
 *  @param cPtr 宽字符串指针
 */
 public func rgfFree (cPtr:CPointer<Unit>):Unit{ unsafe{ rApiFree(cPtr) } }
-internal func rApiReleaseWcharStr(cPtr:LPWSTR):Unit{ unsafe{ rgfFree(CPointer<Unit>(cPtr)) } }
+protected func rApiReleaseWcharStr(cPtr:LPWSTR):Unit{ unsafe{ rgfFree(CPointer<Unit>(cPtr)) } }
 @CallingConv[STDCALL]
 foreign func rApiWcharslen(wcharPtr:LPWSTR):UInt32
 /**
@@ -178,7 +178,7 @@ public func rgfUnregisterWinClass (ctxt:WinContext):Bool{
 /**
 * 清理所有被注册的、记录在案的窗口类
 */
-internal func rgfClearAllWinClass():Unit{
+protected func rgfClearAllWinClass():Unit{
     let tmp = staticWinClassMap.clone()
     staticWinClassMap.clear()
     for(e in tmp){

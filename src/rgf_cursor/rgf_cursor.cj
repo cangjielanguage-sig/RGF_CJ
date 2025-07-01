@@ -22,6 +22,7 @@
  */
 package rgf.rgf_cursor
 import rgf.rgf_core.*
+import rgf.rgf_icon.*
 import rgf.win_def.*
 
 public open class Cursor{
@@ -91,9 +92,9 @@ public open class Cursor{
     *  @return 光标句柄
     *  @exception 若底层API出错，则抛出异常
     */
-    public static prop cursor:RgfHCursor{
+    public static prop cursor:Icon{
         get(){ 
-            winGetCursor().toUIntNative()
+            Icon(HANDLE(winGetCursor()),IconType.Cursor)
         }
     }
     /**
@@ -101,8 +102,12 @@ public open class Cursor{
     *  @param h 新光标句柄
     *  @return 旧光标句柄
     */
-    public static func setCursor(h:RgfHCursor):RgfHCursor{
-        winSetCursor(ruToHCursor(h)).toUIntNative()
+    public static func setCursor(h:Icon):Option<Icon>{
+        let tmp = h.get(0).getOrThrow()
+        if(let Some(cursor) <- (tmp as HANDLE)){
+            return Icon(HANDLE(winSetCursor(ruToHCursor(RgfHCursor(cursor)))),IconType.Cursor)
+        }
+        return None
     }
     /**
     *  @brief 替代系统光标
@@ -110,7 +115,10 @@ public open class Cursor{
     *  @param id 光标标识
     *  @return 是否成功
     */
-    public static func setSystemCursor(h:RgfHCursor,id:SysCursorId){
-        winSetSystemCursor(ruToHCursor(h),SysCursorId.e2Num(id))
+    public static func setSystemCursor(h:Icon,id:SysCursorId):Unit{
+        let tmp = h.get(0).getOrThrow()
+        if(let Some(cursor) <- (tmp as HANDLE)){
+            winSetSystemCursor(ruToHCursor(RgfHCursor(cursor)),SysCursorId.e2Num(id))
+        }
     }
 }

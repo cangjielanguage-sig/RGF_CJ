@@ -21,6 +21,7 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_cursor
+import rgf.rgf_icon.*
 import rgf.win_def.*
 import rgf.rgf_core.{ rgfUll2Ptr }
 
@@ -30,5 +31,5 @@ import rgf.rgf_core.{ rgfUll2Ptr }
 *  @return windows
 */
 public func ruToHCursor(rgfHCursor:RgfHCursor):HCURSOR{
-    return HCURSOR(rgfUll2Ptr(rgfHCursor))
+    return HCURSOR(rgfUll2Ptr(rgfHCursor.toUIntNative()))
 }

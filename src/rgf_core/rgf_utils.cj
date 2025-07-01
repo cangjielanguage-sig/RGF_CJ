@@ -37,17 +37,17 @@ import std.collection.{ArrayList}
 
 // ---------- 以下为内部方法
 
-internal func refTagRECT2FRect(c:RECT):FRect{
+protected func refTagRECT2FRect(c:RECT):FRect{
     return FRect(Float32(c.left),Float32(c.top),Float32(c.right),Float32(c.bottom))
 }
-internal func refFRect2TagREC(c:FRect):RECT{
+protected func refFRect2TagREC(c:FRect):RECT{
     return RECT(Int32(c.left),Int32(c.top),Int32(c.right),Int32(c.bottom))
 }
 
 // 仓颉平台数值安全转UInt64(适用于 32/64平台)
 // ! 将内存数据按照内存bit解释为另一种格式，符号位自动转换，自动进行原码、反码、补码转换
 @When[debug]
-internal func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
+protected func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
     var uint64:UInt64 = UInt64(native)
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
@@ -65,7 +65,7 @@ internal func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
     return Int64(uint64)
 }
 @When[debug]
-internal func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
+protected func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
         if(i64 < 0){
@@ -84,7 +84,7 @@ internal func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     return UIntNative(i64)
 }
 @When[!debug]
-internal func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
+protected func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
     var uint64:UInt64 = UInt64(native)
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
@@ -100,7 +100,7 @@ internal func ruUIntNativeSafeToInt64(native:UIntNative):Int64{
     return Int64(uint64)
 }
 @When[!debug]
-internal func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
+protected func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     if(UInt64(UIntNative.Max) == UInt64.Max){
         // 64
         if(i64 < 0){
@@ -117,13 +117,16 @@ internal func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     return UIntNative(i64)
 }
 // 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
-internal func rwSetMainWin(rw:WinCore,isMainWin:Bool):Bool{
+protected func rwSetMainWin(rw:WinCore,isMainWin:Bool):Bool{
     if(rw.gfState >= GFState.Initialized){
         unsafe { rApiGfClassSetMainWin(rw.basePackage,isMainWin); }
         return true
     }
     return false
 }
+
+// ---------- 以下为公开方法
+
 // 字符串编码转换与自动释放
 public func ruStrToCStr<T>(str:String,callback:(cStr:LPWSTR)->T){
     let cStr = rgfStrToWcharStr(str)
@@ -139,7 +142,6 @@ public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) whe
     return retv
 }
 
-// ---------- 以下为公开方法
 /**
  * DefWindowProc 包装函数
  */
@@ -157,60 +159,6 @@ public func ruRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType
     v.writeLittleEndian(buffer)
     return T2.readLittleEndian(buffer)
 }
-/*
-public func ruInt64InterToUInt64(v:Int64):UInt64{
-    if(v < 0){
-        return UInt64(!(-v - 1) & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) +
-            0b10000000_00000000_00000000_00000000_00000000_00000000_00000000_00000000
-    }
-    return UInt64(v)
-}
-public func ruUInt64InterToInt64(v:UInt64):Int64{
-    if(v > UInt64(Int64.Max)){
-        return -Int64((!v & 0b01111111_11111111_11111111_11111111_11111111_11111111_11111111_11111111) + 1)
-    }
-    return Int64(v)
-}
-public func ruInt32InterToUInt32(v:Int32):UInt32{
-    if(v < 0){
-        return UInt32(!(-v - 1) & 0b01111111_11111111_11111111_11111111) +
-            0b10000000_00000000_00000000_00000000
-    }
-    return UInt32(v)
-}
-public func ruUInt32InterToInt32(v:UInt32):Int32{
-    if(v > UInt32(Int32.Max)){
-        return -Int32((!v & 0b01111111_11111111_11111111_11111111) + 1)
-    }
-    return Int32(v)
-}
-public func ruInt16InterToUInt16(v:Int16):UInt16{
-    if(v < 0){
-        return UInt16(!(-v - 1) & 0b01111111_11111111) +
-            0b10000000_00000000
-    }
-    return UInt16(v)
-}
-public func ruUInt16InterToInt16(v:UInt16):Int16{
-    if(v > UInt16(Int16.Max)){
-        return -Int16((!v & 0b01111111_11111111) + 1)
-    }
-    return Int16(v)
-}
-public func ruInt8InterToUInt8(v:Int8):UInt8{
-    if(v < 0){
-        return UInt8(!(-v - 1) & 0b01111111) +
-            0b10000000
-    }
-    return UInt8(v)
-}
-public func ruUInt8InterToInt8(v:UInt8):Int8{
-    if(v > UInt8(Int8.Max)){
-        return -Int8((!v & 0b01111111) + 1)
-    }
-    return Int8(v)
-}
-*/
 
 
 /**
@@ -315,55 +263,7 @@ public func rwIsMainWin(hWnd:RgfHwnd):Bool{
 public func rwIsMainWin(rw:IWinMethod):Bool{
     return rwIsMainWin(rw.hWnd)
 }
-/**
-*  @brief 设置窗口Icon图标
-*  @param hWnd      窗口句柄
-*  @param iconPath    图标路径
-*/
-public func rwSetIcon(hWnd:RgfHwnd,iconPath:String):Unit{
-    let path:LPWSTR = unsafe{ rgfStrToWcharStr(iconPath) }
-    let hIcon:HICON = unsafe{ HICON(
-            winLoadImage(
-                CPointer<UNUSED>(),
-                path,
-                1/*IMAGE_ICON*/,
-                0,0,
-                0x0010/*LR_LOADFROMFILE*/ | 
-                0x0040/*LR_DEFAULTSIZE*/ | 
-                0x8000/*LR_SHARED*/
-            )
-        ) 
-    }
-    unsafe{ 
-        rApiReleaseWcharStr(path)
-        if(!hIcon.isNull()){
-            let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
-            // 设置大图标
-            winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
-            // 设置小图标
-            winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(hIcon.toUIntNative()));
-        }
-    }
-}
-/**
-*  @brief 设置窗口Icon图标
-*  @param rw    窗口类
-*  @param iconPath    图标路径
-*/
-public func rwSetIcon(rw:WinCore,iconPath:String):Unit{
-    if(rw.gfState >= GFState.Created){
-        rwSetIcon(rw.hWnd,iconPath)
-    }
-    throw Exception(rgfErrorWinUncreated)
-}
-/**
-*  @brief 设置窗口Icon图标
-*  @param rw      窗口接口
-*  @param iconPath    图标路径
-*/
-public func rwSetIcon(rw:IWinMethod,iconPath:String):Unit{
-    rwSetIcon(rw.hWnd,iconPath)
-}
+
 /**
 *  @brief 设置一个定时器
 *  @param callback    回调的@C Lambda表达式
@@ -409,7 +309,7 @@ public func rsDestroySysTimer(timer:RgfTimer):Unit{
 * @param batch 移动对象信息数组 [0]:句柄;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
 * @return 返回是否成功
 */
-public func batchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
+public func rwBatchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
     var hdwp = winBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){
@@ -423,7 +323,7 @@ public func batchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
 * @param batch 移动对象信息数组 [0]:窗口类;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
 * @return 返回是否成功
 */
-public func batchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
+public func rwBatchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
     var hdwp = winBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){
@@ -437,7 +337,7 @@ public func batchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
 * @param batch 移动对象信息数组 [0]:窗口接口;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
 * @return 返回是否成功
 */
-public func batchMove(batch:Array<(IWinMethod,Int32,Int32,Int32,Int32)>):Bool{
+public func rwBatchMove(batch:Array<(IWinMethod,Int32,Int32,Int32,Int32)>):Bool{
     var hdwp = winBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){
