@@ -2065,6 +2065,30 @@ public func winGetKeyboardLayoutList(nBuff:INT, lpList:CPointer<HKL>):INT{ unsaf
 foreign func GetKeyboardLayout(idThread:DWORD):HKL;
 public func winGetKeyboardLayout(idThread:DWORD):HKL{ unsafe{ GetKeyboardLayout(idThread) } }
 
+public const WH_MIN:Int32 = -1
+public const WH_MSGFILTER:Int32 = -1
+public const WH_JOURNALRECORD:Int32 = 0
+public const WH_JOURNALPLAYBACK:Int32 = 1
+public const WH_KEYBOARD:Int32 = 2
+public const WH_GETMESSAGE:Int32 = 3
+public const WH_CALLWNDPROC:Int32 = 4
+public const WH_CBT:Int32 = 5
+public const WH_SYSMSGFILTER:Int32 = 6
+public const WH_MOUSE:Int32 = 7
+public const WH_HARDWARE:Int32 = 8
+public const WH_DEBUG:Int32 = 9
+public const WH_SHELL:Int32 = 10
+public const WH_FOREGROUNDIDLE:Int32 = 11
+public const WH_CALLWNDPROCRET:Int32 = 12
+
+public const WH_KEYBOARD_LL:Int32 = 13
+public const WH_MOUSE_LL:Int32 = 14
+
+public const WH_MAX:Int32 = 14
+
+public const WH_MINHOOK:Int32 = WH_MIN
+public const WH_MAXHOOK:Int32 = WH_MAX
+
 public type HOOKPROC = CFunc<(nCode:INT, wParam:WPARAM, lParam:LPARAM) -> LRESULT>
 
 @CallingConv[STDCALL]
