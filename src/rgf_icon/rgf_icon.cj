@@ -99,7 +99,10 @@ public open class Icon <: IObjLink {
     *  @return 是否成功
     */
     public func setWinIcon(hWnd:RgfHwnd):Bool{
-        if(isValid()){
+        if(isValid() && match(tp){
+            case IconType.Cursor => true
+            case _=> false
+        }){
             let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
             // 设置大图标
             winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
@@ -124,6 +127,14 @@ public open class Icon <: IObjLink {
     */
     public func setWinIcon(win:IWinMethod):Bool{
         setWinIcon(win.hWnd)
+    }
+    /**
+    *  @brief 设置光标句柄
+    *  @param h 新光标句柄
+    *  @return 旧光标句柄
+    */
+    public func setCursor():Option<Icon>{
+        Icon(HANDLE(winSetCursor(HCURSOR(rgfUll2Ptr(this.handle.toUIntNative())))),IconType.Cursor)
     }
 
     /**

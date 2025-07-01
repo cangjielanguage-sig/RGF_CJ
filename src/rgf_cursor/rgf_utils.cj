@@ -31,5 +31,5 @@ import rgf.rgf_core.{ rgfUll2Ptr }
 *  @return windows
 */
 public func ruToHCursor(rgfHCursor:RgfHCursor):HCURSOR{
-    return HCURSOR(rgfUll2Ptr(rgfHCursor.toUIntNative()))
+    return HCURSOR(rgfUll2Ptr(rgfHCursor))
 }

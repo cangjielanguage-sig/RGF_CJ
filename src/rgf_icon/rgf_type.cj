@@ -23,5 +23,5 @@
 package rgf.rgf_icon
 import rgf.win_def.*
 
-public type RgfHCursor = CPointer<UNUSED> /*HCURSOR*/
-public type RgfIcon = CPointer<UNUSED> /*HICON*/
+public type RgfHCursor = UIntNative /*HCURSOR*/
+public type RgfIcon = UIntNative /*HICON*/

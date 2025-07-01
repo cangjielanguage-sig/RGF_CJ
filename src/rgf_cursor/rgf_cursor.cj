@@ -105,7 +105,7 @@ public open class Cursor{
     public static func setCursor(h:Icon):Option<Icon>{
         let tmp = h.get(0).getOrThrow()
         if(let Some(cursor) <- (tmp as HANDLE)){
-            return Icon(HANDLE(winSetCursor(ruToHCursor(RgfHCursor(cursor)))),IconType.Cursor)
+            return Icon(HANDLE(winSetCursor(ruToHCursor(cursor.toUIntNative()))),IconType.Cursor)
         }
         return None
     }
@@ -118,7 +118,7 @@ public open class Cursor{
     public static func setSystemCursor(h:Icon,id:SysCursorId):Unit{
         let tmp = h.get(0).getOrThrow()
         if(let Some(cursor) <- (tmp as HANDLE)){
-            winSetSystemCursor(ruToHCursor(RgfHCursor(cursor)),SysCursorId.e2Num(id))
+            winSetSystemCursor(ruToHCursor(cursor.toUIntNative()),SysCursorId.e2Num(id))
         }
     }
 }
