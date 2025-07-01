@@ -52,3 +52,15 @@ public func winTerminateThread(hThread:HANDLE,dwExitCode:DWORD):Bool{ unsafe{ Te
 @CallingConv[STDCALL]
 foreign func ExitThread(dwExitCode:DWORD):VOID;
 public func winExitThread(dwExitCode:DWORD):Unit{ unsafe{ ExitThread(dwExitCode) } }
+@CallingConv[STDCALL]
+foreign func GetCurrentProcess ():HANDLE;
+public func winGetCurrentProcess ():HANDLE{ unsafe{ GetCurrentProcess() } }
+@CallingConv[STDCALL]
+foreign func GetCurrentProcessId ():DWORD;
+public func winGetCurrentProcessId ():DWORD{ unsafe{ GetCurrentProcessId() } }
+@CallingConv[STDCALL]
+foreign func GetCurrentThread ():HANDLE;
+public func winGetCurrentThread ():HANDLE{ unsafe{ GetCurrentThread() } }
+@CallingConv[STDCALL]
+foreign func GetCurrentThreadId ():DWORD;
+public func winGetCurrentThreadId ():DWORD{ unsafe{ GetCurrentThreadId() } }
