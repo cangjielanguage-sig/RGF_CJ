@@ -2064,3 +2064,28 @@ public func winGetKeyboardLayoutList(nBuff:INT, lpList:CPointer<HKL>):INT{ unsaf
 @CallingConv[STDCALL]
 foreign func GetKeyboardLayout(idThread:DWORD):HKL;
 public func winGetKeyboardLayout(idThread:DWORD):HKL{ unsafe{ GetKeyboardLayout(idThread) } }
+
+public type HOOKPROC = CFunc<(nCode:INT, wParam:WPARAM, lParam:LPARAM) -> LRESULT>
+
+@CallingConv[STDCALL]
+foreign func SetWindowsHookA (nFilterType:INT, pfnFilterProc:HOOKPROC):HHOOK;
+public func winSetWindowsHookA (nFilterType:INT, pfnFilterProc:HOOKPROC):HHOOK{ unsafe{ SetWindowsHookA(nFilterType,pfnFilterProc) } }
+@CallingConv[STDCALL]
+foreign func SetWindowsHookW (nFilterType:INT, pfnFilterProc:HOOKPROC):HHOOK;
+public func winSetWindowsHookW (nFilterType:INT, pfnFilterProc:HOOKPROC):HHOOK{ unsafe{ SetWindowsHookW(nFilterType,pfnFilterProc) } }
+@CallingConv[STDCALL]
+foreign func UnhookWindowsHook (nCode:INT,  pfnFilterProc:HOOKPROC):WINBOOL;
+public func winUnhookWindowsHook (nCode:INT,  pfnFilterProc:HOOKPROC):Bool{ unsafe{ UnhookWindowsHook(nCode,pfnFilterProc) } != 0 }
+@CallingConv[STDCALL]
+foreign func SetWindowsHookExA (idHook:INT, lpfn:HOOKPROC, hmod:HINSTANCE, dwThreadId:DWORD):HHOOK;
+public func winSetWindowsHookExA (idHook:INT, lpfn:HOOKPROC, hmod:HINSTANCE, dwThreadId:DWORD):HHOOK{ unsafe{ SetWindowsHookExA(idHook,lpfn,hmod,dwThreadId) } }
+@CallingConv[STDCALL]
+foreign func SetWindowsHookExW (idHook:INT, lpfn:HOOKPROC, hmod:HINSTANCE, dwThreadId:DWORD):HHOOK;
+public func winSetWindowsHookExW (idHook:INT, lpfn:HOOKPROC, hmod:HINSTANCE, dwThreadId:DWORD):HHOOK{ unsafe{ SetWindowsHookExW(idHook,lpfn,hmod,dwThreadId) } }
+@CallingConv[STDCALL]
+foreign func UnhookWindowsHookEx (hhk:HHOOK):WINBOOL;
+public func winUnhookWindowsHookEx (hhk:HHOOK):Bool{ unsafe{ UnhookWindowsHookEx(hhk) } != 0 }
+@CallingConv[STDCALL]
+foreign func CallNextHookEx (hhk:HHOOK, nCode:INT, wParam:WPARAM, lParam:LPARAM):LRESULT;
+public func winCallNextHookEx (hhk:HHOOK, nCode:INT, wParam:WPARAM, lParam:LPARAM):LRESULT{ unsafe{ CallNextHookEx(hhk,nCode,wParam,lParam) } }
+public func winDefHookProc(nCode:INT, wParam:WPARAM, lParam:LPARAM, phhk:CPointer<HHOOK>):LRESULT { unsafe{ CallNextHookEx(phhk.read(),nCode,wParam,lParam) } }
