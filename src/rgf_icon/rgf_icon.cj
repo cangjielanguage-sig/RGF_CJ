@@ -134,7 +134,13 @@ public open class Icon <: IObjLink {
     *  @return 旧光标句柄
     */
     public func setCursor():Option<Icon>{
-        Icon(HANDLE(winSetCursor(HCURSOR(rgfUll2Ptr(this.handle.toUIntNative())))),IconType.Cursor)
+        if(isValid() && match(tp){
+            case IconType.Cursor => true
+            case _=> false
+        }){
+            Icon(HANDLE(winSetCursor(HCURSOR(rgfUll2Ptr(this.handle.toUIntNative())))),IconType.Cursor)
+        }
+        return None
     }
 
     /**
