@@ -1,3 +1,10 @@
+# [2.0.6]
+
+## Feature
+
++ 新增完整的注册表相关API
++ 适配Cangjie 1.0 LTS
+
 # [2.0.5]
 
 ## Feature

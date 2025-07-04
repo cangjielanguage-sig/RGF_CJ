@@ -27,3 +27,34 @@ public type PBYTE = CPointer<BYTE>
 public type LPBYTE = CPointer<BYTE>
 public type PVOID = CPointer<Unit>
 public type PVOID64 = CPointer<Unit>
+@C
+public struct _ACL {
+    public _ACL(
+        let AclRevision!:BYTE = 0,
+        let Sbz1!:BYTE = 0,
+        let AclSize!:WORD =0,
+        let AceCount!:WORD =0,
+        let Sbz2!:WORD =0
+    ){}
+}
+public type ACL = _ACL
+public type PACL = CPointer<ACL>
+@C
+public struct _SECURITY_DESCRIPTOR {
+    public _SECURITY_DESCRIPTOR(
+        let Revision!:BYTE = 0,
+        let Sbz1!:BYTE = 0,
+        let Control!:SECURITY_DESCRIPTOR_CONTROL = 0,
+        let Owner!:PSID = PSID(),
+        let Group!:PSID = PSID(),
+        let Sacl!:PACL = PACL(),
+        let Dacl!:PACL = PACL()
+    ){}
+};
+public type SECURITY_DESCRIPTOR = _SECURITY_DESCRIPTOR
+public type PSECURITY_DESCRIPTOR = CPointer<_SECURITY_DESCRIPTOR>
+public type PSID = PVOID
+public type SECURITY_DESCRIPTOR_CONTROL = WORD
+public type PSECURITY_DESCRIPTOR_CONTROL = CPointer<SECURITY_DESCRIPTOR_CONTROL>
+public type SECURITY_INFORMATION = DWORD
+public type PSECURITY_INFORMATION = CPointer<SECURITY_INFORMATION>
