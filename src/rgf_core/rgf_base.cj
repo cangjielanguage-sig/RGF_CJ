@@ -1556,6 +1556,6 @@ public func rgfMain(
 *  @return true 正在执行;false 执行完成
 *  @note 本函数一般用于 rgfMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
 */
-public func rgfFinished():Bool{
+public func ruFinished():Bool{
     return inInner.load()
 }
