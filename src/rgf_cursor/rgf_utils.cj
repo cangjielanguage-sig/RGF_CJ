@@ -23,7 +23,7 @@
 package rgf.rgf_cursor
 import rgf.rgf_icon.*
 import rgf.win_def.*
-import rgf.rgf_core.{ rgfUll2Ptr }
+import rgf.rgf_core.{ ruUllToPtr }
 
 /**
 *  @brief RgfHCursor 转 Win HCURSOR
@@ -31,5 +31,5 @@ import rgf.rgf_core.{ rgfUll2Ptr }
 *  @return windows
 */
 public func ruToHCursor(rgfHCursor:RgfHCursor):HCURSOR{
-    return HCURSOR(rgfUll2Ptr(rgfHCursor))
+    return HCURSOR(ruUllToPtr(rgfHCursor))
 }

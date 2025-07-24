@@ -129,7 +129,7 @@ protected func rwSetMainWin(rw:WinCore,isMainWin:Bool):Bool{
 
 // 字符串编码转换与自动释放
 public func ruStrToCStr<T>(str:String,callback:(cStr:LPWSTR)->T){
-    let cStr = rgfStrToWcharStr(str)
+    let cStr = ruStrToWStr(str)
     let tmp:T = callback(cStr)
     rApiReleaseWcharStr(cStr)
     return tmp
@@ -167,7 +167,7 @@ public func ruRedefBit<T1,T2>(v:T1):T2 where T1 <: LittleEndianOrder<T1> & CType
 *  @return windows Hwnd窗口句柄
 */
 public func ruToHwnd(rgfHwnd:RgfHwnd):HWND{
-    return HWND(rgfUll2Ptr(rgfHwnd))
+    return HWND(ruUllToPtr(rgfHwnd))
 }
 /**
 *  @brief RgfHdc 转 Win HDC
@@ -175,7 +175,7 @@ public func ruToHwnd(rgfHwnd:RgfHwnd):HWND{
 *  @return windows HDC设备上下文
 */
 public func ruToHdc(rgfHdc:RgfHdc):HDC{
-    return HDC(rgfUll2Ptr(rgfHdc))
+    return HDC(ruUllToPtr(rgfHdc))
 }
 /**
 *  @brief 通过句柄获取窗口类
@@ -204,7 +204,7 @@ public func rsGetMonitorFromPoint(x:Int32,y:Int32):Rect{
     unsafe{ rectPtr.write(Rect(x,y,0,0).toStruct()) }
     var retv:Option<Rect> = Option<Rect>.None
     if(winEnumDisplayMonitors(CPointer(), CPointer(), {hMonitor:HMONITOR, hdcMonitor:HDC, lprcMonitor:LPRECT, dwData:LPARAM=>
-        let rectPtr:CPointer<RECT> = unsafe{ CPointer<RECT>(rgfUll2Ptr(ruInt64SafeToUIntNative(dwData))) }
+        let rectPtr:CPointer<RECT> = unsafe{ CPointer<RECT>(ruUllToPtr(ruInt64SafeToUIntNative(dwData))) }
         var rectTmp:RECT = unsafe{rectPtr.read()}
         if(winPtInRect(lprcMonitor,unsafe{Point(rectTmp.left,rectTmp.top).toStruct()})){
             let tmpMtr = unsafe{ LibC.malloc<MONITORINFO>() }
@@ -278,7 +278,7 @@ public func rsCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,par
     var hde:?HANDLE = None
     let retv:Bool = winCreateTimerQueueTimer(
         phNewTimer,
-        rgfUll2Ptr(0),
+        ruUllToPtr(0),
         callback,
         parameter,
         dueTime,
@@ -300,7 +300,7 @@ public func rsCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,par
 * @param timer    定时器句柄
 */
 public func rsDestroySysTimer(timer:RgfTimer):Unit{
-    if(!winDeleteTimerQueueTimer(rgfUll2Ptr(0),timer,rgfUll2Ptr(0)) == 0){
+    if(!winDeleteTimerQueueTimer(ruUllToPtr(0),timer,ruUllToPtr(0)) == 0){
         throw WinException(winGetLastError())
     }
 }

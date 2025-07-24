@@ -81,7 +81,7 @@ public open class TextFormat <: SfcSubObjBase{
             let wcharStr:CPointer<WCHAR> = unsafe{ LibC.malloc<WCHAR>(count: Int64(stringLen)) }
             unsafe{ rApiTxtFormatGetFontFamilyName(objPtr,wcharStr,stringLen) }
             unsafe{ wcharStr.write(Int64(stringLen - 1),0) }
-            let retv:String = unsafe{ rgfWcharStrToCharStr(wcharStr) } 
+            let retv:String = unsafe{ ruWStrToStr(wcharStr) } 
             unsafe{ LibC.free<WCHAR>(wcharStr) }
             return retv
         }else{
@@ -207,7 +207,7 @@ public open class TextFormat <: SfcSubObjBase{
             let wcharStr:CPointer<WCHAR> = unsafe{ LibC.malloc<WCHAR>(count: Int64(stringLen)) }
             unsafe{ rApiTxtFormatGetLocaleName(objPtr,wcharStr,stringLen) }
             unsafe{ wcharStr.write(Int64(stringLen - 1),0) }
-            let retv:String = unsafe{ rgfWcharStrToCharStr(wcharStr) } 
+            let retv:String = unsafe{ ruWStrToStr(wcharStr) } 
             unsafe{ LibC.free<WCHAR>(wcharStr) }
             return retv
         }else{
@@ -443,7 +443,7 @@ public open class TextLayout <: TextFormat{
             if(unsafe{ rApiTxtLayoutGetLocaleName(objPtr,currentPosition,localeName,nameSize,textRange) }){
                 unsafe{ localeName.write(Int64(nameSize - 1),0) }
                 let retv:RangeName = RangeName(
-                    name:unsafe{ rgfWcharStrToCharStr(localeName) },
+                    name:unsafe{ ruWStrToStr(localeName) },
                     range:unsafe{ textRange.read() }.toClass()
                 )
                 unsafe{
@@ -477,10 +477,10 @@ public open class TextLayout <: TextFormat{
     */
     public func setLocaleName(localeName:String,textRange:TextRange):Bool{ 
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let localeNameC:CPointer<WCHAR> = unsafe{ rgfStrToWcharStr(localeName) }
+        let localeNameC:CPointer<WCHAR> = unsafe{ ruStrToWStr(localeName) }
         let retv:Bool = unsafe{ rApiTxtLayoutSetLocaleName(objPtr,localeNameC,textRange.toStruct()) } 
         unsafe{
-            rgfFree(CPointer<Unit>(localeNameC))
+            ruFree(CPointer<Unit>(localeNameC))
         }
         return retv
     }
@@ -507,7 +507,7 @@ public open class TextLayout <: TextFormat{
             if(unsafe{ rApiTxtLayoutGetFontFamilyName(objPtr,currentPosition,fontFamilyName,nameSize,textRange) }){
                 unsafe{ fontFamilyName.write(Int64(nameSize - 1),0) }
                 let retv:RangeName = RangeName(
-                    name:unsafe{ rgfWcharStrToCharStr(fontFamilyName) },
+                    name:unsafe{ ruWStrToStr(fontFamilyName) },
                     range:unsafe{ textRange.read() }.toClass()
                 )
                 unsafe{
@@ -541,10 +541,10 @@ public open class TextLayout <: TextFormat{
     */
     public func setFontFamilyName(fontFamilyName:String,textRange:TextRange):Bool{ 
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let fontFamilyNameC:CPointer<WCHAR> = unsafe{ rgfStrToWcharStr(fontFamilyName) }
+        let fontFamilyNameC:CPointer<WCHAR> = unsafe{ ruStrToWStr(fontFamilyName) }
         let retv:Bool = unsafe{ rApiTxtLayoutSetFontFamilyName(objPtr,fontFamilyNameC,textRange.toStruct()) } 
         unsafe{
-            rgfFree(CPointer<Unit>(fontFamilyNameC))
+            ruFree(CPointer<Unit>(fontFamilyNameC))
         }
         return retv
     }

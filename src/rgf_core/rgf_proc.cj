@@ -62,7 +62,7 @@ public open class EvCreate <: EvCore{
     public init (uMsg:UInt32, wParam:UInt64, lParam:Int64){
         super(uMsg ,wParam,lParam)
         if(lParam != 0){
-            let ptr:CPointer<tagCREATESTRUCTA> = CPointer<tagCREATESTRUCTA>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+            let ptr:CPointer<tagCREATESTRUCTA> = CPointer<tagCREATESTRUCTA>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
             let stu:CREATESTRUCTA = unsafe{ ptr.read() }
             /*this.lpCreateParams = stu.lpCreateParams
             this.hInstance = stu.hInstance
@@ -74,8 +74,8 @@ public open class EvCreate <: EvCore{
             this.x = stu.x
             this.style = stu.style
             this.dwExStyle = stu.dwExStyle
-            this.lpszName = rgfWcharStrToCharStr(stu.lpszName).toString()
-            this.lpszClass = rgfWcharStrToCharStr(stu.lpszClass).toString()
+            this.lpszName = ruWStrToStr(stu.lpszName).toString()
+            this.lpszClass = ruWStrToStr(stu.lpszClass).toString()
         }else{
             /*this.lpCreateParams = LPVOID();
             this.hInstance = HINSTANCE();
@@ -240,7 +240,7 @@ public open class EvSetText <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x000C /*WM_SETTEXT*/,wParam,lParam)
-        str = rgfWcharStrToCharStr(LPWSTR(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))).toString()
+        str = ruWStrToStr(LPWSTR(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))).toString()
     }
 }
 public open class EvGetText <: EvCore{
@@ -256,9 +256,9 @@ public open class EvGetText <: EvCore{
     }
     public func postProcess(input:Int64):Int64{
         // 将传回的字符串按要求复制入指针
-        let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        let strPtr:LPWSTR = LPWSTR(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         let min = min(len,str.size / 2 + 1)
-        let strTmp:LPWSTR = rgfStrToWcharStr(str)
+        let strTmp:LPWSTR = ruStrToWStr(str)
         for(e in 0..(min - 1)){
             unsafe{ strPtr.write(e,strTmp.read(e)) }
         }
@@ -1098,8 +1098,8 @@ public open class EvSettingChange <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x001A /*WM_SETTINGCHANGE*/,wParam,lParam)
-        let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
-        section = rgfWcharStrToCharStr(strPtr).toString()
+        let strPtr:LPWSTR = LPWSTR(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
+        section = ruWStrToStr(strPtr).toString()
         flags = EmSpiFlags.num2e(ruRedefBit(wParam))
     }
 }
@@ -1109,8 +1109,8 @@ public open class EvDevModeChange <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x001B /*WM_DEVMODECHANGE*/,wParam,lParam)
-        let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
-        deviceName = rgfWcharStrToCharStr(strPtr).toString()
+        let strPtr:LPWSTR = LPWSTR(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
+        deviceName = ruWStrToStr(strPtr).toString()
     }
 }
 public open class EvActivateApp <: EvCore{
@@ -1277,7 +1277,7 @@ public open class EvGetMinMaxInfo <: EvCore{
     internal var Obj:MINMAXINFO;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0024 /*WM_GETMINMAXINFO*/,wParam,lParam)
-        ptr = CPointer<MINMAXINFO>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<MINMAXINFO>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
         ptReserved = Point.toClass(Obj.ptReserved)
         ptMaxSize = Point.toClass(Obj.ptMaxSize)
@@ -1326,7 +1326,7 @@ public open class EvDrawItem <: EvCore{
     internal var Obj:DRAWITEMSTRUCT;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x002B /*WM_DRAWITEM*/,wParam,lParam)
-        ptr = CPointer<DRAWITEMSTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<DRAWITEMSTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         id = wParam
@@ -1367,7 +1367,7 @@ public open class EvMeasureItem <: EvCore{
     internal var Obj:MEASUREITEMSTRUCT;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x002C /*WM_MEASUREITEM*/,wParam,lParam)
-        ptr = CPointer<MEASUREITEMSTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<MEASUREITEMSTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         id = wParam
@@ -1401,7 +1401,7 @@ public open class EvDeleteItem <: EvCore{
     internal var Obj:DELETEITEMSTRUCT;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x002D /*WM_DELETEITEM*/,wParam,lParam)
-        ptr = CPointer<DELETEITEMSTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<DELETEITEMSTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         id = wParam
@@ -2028,7 +2028,7 @@ public open class EvSetFont <: EvCore{
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0030 /*WM_SETFONT*/,wParam,lParam)
         if(wParam != 0){
-            font = rgfUll2Ptr(UIntNative(wParam))
+            font = ruUllToPtr(UIntNative(wParam))
         }else{
             font = None
         }
@@ -2092,7 +2092,7 @@ public open class EvCompareItem <: EvCore{
     internal var Obj:COMPAREITEMSTRUCT;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0039 /*WM_COMPAREITEM*/,wParam,lParam)
-        ptr = CPointer<COMPAREITEMSTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<COMPAREITEMSTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         id = wParam
@@ -2152,7 +2152,7 @@ public open class EvWindowPosChange <: EvCore{
     internal var Obj:WINDOWPOS;
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg, wParam,lParam)
-        ptr = CPointer<WINDOWPOS>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<WINDOWPOS>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         hwnd = Obj.hwnd.toUIntNative()
@@ -2183,7 +2183,7 @@ public open class EvCopyData <: EvCore{
     internal var Obj:COPYDATASTRUCT;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x004A /*WM_COPYDATA*/, wParam,lParam)
-        ptr = CPointer<COPYDATASTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<COPYDATASTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         srcHwnd = UIntNative(wParam)
@@ -2296,7 +2296,7 @@ public open class EvHelp <: EvCore{
     internal var Obj:HELPINFO;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0053 /*WM_HELP*/, wParam,lParam)
-        ptr = CPointer<HELPINFO>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<HELPINFO>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         size = Obj.cbSize
@@ -2401,7 +2401,7 @@ public open class EvStyleChange <: EvCore{
     @OverflowWrapping
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg, wParam,lParam)
-        ptr = CPointer<STYLESTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<STYLESTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         changeExStyle = (wParam & ruRedefBit<Int64,UInt64>(-20)/*GWL_EXSTYLE*/) != 0
@@ -2478,7 +2478,7 @@ public open class EvSetIcon <: EvCore{
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0080 /*WM_SETICON*/, wParam,lParam)
         iconType = EmIcon.num2e(UInt8(wParam))
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public open class EvCalcSize <: EvCore{
@@ -2504,7 +2504,7 @@ public open class EvCalcSize <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0083 /*WM_NCCALCSIZE*/, wParam,lParam)
-        ptr = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        ptr = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
 
         calcValidRects = wParam != 0
         if(calcValidRects){
@@ -2576,7 +2576,7 @@ public open class EvNcPaint <: EvCore{
     public let hdc:RgfHdc
     public init(hwnd:RgfHwnd, wParam:UInt64, lParam:Int64) {
         super(0x0085 /*WM_NCPAINT*/, wParam,lParam)
-        hdc = winGetDCEx(ruToHwnd(hwnd),HRGN(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))),0x00000001 | 0x00000080/*DCX_WINDOW|DCX_INTERSECTRGN*/).toUIntNative()
+        hdc = winGetDCEx(ruToHwnd(hwnd),HRGN(ruUllToPtr(ruInt64SafeToUIntNative(lParam))),0x00000001 | 0x00000080/*DCX_WINDOW|DCX_INTERSECTRGN*/).toUIntNative()
     }
     public func postProcess(hwnd:RgfHwnd){
         if(hdc != 0){
@@ -2614,7 +2614,7 @@ public open class EvGetDlgCode <: EvCore{
         if(lParam != 0){
             let tmpObj = EvGetDlgCodeSubStruct()
 
-            ptr = CPointer<MSG>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+            ptr = CPointer<MSG>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
             Obj = unsafe{ ptr.read() }
             tmpObj.hwnd = Obj.hwnd.toUIntNative()
             tmpObj.msg = Obj.message
@@ -2649,7 +2649,7 @@ public open class EvNcMouse <: EvCore{
         super(uMsg, wParam,lParam)
         key = EmKey.num2e(UInt8(wParam))
 
-        //let pt:POINTS = unsafe{ CPointer<POINTS>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))).read() }
+        //let pt:POINTS = unsafe{ CPointer<POINTS>(ruUllToPtr(ruInt64SafeToUIntNative(lParam))).read() }
         //point = Point(Int32(pt.x),Int32(pt.y))
         point = Point(
             winGetLParamX(lParam),
@@ -2706,7 +2706,7 @@ public open class EvInputDeviceChange <: EvCore{
     public init(wParam:UInt64, lParam:Int64) {
         super(0x00fe /*WM_INPUT_DEVICE_CHANGE*/, wParam,lParam)
         flag = EmInputDeviceChange.num2e(UInt8(wParam))
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public enum EmInput{
@@ -2738,7 +2738,7 @@ public open class EvInput <: EvCore{
     public init(wParam:UInt64, lParam:Int64) {
         super(0x00FF /*WM_INPUT*/, wParam,lParam)
         flag = EmInput.num2e(UInt8(wParam))
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public open class EvKey <: EvCore{
@@ -3093,7 +3093,7 @@ public open class EvMenuSelect <: EvCore{
         itemID = UInt32(LOWORD(wParam))
         flags = UInt32(HIWORD(wParam))
 
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public open class EvGesture <: EvCore{
@@ -3106,7 +3106,7 @@ public open class EvGesture <: EvCore{
         super(0x0119 /*WM_GESTURE*/,wParam,lParam)
         arguments = wParam
 
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public open class EvGestureNotify <: EvCore{
@@ -3121,7 +3121,7 @@ public open class EvGestureNotify <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x011A /*WM_GESTURENOTIFY*/, wParam,lParam)
-        ptr = CPointer<GESTURENOTIFYSTRUCT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<GESTURENOTIFYSTRUCT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         cbSize = Obj.cbSize
@@ -3182,7 +3182,7 @@ public open class EvMenuChar <: EvCore{
         char = UInt32(LOWORD(wParam))
         flags = UInt32(HIWORD(wParam))
 
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public enum EmMsgFilter{
@@ -3237,7 +3237,7 @@ public open class EvMenuIdx <: EvCore{
     public init(uMsg:UInt32, wParam:UInt64, lParam:Int64) {
         super(uMsg, wParam,lParam)
         index = UInt32(wParam)
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(lParam))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
 public enum EmMenuDragRet{
@@ -3274,7 +3274,7 @@ public open class EvMenuGetObject <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0124 /*WM_MENUGETOBJECT*/, wParam,lParam)
-        ptr = CPointer<MENUGETOBJECTINFO>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<MENUGETOBJECTINFO>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         dwFlags = Obj.dwFlags
@@ -3326,7 +3326,7 @@ public open class EvUnInitMenuPopup <: EvCore{
         super(0x0125 /*WM_UNINITMENUPOPUP*/,wParam,lParam)
         flags = UInt32(HIWORD(ruRedefBit(lParam)))
 
-        handle = rgfUll2Ptr(ruInt64SafeToUIntNative(ruRedefBit(wParam)))
+        handle = ruUllToPtr(ruInt64SafeToUIntNative(ruRedefBit(wParam)))
     }
 }
 public open class EvUIState <: EvCore{
@@ -3469,7 +3469,7 @@ public open class EvNextMenu <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0213 /*WM_NEXTMENU*/, wParam,lParam)
-        ptr = CPointer<MDINEXTMENU>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<MDINEXTMENU>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         key = EmKey.num2e(UInt8(wParam))
@@ -3536,7 +3536,7 @@ public open class EvSizing <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0214 /*WM_SIZING*/, wParam,lParam)
-        ptr = CPointer<RECT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<RECT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         let Obj:RECT = unsafe{ ptr.read() }
 
         edge = EmSizeEdge.num2e(UInt8(wParam))
@@ -3564,7 +3564,7 @@ public open class EvMoving <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0214 /*WM_SIZING*/, wParam,lParam)
-        ptr = CPointer<RECT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<RECT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         let Obj:RECT = unsafe{ ptr.read() }
 
         rect = Rect.toClass(Obj)
@@ -3764,7 +3764,7 @@ public open class EvMDICreate <: EvCore{
     public init (wParam:UInt64, lParam:Int64){
         super(0x0220 /*WM_MDICREATE*/,wParam,lParam)
         if(lParam != 0){
-            let ptr:CPointer<MDICREATESTRUCTW> = CPointer<MDICREATESTRUCTW>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+            let ptr:CPointer<MDICREATESTRUCTW> = CPointer<MDICREATESTRUCTW>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
             let stu:MDICREATESTRUCTW = unsafe{ ptr.read() }
             this.owner = stu.hOwner
             this.cy = stu.cy
@@ -3772,8 +3772,8 @@ public open class EvMDICreate <: EvCore{
             this.y = stu.y
             this.x = stu.x
             this.style = stu.style
-            this.szTitle = rgfWcharStrToCharStr(stu.szTitle).toString()
-            this.szClass = rgfWcharStrToCharStr(stu.szClass).toString()
+            this.szTitle = ruWStrToStr(stu.szTitle).toString()
+            this.szClass = ruWStrToStr(stu.szClass).toString()
             this.paramL = stu.lParam
         }else{
             this.owner = CPointer<Unit>()
@@ -3848,15 +3848,15 @@ public open class EvMDISetMenu <: EvCore{
     public let lHwnd:CPointer<Unit>
     public init (wParam:UInt64, lParam:Int64){
         super(0x0230/*WM_MDISETMENU*/,wParam,lParam)
-        wHwnd = rgfUll2Ptr(UIntNative(wParam))
-        lHwnd = rgfUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
+        wHwnd = ruUllToPtr(UIntNative(wParam))
+        lHwnd = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
 public open class EvDropFiles <: EvCore{
     public let hDropInfo:CPointer<Unit>
     public init (wParam:UInt64, lParam:Int64){
         super(0x0233/*WM_DROPFILES*/,wParam,lParam)
-        hDropInfo = rgfUll2Ptr(UIntNative(wParam))
+        hDropInfo = ruUllToPtr(UIntNative(wParam))
     }
 }
 /*
@@ -3923,7 +3923,7 @@ public open class EvTouch <: EvCore{
     public init (wParam:UInt64, lParam:Int64){
         super(0x0240/*WM_TOUCH*/,wParam,lParam)
         nInputsCount = UInt32(wParam)
-        handle = rgfUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
+        handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
 public open class EvNcPointer <: EvCore{
@@ -4026,7 +4026,7 @@ public open class EvTouchHitTesting <: EvCore{
     @OverflowWrapping
     public init(wParam:UInt64, lParam:Int64) {
         super(0x024d /*WM_TOUCHHITTESTING*/, wParam,lParam)
-        ptr = CPointer<TOUCH_HIT_TESTING_INPUT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<TOUCH_HIT_TESTING_INPUT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
 
         pointerId = Obj.pointerId
@@ -4079,7 +4079,7 @@ public open class EvImeSelect <: EvCore{
     public init( wParam:UInt64, lParam:Int64) {
         super(0x0285/*WM_IME_SELECT*/, wParam,lParam)
         select = wParam != 0
-        handle = rgfUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
+        handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
 public open class EvNcMouseHit <: EvCore{
@@ -4170,7 +4170,7 @@ public open class EvDpiChanged <: EvCore{
         super(0x02e0 /*WM_DPICHANGED*/, wParam,lParam)
         dpiX = UInt32(LOWORD(ruRedefBit(wParam)))
         dpiY = UInt32(HIWORD(ruRedefBit(wParam)))
-        let ptr:CPointer<RECT> = CPointer<RECT>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        let ptr:CPointer<RECT> = CPointer<RECT>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         let Obj:RECT = unsafe{ ptr.read() }
         rect = Rect.toClass(Obj)
     }
@@ -4185,7 +4185,7 @@ public open class EvGetDpiScaledSize <: EvCore{
         super(0x02e4 /*WM_GETDPISCALEDSIZE*/, wParam,lParam)
         dpi = UInt32(wParam)
 
-        ptr = CPointer<SIZE>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<SIZE>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         size = Size.toClass(unsafe{ ptr.read() })
     }
     public func postProcess(){
@@ -4305,7 +4305,7 @@ public open class EvPaintClipboard <: EvCore{
         super(0x0309 /*WM_PAINTCLIPBOARD*/,wParam,lParam)
         hwnd = UIntNative(wParam)
 
-        handle = rgfUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
+        handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
 public open class EvScrollClipboard <: EvCore{
@@ -4337,7 +4337,7 @@ public open class EvSizeClipboard <: EvCore{
         super(0x030B /*WM_SIZECLIPBOARD*/, wParam,lParam)
         hwnd = UIntNative(wParam)
 
-        handle = rgfUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
+        handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
 public open class EvAskCbFormatName <: EvCore{
@@ -4349,9 +4349,9 @@ public open class EvAskCbFormatName <: EvCore{
     }
     public func postProcess(){
         // 将传回的字符串按要求复制入指针
-        let strPtr:LPWSTR = LPWSTR(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        let strPtr:LPWSTR = LPWSTR(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         let min = min(ruRedefBit(wParam),name.size / 2 + 1)
-        let strTmp:LPWSTR = rgfStrToWcharStr(name)
+        let strTmp:LPWSTR = ruStrToWStr(name)
         for(e in 0..(min - 1)){
             unsafe{ strPtr.write(e,strTmp.read(e)) }
         }
@@ -4491,7 +4491,7 @@ public open class EvGetTitleBarInfoEx <: EvCore{
     internal var Obj:TITLEBARINFOEX;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x033f /*WM_GETTITLEBARINFOEX*/,wParam,lParam)
-        ptr = CPointer<TITLEBARINFOEX>(rgfUll2Ptr(ruInt64SafeToUIntNative(lParam)))
+        ptr = CPointer<TITLEBARINFOEX>(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))
         Obj = unsafe{ ptr.read() }
         let tmp = Box(Obj)
 

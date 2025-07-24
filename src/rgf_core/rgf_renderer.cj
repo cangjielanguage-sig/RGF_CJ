@@ -497,7 +497,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     */
     public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,uri:String, format:ImgFormat):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let str:LPWSTR = unsafe{ ruStrToWStr(uri) }
         let tmp:Bool = unsafe{ rApiSfcutsClassSaveSurfaceToFile(objPtr,left,top,width,height, str, ImgFormat.e2Num(format)) }
         unsafe{
             rApiReleaseWcharStr(str)
@@ -597,7 +597,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     */
     public func saveImgToFile(left:Int32, top:Int32, width:Int32, height:Int32,img:Image,uri:String, format:ImgFormat):Bool{
         if(!isValid() || !img.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let str:LPWSTR = unsafe{ ruStrToWStr(uri) }
         var tmp:Bool = false
         if(img.objType == SfcSubObjType.Bitmap){
             tmp = unsafe{ rApiSfcutsClassSaveBitmapToFile(objPtr,left,top,width,height,img.objPtr,str, ImgFormat.e2Num(format)) }
@@ -979,7 +979,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     // 创建位图(从文件)
     public func createBitmapFromFile(uri:String):Bitmap{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let uriPtr:LPWSTR = unsafe{ ruStrToWStr(uri) }
         let tmp:Bitmap = Bitmap(unsafe{ rApiDctClassCreateBitmapFromFile(objPtr,uriPtr) })
         unsafe{
             rApiReleaseWcharStr(uriPtr)
@@ -989,7 +989,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func createBitmapFromFile(ref:Bitmap,uri:String):SurfaceCore{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let uriPtr:LPWSTR = unsafe{ ruStrToWStr(uri) }
         ref.objPtr = unsafe{ rApiDctClassCreateBitmapFromFile(objPtr,uriPtr) }
         unsafe{
             rApiReleaseWcharStr(uriPtr)
@@ -1111,8 +1111,8 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     // 创建文本格式
     public func createTextFormat(size:Float32,familyName!:String = "",locale!:String = "",weight!:FontWeight = FontWeight.Normal,style!:FontStyle = FontStyle.Normal,stretch!:FontStretch = FontStretch.Normal):TextFormat{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let fName:LPWSTR = unsafe{ rgfStrToWcharStr(familyName) }
-        let locName:LPWSTR = unsafe{ rgfStrToWcharStr(locale) }
+        let fName:LPWSTR = unsafe{ ruStrToWStr(familyName) }
+        let locName:LPWSTR = unsafe{ ruStrToWStr(locale) }
         let tmp:TextFormat = TextFormat(unsafe{ 
             rApiDctClassCreateTextFormat(
                 objPtr,
@@ -1134,8 +1134,8 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func createTextFormat(ref:TextFormat,size:Float32,familyName!:String = "",locale!:String = "",weight!:FontWeight = FontWeight.Normal,style!:FontStyle = FontStyle.Normal,stretch!:FontStretch = FontStretch.Normal):SurfaceCore{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        let fName:LPWSTR = unsafe{ rgfStrToWcharStr(familyName) }
-        let locName:LPWSTR = unsafe{ rgfStrToWcharStr(locale) }
+        let fName:LPWSTR = unsafe{ ruStrToWStr(familyName) }
+        let locName:LPWSTR = unsafe{ ruStrToWStr(locale) }
         ref.objPtr = unsafe{ 
             rApiDctClassCreateTextFormat(
                 objPtr,
@@ -1157,7 +1157,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     // 创建文本布局
     public func createTextLayout(string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):TextLayout{
         if(!isValid() || !format.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let str:LPWSTR = unsafe{ rgfStrToWcharStr(string) }
+        let str:LPWSTR = unsafe{ ruStrToWStr(string) }
         let tmp:TextLayout = TextLayout(unsafe{ 
                 rApiDctClassCreateTextLayout(
                     objPtr,str,rApiWcharslen(str),format.objPtr,maxWidth,maxHeight
@@ -1176,7 +1176,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func createTextLayout(ref:TextLayout,string:String,format:TextFormat,maxWidth:Float32,maxHeight:Float32):SurfaceCore{
         if(!isValid() || !format.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
-        let str:LPWSTR = unsafe{ rgfStrToWcharStr(string) }
+        let str:LPWSTR = unsafe{ ruStrToWStr(string) }
         ref.objPtr = unsafe{ 
             rApiDctClassCreateTextLayout(
                 objPtr,str,rApiWcharslen(str),format.objPtr,maxWidth,maxHeight

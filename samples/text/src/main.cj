@@ -14,7 +14,7 @@ main(): Int64 {
     rgfMain(
         {=>
             //1. 注册窗口类
-            rgfRegisterWinClass(winClass,"GF_",
+            rwRegister(winClass,"GF_",
                 WinClassStyle.DblClks | 
                 WinClassStyle.HRedraw | 
                 WinClassStyle.VRedraw
@@ -31,7 +31,7 @@ main(): Int64 {
             //3. 确保窗口被释放(安全释放)
             /*mainWin.destroyWin();*/
             //4. 注销窗口类
-            rgfUnregisterWinClass(winClass)
+            rwUnregister(winClass)
         }
     )
     return 0

@@ -45,7 +45,7 @@ public open class BindSurface <: SurfaceCore {
         if(isValid()){ return true }
         this.objPtr = unsafe { 
             rApiBSfcClassCreate (
-                HDC(rgfUll2Ptr(hdc)),
+                HDC(ruUllToPtr(hdc)),
                 width , height ,
                 dpiX , dpiY , 
                 match(substrate){

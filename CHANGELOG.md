@@ -1,3 +1,20 @@
+# [2.1.0]
+
+## Feature
+
++ 新增 Safe<T> 泛型，实现 GC 自动接管设备无关资源
++ 优化函数命名：ruStrToWStr（原：rgfStrToWcharStr）
++ 优化函数命名：ruWStrToStr（原：rgfWcharStrToCharStr）
++ 优化函数命名：ruFree（原：rgfFree）
++ 优化函数命名：ruWStrlen（原：rgfWcharslen）
++ 优化函数命名：ruUllToPtr（原：rgfUll2Ptr）
++ 优化函数命名：ruLlToPtr（原：rgfll2Ptr）
++ 优化函数命名：ruTween（原：rgfTween）
++ 优化函数命名：rsInitialize（原：rgfInitialize）
++ 优化函数命名：rsDestroy（原：rgfDestroy）
++ 优化函数命名：rwRegister（原：rgfRegisterWinClass）
++ 优化函数命名：rwUnregister（原：rgfUnregisterWinClass）
+
 # [2.0.6]
 
 ## Feature

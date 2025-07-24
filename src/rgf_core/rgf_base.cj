@@ -148,14 +148,14 @@ internal class InitAutomaton{
     public let contextPtr:ContextPtr;
     init() {
         // 初始化RGF绘制库
-        contextPtr = rgfInitialize()
+        contextPtr = rsInitialize()
     }
     ~init(){
         // 关闭初始化的资源
         // GC释放具有不确定性，以下部分大概率不会被执行
         // 显式释放是一个好习惯，不过为了让设备无关资源能更好的加载
         // 选择此处全局只使用一次的资源交由系统释放
-        rgfDestroy(contextPtr);
+        rsDestroy(contextPtr);
     }
 }
 let initAutomaton:InitAutomaton = InitAutomaton()
@@ -596,7 +596,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     ):HWND{
         //if(context.isNone()){ return HWND() } // 交由 createWin 中的卫语句处理
         if(gfState == GFState.Initialized){
-            let winName:LPWSTR = unsafe{ rgfStrToWcharStr(lpWindowName) }
+            let winName:LPWSTR = unsafe{ ruStrToWStr(lpWindowName) }
             // 若启动定时器定时渲染，则禁止系统渲染消息触发渲染
             //if(drawInterval > 0){ unsafe{ rApiGfClassDisableWinRenderEvent(basePackage,true) } }
             refreshInterval = drawInterval;
@@ -642,7 +642,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         drawInterval:UInt32
     ):HWND{
         if(gfState == GFState.Initialized){
-            let winName:LPWSTR = unsafe{ rgfStrToWcharStr(lpWindowName) }
+            let winName:LPWSTR = unsafe{ ruStrToWStr(lpWindowName) }
             // 若启动定时器定时渲染，则禁止系统渲染消息触发渲染
             //if(drawInterval > 0){ unsafe{ rApiGfClassDisableWinRenderEvent(basePackage,true) } }
             refreshInterval = drawInterval;
@@ -740,7 +740,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                     haveMainWin = true
                 } 
             }
-            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(rgfUll2Ptr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,drawInterval).toUIntNative()
+            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(ruUllToPtr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,drawInterval).toUIntNative()
         }
         return 0
     }
@@ -1193,7 +1193,7 @@ public interface IWinMethod {
         return unsafe{ 
             winSetWindowPos(
                 hwnd,
-                if(top){ HWND(rgfll2Ptr(-1)) }else{ HWND(rgfll2Ptr(-2)) },
+                if(top){ HWND(ruLlToPtr(-1)) }else{ HWND(ruLlToPtr(-2)) },
                 0,0,0,0,
                 0x0002/*SWP_NOMOVE*/ | 0x0001/*SWP_NOSIZE*/
             ) 
@@ -1423,12 +1423,12 @@ internal func rgfCreateFunc():Unit{
     rgfCallBackCreate?();
 }
 /** RGF销毁调用 */
-internal func rgfDestroyFunc():Unit{
+internal func rsDestroyFunc():Unit{
     rgfCallBackDestroy?();
     // 开始善后
     
     // 清理所有记录在案，未被释放的窗口类
-    rgfClearAllWinClass()
+    rwClearAllWinClass()
 }
 
 @C
@@ -1439,7 +1439,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 消息缓存对象
     let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
     // 初始化RGF绘制库
-    // let contextPtr:ContextPtr = rgfInitialize()
+    // let contextPtr:ContextPtr = rsInitialize()
     // 创建上下文对象
     context = Context(initAutomaton.contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
@@ -1464,18 +1464,18 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
         winDispatchMessage(msg);
     }
     // --------------------------- 窗口相关资源销毁{
-    rgfDestroyFunc()
+    rsDestroyFunc()
     // --------------------------- }
     // 释放上下文
     context = None
     // 释放RGF绘制库
-    // rgfDestroy(contextPtr);
+    // rsDestroy(contextPtr);
     unsafe{ 
         // 销毁前方创建的消息资源
         LibC.free<MSG>(msg)
     }
     // 关闭初始化的资源(由全局初始化自动机接管)
-    //rgfDestroy(contextPtr);
+    //rsDestroy(contextPtr);
 
     // 清理全局依赖
     rgfCallBackCreate = Option<()->Unit>.None

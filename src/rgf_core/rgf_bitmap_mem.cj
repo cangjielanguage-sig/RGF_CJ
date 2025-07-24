@@ -55,7 +55,7 @@ public open class MemBitmap <: SfcSubObjBase{
     public init(uri:String){
         super(CPointer<Unit>(),SfcSubObjType.MemBitmap)
         objPtr = unsafe{ rApiMemBmpClassCreate() }
-        let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let uriPtr:LPWSTR = unsafe{ ruStrToWStr(uri) }
         unsafe{ rApiMemBmpClassLoadFromFile(objPtr,uriPtr) }
         unsafe{
             rApiReleaseWcharStr(uriPtr)
@@ -69,7 +69,7 @@ public open class MemBitmap <: SfcSubObjBase{
     */
     public func loadFromFile (uri:String):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let uriPtr:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let uriPtr:LPWSTR = unsafe{ ruStrToWStr(uri) }
         let tmp:Bool = unsafe{ rApiMemBmpClassLoadFromFile(objPtr,uriPtr) }
         unsafe{
             rApiReleaseWcharStr(uriPtr)
@@ -92,7 +92,7 @@ public open class MemBitmap <: SfcSubObjBase{
     */
     public func saveToFile (uri:String, format:ImgFormat):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let str:LPWSTR = unsafe{ rgfStrToWcharStr(uri) }
+        let str:LPWSTR = unsafe{ ruStrToWStr(uri) }
         let tmp:Bool = unsafe{ rApiMemBmpClassSaveToFile(objPtr, str, ImgFormat.e2Num(format)) }
         unsafe{
             rApiReleaseWcharStr(str)

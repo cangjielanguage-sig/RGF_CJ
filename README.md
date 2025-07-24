@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.0.6-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.1.0-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.58.3~1.0 LTS-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -82,8 +82,12 @@ GUI控件可见仓库：[链接 RGF_UI](https://gitcode.com/raozj/RGF_UI)
  │  ├┈*.dll
  ├─src/ ----------------------------------------# 源码目录
  │  ├┈rgf.cj
- │  └─rgf_core/ --------------------------------# RGF库核心
- │     └─win_def/ ------------------------------# Windows平台接口封装
+ │  ├─rgf_core/ --------------------------------# RGF库核心
+ │  ├─rgf_cursor/ ------------------------------# 光标管理
+ │  ├─rgf_icon/ --------------------------------# ICON图标管理
+ │  ├─rgf_menu/ --------------------------------# 菜单管理
+ │  ├─win_def/ ---------------------------------# Windows平台接口封装
+ │  └─win_imm/ ---------------------------------# Windows平台输入法管理
  └─test/ ---------------------------------------# 测试相关源码
 ```
 
@@ -141,10 +145,12 @@ cjpm build
             //3. 注册窗口类
             //4. 创建窗口
         },
+        /* 可省略
         {=>
-            //5. 释放窗口 (可省略)
+            //5. 释放窗口 
             //6. 注销窗口类
         }
+        */
     )
     ```
 
@@ -157,7 +163,7 @@ cjpm build
     // 此变量置于RgfMain函数之前的公共域内
     let winClass:WinContext = WinContext()
     // 此方法置入RgfMain函数第一个Lambda中
-    rgfRegisterWinClass(winClass,"窗口类名",/* style */)
+    rwRegister(winClass,"窗口类名",/* style */)
     ```
 
 3. 创建自己的窗口类
@@ -176,7 +182,7 @@ cjpm build
     winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口风格)
     ```
 
-4. 释放资源
+4. 释放资源（此步可省略）
 
     程序执行结束后需要释放注册的资源，示例代码如下：<br/>
 
@@ -190,7 +196,7 @@ cjpm build
     */
     winExample.destroyWin();
     // 此方法置入RgfMain函数第二个Lambda中
-    rgfUnregisterWinClass(winClass)
+    rwUnregister(winClass)
     ```
 
 ## 约束与限制

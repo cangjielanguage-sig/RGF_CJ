@@ -103,7 +103,7 @@ public open class Icon <: IObjLink {
             case IconType.Cursor => true
             case _=> false
         }){
-            let hwnd:HWND = HWND(rgfUll2Ptr(hWnd))
+            let hwnd:HWND = HWND(ruUllToPtr(hWnd))
             // 设置大图标
             winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
             // 设置小图标
@@ -138,7 +138,7 @@ public open class Icon <: IObjLink {
             case IconType.Cursor => true
             case _=> false
         }){
-            Icon(HANDLE(winSetCursor(HCURSOR(rgfUll2Ptr(this.handle.toUIntNative())))),IconType.Cursor)
+            Icon(HANDLE(winSetCursor(HCURSOR(ruUllToPtr(this.handle.toUIntNative())))),IconType.Cursor)
         }
         return None
     }

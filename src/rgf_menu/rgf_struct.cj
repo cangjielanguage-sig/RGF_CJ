@@ -118,7 +118,7 @@ public class MenuItemInfo <: ToString{
         tmp.hbmpUnchecked = hbmpUnchecked
         tmp.dwItemData = dwItemData
         let box:Box<MENUITEMINFOW> = Box(tmp)
-        let cStr = rgfStrToWcharStr(dwTypeData)
+        let cStr = ruStrToWStr(dwTypeData)
         tmp.dwTypeData = cStr
         tmp.cch = cch
         tmp.hbmpItem = hbmpItem
@@ -127,12 +127,12 @@ public class MenuItemInfo <: ToString{
     }
     internal func postProcess(ref:MENUITEMINFOW){
         // 上方申请的空间在此释放
-        rgfFree(CPointer<Unit>(ref.dwTypeData))
+        ruFree(CPointer<Unit>(ref.dwTypeData))
     }
     internal static func toClass(val:MENUITEMINFOW):MenuItemInfo{
         return MenuItemInfo(
             val.fMask,val.fType,val.fState,val.wID,val.hSubMenu,val.hbmpChecked,
-            val.hbmpUnchecked,val.dwItemData,rgfWcharStrToCharStr(val.dwTypeData),val.cch,val.hbmpItem
+            val.hbmpUnchecked,val.dwItemData,ruWStrToStr(val.dwTypeData),val.cch,val.hbmpItem
         )
     }
     public override func toString():String{

@@ -32,7 +32,7 @@ foreign func rApiCharStrToWcharStr (content:CString):LPWSTR;
 *  @return 宽字符串指针
 *  @note 本函数创建的字符串需要使用  rgfReleaseWcharStr() 方法释放
 */
-public func rgfStrToWcharStr (str: String):LPWSTR{
+public func ruStrToWStr (str: String):LPWSTR{
     let tmp:CString = unsafe{ LibC.mallocCString(str) }
     let wchar:LPCWSTR = unsafe{ rApiCharStrToWcharStr(tmp) }
     unsafe{ LibC.free(tmp) }
@@ -46,10 +46,10 @@ foreign func rApiWcharStrToCharStr (content:LPWSTR):CString;
 *  @param str 宽字符串指针
 *  @return 仓颉字符串
 */
-public func rgfWcharStrToCharStr (str: LPWSTR):String{
+public func ruWStrToStr (str: LPWSTR):String{
     let char:CString = unsafe{ rApiWcharStrToCharStr(str) }
     let wchar:String = char.toString()
-    unsafe{ rgfFree(CPointer<Unit>(char.getChars())) }
+    unsafe{ ruFree(CPointer<Unit>(char.getChars())) }
     return wchar
 }
 
@@ -57,18 +57,18 @@ public func rgfWcharStrToCharStr (str: LPWSTR):String{
 foreign func rApiFree (cPtr:CPointer<Unit>):Unit;
 /**
 *  @brief 释放宽字符串
-*  本函数用于释放 rgfStrToWcharStr 函数申请的内存空间
+*  本函数用于释放 ruStrToWStr 函数申请的内存空间
 *  @param cPtr 宽字符串指针
 */
-public func rgfFree (cPtr:CPointer<Unit>):Unit{ unsafe{ rApiFree(cPtr) } }
-protected func rApiReleaseWcharStr(cPtr:LPWSTR):Unit{ unsafe{ rgfFree(CPointer<Unit>(cPtr)) } }
+public func ruFree (cPtr:CPointer<Unit>):Unit{ unsafe{ rApiFree(cPtr) } }
+protected func rApiReleaseWcharStr(cPtr:LPWSTR):Unit{ unsafe{ ruFree(CPointer<Unit>(cPtr)) } }
 @CallingConv[STDCALL]
 foreign func rApiWcharslen(wcharPtr:LPWSTR):UInt32
 /**
 *  @brief 获取C宽字符串长度
 *  @return 字符串长度（宽字符数）
 */
-public func rgfWcharslen(wcharPtr:LPWSTR):UInt32{ unsafe{ rApiWcharslen(wcharPtr) } }
+public func ruWStrlen(wcharPtr:LPWSTR):UInt32{ unsafe{ rApiWcharslen(wcharPtr) } }
 
 @CallingConv[STDCALL]
 @FastNative
@@ -79,7 +79,7 @@ foreign func rApiUll2Ptr(ptrVal:UIntNative):CPointer<Unit>
 *  @param ptrVal 指针地址
 *  @return 指针
 */
-public func rgfUll2Ptr(ptrVal:UIntNative):CPointer<Unit>{ unsafe{ rApiUll2Ptr(ptrVal) } }
+public func ruUllToPtr(ptrVal:UIntNative):CPointer<Unit>{ unsafe{ rApiUll2Ptr(ptrVal) } }
 
 @CallingConv[STDCALL]
 @FastNative
@@ -90,7 +90,7 @@ foreign func rApill2Ptr(ptrVal:IntNative):CPointer<Unit>
 *  @param ptrVal 指针地址
 *  @return 指针
 */
-public func rgfll2Ptr(ptrVal:IntNative):CPointer<Unit>{ unsafe{ rApill2Ptr(ptrVal) } }
+public func ruLlToPtr(ptrVal:IntNative):CPointer<Unit>{ unsafe{ rApill2Ptr(ptrVal) } }
 
 @CallingConv[STDCALL]
 foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Float32, CurveType:UInt8):Float32;
@@ -103,7 +103,7 @@ foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Floa
 *  @param curveType   缓动函数类型
 *  @return 指针
 */
-public func rgfTween(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:Tween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,Tween.e2Num(curveType)) } }
+public func ruTween(percentage:Float32, startValue:Float32, targetValue:Float32, curveType:Tween):Float32{ unsafe{ rApiTween(percentage,startValue,targetValue,Tween.e2Num(curveType)) } }
 
 @CallingConv[STDCALL]
 foreign func rApiSetCurrentDirectoryToExe():Unit;
@@ -119,9 +119,9 @@ foreign func rApiInitialize ():ContextPtr;
 /**
 *  @brief RGF绘制库全局初始化
 *  @return Token RGF全局上下文
-*  本函数创建的上下文环境需要使用 rgfDestroy() 方法释放
+*  本函数创建的上下文环境需要使用 rsDestroy() 方法释放
 */
-public func rgfInitialize():ContextPtr{ unsafe{ rApiInitialize() } };
+public func rsInitialize():ContextPtr{ unsafe{ rApiInitialize() } };
 @CallingConv[STDCALL]
 foreign func rApiDestroy (token:ContextPtr):Bool;
 /**
@@ -129,7 +129,7 @@ foreign func rApiDestroy (token:ContextPtr):Bool;
 *  @param token RGF库全局上下文
 *  @return 是否成功释放
 */
-public func rgfDestroy (token:ContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
+public func rsDestroy (token:ContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
 
 // -------------------------------------------------------------------------------------------------------- 窗口类管理
 
@@ -144,12 +144,12 @@ foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBa
 *  @param hbrBackground    窗口背景画刷(默认 NULL_BRUSH)
 *  @note 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
 */
-public func rgfRegisterWinClass (ctxt:WinContext,className:String/*, hInstance:Context*/, style:UInt32, hbrBackground!:Int32 = 5/*NULL_BRUSH*/):Bool{ 
-    let str:LPWSTR = unsafe{ rgfStrToWcharStr(className) }
+public func rwRegister (ctxt:WinContext,className:String/*, hInstance:Context*/, style:UInt32, hbrBackground!:Int32 = 5/*NULL_BRUSH*/):Bool{ 
+    let str:LPWSTR = unsafe{ ruStrToWStr(className) }
     if(context.isSome()){
         ctxt.winClassCTxtPtr = unsafe{ rApiRegisterWinClass(str,context.getOrThrow().hInst,hbrBackground,style) } 
         unsafe{
-            rgfFree(CPointer<Unit>(str))
+            ruFree(CPointer<Unit>(str))
         }
         // 记录窗口类
         ctxt._className = className
@@ -167,7 +167,7 @@ foreign func rApiUnregisterWinClass (winClass:rwCtxt):Bool;
 *  @param hInstance        程序实例
 *  @note 凡注册的窗口类都应该由本方法注销
 */
-public func rgfUnregisterWinClass (ctxt:WinContext):Bool{
+public func rwUnregister (ctxt:WinContext):Bool{
     let retv = unsafe{ rApiUnregisterWinClass(ctxt.winClassCTxtPtr) } 
     if(retv && staticWinClassMap.contains(ctxt._className)){
         staticWinClassMap.remove(ctxt._className)
@@ -178,12 +178,12 @@ public func rgfUnregisterWinClass (ctxt:WinContext):Bool{
 /**
 * 清理所有被注册的、记录在案的窗口类
 */
-protected func rgfClearAllWinClass():Unit{
+protected func rwClearAllWinClass():Unit{
     let tmp = staticWinClassMap.clone()
     staticWinClassMap.clear()
     for(e in tmp){
         // 返回false代表窗口类已释放，此时结构体本就无效，无关心
-        rgfUnregisterWinClass(e[1])
+        rwUnregister(e[1])
     }
 }
 
