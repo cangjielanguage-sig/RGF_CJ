@@ -47,11 +47,11 @@ public macro LifeCycle(input: Tokens): Tokens {
             match(resTp){
                 case ResType.Dependent => {=>
                     resDependent.add(varDecl.identifier.value)
-                }
+                }()
                 case ResType.Independent => {=>
                     resIndependent.add(varDecl.identifier.value)
-                }
-            }()
+                }()
+            }
         })
         // 获取需要跳过的内层宏
         let skipMsg = getChildMessages(FUNC_NAME_SKIP)
