@@ -32,7 +32,7 @@ public open class Cursor{
     *  @return 显示计数
     */
     public static func show(show:Bool):Int32{
-        winShowCursor(show)
+        wShowCursor(show)
     }
     /**
     *  @brief 设置或获取光标位置信息
@@ -41,21 +41,21 @@ public open class Cursor{
     */
     public static mut prop pos:Point{
         set(v){
-            if(!winSetCursorPos(v.x,v.y)){
-                throw WinException(winGetLastError())
+            if(!wSetCursorPos(v.x,v.y)){
+                throw WinException(wGetLastError())
             }
         }
         get(){ 
             let pos:CPointer<POINT> = unsafe{ LibC.malloc<POINT>() }
             var retv:Option<Point> = Option<Point>.None
-            if(winGetCursorPos(pos)){
+            if(wGetCursorPos(pos)){
                 retv = Point.toClass(unsafe{ pos.read() })
             }
             unsafe{ LibC.free<POINT>(pos) }
             if(retv.isSome()){
                 return retv.getOrThrow()
             }else{
-                throw WinException(winGetLastError())
+                throw WinException(wGetLastError())
             }
         }
     }
@@ -68,21 +68,21 @@ public open class Cursor{
         set(v){
             let rect:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
             unsafe{ rect.write(v.toStruct()) }
-            let retv = winClipCursor(rect)
+            let retv = wClipCursor(rect)
             unsafe{ LibC.free<RECT>(rect) }
             if(!retv){
-                throw WinException(winGetLastError())
+                throw WinException(wGetLastError())
             }
         }
         get(){ 
             let rect:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
-            let retb = winGetClipCursor(rect)
+            let retb = wGetClipCursor(rect)
             let retv = unsafe{ rect.read() }
             unsafe{ LibC.free<RECT>(rect) }
             if(retb){
                 return Rect.toClass(retv)
             }else{
-                throw WinException(winGetLastError())
+                throw WinException(wGetLastError())
             }
         }
     }
@@ -94,7 +94,7 @@ public open class Cursor{
     */
     public static prop cursor:Icon{
         get(){ 
-            Icon(HANDLE(winGetCursor()),IconType.Cursor)
+            Icon(HANDLE(wGetCursor()),IconType.Cursor)
         }
     }
     /**
@@ -105,7 +105,7 @@ public open class Cursor{
     public static func setCursor(h:Icon):Option<Icon>{
         let tmp = h.get(0).getOrThrow()
         if(let Some(cursor) <- (tmp as HANDLE)){
-            return Icon(HANDLE(winSetCursor(ruToHCursor(cursor.toUIntNative()))),IconType.Cursor)
+            return Icon(HANDLE(wSetCursor(ruToHCursor(cursor.toUIntNative()))),IconType.Cursor)
         }
         return None
     }
@@ -118,7 +118,7 @@ public open class Cursor{
     public static func setSystemCursor(h:Icon,id:SysCursorId):Unit{
         let tmp = h.get(0).getOrThrow()
         if(let Some(cursor) <- (tmp as HANDLE)){
-            winSetSystemCursor(ruToHCursor(cursor.toUIntNative()),SysCursorId.e2Num(id))
+            wSetSystemCursor(ruToHCursor(cursor.toUIntNative()),SysCursorId.e2Num(id))
         }
     }
 }

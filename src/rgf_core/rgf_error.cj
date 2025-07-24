@@ -95,7 +95,7 @@ public open class WinException <: Exception {
     }
     /**
     *  @brief 获取错误码
-    *  @return 错误码 (同 winGetLastError)
+    *  @return 错误码 (同 wGetLastError)
     */
     public open func getErrorCode():UInt32 {
         return errorCode

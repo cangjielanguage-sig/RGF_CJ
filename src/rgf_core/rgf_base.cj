@@ -411,7 +411,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             }
                             return retv;
                         }
-                        return winDefWindowProc(hwnd,uMsg,wParam,lParam);
+                        return wDefWindowProc(hwnd,uMsg,wParam,lParam);
                     },
                     // 窗口创建完成函数挂载
                     {cThis:CContext, hwnd:HWND=>
@@ -954,13 +954,13 @@ public interface IWinMethod {
     func getClientRect():Rect{ 
         let hwnd = ruToHwnd(hWnd)
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
-        let retv:Bool = winGetClientRect(hwnd,lpRect)
+        let retv:Bool = wGetClientRect(hwnd,lpRect)
         let retRect:RECT = unsafe{ lpRect.read() }
         unsafe{ LibC.free<RECT>(lpRect) }
         if(retv){
             return Rect.toClass(retRect)
         }else{
-            throw WinException(winGetLastError())
+            throw WinException(wGetLastError())
         }
     }
     /**
@@ -971,13 +971,13 @@ public interface IWinMethod {
     func getWindowRect():Rect{
         let hwnd = ruToHwnd(hWnd)
         let lpRect:LPRECT = unsafe{ LibC.malloc<RECT>() }
-        let retv:Bool = winGetWindowRect(hwnd,lpRect)
+        let retv:Bool = wGetWindowRect(hwnd,lpRect)
         let retRect:RECT = unsafe{ lpRect.read() }
         unsafe{ LibC.free<RECT>(lpRect) }
         if(retv){
             return Rect.toClass(retRect)
         }else{
-            throw WinException(winGetLastError())
+            throw WinException(wGetLastError())
         }
     }
     /**
@@ -989,7 +989,7 @@ public interface IWinMethod {
     func isChild(parent:WinCore):Bool{ 
         let hwnd = ruToHwnd(hWnd)
         if(parent.gfState >= GFState.Created){
-            return unsafe{ winIsChild(hwnd,unsafe { rApiGfClassGetHWND (parent.basePackage) }) } 
+            return unsafe{ wIsChild(hwnd,unsafe { rApiGfClassGetHWND (parent.basePackage) }) } 
         }
         throw Exception(rgfErrorWinUncreated)
     }
@@ -1009,7 +1009,7 @@ public interface IWinMethod {
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
     func isChild(parent:RgfHwnd):Bool{ 
-        return unsafe{ winIsChild(ruToHwnd(hWnd),ruToHwnd(parent)) } 
+        return unsafe{ wIsChild(ruToHwnd(hWnd),ruToHwnd(parent)) } 
     }
     /**
     *  @brief 获取当前窗口的父窗口
@@ -1018,7 +1018,7 @@ public interface IWinMethod {
     */
     func getParent():RgfHwnd{ 
         let hwnd = ruToHwnd(hWnd)
-        return unsafe{ winGetParent(hwnd).toUIntNative() } 
+        return unsafe{ wGetParent(hwnd).toUIntNative() } 
     }
     /**
     *  @brief 为窗口设置新父窗口
@@ -1029,7 +1029,7 @@ public interface IWinMethod {
     func setParent(parent:WinCore):RgfHwnd{ 
         let hwnd = ruToHwnd(hWnd)
         if(parent.gfState >= GFState.Created){
-            return unsafe{ winSetParent(hwnd,unsafe { rApiGfClassGetHWND (parent.basePackage) }).toUIntNative() } 
+            return unsafe{ wSetParent(hwnd,unsafe { rApiGfClassGetHWND (parent.basePackage) }).toUIntNative() } 
         }
         throw Exception(rgfErrorWinUncreated)
     }
@@ -1049,7 +1049,7 @@ public interface IWinMethod {
     *  @exception 若请求时窗口或父窗口未创建，则抛出异常
     */
     func setParent(parent:RgfHwnd):RgfHwnd{ 
-        return unsafe{ winSetParent(ruToHwnd(hWnd),unsafe { ruToHwnd (parent) }).toUIntNative() } 
+        return unsafe{ wSetParent(ruToHwnd(hWnd),unsafe { ruToHwnd (parent) }).toUIntNative() } 
     }
     /**
     *  @brief 设置窗口获得焦点
@@ -1058,7 +1058,7 @@ public interface IWinMethod {
     */
     func setFocus():RgfHwnd{ 
         let hwnd = ruToHwnd(hWnd)
-        return unsafe{ winSetFocus(hwnd).toUIntNative() } 
+        return unsafe{ wSetFocus(hwnd).toUIntNative() } 
     }
     /**
     *  @brief 获取当前持有焦点的窗口
@@ -1066,7 +1066,7 @@ public interface IWinMethod {
     *  @exception 若请求时窗口未创建，则抛出异常
     */
     func getFocus():RgfHwnd{
-        return unsafe{ winGetFocus().toUIntNative() } 
+        return unsafe{ wGetFocus().toUIntNative() } 
     }
     /**
     *  @brief 获取应该持有焦点的下一个窗口句柄
@@ -1076,11 +1076,11 @@ public interface IWinMethod {
     */
     func getNextFocus(previous:Bool):Option<RgfHwnd>{
         let hwnd = ruToHwnd(hWnd)
-        let phwnd = unsafe{ winGetParent(hwnd) } 
+        let phwnd = unsafe{ wGetParent(hwnd) } 
         if(phwnd.isNull()){
             return None
         }else{
-            let next = winGetNextDlgTabItem(phwnd,hwnd,previous)
+            let next = wGetNextDlgTabItem(phwnd,hwnd,previous)
             if(next.isNull()){ return None }
             return next.toUIntNative()
         }
@@ -1093,9 +1093,9 @@ public interface IWinMethod {
     */
     func mouseCapture():Bool{ 
         let hwnd = ruToHwnd(hWnd)
-        let ChWnd:HWND  = unsafe { winGetCapture() };
+        let ChWnd:HWND  = unsafe { wGetCapture() };
         if (ChWnd.toUIntNative() != hwnd.toUIntNative()) {
-            return unsafe{ winSetCapture(hwnd) } 
+            return unsafe{ wSetCapture(hwnd) } 
         }
         return false
     }
@@ -1106,9 +1106,9 @@ public interface IWinMethod {
     */
     func mouseRelease():Bool{ 
         let hwnd = ruToHwnd(hWnd)
-        let ChWnd:HWND  = unsafe { winGetCapture() };
+        let ChWnd:HWND  = unsafe { wGetCapture() };
         if (ChWnd.toUIntNative() == hwnd.toUIntNative()) {
-            return unsafe{ winReleaseCapture(hwnd) } 
+            return unsafe{ wReleaseCapture(hwnd) } 
         }
         return false
     }
@@ -1136,7 +1136,7 @@ public interface IWinMethod {
         }
         tmpObj.cbSize = 24
         unsafe{ tmp.write(tmpObj) }
-        let retv = winTrackMouseEvent(tmp)
+        let retv = wTrackMouseEvent(tmp)
         unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
         return retv
     }
@@ -1162,7 +1162,7 @@ public interface IWinMethod {
         }
         tmpObj.cbSize = 24
         unsafe{ tmp.write(tmpObj) }
-        let retv = winTrackMouseEvent(tmp)
+        let retv = wTrackMouseEvent(tmp)
         unsafe{ LibC.free<TRACKMOUSEEVENT>(tmp) }
         return retv
     }
@@ -1173,14 +1173,14 @@ public interface IWinMethod {
     */
     func setActiveWindow():RgfHwnd{ 
         let hwnd = ruToHwnd(hWnd)
-        return unsafe{ winSetActiveWindow(hwnd).toUIntNative() } 
+        return unsafe{ wSetActiveWindow(hwnd).toUIntNative() } 
     }
     /**
     *  @brief 获取当前激活的窗口句柄
     *  @return 窗口句柄
     */
     func getActiveWindow():RgfHwnd{
-        return unsafe{ winGetActiveWindow().toUIntNative() } 
+        return unsafe{ wGetActiveWindow().toUIntNative() } 
     }
     /**
     *  @brief 设置窗口置顶
@@ -1191,7 +1191,7 @@ public interface IWinMethod {
     func setWindowTop(top:Bool):Bool{ 
         let hwnd = ruToHwnd(hWnd)
         return unsafe{ 
-            winSetWindowPos(
+            wSetWindowPos(
                 hwnd,
                 if(top){ HWND(ruLlToPtr(-1)) }else{ HWND(ruLlToPtr(-2)) },
                 0,0,0,0,
@@ -1206,7 +1206,7 @@ public interface IWinMethod {
     */
     func enable(enable:Bool):Unit{
         let hwnd = ruToHwnd(hWnd)
-        unsafe{ winEnableWindow(hwnd,enable) } 
+        unsafe{ wEnableWindow(hwnd,enable) } 
     }
     /**
     *  @brief 获取窗口是否可用
@@ -1215,7 +1215,7 @@ public interface IWinMethod {
     */
     func isEnable():Bool{
         let hwnd = ruToHwnd(hWnd)
-        return unsafe{ winIsWindowEnabled(hwnd) } 
+        return unsafe{ wIsWindowEnabled(hwnd) } 
     }
     /**
     *  @brief 设置窗口是否显示
@@ -1225,7 +1225,7 @@ public interface IWinMethod {
     */
     func show(show:Bool,activate: Bool):Unit{
         let hwnd = ruToHwnd(hWnd)
-        unsafe{ winShowWindow(hwnd,if(show){ if(activate){1/*SW_SHOWNORMAL*/}else{4/*SW_SHOWNOACTIVATE*/} }else{ 0/*SW_HIDE*/ }) } 
+        unsafe{ wShowWindow(hwnd,if(show){ if(activate){1/*SW_SHOWNORMAL*/}else{4/*SW_SHOWNOACTIVATE*/} }else{ 0/*SW_HIDE*/ }) } 
     }
     /**
     *  @brief 获取窗口是否显示
@@ -1234,7 +1234,7 @@ public interface IWinMethod {
     */
     func isShow():Bool{
         let hwnd = ruToHwnd(hWnd)
-        return unsafe{ winIsWindowVisible(hwnd) } 
+        return unsafe{ wIsWindowVisible(hwnd) } 
     }
     /**
     *  @brief 移动窗口
@@ -1247,7 +1247,7 @@ public interface IWinMethod {
     */
     func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32):Bool{
         let hwnd = ruToHwnd(hWnd)
-        return winMoveWindow(hwnd,x,y,nWidth,nHeight,true);
+        return wMoveWindow(hwnd,x,y,nWidth,nHeight,true);
     }
     /**
     *  @brief 移动窗口
@@ -1279,14 +1279,14 @@ public interface IWinMethod {
         let ptr = unsafe{ LibC.malloc<POINT>() }
         unsafe{ ptr.write(point.toStruct()) }
         var retvPt:Option<Point> = Option<Point>.None
-        if(winClientToScreen(hwnd,ptr)){
+        if(wClientToScreen(hwnd,ptr)){
             retvPt = Point.toClass( unsafe{ ptr.read() } )
         }
         unsafe{ LibC.free(ptr) }
         if(retvPt.isSome()){
             return retvPt.getOrThrow()
         }else{
-            throw WinException(winGetLastError())
+            throw WinException(wGetLastError())
         }
     }
     /**
@@ -1301,14 +1301,14 @@ public interface IWinMethod {
         let ptr = unsafe{ LibC.malloc<POINT>() }
         unsafe{ ptr.write(point.toStruct()) }
         var retvPt:Option<Point> = Option<Point>.None
-        if(winScreenToClient(hwnd,ptr)){
+        if(wScreenToClient(hwnd,ptr)){
             retvPt = Point.toClass( unsafe{ ptr.read() } )
         }
         unsafe{ LibC.free(ptr) }
         if(retvPt.isSome()){
             return retvPt.getOrThrow()
         }else{
-            throw WinException(winGetLastError())
+            throw WinException(wGetLastError())
         }
     }
     /**
@@ -1319,7 +1319,7 @@ public interface IWinMethod {
     */
     func hdcAcquire():RgfHdc{
         let hwnd = ruToHwnd(hWnd)
-        return unsafe { winGetWindowDC (hwnd) }.toUIntNative()
+        return unsafe { wGetWindowDC (hwnd) }.toUIntNative()
     }
     /**
     *  @brief 释放窗口DC
@@ -1328,7 +1328,7 @@ public interface IWinMethod {
     */
     func hdcRelease(hdc:RgfHdc):Int32{
         let hwnd = ruToHwnd(hWnd)
-        return unsafe { winReleaseDC (hwnd,ruToHdc(hdc)) }
+        return unsafe { wReleaseDC (hwnd,ruToHdc(hdc)) }
     }
     /**
     *  @brief 创建一个窗口时钟
@@ -1340,9 +1340,9 @@ public interface IWinMethod {
     func setTimer(id:UInt64, elapse:UInt32, lpTimerFunc:Option<CFunc<(HWND, UINT, UINT_PTR, DWORD) -> Unit>>){
         let hwnd = ruToHwnd(hWnd)
         if(let Some(callback) <- lpTimerFunc){
-            return unsafe { winSetTimer (hwnd,id,elapse,callback) }
+            return unsafe { wSetTimer (hwnd,id,elapse,callback) }
         }else{
-            return unsafe { winSetTimer (hwnd,id,elapse,CFunc<(HWND, UINT, UINT_PTR, DWORD) -> Unit>(CPointer<Unit>())) }
+            return unsafe { wSetTimer (hwnd,id,elapse,CFunc<(HWND, UINT, UINT_PTR, DWORD) -> Unit>(CPointer<Unit>())) }
         }
     }
     /**
@@ -1352,7 +1352,7 @@ public interface IWinMethod {
     */
     func killTimer(id:UInt64):Bool{
         let hwnd = ruToHwnd(hWnd)
-        return unsafe { winKillTimer (hwnd,id) }
+        return unsafe { wKillTimer (hwnd,id) }
     }
 }
 public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
@@ -1435,7 +1435,7 @@ internal func rsDestroyFunc():Unit{
 @CallingConv[STDCALL]
 internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     // 获取程序模块句柄
-    let hInst:HINSTANCE = winGetModuleHandleW(LPCWSTR());
+    let hInst:HINSTANCE = wGetModuleHandleW(LPCWSTR());
     // 消息缓存对象
     let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
     // 初始化RGF绘制库
@@ -1446,22 +1446,22 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
     rgfCreateFunc()
     // --------------------------- }
     while(haveMainWin){
-        let bRet = winGetMessage(msg,HWND(),0,0)
+        let bRet = wGetMessage(msg,HWND(),0,0)
         // 错误处理
-        if(bRet < 0){ throw WinException(winGetLastError());break;/*形式跳出*/ }
+        if(bRet < 0){ throw WinException(wGetLastError());break;/*形式跳出*/ }
         // WM_QUIT
         else if(bRet == 0){ break; }
         // 过滤无效窗口消息
-        if (unsafe{msg.read().hwnd.toUIntNative() == 0 || !winIsWindow(msg.read().hwnd)}) { continue; }
+        if (unsafe{msg.read().hwnd.toUIntNative() == 0 || !wIsWindow(msg.read().hwnd)}) { continue; }
         // 对话框处理（本部分不由框架直接提供）
-        //if (dlgWinHwnd && winIsDialogMessage(dlgWinHwnd,msg)) { continue; }
+        //if (dlgWinHwnd && wIsDialogMessage(dlgWinHwnd,msg)) { continue; }
         // 加速键翻译（本部分不由框架直接提供）
         //if (hAccelTable && TranslateAcceleratorW(msg.hwnd, hAccelTable, &msg)) { continue; }
 
         //转换键盘消息
-        winTranslateMessage(msg);
+        wTranslateMessage(msg);
         //将消息分发给窗口过程函数处理
-        winDispatchMessage(msg);
+        wDispatchMessage(msg);
     }
     // --------------------------- 窗口相关资源销毁{
     rsDestroyFunc()
@@ -1499,7 +1499,7 @@ public func rgfMain(
 ):Unit{
     // 设置控制台为 UTF-8 输出模式，允许显示中文
     // 本部分交由开发者自己决定
-    //winSetConsoleOutputCP(CP_UTF8)
+    //wSetConsoleOutputCP(CP_UTF8)
 
     // 开始建立 UI 线程
     if(inInner.compareAndSwap(false, true)){
@@ -1507,7 +1507,7 @@ public func rgfMain(
         rgfCallBackDestroy = destroy
 
         // 创建专属于UI的UI线程
-        let uiThread:HANDLE = winCreateThread(
+        let uiThread:HANDLE = wCreateThread(
             CPointer<SECURITY_ATTRIBUTES>(),
             0,
             rgfMainInner,
@@ -1525,15 +1525,15 @@ public func rgfMain(
                         sleep(Duration.second)
                     }
                     // 强制结束系统线程
-                    winTerminateThread(uiThread,0);
+                    wTerminateThread(uiThread,0);
                 }()
                 case _ => ()
             }
             // 关闭句柄
-            winCloseHandle(uiThread);
+            wCloseHandle(uiThread);
         } else {
             // 创建线程失败
-            throw WinException(winGetLastError())
+            throw WinException(wGetLastError())
         }
     }else{
         // 主UI线程已被初始化

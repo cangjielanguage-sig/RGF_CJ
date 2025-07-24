@@ -25,10 +25,10 @@ package rgf.win_def
 
 @CallingConv[CDECL]
 foreign func memcpy(_Dst:CPointer<Unit>, _Src:CPointer<Unit>, _Size:SIZE_T):CPointer<Unit>;
-public func winMemcpy(_Dst:CPointer<Unit>, _Src:CPointer<Unit>, _Size:SIZE_T):CPointer<Unit>{ unsafe{ memcpy(_Dst,_Src,_Size) } }
+public func wMemcpy(_Dst:CPointer<Unit>, _Src:CPointer<Unit>, _Size:SIZE_T):CPointer<Unit>{ unsafe{ memcpy(_Dst,_Src,_Size) } }
 @CallingConv[CDECL]
 foreign func memset(_Dst:CPointer<Unit>, _Val:INT, _Size:SIZE_T):CPointer<Unit>;
-public func winMemset(_Dst:CPointer<Unit>, _Val:INT, _Size:SIZE_T):CPointer<Unit>{ unsafe{ memset(_Dst,_Val,_Size) } }
+public func wMemset(_Dst:CPointer<Unit>, _Val:INT, _Size:SIZE_T):CPointer<Unit>{ unsafe{ memset(_Dst,_Val,_Size) } }
 @CallingConv[CDECL]
 foreign func memmove(_Dst:CPointer<Unit>, _Src:CPointer<Unit>, _Size:SIZE_T):CPointer<Unit>;
-public func winMemmove(_Dst:CPointer<Unit>, _Src:CPointer<Unit>, _Size:SIZE_T):CPointer<Unit>{ unsafe{ memmove(_Dst,_Src,_Size) } }
+public func wMemmove(_Dst:CPointer<Unit>, _Src:CPointer<Unit>, _Size:SIZE_T):CPointer<Unit>{ unsafe{ memmove(_Dst,_Src,_Size) } }

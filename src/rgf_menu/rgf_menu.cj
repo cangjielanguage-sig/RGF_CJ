@@ -43,7 +43,7 @@ public open class Menu <: IObjLink {
     */
     public func enableItem(itemId:UInt32,enable:MenuEnable,useId!:Bool = true):Bool{
         if(hMenu.isNotNull()){
-            return winEnableMenuItem(
+            return wEnableMenuItem(
                 hMenu,itemId,
                 match(enable){
                     case MenuEnable.Enabled => 0x00000000/*MF_ENABLED*/
@@ -62,7 +62,7 @@ public open class Menu <: IObjLink {
     */
     public func getSub(pos:Int32):Option<Menu>{
         if(hMenu.isNotNull()){
-            return Menu(winGetSubMenu(hMenu,pos))
+            return Menu(wGetSubMenu(hMenu,pos))
         }
         return Option.None
     }
@@ -73,7 +73,7 @@ public open class Menu <: IObjLink {
     */
     public func getItemId(pos:Int32):Option<UInt32> {
         if(hMenu.isNotNull()){
-            let tmp:UInt32 = winGetMenuItemID(hMenu,pos)
+            let tmp:UInt32 = wGetMenuItemID(hMenu,pos)
             if(tmp == UInt32.Max){
                 return Option.None
             }else{
@@ -88,7 +88,7 @@ public open class Menu <: IObjLink {
     */
     public func getItemCount():Int32{
         if(hMenu.isNotNull()){
-            return winGetMenuItemCount(hMenu)
+            return wGetMenuItemCount(hMenu)
         }
         return 0
     }
@@ -103,7 +103,7 @@ public open class Menu <: IObjLink {
     */
     public func append(content:String,itemId:UInt32,enable!:MenuEnable=MenuEnable.Enabled,checked!:Bool=false,barBreak!:MenuBreak = MenuBreak.None,ownerDraw!:Bool = false){
         ruStrToCStr(content){str=>
-            winAppendMenu(hMenu,
+            wAppendMenu(hMenu,
                 if(ownerDraw){0x00000100/*MF_OWNERDRAW*/}else{0x00000000 /*MF_STRING*/}|
                 match(enable){
                     case MenuEnable.Enabled => 0x00000000/*MF_ENABLED*/
@@ -133,7 +133,7 @@ public open class Menu <: IObjLink {
     */
     public func append(content:String,menu:Menu,enable!:MenuEnable=MenuEnable.Enabled,checked!:Bool=false,barBreak!:MenuBreak = MenuBreak.None,ownerDraw!:Bool = false){
         ruStrToCStr(content){str=>
-            winAppendMenu(hMenu,
+            wAppendMenu(hMenu,
                 if(ownerDraw){0x00000100/*MF_OWNERDRAW*/}else{0x00000000 /*MF_STRING*/}|
                 0x00000010 /*MF_POPUP*/ |
                 match(enable){
@@ -164,7 +164,7 @@ public open class Menu <: IObjLink {
     */
     public func remove(itemId:UInt32,useId!:Bool = true):Bool{
         if(hMenu.isNotNull()){
-            return winRemoveMenu(
+            return wRemoveMenu(
                 hMenu,itemId,
                 if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/}
             )
@@ -179,7 +179,7 @@ public open class Menu <: IObjLink {
     */
     public func delete(itemId:UInt32,useId!:Bool = true):Bool{
         if(hMenu.isNotNull()){
-            return winDeleteMenu(
+            return wDeleteMenu(
                 hMenu,itemId,
                 if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/}
             )
@@ -206,7 +206,7 @@ public open class Menu <: IObjLink {
         notify!:MenuNotify = MenuNotify.None,rButton!:Bool= false
     ){
         if(hMenu.isNotNull()){
-            return winTrackPopupMenu(hMenu,
+            return wTrackPopupMenu(hMenu,
                 match(horizontal){
                     case MenuAlignH.Left => 0x0000/*TPM_LEFTALIGN*/
                     case MenuAlignH.Right => 0x0008/*TPM_RIGHTALIGN*/
@@ -348,7 +348,7 @@ public open class Menu <: IObjLink {
     public func getInfo():Option<MenuInfo>{
         let retv:Box<Option<MenuInfo>> = Box(Option.None)
         ruSafeCStruct<MENUINFO,Unit>(1){ptr=>
-            if(winGetMenuInfo(hMenu,ptr)){
+            if(wGetMenuInfo(hMenu,ptr)){
                 retv.value = MenuInfo.toClass(unsafe{ ptr.read() })
             }
         }
@@ -362,7 +362,7 @@ public open class Menu <: IObjLink {
     public func setInfo(info:MenuInfo):Bool{
         return ruSafeCStruct<MENUINFO,Bool>(1){ptr=>
             unsafe{ ptr.write(info.toStruct()) }
-            winSetMenuInfo(hMenu,ptr)
+            wSetMenuInfo(hMenu,ptr)
         }
     }
     /**
@@ -370,7 +370,7 @@ public open class Menu <: IObjLink {
     *  @return 是否成功
     */
     public func end():Bool{
-        return winEndMenu()
+        return wEndMenu()
     }
     /**
     *  @brief 插入 菜单项
@@ -382,7 +382,7 @@ public open class Menu <: IObjLink {
     public func insertItem(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
         return ruSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
             unsafe{ ptr.write(lpmi.toStruct()) }
-            let retv = winInsertMenuItem(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            let retv = wInsertMenuItem(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
             lpmi.postProcess(unsafe{ptr.read()}) // 释放缓存指针
             return retv
         }
@@ -396,7 +396,7 @@ public open class Menu <: IObjLink {
     public func getItemInfo(itemId:UInt32,useId!:Bool = true):Option<MenuItemInfo>{
         let retv:Box<Option<MenuItemInfo>> = Box(Option.None)
         ruSafeCStruct<MENUITEMINFOW,Unit>(1){ptr=>
-            if(winGetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)){
+            if(wGetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)){
                 retv.value = MenuItemInfo.toClass(unsafe{ ptr.read() })
             }
         }
@@ -412,7 +412,7 @@ public open class Menu <: IObjLink {
     public func setItemInfo(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
         return ruSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
             unsafe{ ptr.write(lpmi.toStruct()) }
-            let retv = winSetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            let retv = wSetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
             lpmi.postProcess(unsafe{ptr.read()}) // 释放缓存指针
             return retv
         }
@@ -425,7 +425,7 @@ public open class Menu <: IObjLink {
     *  @return 返回 菜单ID 或 偏移量
     */
     public func getDefaultItem(goIntoPopups!:Bool = false,useDisabled!:Bool = false,useId!:Bool = true):UInt32{
-        return winGetMenuDefaultItem(
+        return wGetMenuDefaultItem(
             hMenu,if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/},
             if(goIntoPopups){0x0002/*GMDI_GOINTOPOPUPS*/}else{0} |
             if(useDisabled){0x0001/*GMDI_USEDISABLED*/}else{0}
@@ -438,7 +438,7 @@ public open class Menu <: IObjLink {
     *  @return 是否成功
     */
     public func setDefaultItem(itemId:UInt32,useId!:Bool = true):Bool{
-        return winSetMenuDefaultItem(
+        return wSetMenuDefaultItem(
             hMenu,itemId,
             if(useId){0/*使用标识*/}else{1/*使用偏移量*/}
         )
@@ -452,7 +452,7 @@ public open class Menu <: IObjLink {
     public func getItemRect(hWnd:Option<HWND>,itemPos:UInt32):Option<Rect>{
         let retv:Box<Option<Rect>> = Box(Option.None)
         ruSafeCStruct<RECT,Unit>(1){ptr=>
-            if(winGetMenuItemRect(
+            if(wGetMenuItemRect(
                 if(hWnd.isNone()){HWND()}else{hWnd.getOrThrow()},
                 hMenu,itemPos,ptr)
             ){
@@ -470,7 +470,7 @@ public open class Menu <: IObjLink {
     public func getItemRect(hWnd:Option<RgfHwnd>,itemPos:UInt32):Option<Rect>{
         let retv:Box<Option<Rect>> = Box(Option.None)
         ruSafeCStruct<RECT,Unit>(1){ptr=>
-            if(winGetMenuItemRect(
+            if(wGetMenuItemRect(
                 if(hWnd.isNone()){HWND()}else{ruToHwnd(hWnd.getOrThrow())},
                 hMenu,itemPos,ptr)
             ){
@@ -488,7 +488,7 @@ public open class Menu <: IObjLink {
     public func getItemRect(win:Option<WinCore>,itemPos:UInt32):Option<Rect>{
         let retv:Box<Option<Rect>> = Box(Option.None)
         ruSafeCStruct<RECT,Unit>(1){ptr=>
-            if(winGetMenuItemRect(
+            if(wGetMenuItemRect(
                 if(win.isNone()){HWND()}else{ruToHwnd(win.getOrThrow().hWnd)},
                 hMenu,itemPos,ptr)
             ){
@@ -504,7 +504,7 @@ public open class Menu <: IObjLink {
     *  @return 返回偏移量位置
     */
     public func itemFromPoint(hWnd:Option<HWND>,screenPos:Point):Option<Int32>{
-        let retv = winMenuItemFromPoint(
+        let retv = wMenuItemFromPoint(
             if(hWnd.isNone()){HWND()}else{hWnd.getOrThrow()},
             hMenu,screenPos.toStruct()
         )
@@ -521,7 +521,7 @@ public open class Menu <: IObjLink {
     *  @return 返回偏移量位置
     */
     public func itemFromPoint(hWnd:Option<RgfHwnd>,screenPos:Point):Option<Int32>{
-        let retv = winMenuItemFromPoint(
+        let retv = wMenuItemFromPoint(
             if(hWnd.isNone()){HWND()}else{ruToHwnd(hWnd.getOrThrow())},
             hMenu,screenPos.toStruct()
         )
@@ -538,7 +538,7 @@ public open class Menu <: IObjLink {
     *  @return 返回偏移量位置
     */
     public func itemFromPoint(win:Option<WinCore>,screenPos:Point):Option<Int32>{
-        let retv = winMenuItemFromPoint(
+        let retv = wMenuItemFromPoint(
             if(win.isNone()){HWND()}else{ruToHwnd(win.getOrThrow().hWnd)},
             hMenu,screenPos.toStruct()
         )
@@ -558,10 +558,10 @@ public open class Menu <: IObjLink {
     }
     public func release():Bool{
         if(hMenu.isNotNull()){
-            if(winDestroyMenu(hMenu)){
+            if(wDestroyMenu(hMenu)){
                 hMenu = HMENU()
             }else{
-                throw WinException(winGetLastError())
+                throw WinException(wGetLastError())
             }
         }
         return true
@@ -600,16 +600,16 @@ public open class WinMenu <: Menu {
     public func create(hwnd:RgfHwnd):Bool{
         if(this.isValid()){ return true }
         hWnd = ruToHwnd(hwnd)
-        if(winIsWindow(hWnd)){
-            let parent = winGetParent(hWnd)
-            if(parent.isNull() || parent.toUIntNative() == winGetDesktopWindow().toUIntNative()){
-                var menu = winGetMenu(hWnd)
-                if(menu.isNull()){ menu = winCreateMenu() }
-                if(winSetMenu(hWnd,menu)){
+        if(wIsWindow(hWnd)){
+            let parent = wGetParent(hWnd)
+            if(parent.isNull() || parent.toUIntNative() == wGetDesktopWindow().toUIntNative()){
+                var menu = wGetMenu(hWnd)
+                if(menu.isNull()){ menu = wCreateMenu() }
+                if(wSetMenu(hWnd,menu)){
                     this.set(menu,0)
                     return true
                 }else{
-                    throw WinException(winGetLastError())
+                    throw WinException(wGetLastError())
                 }
             }
         }
@@ -623,16 +623,16 @@ public open class WinMenu <: Menu {
     public func create(hwnd:HWND):Bool{
         if(this.isValid()){ return true }
         hWnd = hwnd
-        if(winIsWindow(hWnd)){
-            let parent = winGetParent(hWnd)
-            if(parent.isNull() || parent.toUIntNative() == winGetDesktopWindow().toUIntNative()){
-                var menu = winGetMenu(hWnd)
-                if(menu.isNull()){ menu = winCreateMenu() }
-                if(winSetMenu(hWnd,menu)){
+        if(wIsWindow(hWnd)){
+            let parent = wGetParent(hWnd)
+            if(parent.isNull() || parent.toUIntNative() == wGetDesktopWindow().toUIntNative()){
+                var menu = wGetMenu(hWnd)
+                if(menu.isNull()){ menu = wCreateMenu() }
+                if(wSetMenu(hWnd,menu)){
                     this.set(menu,0)
                     return true
                 }else{
-                    throw WinException(winGetLastError())
+                    throw WinException(wGetLastError())
                 }
             }
         }
@@ -647,16 +647,16 @@ public open class WinMenu <: Menu {
         if(this.isValid()){ return true }
         if(win.isCreated()){
             hWnd = ruToHwnd(win.hWnd)
-            if(winIsWindow(hWnd)){
-                let parent = winGetParent(hWnd)
-                if(parent.isNull() || parent.toUIntNative() == winGetDesktopWindow().toUIntNative()){
-                    var menu = winGetMenu(hWnd)
-                    if(menu.isNull()){ menu = winCreateMenu() }
-                    if(winSetMenu(hWnd,menu)){
+            if(wIsWindow(hWnd)){
+                let parent = wGetParent(hWnd)
+                if(parent.isNull() || parent.toUIntNative() == wGetDesktopWindow().toUIntNative()){
+                    var menu = wGetMenu(hWnd)
+                    if(menu.isNull()){ menu = wCreateMenu() }
+                    if(wSetMenu(hWnd,menu)){
                         this.set(menu,0)
                         return true
                     }else{
-                        throw WinException(winGetLastError())
+                        throw WinException(wGetLastError())
                     }
                 }
             }
@@ -672,8 +672,8 @@ public open class WinMenu <: Menu {
     */
     public static func getSystem(hwnd:RgfHwnd,revert:Bool):Option<Menu>{
         let hWnd = ruToHwnd(hwnd)
-        if(winIsWindow(hWnd)){
-            let menu = winGetSystemMenu(hWnd,revert)
+        if(wIsWindow(hWnd)){
+            let menu = wGetSystemMenu(hWnd,revert)
             if(menu.isNotNull()){
                 return Menu(menu)
             }
@@ -687,8 +687,8 @@ public open class WinMenu <: Menu {
     *  @return 非还原态返回菜单操作类
     */
     public static func getSystem(hWnd:HWND,revert:Bool):Option<Menu>{
-        if(winIsWindow(hWnd)){
-            let menu = winGetSystemMenu(hWnd,revert)
+        if(wIsWindow(hWnd)){
+            let menu = wGetSystemMenu(hWnd,revert)
             if(menu.isNotNull()){
                 return Menu(menu)
             }
@@ -704,7 +704,7 @@ public open class WinMenu <: Menu {
     public static func getSystem(win:WinCore,revert:Bool):Option<Menu>{
         if(win.isCreated()){
             let hWnd = ruToHwnd(win.hWnd)
-            let menu = winGetSystemMenu(hWnd,revert)
+            let menu = wGetSystemMenu(hWnd,revert)
             if(menu.isNotNull()){
                 return Menu(menu)
             }
@@ -721,7 +721,7 @@ public open class WinMenu <: Menu {
     */
     public func hiliteItem(itemId:UInt32,hilite:Bool,useId!:Bool = true):Bool{
         if(this.isValid()){
-            return winHiliteMenuItem(
+            return wHiliteMenuItem(
                 hWnd,this.hMenu,itemId,
                 if(hilite){0x00000080/*MF_HILITE*/}else{0x00000000/*MF_UNHILITE*/} |
                 if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/}
@@ -737,7 +737,7 @@ public open class WinMenu <: Menu {
     */
     public func drawBar():Bool{
         if(this.isValid()){
-            return winDrawMenuBar(hWnd)
+            return wDrawMenuBar(hWnd)
         }
         return false
     }
@@ -747,7 +747,7 @@ public open class WinMenu <: Menu {
     *  @return Menu 菜单类
     */
     public static func createPopup():Menu{
-        return Menu(winCreatePopupMenu())
+        return Menu(wCreatePopupMenu())
     }
 
     /**
@@ -759,7 +759,7 @@ public open class WinMenu <: Menu {
         if(this.isValid()){
             let retv:Box<Option<Rect>> = Box(Option.None)
             ruSafeCStruct<RECT,Unit>(1){ptr=>
-                if(winGetMenuItemRect(hWnd,this.hMenu,itemPos,ptr)){
+                if(wGetMenuItemRect(hWnd,this.hMenu,itemPos,ptr)){
                     retv.value = Rect.toClass(unsafe{ ptr.read() })
                 }
             }
@@ -775,7 +775,7 @@ public open class WinMenu <: Menu {
     */
     public func itemFromPoint(screenPos:Point):Option<Int32>{
         if(this.isValid()){
-            let retv = winMenuItemFromPoint(hWnd,this.hMenu,screenPos.toStruct())
+            let retv = wMenuItemFromPoint(hWnd,this.hMenu,screenPos.toStruct())
             if(retv == -1){
                 return Option<Int32>.None
             }else{

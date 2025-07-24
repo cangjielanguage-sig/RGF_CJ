@@ -41,7 +41,7 @@ public open class Icon <: IObjLink {
         this.tp = tp
         this.handle = ruStrToCStr(iconPath) {wstr=>
             unsafe{
-                winLoadImage(
+                wLoadImage(
                     CPointer<UNUSED>(),
                     wstr,
                     match(tp){
@@ -71,7 +71,7 @@ public open class Icon <: IObjLink {
         this.release()
         this.handle = ruStrToCStr(iconPath) {wstr=>
             unsafe{
-                winLoadImage(
+                wLoadImage(
                     CPointer<UNUSED>(),
                     wstr,
                     match(tp){
@@ -105,9 +105,9 @@ public open class Icon <: IObjLink {
         }){
             let hwnd:HWND = HWND(ruUllToPtr(hWnd))
             // 设置大图标
-            winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
+            wSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
             // 设置小图标
-            winSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
+            wSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
             return true
         }
         return false
@@ -138,7 +138,7 @@ public open class Icon <: IObjLink {
             case IconType.Cursor => true
             case _=> false
         }){
-            Icon(HANDLE(winSetCursor(HCURSOR(ruUllToPtr(this.handle.toUIntNative())))),IconType.Cursor)
+            Icon(HANDLE(wSetCursor(HCURSOR(ruUllToPtr(this.handle.toUIntNative())))),IconType.Cursor)
         }
         return None
     }
@@ -158,9 +158,9 @@ public open class Icon <: IObjLink {
         if(isValid()){
             match(this.tp){
                 case Icon =>
-                    return winDestroyIcon(HICON(handle))
+                    return wDestroyIcon(HICON(handle))
                 case Cursor =>
-                    return winDestroyCursor(HCURSOR(handle))
+                    return wDestroyCursor(HCURSOR(handle))
             }
         }
         return false

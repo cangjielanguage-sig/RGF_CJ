@@ -97,8 +97,8 @@ public open class EvMove <: EvCore{
     public let y:Int32;
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0003 /*WM_MOVE*/,wParam,lParam)
-        x = winGetLParamX(lParam)
-        y = winGetLParamY(lParam)
+        x = wGetLParamX(lParam)
+        y = wGetLParamY(lParam)
     }
 }
 public enum EmSize{
@@ -2383,7 +2383,7 @@ public open class EvContextMenu <: EvCore{
     public init(wParam:UInt64, lParam:Int64) {
         super(0x007B /*WM_CONTEXTMENU*/, wParam,lParam)
         hwnd = UIntNative(wParam)
-        pos = Point(winGetLParamX(lParam),winGetLParamY(lParam))
+        pos = Point(wGetLParamX(lParam),wGetLParamY(lParam))
     }
 }
 public open class EvStyleChange <: EvCore{
@@ -2569,18 +2569,18 @@ public open class EvNcHitTest <: EvCore{
     public let pos:Point
     public init(wParam:UInt64, lParam:Int64) {
         super(0x0084 /*WM_NCHITTEST*/, wParam,lParam)
-        pos = Point(winGetLParamX(lParam),winGetLParamY(lParam))
+        pos = Point(wGetLParamX(lParam),wGetLParamY(lParam))
     }
 }
 public open class EvNcPaint <: EvCore{
     public let hdc:RgfHdc
     public init(hwnd:RgfHwnd, wParam:UInt64, lParam:Int64) {
         super(0x0085 /*WM_NCPAINT*/, wParam,lParam)
-        hdc = winGetDCEx(ruToHwnd(hwnd),HRGN(ruUllToPtr(ruInt64SafeToUIntNative(lParam))),0x00000001 | 0x00000080/*DCX_WINDOW|DCX_INTERSECTRGN*/).toUIntNative()
+        hdc = wGetDCEx(ruToHwnd(hwnd),HRGN(ruUllToPtr(ruInt64SafeToUIntNative(lParam))),0x00000001 | 0x00000080/*DCX_WINDOW|DCX_INTERSECTRGN*/).toUIntNative()
     }
     public func postProcess(hwnd:RgfHwnd){
         if(hdc != 0){
-            winReleaseDC(ruToHwnd(hwnd),ruToHdc(hdc))
+            wReleaseDC(ruToHwnd(hwnd),ruToHdc(hdc))
         }
     }
 }
@@ -2652,8 +2652,8 @@ public open class EvNcMouse <: EvCore{
         //let pt:POINTS = unsafe{ CPointer<POINTS>(ruUllToPtr(ruInt64SafeToUIntNative(lParam))).read() }
         //point = Point(Int32(pt.x),Int32(pt.y))
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
     }
 }
@@ -2667,8 +2667,8 @@ public open class EvNcXMouse <: EvCore{
         key = EmKey.num2e(UInt8(LOWORD(wParam)))
 
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
         
         xButton = ruRedefBit(HIWORD(wParam))
@@ -2890,8 +2890,8 @@ public open class EvSysCommand <: EvCore{
         cmd = EmSysCommand.num2e(UInt16(wParam & 0xFFF0))
         if(cmd == EmSysCommand.MouseMenu){
             point = Point(
-                winGetLParamX(lParam),
-                winGetLParamY(lParam)
+                wGetLParamX(lParam),
+                wGetLParamY(lParam)
             )
         }else{
             point = None
@@ -3369,8 +3369,8 @@ public open class EvMouse <: EvCore{
         keyFlags = UInt32(wParam)
         
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
     }
 }
@@ -3393,8 +3393,8 @@ public open class EvXMouse <: EvCore{
         keyFlags = UInt32(LOWORD(wParam))
         
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
         
         xButton = ruRedefBit(HIWORD(wParam))
@@ -3419,8 +3419,8 @@ public open class EvMouseWheel <: EvCore{
         keyFlags = UInt32(LOWORD(wParam))
         
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
         
         delta = ruRedefBit(HIWORD(wParam))
@@ -3442,8 +3442,8 @@ public open class EvParentNotify <: EvCore{
         }else{
             hwnd = None
             point = Point(
-                winGetLParamX(lParam),
-                winGetLParamY(lParam)
+                wGetLParamX(lParam),
+                wGetLParamY(lParam)
             )
         }
         
@@ -3939,8 +3939,8 @@ public open class EvNcPointer <: EvCore{
         hitTest = EmHitTest.num2e(ruRedefBit(HIWORD(wParam)))
 
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
     }
 }
@@ -3957,8 +3957,8 @@ public open class EvPointer <: EvCore{
         flags = UInt32(HIWORD(wParam))
 
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
     }
 }
@@ -4055,8 +4055,8 @@ public open class EvPointerWheel <: EvCore{
         pointerId = UInt32(LOWORD(wParam))
         
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
         
         delta = ruRedefBit(HIWORD(wParam))
@@ -4091,8 +4091,8 @@ public open class EvNcMouseHit <: EvCore{
         hitTest = EmHitTest.num2e(ruRedefBit(LOWORD(ruRedefBit(lParam))))
 
         point = Point(
-            winGetLParamX(lParam),
-            winGetLParamY(lParam)
+            wGetLParamX(lParam),
+            wGetLParamY(lParam)
         )
     }
 }

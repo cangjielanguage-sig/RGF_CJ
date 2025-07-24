@@ -25,4 +25,4 @@ package rgf.win_def
 
 @CallingConv[STDCALL]
 foreign func WaitForSingleObject (hHandle:HANDLE, dwMilliseconds:DWORD):DWORD;
-public func winWaitForSingleObject (hHandle:HANDLE, dwMilliseconds:DWORD):DWORD { unsafe { WaitForSingleObject(hHandle,dwMilliseconds) } }
+public func wWaitForSingleObject (hHandle:HANDLE, dwMilliseconds:DWORD):DWORD { unsafe { WaitForSingleObject(hHandle,dwMilliseconds) } }

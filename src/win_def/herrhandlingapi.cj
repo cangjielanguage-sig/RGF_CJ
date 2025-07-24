@@ -24,4 +24,4 @@ package rgf.win_def
 
 @CallingConv[STDCALL]
 foreign func GetLastError ():DWORD
-public func winGetLastError():UInt32{ unsafe { GetLastError() } }
+public func wGetLastError():UInt32{ unsafe { GetLastError() } }

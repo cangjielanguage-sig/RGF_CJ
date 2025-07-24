@@ -146,7 +146,7 @@ public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) whe
  * DefWindowProc 包装函数
  */
 public func rwDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
-    return winDefWindowProc(ruToHwnd(hWnd),uMsg,wParam,lParam)
+    return wDefWindowProc(ruToHwnd(hWnd),uMsg,wParam,lParam)
 }
 /**
 *  @brief 从内存比特层面重解释数据值(类似C++的联合体类型)
@@ -203,15 +203,15 @@ public func rsGetMonitorFromPoint(x:Int32,y:Int32):Rect{
     let rectPtr:CPointer<RECT> = unsafe{ LibC.malloc<RECT>() }
     unsafe{ rectPtr.write(Rect(x,y,0,0).toStruct()) }
     var retv:Option<Rect> = Option<Rect>.None
-    if(winEnumDisplayMonitors(CPointer(), CPointer(), {hMonitor:HMONITOR, hdcMonitor:HDC, lprcMonitor:LPRECT, dwData:LPARAM=>
+    if(wEnumDisplayMonitors(CPointer(), CPointer(), {hMonitor:HMONITOR, hdcMonitor:HDC, lprcMonitor:LPRECT, dwData:LPARAM=>
         let rectPtr:CPointer<RECT> = unsafe{ CPointer<RECT>(ruUllToPtr(ruInt64SafeToUIntNative(dwData))) }
         var rectTmp:RECT = unsafe{rectPtr.read()}
-        if(winPtInRect(lprcMonitor,unsafe{Point(rectTmp.left,rectTmp.top).toStruct()})){
+        if(wPtInRect(lprcMonitor,unsafe{Point(rectTmp.left,rectTmp.top).toStruct()})){
             let tmpMtr = unsafe{ LibC.malloc<MONITORINFO>() }
             var tmpC = MONITORINFO()
             tmpC.cbSize = 40
             unsafe{ tmpMtr.write(tmpC) }
-            if (winGetMonitorInfoW(hMonitor, tmpMtr)) {
+            if (wGetMonitorInfoW(hMonitor, tmpMtr)) {
                 tmpC = unsafe{ tmpMtr.read() }
                 // 获取显示器的宽度和高度
                 unsafe{ rectPtr.write(tmpC.rcWork) }
@@ -226,7 +226,7 @@ public func rsGetMonitorFromPoint(x:Int32,y:Int32):Rect{
     if(retv.isSome()){
         return retv.getOrThrow()
     }else{
-        throw WinException(winGetLastError())
+        throw WinException(wGetLastError())
     }
 }
 public func rsGetMonitorFromPoint(pos:Point):Rect{
@@ -276,7 +276,7 @@ public func rwIsMainWin(rw:IWinMethod):Bool{
 public func rsCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,parameter:CPointer<Unit>,dueTime:UInt32,period:UInt32):RgfTimer{
     let phNewTimer:PHANDLE = unsafe{ LibC.malloc<HANDLE>() }
     var hde:?HANDLE = None
-    let retv:Bool = winCreateTimerQueueTimer(
+    let retv:Bool = wCreateTimerQueueTimer(
         phNewTimer,
         ruUllToPtr(0),
         callback,
@@ -291,7 +291,7 @@ public func rsCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,par
     }
     unsafe{ LibC.free<HANDLE>(phNewTimer) }
     if(!retv){
-        throw WinException(winGetLastError())
+        throw WinException(wGetLastError())
     }
     return hde.getOrThrow()
 }
@@ -300,8 +300,8 @@ public func rsCreateSysTimer(callback:CFunc<(CPointer<Unit>, UInt8) -> Unit>,par
 * @param timer    定时器句柄
 */
 public func rsDestroySysTimer(timer:RgfTimer):Unit{
-    if(!winDeleteTimerQueueTimer(ruUllToPtr(0),timer,ruUllToPtr(0)) == 0){
-        throw WinException(winGetLastError())
+    if(!wDeleteTimerQueueTimer(ruUllToPtr(0),timer,ruUllToPtr(0)) == 0){
+        throw WinException(wGetLastError())
     }
 }
 /**
@@ -310,13 +310,13 @@ public func rsDestroySysTimer(timer:RgfTimer):Unit{
 * @return 返回是否成功
 */
 public func rwBatchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
-    var hdwp = winBeginDeferWindowPos(Int32(batch.size))
+    var hdwp = wBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){
-        hdwp = winDeferWindowPos(hdwp, ruToHwnd(e[0]), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
+        hdwp = wDeferWindowPos(hdwp, ruToHwnd(e[0]), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
         if (hdwp.isNull()){ return false }
     }
-    return winEndDeferWindowPos(hdwp)
+    return wEndDeferWindowPos(hdwp)
 }
 /**
 * @brief 批量移动窗口
@@ -324,13 +324,13 @@ public func rwBatchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
 * @return 返回是否成功
 */
 public func rwBatchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
-    var hdwp = winBeginDeferWindowPos(Int32(batch.size))
+    var hdwp = wBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){
-        hdwp = winDeferWindowPos(hdwp, ruToHwnd(e[0].hWnd), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
+        hdwp = wDeferWindowPos(hdwp, ruToHwnd(e[0].hWnd), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
         if (hdwp.isNull()){ return false }
     }
-    return winEndDeferWindowPos(hdwp)
+    return wEndDeferWindowPos(hdwp)
 }
 /**
 * @brief 批量移动窗口
@@ -338,13 +338,13 @@ public func rwBatchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
 * @return 返回是否成功
 */
 public func rwBatchMove(batch:Array<(IWinMethod,Int32,Int32,Int32,Int32)>):Bool{
-    var hdwp = winBeginDeferWindowPos(Int32(batch.size))
+    var hdwp = wBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){
-        hdwp = winDeferWindowPos(hdwp, ruToHwnd(e[0].hWnd), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
+        hdwp = wDeferWindowPos(hdwp, ruToHwnd(e[0].hWnd), HWND(), e[1], e[2], e[3], e[4], SWP_NOZORDER | SWP_NOOWNERZORDER);
         if (hdwp.isNull()){ return false }
     }
-    return winEndDeferWindowPos(hdwp)
+    return wEndDeferWindowPos(hdwp)
 }
 
 // ---------- 以下为矩形运算辅助函数

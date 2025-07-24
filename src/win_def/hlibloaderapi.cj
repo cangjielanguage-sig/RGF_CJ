@@ -24,4 +24,4 @@ package rgf.win_def
 
 @CallingConv[STDCALL]
 foreign func GetModuleHandleW (lpModuleName:LPCWSTR):HMODULE
-public func winGetModuleHandleW (lpModuleName:LPCWSTR):HMODULE{ unsafe { GetModuleHandleW(lpModuleName) } }
+public func wGetModuleHandleW (lpModuleName:LPCWSTR):HMODULE{ unsafe { GetModuleHandleW(lpModuleName) } }

@@ -24,11 +24,11 @@ package rgf.win_def
 
 @CallingConv[STDCALL]
 foreign func CreateTimerQueueTimer (phNewTimer:PHANDLE, TimerQueue:HANDLE , Callback:WAITORTIMERCALLBACK , Parameter:PVOID , DueTime:DWORD , Period:DWORD , Flags:ULONG ):WINBOOL;
-public func winCreateTimerQueueTimer (phNewTimer:PHANDLE, TimerQueue:HANDLE , Callback:WAITORTIMERCALLBACK , Parameter:PVOID , DueTime:DWORD , Period:DWORD , Flags:ULONG):WINBOOL { 
+public func wCreateTimerQueueTimer (phNewTimer:PHANDLE, TimerQueue:HANDLE , Callback:WAITORTIMERCALLBACK , Parameter:PVOID , DueTime:DWORD , Period:DWORD , Flags:ULONG):WINBOOL { 
     return unsafe { CreateTimerQueueTimer(phNewTimer,TimerQueue,Callback,Parameter,DueTime,Period,Flags) } 
 }
 @CallingConv[STDCALL]
 foreign func DeleteTimerQueueTimer (TimerQueue:HANDLE, Timer:HANDLE , CompletionEvent:HANDLE):WINBOOL;
-public func winDeleteTimerQueueTimer (TimerQueue:HANDLE, Timer:HANDLE , CompletionEvent:HANDLE):WINBOOL { 
+public func wDeleteTimerQueueTimer (TimerQueue:HANDLE, Timer:HANDLE , CompletionEvent:HANDLE):WINBOOL { 
     return unsafe { DeleteTimerQueueTimer(TimerQueue,Timer,CompletionEvent) } 
 }

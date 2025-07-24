@@ -1,3 +1,8 @@
+# [2.1.1]
+
+## Feature
++ 对RGF内的Win32 API命名规则进行优化
+
 # [2.1.0]
 
 ## Feature

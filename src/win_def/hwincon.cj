@@ -32,4 +32,4 @@ public const CP_UTF8:UInt32 = 65001
 
 @CallingConv[STDCALL]
 foreign func SetConsoleOutputCP (wCodePageID:UINT):Bool;
-public func winSetConsoleOutputCP (wCodePageID:UINT):Bool{ unsafe { SetConsoleOutputCP(wCodePageID) } }
+public func wSetConsoleOutputCP (wCodePageID:UINT):Bool{ unsafe { SetConsoleOutputCP(wCodePageID) } }

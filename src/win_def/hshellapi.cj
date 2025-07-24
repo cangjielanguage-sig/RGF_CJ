@@ -74,7 +74,7 @@ public type PNOTIFYICONDATAW = CPointer<_NOTIFYICONDATAW>
 @C
 @CallingConv[STDCALL]
 foreign func Shell_NotifyIconW ( dwMessage:DWORD,  lpData:PNOTIFYICONDATAW):WINBOOL;
-public func winShell_NotifyIcon(dwMessage:DWORD,  data:NOTIFYICONDATAW):Bool{
+public func wShell_NotifyIcon(dwMessage:DWORD,  data:NOTIFYICONDATAW):Bool{
     var tmp = data
     unsafe{ Shell_NotifyIconW(dwMessage,inout tmp) } != 0
 }
