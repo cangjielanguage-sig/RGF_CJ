@@ -140,7 +140,7 @@ cjpm build
     // 1.引入RGF库
     import rgf.rgf_ui.*
     // 2.进入主方法
-    rgfMain(
+    rsMain(
         {=>
             //3. 注册窗口类
             //4. 创建窗口
@@ -160,9 +160,9 @@ cjpm build
     注册窗口类部分的传参请参考 [链接](https://learn.microsoft.com/zh-cn/windows/win32/intl/registering-window-classes)
 
     ```cangjie
-    // 此变量置于RgfMain函数之前的公共域内
+    // 此变量置于rsMain函数之前的公共域内
     let winClass:WinContext = WinContext()
-    // 此方法置入RgfMain函数第一个Lambda中
+    // 此方法置入rsMain函数第一个Lambda中
     rwRegister(winClass,"窗口类名",/* style */)
     ```
 
@@ -176,9 +176,9 @@ cjpm build
     class example <: WinBase {
         // 内部实现自己的逻辑
     }
-    // 此变量置于RgfMain函数之前的公共域内
+    // 此变量置于rsMain函数之前的公共域内
     let winExample:example = example()
-    // 将以下创建方法置入RgfMain函数第一个Lambda中
+    // 将以下创建方法置入rsMain函数第一个Lambda中
     winExample.createWin(winClass,"窗口名",左边,顶边,宽度,高度,父窗口句柄,窗口风格)
     ```
 
@@ -188,14 +188,14 @@ cjpm build
 
     ```cangjie
     /* 
-     * 此方法置入RgfMain函数第二个Lambda中
+     * 此方法置入rsMain函数第二个Lambda中
      * 当主窗口释放时，窗口类实际已经释放。
      * 此处写出只是为了确保生命周期的完整性
      * 若需要确保窗口被释放或手动释放窗口，
      * 可以在必要时调用以下方法。
     */
     winExample.destroyWin();
-    // 此方法置入RgfMain函数第二个Lambda中
+    // 此方法置入rsMain函数第二个Lambda中
     rwUnregister(winClass)
     ```
 

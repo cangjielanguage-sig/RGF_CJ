@@ -29,7 +29,7 @@ import std.sync.{ Timer,CatchupStyle,AtomicBool }
 // import std.time.{ Duration }
 /* 
 *  这是一个仓颉的诡异问题，由于仓颉尚未开源，因此无法了解根因。
-*  当 rgfMain 启用异步执行并阻塞时，若在调试模式下不引入 std.runtime，
+*  当 rsMain 启用异步执行并阻塞时，若在调试模式下不引入 std.runtime，
 *  则会随机触发内核函数级别的回调错误
 */
 import std.runtime
@@ -1433,7 +1433,7 @@ internal func rsDestroyFunc():Unit{
 
 @C
 @CallingConv[STDCALL]
-internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
+internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
     // 获取程序模块句柄
     let hInst:HINSTANCE = wGetModuleHandleW(LPCWSTR());
     // 消息缓存对象
@@ -1492,7 +1492,7 @@ internal func rgfMainInner(lparam:CPointer<Unit>):UInt32{
 *  @param mode 主函数运行模式， 默认阻塞当前线程；
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
-public func rgfMain(
+public func rsMain(
     create:()->Unit,
     destroy:()->Unit,
     mode!:RunMode = RunMode.SysThreadAndWait
@@ -1510,7 +1510,7 @@ public func rgfMain(
         let uiThread:HANDLE = wCreateThread(
             CPointer<SECURITY_ATTRIBUTES>(),
             0,
-            rgfMainInner,
+            rsMainInner,
             CPointer<Unit>(),
             0,
             CPointer<UInt32>()
@@ -1545,16 +1545,16 @@ public func rgfMain(
 *  @param create 用于创建窗口相关资源
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
-public func rgfMain(
+public func rsMain(
     create:()->Unit
 ):Unit{
-    rgfMain(create,{=>})
+    rsMain(create,{=>})
 }
 
 /**
 *  @brief 判断RGF库是否执行完成
 *  @return true 正在执行;false 执行完成
-*  @note 本函数一般用于 rgfMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
+*  @note 本函数一般用于 rsMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
 */
 public func ruFinished():Bool{
     return inInner.load()

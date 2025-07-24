@@ -2,6 +2,7 @@
 
 ## Feature
 + 对RGF内的Win32 API命名规则进行优化
++ 对RGF入口函数以及rgfFinished进行命名优化
 
 # [2.1.0]
 

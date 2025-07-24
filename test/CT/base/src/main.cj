@@ -13,7 +13,7 @@ func TestCall(): Int64 {
     rsModRefToCurrDir()
     let mainWin:rwTest = rwTest()
     let winClass:WinContext = WinContext()
-    rgfMain(
+    rsMain(
         {=>
             //1. 注册窗口类
             rwRegister(winClass,"GF_",

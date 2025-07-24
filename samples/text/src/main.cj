@@ -11,7 +11,7 @@ main(): Int64 {
     let mainWin:rwTest = rwTest()
     let winClass:WinContext = WinContext()
     // 进入窗口处理函数
-    rgfMain(
+    rsMain(
         {=>
             //1. 注册窗口类
             rwRegister(winClass,"GF_",
