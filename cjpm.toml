@@ -3,13 +3,13 @@
 [package]
   vendor = "Raozijun"
   cjc-version = "0.57.3"
-  compile-option = "-Woff unused"
+  compile-option = "--disable-reflection -Oz -Woff unused"
   description = "RGF Cangjie SDK Implementation"
-  version = "1.0.1"
+  version = "2.1.0"
   link-option = "-L ./libs -l user32"
   name = "rgf"
   output-type = "static"
-  override-compile-option = "--cfg \"RGF_LANG=zh-cn\" --disable-reflection -Oz"
+  override-compile-option = "--cfg \"RGF_LANG=zh-cn\""
   src-dir = "src"
   target-dir = "target"
   [package.package-configuration]
