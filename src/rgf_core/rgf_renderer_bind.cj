@@ -22,11 +22,17 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
+/**
+*  @brief 绑定式渲染表面
+*/
 public open class BindSurface <: SurfaceCore {
     private var reCreate = false
     private var callbackCreateDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
     private var callbackOnPaint:Option<(wRect:Rect)->Bool> = Option<(wRect:Rect)->Bool>.None
     private var callbackDestroyDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
+    /**
+    *  @brief 创建空绑定式渲染表面实例
+    */
     public init(){
         super(CPointer<Unit>(),SfcSubObjType.BindRenderer)
     }
@@ -291,7 +297,7 @@ public open class BindSurface <: SurfaceCore {
         return retv;
     }
 
-
+    /** @brief 渲染表面 */
     public prop surface:SurfaceCore{
         get() { 
             return this

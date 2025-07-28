@@ -23,20 +23,34 @@
 package rgf.rgf_icon
 import rgf.rgf_core.*
 import rgf.win_def.*
-
+/**
+*  @brief 图标类型
+*/
 public enum IconType{
     | Icon
     | Cursor
 }
 
-/** 基础小图标 */
+/**
+*  @brief 基础小图标
+*/
 public open class Icon <: IObjLink {
     private var handle:HANDLE
     private var tp:IconType
+    /**
+    *  @brief 从句柄加载句柄
+    *  @param handle 图标句柄
+    *  @param tp         类型
+    */
     public init(handle:HANDLE,tp:IconType){
         this.tp = tp
         this.handle = handle
     }
+    /**
+    *  @brief 从文件加载句柄
+    *  @param iconPath 文件路径
+    *  @param tp         类型
+    */
     public init(iconPath:String,tp:IconType){
         this.tp = tp
         this.handle = ruStrToCStr(iconPath) {wstr=>
@@ -57,6 +71,9 @@ public open class Icon <: IObjLink {
             }
         }
     }
+    /**
+    *  @brief 创建空图标实例
+    */
     public init(){
         this.handle = HANDLE()
         this.tp = IconType.Icon

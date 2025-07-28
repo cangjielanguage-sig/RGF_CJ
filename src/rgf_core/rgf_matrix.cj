@@ -21,7 +21,10 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_core
-
+/**
+*  @brief 矩阵
+*  @note 设备无关资源
+*/
 public open class Matrix <: SfcSubObjBase{
     /** 
     *  @brief 创建变换矩阵

@@ -22,7 +22,10 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-
+/**
+*  @brief 图像父类
+*  @note 设备相关资源
+*/
 public abstract class Image <: SfcSubObjBase{
     internal init(oType:SfcSubObjType){
         super(CPointer<Unit>(),oType)

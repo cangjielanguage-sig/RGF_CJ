@@ -10,7 +10,7 @@
   link-option = ""
   name = "rgfTest"
   output-type = "executable"
-  override-compile-option = ""
+  override-compile-option = "--cfg \"RGF_LANG=zh-cn\""
   src-dir = ""
   target-dir = ""
   version = "1.0.0"

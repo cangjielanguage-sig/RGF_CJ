@@ -145,7 +145,7 @@ internal enum GFState {
 }
 // ---------------------------------------------------------------------------------------------------- 全局初始化机
 internal class InitAutomaton{
-    public let contextPtr:ContextPtr;
+    let contextPtr:ContextPtr;
     init() {
         // 初始化RGF绘制库
         contextPtr = rsInitialize()
@@ -226,6 +226,9 @@ internal enum SfcSubObjType {
         }
     }
 }
+/**
+*  @brief 对象接口
+*/
 public interface IObjLink{
     /**
     *  @brief 有效性验证
@@ -330,10 +333,16 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
     }
 }
 // ---------------------------------------------------------------------------------------------------- WinCore(RGF库窗口核心)
+/**
+*  @brief RGF窗口核心
+*/
 public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     internal   var basePtr:CPointer<GFBase>
     internal   var basePackage:PackageClass;
     internal   var gfState:GFState
+    /**
+    *  @brief 窗口渲染表面
+    */
     public     let surface:Surface = Surface()
     private    var allowRendering:AtomicBool = AtomicBool(false) // 是否允许渲染(类方法涉及到渲染事件时，应该通过此判断能否执行)
     // 0 表示不刷新，>0 自动按照间隔刷新
@@ -364,7 +373,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     private    var callbackWndProc:Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->(Int64,Bool)> = Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->(Int64,Bool)>.None
     internal func callListenWndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):(Int64,Bool){ this.callbackWndProc?(hwnd,uMsg,wParam,lParam) ?? (0,true) }
 
-
+    /**
+    *  @brief 初始化类
+    */
     public init (){
         basePtr = CPointer()
         basePackage = CPointer()
@@ -890,12 +901,11 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         }
         return false
     }
+    /**
+    *  @brief 窗口句柄
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     public prop hWnd:RgfHwnd{
-        /**
-        *  @brief 获取窗口句柄
-        *  @return 窗口句柄
-        *  @exception 若请求时窗口未创建，则抛出异常
-        */
         get() { 
             if(gfState >= GFState.Initialized){
                 return unsafe { rApiGfClassGetHWND (basePackage).toUIntNative(); }
@@ -925,6 +935,11 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         builder.append("}");
         return builder.toString()
     }
+    /**
+    *  @brief 窗口类哈希值
+    *  @return 唯一值
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     public func hashCode(): Int64{
         let hwnd = ruUIntNativeSafeToInt64(hWnd)
         if(hwnd != 0){
@@ -932,16 +947,29 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         }
         throw Exception(rgfErrorWinUncreated)
     }
+    /**
+    *  @brief 窗口类相等判断
+    *  @return 是否相同
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     public operator func ==(rhs: WinCore): Bool{
         return hashCode() == rhs.hashCode()
     }
+    /**
+    *  @brief 窗口类不相等判断
+    *  @return 是否不同
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
     public operator func !=(rhs: WinCore): Bool{
         return hashCode() != rhs.hashCode()
     }
 }
 // ---------------------------------------------------------------------------------------------------- WinBase(RGF库窗口类,携带窗口方法)
+/**
+*  @brief 窗口常用方法接口
+*/
 public interface IWinMethod {
-    // 扩展实现 hWnd 时应该确保其中进行了窗口的有效性验证 例如：if(obj.gfState >= GFState.Created) 或 isCreated()
+    //  @brief 扩展实现 hWnd 时应该确保其中进行了窗口的有效性验证 例如：if(obj.gfState >= GFState.Created) 或 isCreated()
     prop hWnd:RgfHwnd
 
     // ---- 以下为功能函数
@@ -1355,6 +1383,9 @@ public interface IWinMethod {
         return unsafe { wKillTimer (hwnd,id) }
     }
 }
+/**
+*  @brief 基础窗口类
+*/
 public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
     /*public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
         if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
@@ -1406,7 +1437,9 @@ public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
 }
 
 // ---------------------------------------------------------------------------------------------------- 入口封装
-
+/**
+*  @brief 主函数执行模式
+*/
 public enum RunMode {
     // 新建系统线程，并且异步不阻塞
     | SysThreadAndAsyn

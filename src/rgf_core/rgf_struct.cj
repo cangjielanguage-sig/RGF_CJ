@@ -22,7 +22,9 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-
+/**
+*  @brief 尺寸值
+*/
 public class Size <: ToString{
     public let width:LONG;
     public let height:LONG;
@@ -58,6 +60,9 @@ public class Size <: ToString{
         return builder.toString()
     }
 }
+/**
+*  @brief 矩形值
+*/
 public class Rect <: ToString{
     public let left:LONG;
     public let top:LONG;
@@ -101,6 +106,9 @@ public class Rect <: ToString{
         return builder.toString()
     }
 }
+/**
+*  @brief 位置值
+*/
 public class Point <: ToString{
     public let x:LONG;
     public let y:LONG;
@@ -161,6 +169,9 @@ protected struct RectF {
         return FRect(left,top,right,bottom)
     }
 }
+/**
+*  @brief 浮点矩形值
+*/
 public class FRect <: ToString{
     public let left:Float32;
     public let top:Float32;
@@ -223,6 +234,9 @@ protected struct ColorF {
         return Color(r,g,b,a)
     }
 }
+/**
+*  @brief 色彩值
+*/
 public class Color <: ToString{
     public let r:Float32;
     public let g:Float32;
@@ -291,6 +305,9 @@ protected struct PointF {
         return FPoint(x,y)
     }
 }
+/**
+*  @brief 浮点位置值
+*/
 public class FPoint <: ToString{
     public let x:Float32;
     public let y:Float32;
@@ -347,6 +364,9 @@ protected struct Matrix33 {
         return Matrix3X3(m11,m12,m21,m22,m31,m32)
     }
 };
+/**
+*  @brief 矩阵值
+*/
 public class Matrix3X3 <: ToString{
     public let m11:Float32;
     public let m12:Float32;
@@ -391,7 +411,9 @@ public class Matrix3X3 <: ToString{
         return builder.toString()
     }
 };
-
+/**
+*  @brief 颜色及百分比值
+*/
 public struct ColorPct <: ToString{
     public let color:Color
     public let percentage:Float32
@@ -413,7 +435,9 @@ public struct ColorPct <: ToString{
         return builder.toString()
     }
 }
-
+/**
+*  @brief 技术上下文
+*/
 public struct Context {
     internal let ctxtPtr:ContextPtr
     internal let hInst:HINSTANCE
@@ -422,12 +446,14 @@ public struct Context {
         this.hInst = inst
     }
 }
-
+/**
+*  @brief 窗口上下文
+*/
 public class WinContext {
-    internal var winClassCTxtPtr:rwCtxt
+    internal var winClassCTxtPtr:RgfCtxt
     internal var _className:String = ""
     public init() { 
-        winClassCTxtPtr = rwCtxt()
+        winClassCTxtPtr = RgfCtxt()
     }
     public prop className:String{
         get(){

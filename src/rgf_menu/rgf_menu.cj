@@ -24,12 +24,18 @@ package rgf.rgf_menu
 import rgf.rgf_core.*
 import rgf.win_def.*
 
-/** 基础菜单 */
+/**
+*  @brief 基础菜单
+*/
 public open class Menu <: IObjLink {
     internal var hMenu:HMENU
     internal init (){
         hMenu = HMENU()
     }
+    /**
+    *  @brief 从菜单句柄创建菜单实例
+    *  @param menu 菜单句柄
+    */
     public init(menu:HMENU){
         hMenu = menu
     }

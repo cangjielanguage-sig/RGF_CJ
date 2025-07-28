@@ -21,8 +21,14 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_core
-
+/**
+*  @brief 线性渐变画刷
+*  @note 设备相关资源
+*/
 public open class LinearGradientBrush <: Brush{
+    /**
+    *  @brief 创建空线性渐变实例
+    */
     public init(){
         super(CPointer<Unit>())
     }

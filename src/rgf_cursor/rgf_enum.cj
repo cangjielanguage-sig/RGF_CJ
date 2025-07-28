@@ -21,7 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_cursor
-
+/**
+*  @brief 系统内置光标
+*/
 public enum SysCursorId {
     | Normal
     | IBeam

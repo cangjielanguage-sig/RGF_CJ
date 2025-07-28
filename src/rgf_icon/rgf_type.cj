@@ -22,6 +22,7 @@
  */
 package rgf.rgf_icon
 import rgf.win_def.*
-
+/** @brief 光标句柄 */
 public type RgfHCursor = UIntNative /*HCURSOR*/
+/** @brief 小图标句柄 */
 public type RgfIcon = UIntNative /*HICON*/

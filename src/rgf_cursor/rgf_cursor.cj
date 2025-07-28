@@ -24,7 +24,9 @@ package rgf.rgf_cursor
 import rgf.rgf_core.*
 import rgf.rgf_icon.*
 import rgf.win_def.*
-
+/**
+*  @brief 光标管理类
+*/
 public open class Cursor{
     /**
     *  @brief 光标显示状态修改

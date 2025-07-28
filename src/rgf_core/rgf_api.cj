@@ -136,7 +136,7 @@ public func rsDestroy (token:ContextPtr):Bool{ unsafe{ rApiDestroy(token) } };
 let staticWinClassMap:HashMap<String,WinContext> = HashMap()
 
 @CallingConv[STDCALL]
-foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBackground:INT, style:UINT):rwCtxt;
+foreign func rApiRegisterWinClass (className:LPCTSTR, hInstance:HINSTANCE, hbrBackground:INT, style:UINT):RgfCtxt;
 /**
 *  @brief RGF绘制库封装的窗口类注册方法
 *  @param className        窗口类名
@@ -160,7 +160,7 @@ public func rwRegister (ctxt:WinContext,className:String/*, hInstance:Context*/,
     }
 }
 @CallingConv[STDCALL]
-foreign func rApiUnregisterWinClass (winClass:rwCtxt):Bool;
+foreign func rApiUnregisterWinClass (winClass:RgfCtxt):Bool;
 /**
 *  @brief RGF绘制库封装的窗口类注销方法
 *  @param className        窗口类名
@@ -211,7 +211,7 @@ foreign func rApiGfClassRelease (rgfClass:PackageClass):Bool;
 @CallingConv[STDCALL]
 foreign func rApiGfClassCreateWin (
     rgfClass:PackageClass,
-    winClass:rwCtxt,lpWindowName:LPCTSTR,
+    winClass:RgfCtxt,lpWindowName:LPCTSTR,
     x:INT, y:INT, nWidth:INT, nHeight:INT,
     hWndParent:HWND,
     dwExStyle:DWORD,

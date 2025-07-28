@@ -40,7 +40,11 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func getRect():Rect{
         return Rect.toClass(getRectInner())
     }
-
+    /**
+    *  @brief 回调绘制方法
+    *  @return 是否成功
+    *  @note 封装 beginDraw() 与 endDraw() 的流程，简化使用过程
+    */
     public func draw(callback:()->Unit):Bool{
         if(beginDraw()){
             callback()
@@ -1192,4 +1196,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         createTextLayout(ref,string,format,Float32(maxSize.width),Float32(maxSize.height))
     }
 }
+/**
+*  @brief 窗口渲染表面
+*/
 public open class Surface <: SurfaceCore{  }

@@ -22,7 +22,9 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-
+/**
+*  @brief 文档流方向
+*/
 public enum FlowDirection{
     |TopToBottom
     |BottomToTop
@@ -45,6 +47,9 @@ public enum FlowDirection{
         }
     }
 }
+/**
+*  @brief 文本渲染模式
+*/
 public enum RenderingMode{
     |Default
     |Aliased
@@ -76,6 +81,9 @@ public enum RenderingMode{
         }
     }
 }
+/**
+*  @brief 字体权重
+*/
 public enum FontWeight{
     |Thin
     |ExtraLight
@@ -119,6 +127,9 @@ public enum FontWeight{
         }
     }
 }
+/**
+*  @brief 字体风格
+*/
 public enum FontStyle{
     |Normal
     |Oblique
@@ -138,6 +149,9 @@ public enum FontStyle{
         }
     }
 }
+/**
+*  @brief 文本拉伸
+*/
 public enum FontStretch{
     |Undefined
     |UltraCondensed
@@ -178,6 +192,9 @@ public enum FontStretch{
         }
     }
 }
+/**
+*  @brief 行距模式
+*/
 public enum LineSpacingMethod{
     |Default
     |Uniform
@@ -197,6 +214,9 @@ public enum LineSpacingMethod{
         }
     }
 }
+/**
+*  @brief 段落对齐
+*/
 public enum ParagraphAlignment{
     |Near
     |Far
@@ -216,6 +236,9 @@ public enum ParagraphAlignment{
         }
     }
 }
+/**
+*  @brief 阅读方向
+*/
 public enum ReadingDirection{
     |LeftToRight
     |RightToLeft
@@ -238,6 +261,9 @@ public enum ReadingDirection{
         }
     }
 }
+/**
+*  @brief 文本对齐
+*/
 public enum TextAlignment{
     |Leading
     |Trailing
@@ -260,6 +286,9 @@ public enum TextAlignment{
         }
     }
 }
+/**
+*  @brief 自动换行模式
+*/
 public enum WordWrapping{
     |Wrap
     |NoWrap
@@ -285,6 +314,9 @@ public enum WordWrapping{
         }
     }
 }
+/**
+*  @brief 溢出裁剪模式
+*/
 public enum TrimmingGranularity{
     |None
     |Character
@@ -351,6 +383,9 @@ internal struct TextMetrics_{
         )
     }
 }
+/**
+*  @brief 文本度量结果
+*/
 public class TextMetrics{
     public let left:Float32;
     public let top:Float32;
@@ -438,6 +473,9 @@ internal struct ClusterMetrics_{
         )
     }
 }
+/**
+*  @brief 字形集群度量结果
+*/
 public class ClusterMetrics{
     public let width:Float32;
     public let length:UInt16;
@@ -513,6 +551,9 @@ internal struct LineMetrics_{
         )
     }
 }
+/**
+*  @brief 行度量结果
+*/
 public class LineMetrics{
     public let length:UInt32;
     public let trailingWhitespaceLength:UInt32;
@@ -572,6 +613,9 @@ internal struct OverhangMetrics_{
         )
     }
 }
+/**
+*  @brief 悬垂度量结果
+*/
 public class OverhangMetrics{
     public let left:Float32;
     public let top:Float32;
@@ -615,6 +659,9 @@ internal struct TextRange_{
         )
     }
 }
+/**
+*  @brief 文本范围
+*/
 public class TextRange{
     public let startPosition:UInt32;
     public let length:UInt32;
@@ -678,6 +725,9 @@ internal struct HitTestMetrics_{
         )
     }
 }
+/**
+*  @brief 命中测试度量结果
+*/
 public class HitTestMetrics{
     public let textPosition:UInt32;
     public let length:UInt32;
@@ -745,6 +795,9 @@ internal struct Trimming_{
         )
     }
 }
+/**
+*  @brief 溢出布局框的文本的剪裁选项
+*/
 public class Trimming{
     public let granularity:TrimmingGranularity;
     public let delimiter:Rune;
@@ -777,7 +830,9 @@ public class TrimmingPck{
         this.trimmingSign = trimmingSign;
     }
 }
-
+/**
+*  @brief 命中测试度量结果位置包装
+*/
 public class HitTestMetricsPosPck{
     public let hitInfo:HitTestMetrics;
     public let isTrailingHit:Bool;
@@ -792,6 +847,9 @@ public class HitTestMetricsPosPck{
         this.isInside = isInside;
     }
 }
+/**
+*  @brief 命中测试度量结果文本包装
+*/
 public class HitTestMetricsTxtPck{
     public var hitInfo:HitTestMetrics;
     public var point:FPoint;
@@ -803,6 +861,9 @@ public class HitTestMetricsTxtPck{
         this.point = point;
     }
 }
+/**
+*  @brief 行距
+*/
 public class LineSpacing{
     public var lineSpacingMethod:LineSpacingMethod
     public var lineSpacing:Float32
@@ -818,7 +879,9 @@ public class LineSpacing{
     }
 }
 
-
+/**
+*  @brief 局部字体权重
+*/
 public class RangeFontWeight{
     public var weight:FontWeight;
     public var range:TextRange;
@@ -830,6 +893,9 @@ public class RangeFontWeight{
         this.range = range;
     }
 }
+/**
+*  @brief 局部字体拉伸
+*/
 public class RangeFontStretch{
     public var stretch:FontStretch;
     public var range:TextRange;
@@ -841,6 +907,9 @@ public class RangeFontStretch{
         this.range = range;
     }
 }
+/**
+*  @brief 局部字体风格
+*/
 public class RangeFontStyle{
     public var style:FontStyle;
     public var range:TextRange;
@@ -852,6 +921,9 @@ public class RangeFontStyle{
         this.range = range;
     }
 }
+/**
+*  @brief 局部内联对象
+*/
 public class RangeInlineObj{
     public var obj:Option<TextInlineObj>;
     public var range:TextRange;
@@ -863,6 +935,9 @@ public class RangeInlineObj{
         this.range = range;
     }
 }
+/**
+*  @brief 局部区域名称
+*/
 public class RangeName{
     public var name:String;
     public var range:TextRange;
@@ -874,6 +949,9 @@ public class RangeName{
         this.range = range;
     }
 }
+/**
+*  @brief 局部文本大小
+*/
 public class RangeTextSize{
     public var size:Float32;
     public var range:TextRange;

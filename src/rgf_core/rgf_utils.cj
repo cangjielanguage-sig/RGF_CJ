@@ -127,14 +127,14 @@ protected func rwSetMainWin(rw:WinCore,isMainWin:Bool):Bool{
 
 // ---------- 以下为公开方法
 
-// 字符串编码转换与自动释放
+// @brief 字符串编码转换与自动释放
 public func ruStrToCStr<T>(str:String,callback:(cStr:LPWSTR)->T){
     let cStr = ruStrToWStr(str)
     let tmp:T = callback(cStr)
     rApiReleaseWcharStr(cStr)
     return tmp
 }
-// 自动创建CType内存，并且自动释放
+// @brief 自动创建CType内存，并且自动释放
 public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) where T <: CType{
     let tmp = unsafe{ LibC.malloc<T>(count:count) }
     let retv:RT = callback(tmp)
@@ -143,7 +143,7 @@ public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) whe
 }
 
 /**
- * DefWindowProc 包装函数
+ * @brief DefWindowProc 包装函数
  */
 public func rwDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
     return wDefWindowProc(ruToHwnd(hWnd),uMsg,wParam,lParam)
@@ -229,9 +229,19 @@ public func rsGetMonitorFromPoint(x:Int32,y:Int32):Rect{
         throw WinException(wGetLastError())
     }
 }
+/**
+*  @brief 获取点所在的显示器工作区宽高
+*  @param pos 位置
+*  @return Rect
+*/
 public func rsGetMonitorFromPoint(pos:Point):Rect{
     return rsGetMonitorFromPoint(pos.x,pos.y)
 }
+/**
+*  @brief 获取点所在的显示器工作区宽高
+*  @param pos 浮点位置
+*  @return Rect
+*/
 public func rsGetMonitorFromPoint(pos:FPoint):Rect{
     return rsGetMonitorFromPoint(Int32(pos.x),Int32(pos.y))
 }
@@ -349,7 +359,9 @@ public func rwBatchMove(batch:Array<(IWinMethod,Int32,Int32,Int32,Int32)>):Bool{
 
 // ---------- 以下为矩形运算辅助函数
 
-
+/**
+*  @brief 矩形运算工具类
+*/
 public class RectUtils {
     private init(){}
     /**
@@ -559,6 +571,9 @@ public class RectUtils {
 
 // ---------- 以下为颜色运算辅助函数
 
+/**
+*  @brief 色彩工具类
+*/
 public class ColorUtils {
     private init(){}
 

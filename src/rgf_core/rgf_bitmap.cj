@@ -21,8 +21,14 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_core
-
+/**
+*  @brief 位图
+*  @note 设备相关资源
+*/
 public open class Bitmap <: Image{
+    /**
+    *  @brief 创建空位图实例
+    */
     public init(){
         super(CPointer<Unit>(),SfcSubObjType.Bitmap)
     }

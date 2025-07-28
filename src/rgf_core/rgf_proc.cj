@@ -33,7 +33,7 @@ import std.math.*
     当参数指针可能为空时，若关联的结构体过于复杂，可另外建立一个以 SubStruct 结尾的类结构
     其余遵守仓颉命名规范
 */
-
+/** @brief 核心事件参数 */
 public open class EvCore{
     // 当前方法是否已经被覆盖
     internal var isOverride:Bool = true;
@@ -46,6 +46,7 @@ public open class EvCore{
         this.lParam = lParam;
     }
 }
+/** @brief 创建窗口 - 事件参数 */
 public open class EvCreate <: EvCore{
     /*public var lpCreateParams:LPVOID;
     public var hInstance:HINSTANCE;
@@ -92,6 +93,7 @@ public open class EvCreate <: EvCore{
         }
     }
 }
+/** @brief 移动窗口 - 事件参数 */
 public open class EvMove <: EvCore{
     public let x:Int32;
     public let y:Int32;
@@ -101,12 +103,18 @@ public open class EvMove <: EvCore{
         y = wGetLParamY(lParam)
     }
 }
+/** @brief 尺寸变更类型 */
 public enum EmSize{
-    | MaxHide //当其他一些窗口最大化时，消息将发送到所有弹出窗口。
-    | Maximized //窗口已最大化。
-    | MaxShow //当其他一些窗口还原到其之前的大小时，消息将发送到所有弹出窗口。
-    | Minimized //窗口已最小化。
-    | Restored //窗口已调整大小，但 Minimized 和 Maximized 值都不适用。
+    /** @brief 当其他一些窗口最大化时，消息将发送到所有弹出窗口。*/
+    | MaxHide 
+    /** @brief 窗口已最大化。*/
+    | Maximized 
+    /** @brief 当其他一些窗口还原到其之前的大小时，消息将发送到所有弹出窗口。*/
+    | MaxShow 
+    /** @brief 窗口已最小化。*/
+    | Minimized 
+    /** @brief 窗口已调整大小，但 Minimized 和 Maximized 值都不适用。*/
+    | Restored 
     public const static func e2Num(tk:EmSize):UInt8{
         return match (tk) {
             case MaxHide => 4u8
@@ -133,6 +141,7 @@ public enum EmSize{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 窗口尺寸变更 - 事件参数 */
 public open class EvSize <: EvCore{
     public let width:Int32;
     public let height:Int32;
@@ -145,10 +154,14 @@ public open class EvSize <: EvCore{
         height = ruRedefBit(HIWORD(ruRedefBit(lParam)))
     }
 }
+/** @brief 窗口激活类型 */
 public enum EmActivate{
-    | InActive //正在停用窗口。
-    | Active //正在通过除鼠标单击以外的某种方法激活窗口（例如，通过使用键盘接口选择窗口）。
-    | ClickActive //正在通过鼠标单击激活窗口。
+    /* @brief 正在停用窗口。*/
+    | InActive 
+    /* @brief 正在通过除鼠标单击以外的某种方法激活窗口（例如，通过使用键盘接口选择窗口）。*/
+    | Active 
+    /* @brief 正在通过鼠标单击激活窗口。*/
+    | ClickActive 
     public const static func e2Num(tk:EmActivate):UInt8{
         return match (tk) {
             case InActive => 0u8
@@ -6030,7 +6043,6 @@ public interface IEvent{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在必须计算窗口工作区的大小和位置时触发
     /**
         当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
         WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
@@ -6043,6 +6055,7 @@ public interface IEvent{
         WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
         此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
     */
+    // 在必须计算窗口工作区的大小和位置时触发
     func onCalcSize(e:EvCalcSize):Int64 {
         e.isOverride = false
         return 0
@@ -6062,7 +6075,6 @@ public interface IEvent{
         return true
     }
     /**
-        针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
         DLGC_BUTTON 0x2000 按钮。
         DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。
         DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。
@@ -6075,6 +6087,7 @@ public interface IEvent{
         DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
         DLGC_WANTTAB 0x0002
     */
+    // 针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
     func onGetDlgCode(e:EvGetDlgCode):Int64{
         e.isOverride = false
         return 0

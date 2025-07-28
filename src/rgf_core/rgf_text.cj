@@ -23,8 +23,14 @@
 package rgf.rgf_core
 import rgf.win_def.*
 import std.collection.{ArrayList}
-
+/**
+*  @brief 文本内核
+*  @note 设备相关资源
+*/
 public open class TextCore <: SfcSubObjBase{
+    /**
+    *  @brief 创建空文本内核实例
+    */
     public init(){
         super(CPointer<Unit>(),SfcSubObjType.TextCore)
     }
@@ -32,7 +38,14 @@ public open class TextCore <: SfcSubObjBase{
         super(oPtr,SfcSubObjType.TextCore)
     }
 }
+/**
+*  @brief 文本内联对象
+*  @note 设备相关资源
+*/
 public open class TextInlineObj <: SfcSubObjBase{
+    /**
+    *  @brief 创建空文本内联对象实例
+    */
     public init(){
         super(CPointer<Unit>(),SfcSubObjType.TextInlineObj)
     }
@@ -40,8 +53,15 @@ public open class TextInlineObj <: SfcSubObjBase{
         super(oPtr,SfcSubObjType.TextInlineObj)
     }
 }
+/**
+*  @brief 文本格式
+*  @note 设备相关资源
+*/
 public open class TextFormat <: SfcSubObjBase{
     internal var inlineObj:Option<TextInlineObj> = Option.None
+    /**
+    *  @brief 创建空文本格式实例
+    */
     public init(){
         super(CPointer<Unit>(),SfcSubObjType.TextFormat)
     }

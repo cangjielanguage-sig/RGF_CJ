@@ -22,6 +22,6 @@
  */
 package rgf.rgf_menu
 
-// 窗口句柄
+// 菜单句柄
 public type RgfMenu = UIntNative
 

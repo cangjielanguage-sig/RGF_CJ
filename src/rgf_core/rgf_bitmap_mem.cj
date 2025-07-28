@@ -23,7 +23,10 @@
 package rgf.rgf_core
 import rgf.win_def.*
 import std.collection.{HashMap,ArrayList}
-
+/**
+*  @brief 内存位图
+*  @note 设备无关资源
+*/
 public open class MemBitmap <: SfcSubObjBase{
     private static let callBackArr:HashMap<UInt64,(color:Box<Color>) -> Unit> = HashMap()
     private static let cacheIdx:ArrayList<UInt64> = ArrayList()
@@ -42,6 +45,9 @@ public open class MemBitmap <: SfcSubObjBase{
         MemBitmap.callBackArr.remove(key)
         cacheIdx.add(key)
     }
+    /**
+    *  @brief 创建空内存位图实例
+    */
     public init(){
         super(unsafe{
             rApiMemBmpClassCreate()

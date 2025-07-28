@@ -22,33 +22,59 @@
  */
 package rgf.rgf_core
 
-// ----------------------------- 以下为缓动函数相关
-
+/**
+*  @brief 缓动函数类型
+*/
 public enum Tween {
+    /** @brief 线性 */
     | Linear
+    /** @brief 正弦缓入（Sine） */
     | InSine
+    /** @brief 正弦缓出（Sine） */
     | OutSine
+    /** @brief 正弦缓入缓出（Sine） */
     | InOutSine
+    /** @brief 二次缓入（Quad） */
     | InQuad
+    /** @brief 二次缓出（Quad） */
     | OutQuad
+    /** @brief 二次缓入缓出（Quad） */
     | InOutQuad
+    /** @brief 三次缓入（Cubic） */
     | InCubic
+    /** @brief 三次缓出（Cubic） */
     | OutCubic
+    /** @brief 三次缓入缓出（Cubic） */
     | InOutCubic
+    /** @brief 四次缓入（Quartic） */
     | InQuart
+    /** @brief 四次缓出（Quartic） */
     | OutQuart
+    /** @brief 四次缓入缓出（Quartic） */
     | InOutQuart
+    /** @brief 五次缓入（Quintic） */
     | InQuint
+    /** @brief 五次缓出（Quintic） */
     | OutQuint
+    /** @brief 五次缓入缓出（Quintic） */
     | InOutQuint
+    /** @brief 指数缓入（Exponential） */
     | InExpo
+    /** @brief 指数缓出（Exponential） */
     | OutExpo
+    /** @brief 指数缓入缓出（Exponential） */
     | InOutExpo
+    /** @brief 圆形缓入（Circular） */
     | InCirc
+    /** @brief 圆形缓出（Circular） */
     | OutCirc
+    /** @brief 圆形缓入缓入缓出（Circular） */
     | InOutCirc
+    /** @brief 回弹缓入（Back） */
     | InBack
+    /** @brief 回弹缓出（Back） */
     | OutBack
+    /** @brief 回弹缓入缓出（Back） */
     | InOutBack
     internal const static func e2Num(tk:Tween):UInt8{
         return match (tk) {
@@ -111,13 +137,18 @@ public enum Tween {
 };
 
 // ----------------------------- 窗口配置相关
-
+/**
+*  @brief 背景绘制模式
+*/
 public enum BackGroundMod{
     // 自动绘制背景（出现背景擦除事件时，也调用onPaint）
 	| CoverAutoDraw
     // 不自动绘制背景（默认）
 	| CoverNotDraw
 }
+/**
+*  @brief 渲染后端技术栈
+*/
 public enum Substrate{
     // 基于 Direct2D 技术栈
     | Direct2D
@@ -144,12 +175,18 @@ public enum Substrate{
 }
 
 // ----------------------------- 线段风格相关
-
+/**
+*  @brief 线段风格
+*/
 public enum CapStyle {
-    |Flat               //扁平
-    |Square             //方形
-    |Round              //圆形
-    |Triangle           //三角形
+    //扁平
+    |Flat
+    //方形
+    |Square
+    //圆形
+    |Round
+    //三角形
+    |Triangle
 
     internal const static func e2Num(tk:CapStyle):UInt8{
         return match (tk) {
@@ -168,11 +205,18 @@ public enum CapStyle {
         }
     }
 }
+/**
+*  @brief 线条接合点样式
+*/
 public enum LineJoin {
-    |Miter              //常规角
-    |Bevel              //斜角
-    |Round              //圆角
-    |MiterOrBevel       //斜角和常规角
+    //常规角
+    |Miter
+    //斜角
+    |Bevel
+    //圆角
+    |Round
+    //斜角和常规角
+    |MiterOrBevel
 
     internal const static func e2Num(tk:LineJoin):UInt8{
         return match (tk) {
@@ -191,13 +235,22 @@ public enum LineJoin {
         }
     }
 }
+/**
+*  @brief 线条线段样式
+*/
 public enum DashStyle {
-    |Solid              //实线
-    |Dash               //划线
-    |Dot                //点
-    |DashDot            //点划线
-    |DashDotDot         //双点划线
-    |Custom             //自定义
+    //实线
+    |Solid              
+    //划线
+    |Dash               
+    //点
+    |Dot                
+    //点划线
+    |DashDot            
+    //双点划线
+    |DashDotDot         
+    //自定义
+    |Custom             
 
     internal const static func e2Num(tk:DashStyle):UInt8{
         return match (tk) {
@@ -220,9 +273,14 @@ public enum DashStyle {
         }
     }
 }
+/**
+*  @brief 填充模式
+*/
 public enum FillMode {
-    |Alternate     //交替
-    |Winding       //环绕
+    //交替
+    |Alternate
+    //环绕
+    |Winding
 
     internal const static func e2Num(tk:FillMode):UInt8{
         return match (tk) {
@@ -241,9 +299,14 @@ public enum FillMode {
     |FIGURE_BEGIN_FILLED//填充
     |FIGURE_BEGIN_HOLLOW //中空
 }*/
+/**
+*  @brief 形状末端闭合模式
+*/
 public enum FigureEnd {
-    |Open    //开放
-    |Closed  //闭合
+    //开放
+    |Open
+    //闭合
+    |Closed
 
     internal const static func e2Num(tk:FigureEnd):UInt8{
         return match (tk) {
@@ -260,10 +323,14 @@ public enum FigureEnd {
 }
 
 // ----------------------------- 矩阵相关
-
+/**
+*  @brief 矩阵运算次序
+*/
 public enum MatrixOrder {
-    |Prepend //新矩阵在左，原矩阵在右
-    |Append  //新矩阵在右，原矩阵在左
+    //新矩阵在左，原矩阵在右
+    |Prepend
+    //新矩阵在右，原矩阵在左
+    |Append
 
     internal const static func e2Num(tk:MatrixOrder):UInt8{
         return match (tk) {
@@ -280,10 +347,14 @@ public enum MatrixOrder {
 }
 
 // ----------------------------- 图像质量
-
+/**
+*  @brief 抗锯齿模式
+*/
 public enum Antialias {
-    |Unused             //未使用
-    |HighQuality        //高质量
+    //未使用
+    |Unused
+    //高质量
+    |HighQuality
 
     internal const static func e2Num(tk:Antialias):UInt8{
         return match (tk) {
@@ -301,7 +372,9 @@ public enum Antialias {
 
 // ----------------------------- 文件格式
 
-
+/**
+*  @brief 图像格式
+*/
 public enum ImgFormat {
     |Png
 	|Jpeg
@@ -327,10 +400,15 @@ public enum ImgFormat {
 }
 
 // ----------------------------- 读写模式（图像锁）
-
+/**
+*  @brief 图像锁
+*/
 public enum ImgLock {
+    // 只读
     | Read
+    // 只写
 	| Write
+    // 可读可写
 	| ReadAndWrite
 
     internal const static func e2Num(tk:ImgLock):UInt8{
@@ -352,7 +430,10 @@ public enum ImgLock {
 
 
 // --------------------------- 窗口样式
-
+/**
+*  @brief 窗口风格
+*  @note 与Win32窗口风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-styles]
+*/
 public enum WinStyle {
     | Overlapped
     | Popup
@@ -375,6 +456,11 @@ public enum WinStyle {
     
     | OverlappedWindow
     | PopupWindow
+    /**
+    *  @brief 枚举类型转数值
+    *  @param tk 枚举值
+    *  @return 数值
+    */
     public const static func e2n(tk:WinStyle):UInt32{
         return match (tk) {
             case Overlapped => 0x00000000
@@ -400,6 +486,11 @@ public enum WinStyle {
             case PopupWindow => 0x80880000
         }
     }
+    /**
+    *  @brief 数值转枚举类型
+    *  @param num 数值
+    *  @return 枚举值
+    */
     public const static func n2e(num:UInt32):WinStyle{
         return match (num) {
             case 0x80000000 => Popup
@@ -426,20 +517,43 @@ public enum WinStyle {
             case _ => Overlapped
         }
     }
+    /**
+    *  @brief 或运算
+    *  @param right 枚举
+    *  @return 结果
+    */
     public operator func |(right:WinStyle):UInt32{
         return e2n(this) | e2n(right);
     }
+    /**
+    *  @brief 或运算
+    *  @param right 数值
+    *  @return 结果
+    */
     public operator func |(right:UInt32):UInt32{
         return e2n(this) | right;
     }
+    /**
+    *  @brief 与运算
+    *  @param right 枚举
+    *  @return 结果
+    */
     public operator func &(right:WinStyle):UInt32{
         return e2n(this) & e2n(right);
     }
+    /**
+    *  @brief 与运算
+    *  @param right 数值
+    *  @return 结果
+    */
     public operator func &(right:UInt32):UInt32{
         return e2n(this) & right;
     }
 }
-
+/**
+*  @brief 扩展窗口风格
+*  @note 与Win32扩展窗口风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/extended-window-styles]
+*/
 public enum WinStyleEx {
     | Default
     | DlgModalFrame
@@ -467,6 +581,11 @@ public enum WinStyleEx {
     | LayoutRtl
     | Composited
     | NoActivate
+    /**
+    *  @brief 枚举类型转数值
+    *  @param tk 枚举值
+    *  @return 数值
+    */
     public const static func e2n(tk:WinStyleEx):UInt32{
         return match (tk) {
             case Default => 0
@@ -497,6 +616,11 @@ public enum WinStyleEx {
             case NoActivate => 0x08000000
         }
     }
+    /**
+    *  @brief 数值转枚举类型
+    *  @param num 数值
+    *  @return 枚举值
+    */
     public const static func n2e(num:UInt32):WinStyleEx{
         return match (num) {
             case 0x00000001 => DlgModalFrame
@@ -528,20 +652,43 @@ public enum WinStyleEx {
             case _ => Default
         }
     }
+    /**
+    *  @brief 或运算
+    *  @param right 枚举
+    *  @return 结果
+    */
     public operator func |(right:WinStyleEx):UInt32{
         return e2n(this) | e2n(right);
     }
+    /**
+    *  @brief 或运算
+    *  @param right 数值
+    *  @return 结果
+    */
     public operator func |(right:UInt32):UInt32{
         return e2n(this) | right;
     }
+    /**
+    *  @brief 与运算
+    *  @param right 枚举
+    *  @return 结果
+    */
     public operator func &(right:WinStyleEx):UInt32{
         return e2n(this) & e2n(right);
     }
+    /**
+    *  @brief 与运算
+    *  @param right 数值
+    *  @return 结果
+    */
     public operator func &(right:UInt32):UInt32{
         return e2n(this) & right;
     }
 }
-
+/**
+*  @brief 窗口类风格
+*  @note 与Win32窗口类风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-class-styles]
+*/
 public enum WinClassStyle {
     | Default
     | VRedraw
@@ -557,6 +704,11 @@ public enum WinClassStyle {
     | GlobalClass
     | Ime
     | DropShadow
+    /**
+    *  @brief 枚举类型转数值
+    *  @param tk 枚举值
+    *  @return 数值
+    */
     public const static func e2n(tk:WinClassStyle):UInt32{
         return match (tk) {
             case VRedraw => 0x0001
@@ -575,6 +727,11 @@ public enum WinClassStyle {
             case Default => 0
         }
     }
+    /**
+    *  @brief 数值转枚举类型
+    *  @param num 数值
+    *  @return 枚举值
+    */
     public const static func n2e(num:UInt32):WinClassStyle{
         return match (num) {
             case 0x0001 => VRedraw
@@ -593,15 +750,35 @@ public enum WinClassStyle {
             case _ => Default
         }
     }
+    /**
+    *  @brief 或运算
+    *  @param right 枚举
+    *  @return 结果
+    */
     public operator func |(right:WinClassStyle):UInt32{
         return e2n(this) | e2n(right);
     }
+    /**
+    *  @brief 或运算
+    *  @param right 数值
+    *  @return 结果
+    */
     public operator func |(right:UInt32):UInt32{
         return e2n(this) | right;
     }
+    /**
+    *  @brief 与运算
+    *  @param right 枚举
+    *  @return 结果
+    */
     public operator func &(right:WinClassStyle):UInt32{
         return e2n(this) & e2n(right);
     }
+    /**
+    *  @brief 与运算
+    *  @param right 数值
+    *  @return 结果
+    */
     public operator func &(right:UInt32):UInt32{
         return e2n(this) & right;
     }

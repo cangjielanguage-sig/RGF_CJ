@@ -21,7 +21,9 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_core
-
+/**
+*  @brief 设备相关资源创建者接口
+*/
 public interface ICreater{
     /**
     *  @brief 创建纯色画刷
