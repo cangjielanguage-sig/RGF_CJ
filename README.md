@@ -253,13 +253,9 @@ cjpm build
 
 详见文件：LICENSE
 
-## 首版作者信息 ##
+## 联系方式 ##
 
-*（添加请备注：“RGF”）*<br/>
-@Author：饶子俊<br/>
-@WeChat：*<br/>
-@QQ    ：2874148643<br/>
-@E-mail: 2874148643@qq.com<br/>
+![QQ群](https://24dim.com/other/qq%20group.png)
 
 ## 参与贡献
 
