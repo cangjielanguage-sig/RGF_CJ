@@ -5911,160 +5911,161 @@ public interface IEvent{
     //WM_MOUSEFIRST 和 WM_MOUSELAST 同上
     //WM_TABLET_FIRST 和 WM_TABLET_LAST 同上
 
-    // 窗口创建
+    // @brief 窗口创建
     func onCreate(e:EvCreate):Bool{
         e.isOverride = false
         return true;
     }
-    // 窗口非客户区创建
+    // @brief 窗口非客户区创建
     func onNCCreate(e:EvCreate):Bool{
         e.isOverride = false
         return true;
     }
-    // 窗口销毁
+    // @brief 窗口销毁
     func onDestroy(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 窗口非客户区销毁
+    // @brief 窗口非客户区销毁
     func onNCDestroy(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 窗口移动
+    // @brief 窗口移动
     func onMove(e:EvMove):Unit{
         e.isOverride = false
     }
-    // 窗口尺寸调整
+    // @brief 窗口尺寸调整
     func onSize(e:EvSize):Unit{
         e.isOverride = false
     }
-    // 窗口激活
+    // @brief 窗口激活
     func onActivate(e:EvActivate):Unit{
         e.isOverride = false
     }
-    // 窗口获得焦点
+    // @brief 窗口获得焦点
     func onSetFocus(e:EvSetFocus):Unit{
         e.isOverride = false
     }
-    // 窗口失去焦点
+    // @brief 窗口失去焦点
     func onKillFocus(e:EvKillFocus):Unit{
         e.isOverride = false
     }
-    // 窗口启用或禁用
+    // @brief 窗口启用或禁用
     func onEnable(e:EvEnable):Unit{
         e.isOverride = false
     }
-    // 窗口是否可重绘
+    // @brief 窗口是否可重绘
     func onSetRedraw(e:EvSetRedraw):Unit{
         e.isOverride = false
     }
-    // 窗口设置文本
+    // @brief 窗口设置文本
     func onSetText(e:EvSetText):Bool{
         e.isOverride = false
         return true
     }
-    // 获取窗口指定长度字符串
+    // @brief 获取窗口指定长度字符串
     func onGetText(e:EvGetText):Int64{
         e.isOverride = false
         return 0
     }
-    // 获取字符串长度
+    // @brief 获取字符串长度
     func onGetTextlength(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 获取字符串长度
+    // @brief 获取字符串长度
     func onCloss(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当用户选择结束会话或应用程序调用某个系统关闭函数时触发
+    // @brief 当用户选择结束会话或应用程序调用某个系统关闭函数时触发
     func onQueryEndSession(e:EvQueryEndSession):Bool{
         e.isOverride = false
         // 出于尊重用户的选择，应该返回 true
         return true
     }
-    // 当用户请求将窗口还原到其以前的大小和位置时，发送到图标
+    // @brief 当用户请求将窗口还原到其以前的大小和位置时，发送到图标
     func onQueryOpen(e:EvCore):Bool{
         e.isOverride = false
         return true
     }
-    // 系统处理onQueryEndSession的结果后，会将onEndSession发送到应用程序。 onEndSession消息通知应用程序会话是否已结束
+    // @brief 系统处理onQueryEndSession的结果后，会将onEndSession发送到应用程序。 onEndSession消息通知应用程序会话是否已结束
     func onEndSession(e:EvEndSession):Unit{
         e.isOverride = false
     }
-    // 系统配色更改
+    // @brief 系统配色更改
     func onSysColorChange(e:EvCore):Unit{
         //e.isOverride = false // <-- 作为通知，始终具备传递属性
     }
-    // 窗口显示或隐藏
+    // @brief 窗口显示或隐藏
     func onShowWindow(e:EvShow):Unit{
         e.isOverride = false
     }
-    // 系统在参数设置更改时触发
+    // @brief 系统在参数设置更改时触发
     func onSettingChange(e:EvSettingChange):Unit{
         e.isOverride = false
     }
-    // 在用户更改设备模式设置时触发
+    // @brief 在用户更改设备模式设置时触发
     func onDevModeChange(e:EvDevModeChange):Unit{
         e.isOverride = false
     }
-    // 激活应用状态更改
+    // @brief 激活应用状态更改
     func onActivateApp(e:EvActivateApp):Unit{
         e.isOverride = false
     }
-    // 系统字体资源更改
+    // @brief 系统字体资源更改
     func onFontChange(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 系统时间被更改
+    // @brief 系统时间被更改
     func onTimeChange(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 取消某些模式，例如鼠标捕获。或当显示对话框或消息框时触发
+    // @brief 取消某些模式，例如鼠标捕获。或当显示对话框或消息框时触发
     func onCancelMode(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 未捕获鼠标输入并且鼠标光标在窗口内移动
+    // @brief 未捕获鼠标输入并且鼠标光标在窗口内移动
     func onSetCursor(e:EvSetCursor):Unit{
         e.isOverride = false
     }
-    // 鼠标激活窗口
+    // @brief 鼠标激活窗口
     func onMouseActivate(e:EvMouseActivate):EmMouseActivate{
         e.isOverride = false
         return EmMouseActivate.Activate
     }
-    // 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
+    // @brief 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
     func onChildActivate(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 由基于计算机的训练 (CBT) 应用程序发送触发
+    // @brief 由基于计算机的训练 (CBT) 应用程序发送触发
     func onQueueSync(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
+    // @brief 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
     func onGetMinMaxInfo(e:EvGetMinMaxInfo):Unit{
         e.isOverride = false
     }
-    // 发送到对话框过程，以将键盘焦点设置为对话框中的其他控件
+    // @brief 发送到对话框过程，以将键盘焦点设置为对话框中的其他控件
     func onNextDlgCtl(e:EvNextDlgCtl):Unit{
         e.isOverride = false
     }
-    // 当按钮、组合框、列表框或菜单的可视方面发生更改时，发送到所有者绘制的按钮、组合框、列表框或菜单的父窗口
+    // @brief 当按钮、组合框、列表框或菜单的可视方面发生更改时，发送到所有者绘制的按钮、组合框、列表框或菜单的父窗口
     func onDrawItem(e:EvDrawItem):Bool{
         e.isOverride = false
         return true
     }
-    // 通知系统所有者绘制的控件或菜单项的尺寸。 这允许系统正确处理用户与控件的交互
+    // @brief 通知系统所有者绘制的控件或菜单项的尺寸。 这允许系统正确处理用户与控件的交互
     func onMeasureItem(e:EvMeasureItem):Bool{
         e.isOverride = false
         return true
     }
-    // 框架调用此成员函数来告知所有者绘制列表框或组合框的所有者该列表框或组合框已销毁，或者项已经被销毁
+    // @brief 框架调用此成员函数来告知所有者绘制列表框或组合框的所有者该列表框或组合框已销毁，或者项已经被销毁
     func onDeleteItem(e:EvDeleteItem):Bool{
         e.isOverride = false
         return true
     }
     /**
-     * 列表框发送给其所有者，以响应 KeyDown 事件
+     * @brief 列表框发送给其所有者，以响应 KeyDown 事件
+     * @note
      * 返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。
      * 返回值 -1 表示列表框应执行默认操作来响应击键。
      * 不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作
@@ -6073,17 +6074,18 @@ public interface IEvent{
         e.isOverride = false
         return 0
     }
-    // 设置控件在绘制文本时要使用的字体
+    // @brief 设置控件在绘制文本时要使用的字体
     func onSetFont(e:EvSetFont):Unit{
         e.isOverride = false
     }
-    // 获取控件在绘制文本时要使用的字体
+    // @brief 获取控件在绘制文本时要使用的字体
     func onGetFont(e:EvCore):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
     /**
-     * 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
+     * @brief 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
+     * @note
      * 返回值 -1 函数不成功;热键无效。
      * 返回值 0 函数不成功;窗口无效。
      * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
@@ -6094,7 +6096,8 @@ public interface IEvent{
         return 1
     }
     /**
-     * 发送确定与窗口关联的热键
+     * @brief 发送确定与窗口关联的热键
+     * @note
      * 返回值 -1 函数不成功;热键无效。
      * 返回值 0 函数不成功;窗口无效。
      * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
@@ -6105,7 +6108,8 @@ public interface IEvent{
         return 1
     }
     /**
-     * 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。 
+     * @brief 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。 
+     * @note
      * 应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标
      * 应用程序应返回光标或图标的句柄，系统将在用户拖动图标时显示该光标或图标。 
      * 该光标或图标必须与显示驱动程序的分辨率兼容。 
@@ -6115,829 +6119,838 @@ public interface IEvent{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
+    // @brief 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
     func onCompareItem(e:EvCompareItem):EmCompare{
         e.isOverride = false
         return EmCompare.Equal
     }
-    // 请求获取对象
+    // @brief 请求获取对象
     func onGetObject(e:EvGetObject):Int64{
         e.isOverride = false
         return 0
     }
-    // 系统内存不足，当系统在 30 到 60 秒间隔内检测到超过 12.5% 的系统时间用于压缩内存时触发
+    // @brief 系统内存不足，当系统在 30 到 60 秒间隔内检测到超过 12.5% 的系统时间用于压缩内存时触发
     func onCompacting(e:EvCompacting):Unit{
         e.isOverride = false
     }
-    // 即将更改大小、位置或 Z 顺序时触发
+    // @brief 即将更改大小、位置或 Z 顺序时触发
     func onWindowPosChanging(e:EvWindowPosChange):Unit{
         e.isOverride = false
     }
-    // 更改大小、位置或 Z 顺序时触发
+    // @brief 更改大小、位置或 Z 顺序时触发
     func onWindowPosChanged(e:EvWindowPosChange):Unit{
         e.isOverride = false
     }
-    // 将数据从一个应用程序复制到另一个应用程序
+    // @brief 将数据从一个应用程序复制到另一个应用程序
     func onCopyData(e:EvCopyData):Bool{
         e.isOverride = false
         return true
     }
-    // 消息通知，当事件发生或控件需要一些信息时，由公共控件发送到其父窗口
+    // @brief 消息通知，当事件发生或控件需要一些信息时，由公共控件发送到其父窗口
     func onNotify(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 当用户选择新的输入语言时触发
+    // @brief 当用户选择新的输入语言时触发
     func onInputLangChangeRequest(e:EvInputLangChangeRequest):Unit{
         //e.isOverride = false
         // WM_INPUTLANGCHANGEREQUEST 消息具备传递属性，始终传递
     }
-    // 更改应用程序的输入语言后触发
+    // @brief 更改应用程序的输入语言后触发
     func onInputLangChange(e:EvInputLangChange):Unit{
         e.isOverride = false
     }
-    // 当用户单击可创作型按钮时触发
+    // @brief 当用户单击可创作型按钮时触发
     func onTCard(e:EvTCard):Unit{
         e.isOverride = false
     }
-    // 用户按下 F1 打开帮助
+    // @brief 用户按下 F1 打开帮助
     func onHelp(e:EvHelp):Unit{
         e.isOverride = false
     }
-    // 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
+    // @brief 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
     func onNotifyFormat(e:EvNotifyFormat):EmNotifyRtv{
         e.isOverride = false
         return EmNotifyRtv.Unicode
     }
-    // 通知窗口用户希望显示上下文菜单。 用户可能单击了鼠标右键 (在窗口中右键单击) ，按下了 Shift+F10 或按下了应用程序键， (上下文菜单键) 某些键盘上可用
+    // @brief 通知窗口用户希望显示上下文菜单。 用户可能单击了鼠标右键 (在窗口中右键单击) ，按下了 Shift+F10 或按下了应用程序键， (上下文菜单键) 某些键盘上可用
     func onContextMenu(e:EvContextMenu):Unit{
         e.isOverride = false
     }
-    // 将更改窗口的一个或多个样式时触发
+    // @brief 将更改窗口的一个或多个样式时触发
     func onStyleChanging(e:EvStyleChange):Unit{
         e.isOverride = false
     }
-    // 窗口的一个或多个样式已更改时触发
+    // @brief 窗口的一个或多个样式已更改时触发
     func onStyleChanged(e:EvStyleChange):Unit{
         e.isOverride = false
     }
-    // 系统显示分辨率更改
+    // @brief 系统显示分辨率更改
     func onDisplayChange(e:EvDisplayChange):Unit{
         e.isOverride = false
     }
-    // 获取图标
+    // @brief 获取图标
     func onGetIcon(e:EvGetIcon):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 设置新图标
+    // @brief 设置新图标
     func onSetIcon(e:EvSetIcon):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    /**
-        当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
-        WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
-        WVR_ALIGNRIGHT 0x0080 指定保留窗口的工作区，并与窗口新位置的右侧对齐。 例如，若要将工作区与右下角对齐，请返回 WVR_ALIGNRIGHT 和WVR_ALIGNBOTTOM值。
-        WVR_ALIGNLEFT 0x0020 指定保留窗口的工作区，并与窗口新位置的左侧对齐。 例如，若要将工作区与左下角对齐，请返回 WVR_ALIGNLEFT 和 WVR_ALIGNBOTTOM 值。
-        WVR_ALIGNBOTTOM 0x0040 指定保留窗口的工作区，并与窗口新位置的底部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
-        WVR_HREDRAW 0x0100 与除 WVR_VALIDRECTS以外的任何其他值结合使用，如果客户端矩形水平更改大小，则窗口将完全重新绘制。 此值类似于 CS_HREDRAW 类样式
-        WVR_VREDRAW 0x0200 如果客户端矩形垂直更改大小，则与其他任何值（ WVR_VALIDRECTS除外）结合使用会导致完全重绘窗口。 此值类似于 CS_VREDRAW 类样式
-        WVR_REDRAW 0x0300 此值会导致重新绘制整个窗口。 它是 WVR_HREDRAW 和 WVR_VREDRAW 值的组合。
-        WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
-        此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
+    /** 
+    * @brief 在必须计算窗口工作区的大小和位置时触发
+    * @note
+    * 当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
+    * WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
+    * WVR_ALIGNRIGHT 0x0080 指定保留窗口的工作区，并与窗口新位置的右侧对齐。 例如，若要将工作区与右下角对齐，请返回 WVR_ALIGNRIGHT 和WVR_ALIGNBOTTOM值。
+    * WVR_ALIGNLEFT 0x0020 指定保留窗口的工作区，并与窗口新位置的左侧对齐。 例如，若要将工作区与左下角对齐，请返回 WVR_ALIGNLEFT 和 WVR_ALIGNBOTTOM 值。
+    * WVR_ALIGNBOTTOM 0x0040 指定保留窗口的工作区，并与窗口新位置的底部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
+    * WVR_HREDRAW 0x0100 与除 WVR_VALIDRECTS以外的任何其他值结合使用，如果客户端矩形水平更改大小，则窗口将完全重新绘制。 此值类似于 CS_HREDRAW 类样式
+    * WVR_VREDRAW 0x0200 如果客户端矩形垂直更改大小，则与其他任何值（ WVR_VALIDRECTS除外）结合使用会导致完全重绘窗口。 此值类似于 CS_VREDRAW 类样式
+    * WVR_REDRAW 0x0300 此值会导致重新绘制整个窗口。 它是 WVR_HREDRAW 和 WVR_VREDRAW 值的组合。
+    * WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
+    * 此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
     */
-    // 在必须计算窗口工作区的大小和位置时触发
     func onCalcSize(e:EvCalcSize):Int64 {
         e.isOverride = false
         return 0
     }
-    // 非客户区命中测试
+    // @brief 非客户区命中测试
     func onNcHitTest(e:EvNcHitTest):EmHitTest{
         e.isOverride = false
         return EmHitTest.NowHere
     }
-    // 绘制非客户区
+    // @brief 绘制非客户区
     func onNcPaint(e:EvNcPaint):Unit{
         e.isOverride = false
     }
-    // 非客户区激活
+    // @brief 非客户区激活
     func onNcActivate(e:EvNcActivate):Bool{
         e.isOverride = false
         return true
     }
     /**
-        DLGC_BUTTON 0x2000 按钮。
-        DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。
-        DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。
-        DLGC_RADIOBUTTON 0x0040 单选按钮。
-        DLGC_STATIC 0x0100 静态控件。
-        DLGC_UNDEFPUSHBUTTON 0x0020 非默认的按下按钮。
-        DLGC_WANTALLKEYS 0x0004 所有键盘输入。
-        DLGC_WANTARROWS 0x0001 方向键。
-        DLGC_WANTCHARS 0x0080 WM_CHAR 消息。
-        DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
-        DLGC_WANTTAB 0x0002
+        
     */
-    // 针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
+    /**
+    * @brief 针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
+    * @note
+    * DLGC_BUTTON 0x2000 按钮。
+    * DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。
+    * DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。
+    * DLGC_RADIOBUTTON 0x0040 单选按钮。
+    * DLGC_STATIC 0x0100 静态控件。
+    * DLGC_UNDEFPUSHBUTTON 0x0020 非默认的按下按钮。
+    * DLGC_WANTALLKEYS 0x0004 所有键盘输入。
+    * DLGC_WANTARROWS 0x0001 方向键。
+    * DLGC_WANTCHARS 0x0080 WM_CHAR 消息。
+    * DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
+    * DLGC_WANTTAB 0x0002
+    */
     func onGetDlgCode(e:EvGetDlgCode):Int64{
         e.isOverride = false
         return 0
     }
-    // 用于同步绘制，同时避免链接独立的 GUI 线程
+    // @brief 用于同步绘制，同时避免链接独立的 GUI 线程
     func onSyncPaint(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 非客户区光标移动
+    // @brief 非客户区光标移动
     func onNcMouseMove(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区按下鼠标左键
+    // @brief 非客户区按下鼠标左键
     func onNcLButtonDown(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区释放鼠标左键
+    // @brief 非客户区释放鼠标左键
     func onNcLButtonUp(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区双击鼠标左键
+    // @brief 非客户区双击鼠标左键
     func onNcLButtonDblClk(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区按下鼠标右键
+    // @brief 非客户区按下鼠标右键
     func onNcRButtonDown(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区释放鼠标右键
+    // @brief 非客户区释放鼠标右键
     func onNcRButtonUp(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区双击鼠标右键
+    // @brief 非客户区双击鼠标右键
     func onNcRButtonDblClk(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区按下鼠标中键
+    // @brief 非客户区按下鼠标中键
     func onNcMButtonDown(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区释放鼠标中键
+    // @brief 非客户区释放鼠标中键
     func onNcMButtonUp(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区双击鼠标中键
+    // @brief 非客户区双击鼠标中键
     func onNcMButtonDblClk(e:EvNcMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区按下鼠标X键
+    // @brief 非客户区按下鼠标X键
     func onNcXButtonDown(e:EvNcXMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区释放鼠标X键
+    // @brief 非客户区释放鼠标X键
     func onNcXButtonUp(e:EvNcXMouse):Unit{
         e.isOverride = false
     }
-    // 非客户区双击鼠标X键
+    // @brief 非客户区双击鼠标X键
     func onNcXButtonDblClk(e:EvNcXMouse):Unit{
         e.isOverride = false
     }
-    // 注册接收原始输入的窗口会触发此方法
+    // @brief 注册接收原始输入的窗口会触发此方法
     func onInputDeviceChange(e:EvInputDeviceChange):Unit{
         e.isOverride = false
     }
-    // 窗口正在获取原始输入
+    // @brief 窗口正在获取原始输入
     func onInput(e:EvInput):Unit{
         e.isOverride = false
     }
-    // 键按下
+    // @brief 键按下
     func onKeyDown(e:EvKey):Unit{
         e.isOverride = false
     }
-    // 键释放
+    // @brief 键释放
     func onKeyUp(e:EvKey):Unit{
         e.isOverride = false
     }
-    // 字符输入
+    // @brief 字符输入
     func onChar(e:EvChar):Unit{
         e.isOverride = false
     }
-    // 死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+    /**
+     * @brief 死键字符输入 
+     * @note （死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+     */
     func onDeadChar(e:EvChar):Unit{
         e.isOverride = false
     }
-    // 系统键按下（当用户释放按住 Alt 键时按下的键）
+    // @brief 系统键按下（当用户释放按住 Alt 键时按下的键）
     func onSysKeyDown(e:EvKey):Unit{
         e.isOverride = false
     }
-    // 系统键释放（当用户释放按住 Alt 键时按下的键）
+    // @brief 系统键释放（当用户释放按住 Alt 键时按下的键）
     func onSysKeyUp(e:EvKey):Unit{
         e.isOverride = false
     }
-    // 系统字符输入
+    // @brief 系统字符输入
     func onSysChar(e:EvChar):Unit{
         e.isOverride = false
     }
-    // 系统死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+    // @brief 系统死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
     func onSysDeadChar(e:EvChar):Unit{
         e.isOverride = false
     }
-    // Unicode字符输入 UTF-32
+    // @brief Unicode字符输入 UTF-32
     func onUniChar(e:EvChar):Unit{
         e.isOverride = false
     }
-    // 在输入法生成组合字符串之前立即触发
+    // @brief 在输入法生成组合字符串之前立即触发
     func onImeStartComposition(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 在输入法生成组合字符串之后触发
+    // @brief 在输入法生成组合字符串之后触发
     func onImeEndComposition(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当输入法因击键而更改组合状态时触发
+    // @brief 当输入法因击键而更改组合状态时触发
     func onImeComposition(e:EvImeComposition):Unit{
         e.isOverride = false
     }
-    // 初始化对话框触发
+    // @brief 初始化对话框触发
     func onInitDialog(e:EvInitDialog):Bool{
         e.isOverride = false
         return true
     }
-    // 命令触发
+    // @brief 命令触发
     func onCommand(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 系统命令触发
+    // @brief 系统命令触发
     func onSysCommand(e:EvSysCommand):Int64{
         e.isOverride = false
         return 0
     }
-    // 时钟事件
+    // @brief 时钟事件
     func onTimer(e:EvTimer):Unit{
         e.isOverride = false
     }
-    // 水平滚动条事件
+    // @brief 水平滚动条事件
     func onHScroll(e:EvScroll):Unit{
         e.isOverride = false
     }
-    // 垂直滚动条事件
+    // @brief 垂直滚动条事件
     func onVScroll(e:EvScroll):Unit{
         e.isOverride = false
     }
-    // 当菜单即将变为活动状态时发送
+    // @brief 当菜单即将变为活动状态时发送
     func onInitMenu(e:EvInitMenu):Unit{
         e.isOverride = false
     }
-    // 弹出菜单即将变为获得状态
+    // @brief 弹出菜单即将变为获得状态
     func onInitMenuPopup(e:EvInitMenuPopup):Unit{
         e.isOverride = false
     }
-    // 选择菜单
+    // @brief 选择菜单
     func onMenuSelect(e:EvMenuSelect):Unit{
         e.isOverride = false
     }
-    // 手势触发
+    // @brief 手势触发
     func onGesture(e:EvGesture):Unit{
         e.isOverride = false
     }
-    // 本消息可设置手势配置
+    // @brief 本消息可设置手势配置
     func onGestureNotify(e:EvGestureNotify):Unit{
         e.isOverride = false
     }
-    // 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
+    // @brief 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
     func onMenuChar(e:EvMenuChar):EmMenuCharRet{
         e.isOverride = false
         return EmMenuCharRet.Ignore
     }
-    // 对话框或消息框进入空闲状态
+    // @brief 对话框或消息框进入空闲状态
     func onEnterIdle(e:EvEnterIdle):Unit{
         e.isOverride = false
     }
-    // 菜单上释放鼠标右键
+    // @brief 菜单上释放鼠标右键
     func onMenuRButtonUp(e:EvMenuIdx):Unit{
         e.isOverride = false
     }
-    // 当用户拖动菜单项时触发
+    // @brief 当用户拖动菜单项时触发
     func onMenuDrag(e:EvMenuIdx):EmMenuDragRet{
         e.isOverride = false
         return EmMenuDragRet.Continue
     }
-    // 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
+    // @brief 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
     func onMenuGetObject(e:EvMenuGetObject):EmMenuGetObjectRet{
         e.isOverride = false
         return EmMenuGetObjectRet.NoInterface
     }
-    // 在下拉菜单或子菜单已销毁时触发
+    // @brief 在下拉菜单或子菜单已销毁时触发
     func onUnInitMenuPopup(e:EvUnInitMenuPopup):Unit{
         e.isOverride = false
     }
-    // 当用户从菜单进行选择时触发
+    // @brief 当用户从菜单进行选择时触发
     func onMenuCommand(e:EvMenuIdx):Unit{
         e.isOverride = false
     }
-    // 在应更改用户界面 (UI) 状态时触发
+    // @brief 在应更改用户界面 (UI) 状态时触发
     func onChangeUIState(e:EvUIState):Unit{
         e.isOverride = false
     }
-    // 调用以更改指定窗口及其所有子窗口的用户界面 (UI) 状态
+    // @brief 调用以更改指定窗口及其所有子窗口的用户界面 (UI) 状态
     func onUpdateUIState(e:EvUIState):Unit{
         e.isOverride = false
     }
     /**
-        调用以检索窗口的用户界面 (UI) 状态
-        如果焦点指示器和键盘快捷键可见，则返回值为 0
-        UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。
-        UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
-        UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。
+    * @brief 调用以检索窗口的用户界面 (UI) 状态
+    * @note
+    * 如果焦点指示器和键盘快捷键可见，则返回值为 0
+    * UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。
+    * UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
+    * UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。
     */
     func onQueryUIState(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 在系统绘制消息框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制消息框之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorMsgBox(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在系统绘制编辑框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制编辑框之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorEdit(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在系统绘制列表框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制列表框之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorListBox(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在系统绘制按钮之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制按钮之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorBtn(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在系统绘制对话框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制对话框之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorDlg(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在系统绘制滚动条之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制滚动条之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorScrollBar(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 在系统绘制静态控件之前发送到父窗口，用于修改色彩，返回画刷句柄
+    // @brief 在系统绘制静态控件之前发送到父窗口，用于修改色彩，返回画刷句柄
     func onCtlColorStatic(e:EvCtlColor):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 客户区光标移动
+    // @brief 客户区光标移动
     func onMouseMove(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区按下鼠标左键
+    // @brief 客户区按下鼠标左键
     func onLButtonDown(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区释放鼠标左键
+    // @brief 客户区释放鼠标左键
     func onLButtonUp(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区双击鼠标左键
+    // @brief 客户区双击鼠标左键
     func onLButtonDblClk(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区按下鼠标右键
+    // @brief 客户区按下鼠标右键
     func onRButtonDown(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区释放鼠标右键
+    // @brief 客户区释放鼠标右键
     func onRButtonUp(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区双击鼠标右键
+    // @brief 客户区双击鼠标右键
     func onRButtonDblClk(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区按下鼠标中键
+    // @brief 客户区按下鼠标中键
     func onMButtonDown(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区释放鼠标中键
+    // @brief 客户区释放鼠标中键
     func onMButtonUp(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 客户区双击鼠标中键
+    // @brief 客户区双击鼠标中键
     func onMButtonDblClk(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 当鼠标滚轮倾斜或旋转时触发
+    // @brief 当鼠标滚轮倾斜或旋转时触发
     func onMouseWheel(e:EvMouseWheel):Unit{
         e.isOverride = false
     }
-    // 客户区按下鼠标X键
+    // @brief 客户区按下鼠标X键
     func onXButtonDown(e:EvXMouse):Unit{
         e.isOverride = false
     }
-    // 客户区释放鼠标X键
+    // @brief 客户区释放鼠标X键
     func onXButtonUp(e:EvXMouse):Unit{
         e.isOverride = false
     }
-    // 客户区双击鼠标X键
+    // @brief 客户区双击鼠标X键
     func onXButtonDblClk(e:EvXMouse):Unit{
         e.isOverride = false
     }
-    // 当鼠标水平滚轮倾斜或旋转时触发
+    // @brief 当鼠标水平滚轮倾斜或旋转时触发
     func onMouseHWheel(e:EvMouseWheel):Unit{
         e.isOverride = false
     }
-    // 当创建或销毁父级的子窗口时，或者在光标位于子窗口上的情况下当用户单击鼠标按钮时触发
+    // @brief 当创建或销毁父级的子窗口时，或者在光标位于子窗口上的情况下当用户单击鼠标按钮时触发
     func onParentNotify(e:EvParentNotify):Unit{
         e.isOverride = false
     }
-    // 进入菜单模式循环后触发
+    // @brief 进入菜单模式循环后触发
     func onEnterMenuLoop(e:EvMenuLoop):Unit{
         e.isOverride = false
     }
-    // 退出菜单模式循环后触发
+    // @brief 退出菜单模式循环后触发
     func onExitMenuLoop(e:EvMenuLoop):Unit{
         e.isOverride = false
     }
-    // 使用向右键或向左键在菜单栏和系统菜单之间切换时触发
+    // @brief 使用向右键或向左键在菜单栏和系统菜单之间切换时触发
     func onNextMenu(e:EvNextMenu):Unit{
         e.isOverride = false
     }
-    // 窗口正在调整尺寸中
+    // @brief 窗口正在调整尺寸中
     func onSizing(e:EvSizing):Unit{
         e.isOverride = false
     }
-    // 丢失鼠标捕获时触发
+    // @brief 丢失鼠标捕获时触发
     func onCaptureChanged(e:EvCaptureChanged):Unit{
         e.isOverride = false
     }
-    // 窗口正在移动中
+    // @brief 窗口正在移动中
     func onMoving(e:EvMoving):Unit{
         e.isOverride = false
     }
-    // 通知应用程序发生了某个电源管理事件
+    // @brief 通知应用程序发生了某个电源管理事件
     func onPowerBroadcast(e:EvPowerBroadcast):Unit{
         e.isOverride = false
     }
-    // 通知应用程序设备或计算机的硬件配置发生更改
+    // @brief 通知应用程序设备或计算机的硬件配置发生更改
     func onDeviceChange(e:EvDeviceChange):Bool{
         e.isOverride = false
         return true
     }
-    // MDI窗口创建
+    // @brief MDI窗口创建
     func onMDICreate(e:EvMDICreate):Bool{
         e.isOverride = false
         return true;
     }
-    // MDI窗口销毁
+    // @brief MDI窗口销毁
     func onMDIDestroy(e:EvMDIHwnd):Unit{
         e.isOverride = false
     }
-    // MDI窗口激活
+    // @brief MDI窗口激活
     func onMDIActivate(e:EvMDIHwnd):Unit{
         e.isOverride = false
     }
-    // MDI窗口恢复
+    // @brief MDI窗口恢复
     func onMDIRestore(e:EvMDIHwnd):Unit{
         e.isOverride = false
     }
-    // MDI激活下一个或上一个子窗口
+    // @brief MDI激活下一个或上一个子窗口
     func onMDINext(e:EvMDINext):Unit{
         e.isOverride = false
     }
-    // MDI客户端窗口最大化 MDI 子窗口
+    // @brief MDI客户端窗口最大化 MDI 子窗口
     func onMDIMaximize(e:EvMDIHwnd):Unit{
         e.isOverride = false
     }
-    // MDI 子窗口平铺
+    // @brief MDI 子窗口平铺
     func onMDITile(e:EvMDIDistributed):Bool{
         e.isOverride = false
         return true
     }
-    // MDI 子窗口层叠
+    // @brief MDI 子窗口层叠
     func onMDICascade(e:EvMDIDistributed):Bool{
         e.isOverride = false
         return true
     }
-    // MDI 客户端窗口排列所有最小化的 MDI 子窗口
+    // @brief MDI 客户端窗口排列所有最小化的 MDI 子窗口
     func onMDIIconArrange(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 检索活动 MDI 子窗口的句柄
+    // @brief 检索活动 MDI 子窗口的句柄
     func onMDIGetActive(e:EvCore):RgfHwnd{
         e.isOverride = false
         return 0
     }
-    // MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的窗口菜单
+    // @brief MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的窗口菜单
     func onMDISetMenu(e:EvMDISetMenu):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 进入窗口移动或缩放周期
+    // @brief 进入窗口移动或缩放周期
     func onEnterSizeMove(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 退出窗口移动或缩放周期
+    // @brief 退出窗口移动或缩放周期
     func onExitSizeMove(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当用户在一个已将自身注册为所放置文件的接收方的窗口上释放鼠标左键时触发
+    // @brief 当用户在一个已将自身注册为所放置文件的接收方的窗口上释放鼠标左键时触发
     func onDropFiles(e:EvDropFiles):Unit{
         e.isOverride = false
     }
-    // 刷新MDI框架窗口菜单
+    // @brief 刷新MDI框架窗口菜单
     func onMDIRefreshMenu(e:EvCore):CPointer<Unit>{
         e.isOverride = false
         return CPointer<Unit>()
     }
-    // 当附加了数字化器的监视器的设置发生更改时触发
+    // @brief 当附加了数字化器的监视器的设置发生更改时触发
     func onPointerDeviceChange(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 在输入数字化器的监视器的范围内检测到指针设备时触发
+    // @brief 在输入数字化器的监视器的范围内检测到指针设备时触发
     func onPointerDeviceInRange(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当设备离开输入数字化器的监视器的范围时时触发
+    // @brief 当设备离开输入数字化器的监视器的范围时时触发
     func onPointerDeviceOutOfRange(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 触屏事件
+    // @brief 触屏事件
     func onTouch(e:EvTouch):Unit{
         e.isOverride = false
     }
-    // 当指针在窗口的非客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的非客户端区域上方时触发
+    // @brief 当指针在窗口的非客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的非客户端区域上方时触发
     func onNcPointerUpdate(e:EvNcPointer):Unit{
         e.isOverride = false
     }
-    // 当指针在窗口的非工作区上触摸时触发
+    // @brief 当指针在窗口的非工作区上触摸时触发
     func onNcPointerDown(e:EvNcPointer):Unit{
         e.isOverride = false
     }
-    // 在窗口的非客户端区域上进行触摸的指针断开触摸时触发
+    // @brief 在窗口的非客户端区域上进行触摸的指针断开触摸时触发
     func onNcPointerUp(e:EvNcPointer):Unit{
         e.isOverride = false
     }
-    // 当指针在窗口的客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的客户端区域上方时触发
+    // @brief 当指针在窗口的客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的客户端区域上方时触发
     func onPointerUpdate(e:EvPointer):Unit{
         e.isOverride = false
     }
-    // 当指针在窗口的工作区上触摸时触发
+    // @brief 当指针在窗口的工作区上触摸时触发
     func onPointerDown(e:EvPointer):Unit{
         e.isOverride = false
     }
-    // 在窗口的客户端区域上进行触摸的指针断开触摸时触发
+    // @brief 在窗口的客户端区域上进行触摸的指针断开触摸时触发
     func onPointerUp(e:EvPointer):Unit{
         e.isOverride = false
     }
-    // 当触摸点指针进入时触发
+    // @brief 当触摸点指针进入时触发
     func onPointerEnter(e:EvPointer):Unit{
         e.isOverride = false
     }
-    // 当触摸点指针离开时触发
+    // @brief 当触摸点指针离开时触发
     func onPointerLeave(e:EvPointer):Unit{
         e.isOverride = false
     }
-    // 当触摸点指针激活窗口时触发
+    // @brief 当触摸点指针激活窗口时触发
     func onPointerActivate(e:EvPointerActivate):EmPointerActivate{
         e.isOverride = false
         return EmPointerActivate.Activate
     }
-    // 当触摸点指针被窗口捕获时触发
+    // @brief 当触摸点指针被窗口捕获时触发
     func onPointerCaptureChanged(e:EvPointerCaptureChanged):Unit{
         e.isOverride = false
     }
-    // 向下发送到触摸的窗口，以确定最有可能的触摸目标
+    // @brief 向下发送到触摸的窗口，以确定最有可能的触摸目标
     func onTouchHitTesting(e:EvTouchHitTesting):Int64{
         e.isOverride = false
         return 0
     }
-    // 旋转滚轮时，使用前台键盘焦点发布到窗口
+    // @brief 旋转滚轮时，使用前台键盘焦点发布到窗口
     func onPointerWheel(e:EvPointerWheel):Unit{
         e.isOverride = false
     }
-    // 在水平滚轮旋转时，使用前台键盘焦点发布到窗口
+    // @brief 在水平滚轮旋转时，使用前台键盘焦点发布到窗口
     func onPointerHWheel(e:EvPointerWheel):Unit{
         e.isOverride = false
     }
-    // 首次检测到指针输入时发送到窗口
+    // @brief 首次检测到指针输入时发送到窗口
     func onPointerHitTest(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 在正在进行的指针输入时发送，对于现有指针 ID，跨为跨进程链接配置的内容从一个进程转换到另一个进程。此消息将发送到当前未接收指针输入的进程
+    // @brief 在正在进行的指针输入时发送，对于现有指针 ID，跨为跨进程链接配置的内容从一个进程转换到另一个进程。此消息将发送到当前未接收指针输入的进程
     func onPointerRoutedTo(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当指针输入从一个进程转换到另一个进程之间跨为跨进程链接配置的内容时触发
+    // @brief 当指针输入从一个进程转换到另一个进程之间跨为跨进程链接配置的内容时触发
     func onPointerRoutedAway(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 在当前进程上收到 PointerUp 消息时，发送到所有进程
+    // @brief 在当前进程上收到 PointerUp 消息时，发送到所有进程
     func onPointerRoutedReleased(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 激活窗口时发送到输入法应用程序
+    // @brief 激活窗口时发送到输入法应用程序
     func onImeSetContext(e:EvImeSetContext):Int64{
         e.isOverride = false
         return 0
     }
-    // 通知其输入法窗口变动的消息
+    // @brief 通知其输入法窗口变动的消息
     func onImeNotify(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 指示 IME 窗口执行请求的命令
+    // @brief 指示 IME 窗口执行请求的命令
     func onImeControl(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // 当 IME 窗口找不到用于扩展合成窗口区域的空间时触发
+    // @brief 当 IME 窗口找不到用于扩展合成窗口区域的空间时触发
     func onImeCompositionFull(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当操作系统即将更改当前 IME 时触发
+    // @brief 当操作系统即将更改当前 IME 时触发
     func onImeSelect(e:EvImeSelect):Unit{
         e.isOverride = false
     }
-    // IME 字符输入
+    // @brief IME 字符输入
     func onImeChar(e:EvChar):Unit{
         e.isOverride = false
     }
-    // 提供 IME 命令和请求信息
+    // @brief 提供 IME 命令和请求信息
     func onImeRequest(e:EvCore):Int64{
         e.isOverride = false
         return 0
     }
-    // IME 键按下
+    // @brief IME 键按下
     func onImeKeyDown(e:EvKey):Unit{
         e.isOverride = false
     }
-    // IME 键释放
+    // @brief IME 键释放
     func onImeKeyUp(e:EvKey):Unit{
         e.isOverride = false
     }
-    // 当光标将鼠标悬停在窗口的工作区上时触发
+    // @brief 当光标将鼠标悬停在窗口的工作区上时触发
     func onMouseHover(e:EvMouse):Unit{
         e.isOverride = false
     }
-    // 当光标离开指定注册的窗口工作区上时触发
+    // @brief 当光标离开指定注册的窗口工作区上时触发
     func onMouseLeave(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当光标将鼠标悬停在窗口的非工作区上时触发
+    // @brief 当光标将鼠标悬停在窗口的非工作区上时触发
     func onNcMouseHover(e:EvNcMouseHit):Unit{
         e.isOverride = false
     }
-    // 当光标离开指定注册的窗口非工作区上时触发
+    // @brief 当光标离开指定注册的窗口非工作区上时触发
     func onNcMouseLeave(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 通知应用程序会话状态的更改
+    // @brief 通知应用程序会话状态的更改
     func onWtsSessionChange(e:EvWtsSessionChange):Unit{
         e.isOverride = false
     }
-    // DPI 已更改
+    // @brief DPI 已更改
     func onDpiChanged(e:EvDpiChanged):Unit{
         e.isOverride = false
     }
-    // DPI 已更改前所有子组件触发
+    // @brief DPI 已更改前所有子组件触发
     func onDpiChangedBeforeParent(e:EvCore):Unit{
         e.isOverride = false
     }
-    // DPI 已更改后所有子组件触发
+    // @brief DPI 已更改后所有子组件触发
     func onDpiChangedAfterParent(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 操作系统告知窗口的大小将调整为默认值以外的其他尺寸
+    // @brief 操作系统告知窗口的大小将调整为默认值以外的其他尺寸
     func onGetDpiScaledSize(e:EvGetDpiScaledSize):Bool{
         e.isOverride = false
         return false;
     }
-    // 剪切到剪贴板
+    // @brief 剪切到剪贴板
     func onCut(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 复制到剪贴板
+    // @brief 复制到剪贴板
     func onCopy(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 从剪贴板粘贴
+    // @brief 从剪贴板粘贴
     func onPaste(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 清除当前选择
+    // @brief 清除当前选择
     func onClear(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 撤销编辑控件的上一次操作
+    // @brief 撤销编辑控件的上一次操作
     func onUnDo(e:EvCore):Bool{
         e.isOverride = false
         return true
     }
-    // 呈现剪贴板触发
+    // @brief 呈现剪贴板触发
     func onRenderFormat(e:EvRenderFormat):Unit{
         e.isOverride = false
     }
-    // 如果剪贴板所有者延迟了呈现一种或多种剪贴板格式，在销毁剪贴板之前将其发送给剪贴板所有者
+    // @brief 如果剪贴板所有者延迟了呈现一种或多种剪贴板格式，在销毁剪贴板之前将其发送给剪贴板所有者
     func onRenderAllFormats(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当对 EmptyClipboard 函数的调用清空剪贴板时，发送给剪贴板所有者
+    // @brief 当对 EmptyClipboard 函数的调用清空剪贴板时，发送给剪贴板所有者
     func onDestroyClipboard(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当剪贴板的内容发生更改时，发送到剪贴板查看器链中的第一个窗口
+    // @brief 当剪贴板的内容发生更改时，发送到剪贴板查看器链中的第一个窗口
     func onDrawClipboard(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 当剪贴板包含 OwnerDisplay 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
+    // @brief 当剪贴板包含 OwnerDisplay 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
     func onPaintClipboard(e:EvPaintClipboard):Unit{
         e.isOverride = false
     }
-    // 剪贴板查看器垂直滚动条事件
+    // @brief 剪贴板查看器垂直滚动条事件
     func onVScrollClipboard(e:EvScrollClipboard):Unit{
         e.isOverride = false
     }
-    // 剪贴板查看器尺寸更改
+    // @brief 剪贴板查看器尺寸更改
     func onSizeClipboard(e:EvSizeClipboard):Unit{
         e.isOverride = false
     }
-    // 剪贴板查看器窗口发送给剪贴板所有者
+    // @brief 剪贴板查看器窗口发送给剪贴板所有者
     func onAskCbFormatName(e:EvAskCbFormatName):Unit{
         e.isOverride = false
     }
-    // 从链中删除窗口时，发送到剪贴板查看器链中的第一个窗口
+    // @brief 从链中删除窗口时，发送到剪贴板查看器链中的第一个窗口
     func onChangeCbChain(e:EvChangeCbChain):Unit{
         e.isOverride = false
     }
-    // 剪贴板查看器水平滚动条事件
+    // @brief 剪贴板查看器水平滚动条事件
     func onHScrollClipboard(e:EvScrollClipboard):Unit{
         e.isOverride = false
     }
-    // 窗口即将接收键盘焦点，使窗口有机会在接收焦点时实现其逻辑调色板
+    // @brief 窗口即将接收键盘焦点，使窗口有机会在接收焦点时实现其逻辑调色板
     func onQueryNewPalette(e:EvCore):Bool{
         e.isOverride = false
         return false
     }
-    // 通知应用程序应用程序将实现其逻辑调色板
+    // @brief 通知应用程序应用程序将实现其逻辑调色板
     func onPalletteIsChanging(e:EvPallette):Unit{
         e.isOverride = false
     }
-    // 在具有键盘焦点的窗口实现其逻辑调色板后，触发到所有顶级窗口和重叠窗口
+    // @brief 在具有键盘焦点的窗口实现其逻辑调色板后，触发到所有顶级窗口和重叠窗口
     func onPalletteChanged(e:EvPallette):Unit{
         e.isOverride = false
     }
-    // 当用户按下注册的热键时触发
+    // @brief 当用户按下注册的热键时触发
     func onHotKey(e:EvHotKey):Unit{
         e.isOverride = false
     }
-    // 请求它在指定的设备上下文（最常见的是打印机设备上下文）中绘制自身
+    // @brief 请求它在指定的设备上下文（最常见的是打印机设备上下文）中绘制自身
     func onPrint(e:EvPrint):Unit{
         e.isOverride = false
     }
-    // 请求它在指定的设备上下文中绘制其工作区，最常见的是在打印机设备上下文中
+    // @brief 请求它在指定的设备上下文中绘制其工作区，最常见的是在打印机设备上下文中
     func onPrintClient(e:EvPrint):Unit{
         e.isOverride = false
     }
-    // 通知窗口用户生成应用程序命令事件
+    // @brief 通知窗口用户生成应用程序命令事件
     func onAppCommand(e:EvAppCommand):Unit{
         e.isOverride = false
     }
-    // 在系统主题更改事件后触发
+    // @brief 在系统主题更改事件后触发
     func onThemeChanged(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 剪贴板的内容发生更改时触发
+    // @brief 剪贴板的内容发生更改时触发
     func onClipboardUpdate(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
+    // @brief 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
     func onDwmCompositionChanged(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发（在非工作区呈现策略更改时发送）
+    // @brief 桌面窗口管理器 (DWM) 组合已启用或禁用时触发（在非工作区呈现策略更改时发送）
     func onDwmNcRenderingChanged(e:EvDwmNcRenderingChanged):Unit{
         e.isOverride = false
     }
-    // 通知所有顶级窗口着色颜色已更改
+    // @brief 通知所有顶级窗口着色颜色已更改
     func onDwmColorizationColorChanged(e:EvDwmColorizationColorChanged):Unit{
         e.isOverride = false
     }
-    // 当桌面窗口管理器 (DWM) 组合窗口最大化时发送
+    // @brief 当桌面窗口管理器 (DWM) 组合窗口最大化时发送
     func onDwmWindowMaximizedChange(e:EvDwmWindowMaximizedChange):Unit{
         e.isOverride = false
     }
-    // 指示窗口提供一个静态位图，用作该窗口的缩略图表示形式
+    // @brief 指示窗口提供一个静态位图，用作该窗口的缩略图表示形式
     func onDwmSendIconicThumbnail(e:EvDwmSendIconicThumbnail):Unit{
         e.isOverride = false
     }
-    // 指示窗口提供静态位图，用作 实时预览 (也称为该窗口的 速览预览)
+    // @brief 指示窗口提供静态位图，用作 实时预览 (也称为该窗口的 速览预览)
     func onDwmSendIconicLivePreviewBitmap(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 发送请求扩展标题栏信息
+    // @brief 发送请求扩展标题栏信息
     func onGetTitleBarInfoEx(e:EvGetTitleBarInfoEx):Unit{
         e.isOverride = false
     }
