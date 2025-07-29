@@ -291,6 +291,10 @@ public open class EvGetText <: EvCore{
         return min
     }
 }
+/** 
+* @brief 查询结束会话 - 事件参数
+* @note 用户选择结束会话或应用程序调用某个系统关闭函数时触发
+*/
 public open class EvQueryEndSession <: EvCore{
     // 应用程序使用的文件必须替换、系统正在服务或系统资源耗尽。 
     public let clossApp:Bool
@@ -306,6 +310,7 @@ public open class EvQueryEndSession <: EvCore{
         loggingOff = (0x80000000 & lParam) != 0
     }
 }
+/** @brief 结束会话 */
 public open class EvEndSession <: EvCore{
     // 如果会话正在结束，则此参数为 TRUE;会话可以在所有应用程序返回处理此消息后的任何时间结束。 否则为 FALSE。
     public let isEnding:Bool
@@ -2336,9 +2341,7 @@ public open class EvTCard <: EvCore{
         actionData = UInt32(lParam)
     }
 }
-/** 
-* @brief 用户请求帮助 - 事件参数 
-*/
+/**  @brief 用户请求帮助 - 事件参数  */
 public open class EvHelp <: EvCore{
     public var size:UInt32;
     public var contextType:Int32;
@@ -3187,6 +3190,7 @@ public open class EvMenuSelect <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 手势触控 - 事件参数 */
 public open class EvGesture <: EvCore{
     // 参数信息
     public let arguments:UInt64
@@ -3200,6 +3204,7 @@ public open class EvGesture <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 手势触控通知 - 事件参数 */
 public open class EvGestureNotify <: EvCore{
     public var cbSize:UInt32;
     public var dwFlags:UInt32;
@@ -3232,6 +3237,7 @@ public open class EvGestureNotify <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 菜单字符处理结果 */
 public enum EmMenuCharRet{
     | Ignore
     | Close
@@ -3260,6 +3266,10 @@ public enum EmMenuCharRet{
         return e2Num(this) != e2Num(right);
     }
 }
+/** 
+* @brief 菜单字符处理 - 事件参数
+* @note 当菜单处于活动状态且用户按下与任何助记键或快捷键都不对应的键时触发
+*/
 public open class EvMenuChar <: EvCore{
     // 字符代码
     public let char:UInt32
@@ -3276,6 +3286,7 @@ public open class EvMenuChar <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 消息过滤类型 */
 public enum EmMsgFilter{
     | DialogBox
     | MessageBox
@@ -3307,6 +3318,7 @@ public enum EmMsgFilter{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 进入空闲状态 - 事件参数 */
 public open class EvEnterIdle <: EvCore{
     // DialogBox 或 MessageBox
     public let fType:EmMsgFilter
@@ -3319,6 +3331,7 @@ public open class EvEnterIdle <: EvCore{
         hwnd = ruInt64SafeToUIntNative(lParam)
     }
 }
+/** @brief 菜单索引 - 事件参数 */
 public open class EvMenuIdx <: EvCore{
     // 菜单索引
     public let index:UInt32
@@ -3331,6 +3344,7 @@ public open class EvMenuIdx <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 菜单拖动返回值 */
 public enum EmMenuDragRet{
     | Continue
     | End
@@ -3353,6 +3367,7 @@ public enum EmMenuDragRet{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 菜单获取对象 */
 public open class EvMenuGetObject <: EvCore{
     public var dwFlags:UInt32;
     public var uPos:UInt32;
@@ -3383,6 +3398,7 @@ public open class EvMenuGetObject <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 菜单获取对象返回值 */
 public enum EmMenuGetObjectRet{
     | NoInterface
     | NoError
@@ -3405,6 +3421,7 @@ public enum EmMenuGetObjectRet{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 下拉菜单或子菜单已销毁 - 事件参数 */
 public open class EvUnInitMenuPopup <: EvCore{
     /**
         MF_SYSMENU 0x00002000 项包含在窗口菜单中。 lParam 参数包含与消息关联的菜单的句柄。
@@ -3420,6 +3437,7 @@ public open class EvUnInitMenuPopup <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(ruRedefBit(wParam)))
     }
 }
+/** @brief 修改用户界面状态 - 事件参数 */
 public open class EvUIState <: EvCore{
     public let action:UInt32
     public let uiElement:UInt32
@@ -3430,6 +3448,7 @@ public open class EvUIState <: EvCore{
         uiElement = UInt32(HIWORD(wParam))
     }
 }
+/** @brief 更改组件色彩 - 事件参数 */
 public open class EvCtlColor <: EvCore{
     // 设备上下文
     public let devContext:RgfHdc
@@ -3520,6 +3539,7 @@ public open class EvMouseWheel <: EvCore{
         delta = ruRedefBit(HIWORD(wParam))
     }
 }
+/** @brief 父级通知 - 事件参数 */
 public open class EvParentNotify <: EvCore{
     public let msg:UInt32;
     public let high16Bit:UInt32;
@@ -3543,6 +3563,7 @@ public open class EvParentNotify <: EvCore{
         
     }
 }
+/** @brief 菜单循环处理 - 事件参数 */
 public open class EvMenuLoop <: EvCore{
     public let isTrackPopupMenu:Bool;
     @OverflowWrapping
@@ -3551,6 +3572,7 @@ public open class EvMenuLoop <: EvCore{
         isTrackPopupMenu = wParam != 0
     }
 }
+/** @brief 下一个菜单项 - 事件参数 */
 public open class EvNextMenu <: EvCore{
     public let key:EmKey
 
@@ -3579,6 +3601,7 @@ public open class EvNextMenu <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 尺寸变更边缘类型 */
 public enum EmSizeEdge {
     | Unknow
     | Left
@@ -3642,6 +3665,7 @@ public open class EvSizing <: EvCore{
         unsafe{ ptr.write(rect.toStruct()) }
     }
 }
+/** @brief 鼠标捕获状态变更 - 事件参数 */
 public open class EvCaptureChanged <: EvCore{
     // 获取鼠标捕获的窗口的句柄
     public let hwnd:RgfHwnd
@@ -3669,6 +3693,7 @@ public open class EvMoving <: EvCore{
         unsafe{ ptr.write(rect.toStruct()) }
     }
 }
+/** @brief 电量消息类型 */
 public enum EmPowerMsg {
     | ApmQuerySuspend
     | ApmQueryStandby
@@ -3727,6 +3752,7 @@ public enum EmPowerMsg {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 电量状态广播 - 事件参数 */
 public open class EvPowerBroadcast <: EvCore{
     public let powerEvent:EmPowerMsg
     public let ptr:CPointer<Unit>
@@ -3737,6 +3763,7 @@ public open class EvPowerBroadcast <: EvCore{
         ptr = unsafe{ rApiUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))}
     }
 }
+/** @brief 设备消息 */
 public enum EmDeviceMsg {
     | AppyBegin
     | AppyEnd
@@ -3837,6 +3864,7 @@ public enum EmDeviceMsg {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 设备变更 - 事件参数 */
 public open class EvDeviceChange <: EvCore{
     public let deviceEvent:EmDeviceMsg
     public let ptr:CPointer<Unit>
@@ -3885,6 +3913,7 @@ public open class EvMDICreate <: EvCore{
         }
     }
 }
+/** @brief 多文档窗口句柄 - 事件参数 */
 public open class EvMDIHwnd <: EvCore{
     public let mdiHwnd:RgfHwnd
     public init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
@@ -3892,6 +3921,7 @@ public open class EvMDIHwnd <: EvCore{
         mdiHwnd = UIntNative(wParam)
     }
 }
+/** @brief 多文档窗口激活下一个或上一个子窗口 - 事件参数 */
 public open class EvMDINext <: EvCore{
     public let wHwnd:?RgfHwnd
     public let lHwnd:RgfHwnd
@@ -3905,6 +3935,7 @@ public open class EvMDINext <: EvCore{
         lHwnd = UIntNative(ruRedefBit<Int64,UInt64>(lParam))
     }
 }
+/** @brief 多文档窗口子窗口分布类型 - 事件参数 */
 public enum EmMDIDistributed {
     | Vertical
     | Horizontal
@@ -3933,6 +3964,7 @@ public enum EmMDIDistributed {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 多文档窗口子窗口布局 - 事件参数 */
 public open class EvMDIDistributed <: EvCore{
     public let mdiType:EmMDIDistributed
     public init (uMsg:UInt32,wParam:UInt64, lParam:Int64){
@@ -3940,6 +3972,7 @@ public open class EvMDIDistributed <: EvCore{
         mdiType = EmMDIDistributed.num2e(UInt8(wParam & 0b1))
     }
 }
+/** @brief 多文档窗口设置菜单 - 事件参数 */
 public open class EvMDISetMenu <: EvCore{
     public let wHwnd:CPointer<Unit>
     public let lHwnd:CPointer<Unit>
@@ -3949,6 +3982,7 @@ public open class EvMDISetMenu <: EvCore{
         lHwnd = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
+/** @brief 窗口拖放文件 - 事件参数 */
 public open class EvDropFiles <: EvCore{
     public let hDropInfo:CPointer<Unit>
     public init (wParam:UInt64, lParam:Int64){
@@ -4024,6 +4058,7 @@ public open class EvTouch <: EvCore{
         handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
+/** @brief 非客户区点位 - 事件参数 */
 public open class EvNcPointer <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
@@ -4042,6 +4077,7 @@ public open class EvNcPointer <: EvCore{
         )
     }
 }
+/** @brief 窗口点位 - 事件参数 */
 public open class EvPointer <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
@@ -4060,6 +4096,7 @@ public open class EvPointer <: EvCore{
         )
     }
 }
+/** @brief 点位激活状态 */
 public enum EmPointerActivate {
     | Unknow
     | Activate
@@ -4085,6 +4122,7 @@ public enum EmPointerActivate {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 窗口点位激活 - 事件参数 */
 public open class EvPointerActivate <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
@@ -4100,6 +4138,7 @@ public open class EvPointerActivate <: EvCore{
         hwnd = UIntNative(ruRedefBit<Int64,UInt64>(lParam))
     }
 }
+/** @brief 窗口点位捕获状态变更 - 事件参数 */
 public open class EvPointerCaptureChanged <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
@@ -4112,6 +4151,7 @@ public open class EvPointerCaptureChanged <: EvCore{
         hwnd = UIntNative(ruRedefBit<Int64,UInt64>(lParam))
     }
 }
+/** @brief 多指触控命中测试 - 事件参数 */
 public open class EvTouchHitTesting <: EvCore{
     public var pointerId:UInt32;
     public var point:Point;
@@ -4142,6 +4182,7 @@ public open class EvTouchHitTesting <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 旋转滚轮 - 事件参数 */
 public open class EvPointerWheel <: EvCore{
     // 指针标识符
     public let pointerId:UInt32;
@@ -4160,6 +4201,7 @@ public open class EvPointerWheel <: EvCore{
         delta = ruRedefBit(HIWORD(wParam))
     }
 }
+/** @brief 输入法IME设置上下文 - 事件参数 */
 public open class EvImeSetContext <: EvCore{
     public let active:Bool;
     public let flags:UInt32;
@@ -4170,6 +4212,7 @@ public open class EvImeSetContext <: EvCore{
         flags = ruRedefBit(lParam)
     }
 }
+/** @brief 输入法IME选择 - 事件参数 */
 public open class EvImeSelect <: EvCore{
     public let select:Bool;
     public let handle:CPointer<Unit>;
@@ -4180,6 +4223,7 @@ public open class EvImeSelect <: EvCore{
         handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
+/** @brief 非客户区鼠标命中测试 - 事件参数 */
 public open class EvNcMouseHit <: EvCore{
     // 光标位置的命中测试结果
     public let hitTest:EmHitTest
@@ -4194,6 +4238,7 @@ public open class EvNcMouseHit <: EvCore{
         )
     }
 }
+/** @brief 窗口终端服务状态 */
 public enum EmWinTerminalServerState {
     | Unknow
     | ConsoleConnect
@@ -4246,6 +4291,7 @@ public enum EmWinTerminalServerState {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 通知应用程序会话状态的更改 - 事件参数 */
 public open class EvWtsSessionChange <: EvCore{
     // 光标位置的命中测试结果
     public let state:EmWinTerminalServerState
@@ -4258,6 +4304,7 @@ public open class EvWtsSessionChange <: EvCore{
         sessionId = ruRedefBit(lParam)
     }
 }
+/** @brief DPI变更 - 事件参数 */
 public open class EvDpiChanged <: EvCore{
     public let dpiX:UInt32;
     public let dpiY:UInt32;
@@ -4273,6 +4320,7 @@ public open class EvDpiChanged <: EvCore{
         rect = Rect.toClass(Obj)
     }
 }
+/** @brief 窗口DPI缩放变更 - 事件参数 */
 public open class EvGetDpiScaledSize <: EvCore{
     public let dpi:UInt32;
     public let size:Size
@@ -4388,6 +4436,7 @@ public enum EmClipboardFormat {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 呈现剪贴板 - 事件参数 */
 public open class EvRenderFormat <: EvCore{
     public let format:EmClipboardFormat
     @OverflowWrapping
@@ -4396,6 +4445,7 @@ public open class EvRenderFormat <: EvCore{
         format = EmClipboardFormat.num2e(UInt16(wParam))
     }
 }
+/** @brief 剪贴板重绘触发 - 事件参数 */
 public open class EvPaintClipboard <: EvCore{
     public let hwnd:RgfHwnd
     public let handle:CPointer<Unit>
@@ -4407,6 +4457,7 @@ public open class EvPaintClipboard <: EvCore{
         handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
+/** @brief 剪贴板滚动 - 事件参数 */
 public open class EvScrollClipboard <: EvCore{
     // 滚动条代码
     public let sbCode:EmScrollCode
@@ -4427,6 +4478,7 @@ public open class EvScrollClipboard <: EvCore{
         
     }
 }
+/** @brief 剪贴板尺寸变更 - 事件参数 */
 public open class EvSizeClipboard <: EvCore{
     public let hwnd:RgfHwnd
     public let handle:CPointer<Unit>
@@ -4439,6 +4491,7 @@ public open class EvSizeClipboard <: EvCore{
         handle = ruUllToPtr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))
     }
 }
+/** @brief 询问剪贴板格式名 - 事件参数 */
 public open class EvAskCbFormatName <: EvCore{
     public var name:String
     @OverflowWrapping
@@ -4462,6 +4515,7 @@ public open class EvAskCbFormatName <: EvCore{
         }
     }
 }
+/** @brief 变更剪贴板链 - 事件参数 */
 public open class EvChangeCbChain <: EvCore{
     public let hwnd:RgfHwnd
     public let nextHwnd:?RgfHwnd
@@ -4478,6 +4532,7 @@ public open class EvChangeCbChain <: EvCore{
         
     }
 }
+/** @brief 调色板 - 事件参数 */
 public open class EvPallette <: EvCore{
     public let hwnd:RgfHwnd
     @OverflowWrapping
@@ -4537,6 +4592,7 @@ public open class EvPrint <: EvCore{
         flags = UInt32(lParam)
     }
 }
+/** @brief 应用程序命令 - 事件参数 */
 public open class EvAppCommand <: EvCore{
     public let hwnd:RgfHwnd
     public let flags:UInt32
@@ -4547,6 +4603,7 @@ public open class EvAppCommand <: EvCore{
         flags = ruRedefBit(lParam)
     }
 }
+/** @brief DWM非客户区渲染变更 - 事件参数 */
 public open class EvDwmNcRenderingChanged <: EvCore{
     public let isRendering:Bool
     @OverflowWrapping
@@ -4555,6 +4612,7 @@ public open class EvDwmNcRenderingChanged <: EvCore{
         isRendering = wParam != 0
     }
 }
+/** @brief DWM着色器色彩变更 - 事件参数 */
 public open class EvDwmColorizationColorChanged <: EvCore{
     // 0xAARRGGBB 
     public let colorizationColor:UInt32
@@ -4566,6 +4624,7 @@ public open class EvDwmColorizationColorChanged <: EvCore{
         opacity = lParam != 0
     }
 }
+/** @brief DWM窗口最大化变更 - 事件参数 */
 public open class EvDwmWindowMaximizedChange <: EvCore{
     public let isMaximized:Bool
     @OverflowWrapping
@@ -4574,6 +4633,7 @@ public open class EvDwmWindowMaximizedChange <: EvCore{
         isMaximized = wParam != 0
     }
 }
+/** @brief DWM获取缩略图 - 事件参数 */
 public open class EvDwmSendIconicThumbnail <: EvCore{
     public let width:UInt32
     public let height:UInt32
@@ -4584,6 +4644,7 @@ public open class EvDwmSendIconicThumbnail <: EvCore{
         height = ruRedefBit(LOWORD(ruRedefBit(lParam)))
     }
 }
+/** @brief 扩展标题栏信息 - 事件参数 */
 public open class EvGetTitleBarInfoEx <: EvCore{
     public var titleBar:Rect;
     public var state:Array<UInt32>
@@ -6856,7 +6917,7 @@ public interface IEvent{
     func onDwmCompositionChanged(e:EvCore):Unit{
         e.isOverride = false
     }
-    // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
+    // 桌面窗口管理器 (DWM) 组合已启用或禁用时触发（在非工作区呈现策略更改时发送）
     func onDwmNcRenderingChanged(e:EvDwmNcRenderingChanged):Unit{
         e.isOverride = false
     }
