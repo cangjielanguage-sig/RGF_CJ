@@ -382,6 +382,10 @@ public open class TextFormat <: SfcSubObjBase{
         }
     }
 }
+/**
+*  @brief 文本布局
+*  @note 设备相关资源
+*/
 public open class TextLayout <: TextFormat{
     var content:String
     var lins:Int64

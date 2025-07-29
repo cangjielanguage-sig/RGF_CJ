@@ -184,6 +184,7 @@ public enum EmActivate{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 窗口激活 - 事件参数 */
 public open class EvActivate <: EvCore{
     public let state:EmActivate
     // 要激活或停用的窗口的句柄
@@ -203,6 +204,7 @@ public open class EvActivate <: EvCore{
         
     }
 }
+/** @brief 获得焦点 - 事件参数 */
 public open class EvSetFocus <: EvCore{
     // 已失去键盘焦点的窗口的句柄
     public let hwnd:?RgfHwnd
@@ -216,6 +218,7 @@ public open class EvSetFocus <: EvCore{
         }
     }
 }
+/** @brief 失去焦点 - 事件参数 */
 public open class EvKillFocus <: EvCore{
     // 接收键盘焦点的窗口的句柄
     public let hwnd:?RgfHwnd
@@ -229,6 +232,7 @@ public open class EvKillFocus <: EvCore{
         }
     }
 }
+/** @brief 可用性变更 - 事件参数 */
 public open class EvEnable <: EvCore{
     // 对象是已启用还是已禁用
     public let enable:Bool
@@ -238,6 +242,7 @@ public open class EvEnable <: EvCore{
         enable = wParam != 0
     }
 }
+/** @brief 设置是否可以重绘 - 事件参数 */
 public open class EvSetRedraw <: EvCore{
     // 对象是否可以重画
     public let redraw :Bool
@@ -247,6 +252,7 @@ public open class EvSetRedraw <: EvCore{
         redraw = wParam != 0
     }
 }
+/** @brief 设置文本 - 事件参数 */
 public open class EvSetText <: EvCore{
     // 窗口文本
     public let str :String
@@ -256,6 +262,7 @@ public open class EvSetText <: EvCore{
         str = ruWStrToStr(LPWSTR(ruUllToPtr(ruInt64SafeToUIntNative(lParam)))).toString()
     }
 }
+/** @brief 获取文本 - 事件参数 */
 public open class EvGetText <: EvCore{
     // 请求的长度
     public let len:Int64
@@ -322,6 +329,7 @@ public open class EvEndSession <: EvCore{
         loggingOff = (0x80000000 & lParam) != 0
     }
 }
+/** @brief 窗口可视状态 */
 public enum EmShow{
     |OtherUnzoom // 正在展示窗口，因为最大化窗口已还原或最小化。
     |OtherZoom //窗口正被已最大化的另一个窗口覆盖。
@@ -353,6 +361,7 @@ public enum EmShow{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 可视状态变更 - 事件参数 */
 public open class EvShow <: EvCore{
     // 是否正在显示窗口。 如果正在显示窗口，则此参数为 TRUE；如果正在隐藏窗口，则为 FALSE
     public let show:Bool
@@ -365,6 +374,7 @@ public open class EvShow <: EvCore{
         state = EmShow.num2e(UInt8(lParam))
     }
 }
+/** @brief 系统范围参数标识 */
 public enum EmSpiFlags{
     | Unknow
     | GetBeep
@@ -1104,6 +1114,7 @@ public enum EmSpiFlags{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 系统参数设置变更 - 事件参数 */
 public open class EvSettingChange <: EvCore{
     // 要检索或设置的系统范围参数
     public let flags:EmSpiFlags
@@ -1116,6 +1127,7 @@ public open class EvSettingChange <: EvCore{
         flags = EmSpiFlags.num2e(ruRedefBit(wParam))
     }
 }
+/** @brief 用户更改设备模式设置 - 事件参数 */
 public open class EvDevModeChange <: EvCore{
     // 指定设备名称的字符串
     public let deviceName:String
@@ -1126,6 +1138,7 @@ public open class EvDevModeChange <: EvCore{
         deviceName = ruWStrToStr(strPtr).toString()
     }
 }
+/** @brief 跨应用窗口激活变更 - 事件参数 */
 public open class EvActivateApp <: EvCore{
     // 指示窗口是激活还是停用。 如果正在激活窗口，则此参数为 TRUE ;如果正在停用窗口，则为 FALSE 。
     public let active:Bool
@@ -1138,6 +1151,7 @@ public open class EvActivateApp <: EvCore{
         threadID = UInt32(lParam)
     }
 }
+/** @brief 命中类型 */
 public enum EmHitTest{
     | Border //在没有大小调整边框的窗口边框中
     | Bottom //在可调整大小的窗口的下水平边框中（用户可以单击鼠标以垂直调整窗口大小）
@@ -1223,6 +1237,7 @@ public enum EmHitTest{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 鼠标激活类型 */
 public enum EmMouseActivate{
     | Activate //激活窗口，并且不丢弃鼠标消息。
     | ActivateAndEat //激活窗口，并丢弃鼠标消息。
@@ -1251,6 +1266,7 @@ public enum EmMouseActivate{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 设置光标 - 事件参数 */
 public open class EvSetCursor <: EvCore{
     // 包含光标的窗口的句柄
     public let hwnd:RgfHwnd
@@ -1265,6 +1281,7 @@ public open class EvSetCursor <: EvCore{
         msMessage = ruRedefBit(HIWORD(ruRedefBit(lParam)))
     }
 }
+/** @brief 鼠标激活窗口 - 事件参数 */
 public open class EvMouseActivate <: EvCore{
     // 包含光标的窗口的句柄
     public let parentHwnd:RgfHwnd
@@ -1279,6 +1296,7 @@ public open class EvMouseActivate <: EvCore{
         msMessage = ruRedefBit(HIWORD(ruRedefBit(lParam)))
     }
 }
+/** @brief 窗口的大小或位置即将更改 - 事件参数 */
 public open class EvGetMinMaxInfo <: EvCore{
     public var ptReserved:Point;
     public var ptMaxSize:Point;
@@ -1307,6 +1325,7 @@ public open class EvGetMinMaxInfo <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 对话框焦点变更 - 事件参数 */
 public open class EvNextDlgCtl <: EvCore{
     // 接收焦点的控件关联的句柄
     public let hwnd:?RgfHwnd
@@ -1323,6 +1342,7 @@ public open class EvNextDlgCtl <: EvCore{
         }
     }
 }
+/** @brief 单项绘制 - 事件参数 */
 public open class EvDrawItem <: EvCore{
     public let id:UInt64;
     public var ctlType:UInt32;
@@ -1367,6 +1387,7 @@ public open class EvDrawItem <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 单项度量 - 事件参数 */
 public open class EvMeasureItem <: EvCore{
     public let id:UInt64;
     public var ctlType:UInt32;
@@ -1402,6 +1423,7 @@ public open class EvMeasureItem <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 删除项 - 事件参数 */
 public open class EvDeleteItem <: EvCore{
     public let id:UInt64;
     public var ctlType:UInt32;
@@ -1435,6 +1457,7 @@ public open class EvDeleteItem <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 键盘按下键类型 */
 public enum EmKey {
     | Unknow
     | LButton
@@ -2024,6 +2047,7 @@ public enum EmKey {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 按下键跳转到指定项 - 事件参数 */
 public open class EvVKeyToItem <: EvCore{
     public let key:EmKey;
     public let listBox:RgfHwnd;
@@ -2035,6 +2059,7 @@ public open class EvVKeyToItem <: EvCore{
         listBox = UIntNative(ruRedefBit<Int64,UInt64>(lParam))
     }
 }
+/** @brief 设置字体 - 事件参数 */
 public open class EvSetFont <: EvCore{
     public let font:?CPointer<Unit>
     public let redraw:Bool
@@ -2048,6 +2073,7 @@ public open class EvSetFont <: EvCore{
         redraw = LOWORD(ruRedefBit(lParam)) != 0
     }
 }
+/** @brief 设置热键 - 事件参数 */
 public open class EvSetHotKey <: EvCore{
     public let key:EmKey;
     public let alt:Bool; // Alt 键 是否按下
@@ -2065,6 +2091,7 @@ public open class EvSetHotKey <: EvCore{
         shift = (tmpVal & 0x01) != 0
     }
 }
+/** @brief 比较 */
 public enum EmCompare{
     |Less
     |Equal
@@ -2090,6 +2117,7 @@ public enum EmCompare{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 比较 - 事件参数 */
 public open class EvCompareItem <: EvCore{
     public let id:UInt64;
     public var ctlType:UINT;
@@ -2130,6 +2158,7 @@ public open class EvCompareItem <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 获取对象 - 事件参数 */
 public open class EvGetObject <: EvCore{
     // 相关标志
     public let flags:UInt64
@@ -2141,6 +2170,7 @@ public open class EvGetObject <: EvCore{
         objId = lParam
     }
 }
+/** @brief 当系统在30到60秒间隔内检测到超过12.5%的系统时间用于压缩内存时触发压缩事件 - 事件参数 */
 public open class EvCompacting <: EvCore{
     // Cpu在压缩内上的占比
     public let cpuRate:Float32
@@ -2152,6 +2182,7 @@ public open class EvCompacting <: EvCore{
         cpuTime = UInt32(wParam)
     }
 }
+/** @brief 窗口位置变更 - 事件参数 */
 public open class EvWindowPosChange <: EvCore{
     public let hwnd:RgfHwnd;
     public let hwndInsertAfter:RgfHwnd;
@@ -2185,6 +2216,7 @@ public open class EvWindowPosChange <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 复制数据 - 事件参数 */
 public open class EvCopyData <: EvCore{
     public let srcHwnd:RgfHwnd;
 
@@ -2211,6 +2243,7 @@ public open class EvCopyData <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 输入语言变更请求 - 事件参数 */
 public open class EvInputLangChangeRequest <: EvCore{
     public let flags:UInt32
     public let localeId:UInt32
@@ -2221,6 +2254,7 @@ public open class EvInputLangChangeRequest <: EvCore{
         localeId = UInt32(lParam)
     }
 }
+/** @brief 输入语言变更 - 事件参数 */
 public open class EvInputLangChange <: EvCore{
     public let charSet:UInt32
     public let primaryLangId:UInt16
@@ -2235,6 +2269,7 @@ public open class EvInputLangChange <: EvCore{
         devHandle = HIWORD(ruRedefBit(lParam))
     }
 }
+/** @brief 动作类型 */
 public enum EmActionId{
     | Unknow
     | Ok
@@ -2287,6 +2322,10 @@ public enum EmActionId{
         return e2Num(this) != e2Num(right);
     }
 }
+/** 
+* @brief 用户触发帮助卡片 - 事件参数 
+* @note 这个消息通常发送给那些通过 Windows Help 系统启动了培训卡片（Training Card）的应用程序
+*/
 public open class EvTCard <: EvCore{
     public let actionId:EmActionId
     public let actionData:UInt32
@@ -2297,6 +2336,9 @@ public open class EvTCard <: EvCore{
         actionData = UInt32(lParam)
     }
 }
+/** 
+* @brief 用户请求帮助 - 事件参数 
+*/
 public open class EvHelp <: EvCore{
     public var size:UInt32;
     public var contextType:Int32;
@@ -2329,6 +2371,7 @@ public open class EvHelp <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 通知类型 */
 public enum EmNfCommand{
     | Unknow
     | Query
@@ -2354,6 +2397,7 @@ public enum EmNfCommand{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 通知返回编码类型 */
 public enum EmNotifyRtv{
     | Error
     | Ansi
@@ -2379,6 +2423,10 @@ public enum EmNotifyRtv{
         return e2Num(this) != e2Num(right);
     }
 }
+/** 
+* @brief 确定窗口接受 ANSI 或 Unicode 结构 - 事件参数 
+* @note 建议都采用 Unicode
+*/
 public open class EvNotifyFormat <: EvCore{
     public let hwnd:RgfHwnd
     public let command:EmNfCommand
@@ -2389,6 +2437,7 @@ public open class EvNotifyFormat <: EvCore{
         command = EmNfCommand.num2e(ruRedefBit(lParam))
     }
 }
+/** @brief 上下文菜单 - 事件参数 */
 public open class EvContextMenu <: EvCore{
     public let hwnd:RgfHwnd
     public let pos:Point
@@ -2399,6 +2448,7 @@ public open class EvContextMenu <: EvCore{
         pos = Point(wGetLParamX(lParam),wGetLParamY(lParam))
     }
 }
+/** @brief 窗口风格变更 - 事件参数 */
 public open class EvStyleChange <: EvCore{
     // 窗口扩展风格被更改
     public let changeExStyle:Bool;
@@ -2429,6 +2479,7 @@ public open class EvStyleChange <: EvCore{
         unsafe{ ptr.write(Obj) }
     }
 }
+/** @brief 显示器变更 - 事件参数 */
 public open class EvDisplayChange <: EvCore{
     // 显示的新图像深度，以每像素位数为单位
     public let pxBit:UInt32
@@ -2445,6 +2496,7 @@ public open class EvDisplayChange <: EvCore{
         )
     }
 }
+/** @brief 图标类型 */
 public enum EmIcon{
     | Big
     | Small
@@ -2470,6 +2522,7 @@ public enum EmIcon{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 获取图标 - 事件参数 */
 public open class EvGetIcon <: EvCore{
     // 请求的icon类型
     public let iconType:EmIcon
@@ -2482,6 +2535,7 @@ public open class EvGetIcon <: EvCore{
         dpi = UInt32(lParam)
     }
 }
+/** @brief 设置图标 - 事件参数 */
 public open class EvSetIcon <: EvCore{
     // 请求的icon类型(值只会为 Big 或 Small)
     public let iconType:EmIcon
@@ -2494,6 +2548,7 @@ public open class EvSetIcon <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 计算窗口矩形 - 事件参数 */
 public open class EvCalcSize <: EvCore{
     // 指定应用程序是否应指定工作区的哪个部分包含有效信息
     public let calcValidRects:Bool
@@ -2578,6 +2633,7 @@ public open class EvCalcSize <: EvCore{
         }
     }
 }
+/** @brief 非客户区命中测试 - 事件参数 */
 public open class EvNcHitTest <: EvCore{
     public let pos:Point
     public init(wParam:UInt64, lParam:Int64) {
@@ -2585,6 +2641,7 @@ public open class EvNcHitTest <: EvCore{
         pos = Point(wGetLParamX(lParam),wGetLParamY(lParam))
     }
 }
+/** @brief 非客户区绘制 - 事件参数 */
 public open class EvNcPaint <: EvCore{
     public let hdc:RgfHdc
     public init(hwnd:RgfHwnd, wParam:UInt64, lParam:Int64) {
@@ -2597,6 +2654,7 @@ public open class EvNcPaint <: EvCore{
         }
     }
 }
+/** @brief 非客户区激活 - 事件参数 */
 public open class EvNcActivate <: EvCore{
     public let active:Bool
     public init(wParam:UInt64, lParam:Int64) {
@@ -2604,6 +2662,7 @@ public open class EvNcActivate <: EvCore{
         active = wParam != 0
     }
 }
+/** @brief 获取对话框代码子结构 - 事件参数 */
 public class EvGetDlgCodeSubStruct {
     public var hwnd:RgfHwnd = 0;
     public var msg:UInt32 = 0;
@@ -2612,6 +2671,7 @@ public class EvGetDlgCodeSubStruct {
     public var time:UInt32 = 0;
     public var pt:Point = Point();
 }
+/** @brief 特殊键代码处理 - 事件参数 */
 public open class EvGetDlgCode <: EvCore{
     public let key:EmKey;
 
@@ -2654,6 +2714,7 @@ public open class EvGetDlgCode <: EvCore{
         }
     }
 }
+/** @brief 非客户区鼠标操作 - 事件参数 */
 public open class EvNcMouse <: EvCore{
     public let key:EmKey;
     public let point:Point;
@@ -2670,6 +2731,7 @@ public open class EvNcMouse <: EvCore{
         )
     }
 }
+/** @brief 非客户区X鼠标操作 - 事件参数 */
 public open class EvNcXMouse <: EvCore{
     public let key:EmKey;
     public let point:Point;
@@ -2687,6 +2749,7 @@ public open class EvNcXMouse <: EvCore{
         xButton = ruRedefBit(HIWORD(wParam))
     }
 }
+/** @brief 输入设备变更类型 */
 public enum EmInputDeviceChange{
     | Unknow
     | Arrival
@@ -2712,6 +2775,7 @@ public enum EmInputDeviceChange{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 输入设备变更 - 事件参数 */
 public open class EvInputDeviceChange <: EvCore{
     public let flag:EmInputDeviceChange;
     public let handle:CPointer<Unit>;
@@ -2722,6 +2786,7 @@ public open class EvInputDeviceChange <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 输入类型 */
 public enum EmInput{
     | Input
     | InputSink
@@ -2744,6 +2809,7 @@ public enum EmInput{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 输入 - 事件参数 */
 public open class EvInput <: EvCore{
     public let flag:EmInput;
     public let handle:CPointer<Unit>;
@@ -2754,6 +2820,7 @@ public open class EvInput <: EvCore{
         handle = ruUllToPtr(ruInt64SafeToUIntNative(lParam))
     }
 }
+/** @brief 触发键 - 事件参数 */
 public open class EvKey <: EvCore{
     public let key:EmKey;
     public let repeatCount:UInt32;
@@ -2766,6 +2833,7 @@ public open class EvKey <: EvCore{
         flags = UInt32(HIWORD(ruRedefBit(lParam)))
     }
 }
+/** @brief 输入字符 - 事件参数 */
 public open class EvChar <: EvCore{
     public let char:UInt32;
     public let repeatCount:UInt32;
@@ -2778,6 +2846,7 @@ public open class EvChar <: EvCore{
         flags = UInt32(HIWORD(ruRedefBit(lParam)))
     }
 }
+/** @brief 输入法IME组合窗 - 事件参数 */
 public open class EvImeComposition <: EvCore{
     // DBCS 字符
     public let dbcsChar:UInt32;
@@ -2802,6 +2871,7 @@ public open class EvImeComposition <: EvCore{
         flags = UInt32(lParam)
     }
 }
+/** @brief 初始化对话框 - 事件参数 */
 public open class EvInitDialog <: EvCore{
     // 控件的句柄，用于接收默认键盘焦点。 仅当对话框过程返回 TRUE 时，系统才会分配默认键盘焦点
     public let hwnd:RgfHwnd;
@@ -2813,6 +2883,7 @@ public open class EvInitDialog <: EvCore{
         // 其他初始化数据。 在调用 CreateDialogIndirectParam、CreateDialogParam、DialogBoxIndirectParam 或用于创建对话框的 DialogBoxParam 函数时，此数据作为 lParam 参数传递给系统。 对于属性表，此参数是指向用于创建页面的 PROPSHEETPAGE 结构的指针。 如果使用任何其他对话框创建函数，则此参数为零
     }
 }
+/** @brief 系统命令 */
 public enum EmSysCommand{
     | Unknow
     | Size
@@ -2892,6 +2963,7 @@ public enum EmSysCommand{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 系统命令 - 事件参数 */
 public open class EvSysCommand <: EvCore{
     // 命令类型
     public let cmd:EmSysCommand;
@@ -2913,6 +2985,7 @@ public open class EvSysCommand <: EvCore{
         // 如果使用系统加速器选择命令，则此参数为 1;如果使用助记键，则此参数为 0。
     }
 }
+/** @brief 定时消息 - 事件参数 */
 public open class EvTimer <: EvCore{
     // 定时器标识
     public let idEvent:UInt32
@@ -2923,6 +2996,7 @@ public open class EvTimer <: EvCore{
         idEvent = UInt32(wParam)
     }
 }
+/** @brief 滚动条代码 */
 public enum EmScrollCode{
     | LineUpOrLineLeft
     | LineDownOrLineRight
@@ -2966,6 +3040,7 @@ public enum EmScrollCode{
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 滚动条滚动 - 事件参数 */
 public open class EvScroll <: EvCore{
     // 滚动条代码
     public let sbCode:EmScrollCode
@@ -2990,6 +3065,7 @@ public open class EvScroll <: EvCore{
         
     }
 }
+/** @brief 初始化菜单 - 事件参数 */
 public open class EvInitMenu <: EvCore{
     // 要初始化的菜单的句柄
     public let hwnd:RgfHwnd
@@ -2999,6 +3075,7 @@ public open class EvInitMenu <: EvCore{
         hwnd = UIntNative(wParam)
     }
 }
+/** @brief 初始化弹出式菜单 - 事件参数 */
 public open class EvInitMenuPopup <: EvCore{
     // 要初始化的菜单的句柄
     public let hwnd:RgfHwnd
@@ -3083,6 +3160,7 @@ public enum EmMenuFlags{
     }
 }
 */
+/** @brief 菜单选中 - 事件参数 */
 public open class EvMenuSelect <: EvCore{
     // 菜单索引
     public let itemID:UInt32
@@ -3364,6 +3442,7 @@ public open class EvCtlColor <: EvCore{
         hwnd = ruInt64SafeToUIntNative(lParam)
     }
 }
+/** @brief 鼠标操作 - 事件参数 */
 public open class EvMouse <: EvCore{
     /**
         MK_CONTROL 0x0008 Ctrl 键已按下。
@@ -3387,6 +3466,7 @@ public open class EvMouse <: EvCore{
         )
     }
 }
+/** @brief X鼠标操作 - 事件参数 */
 public open class EvXMouse <: EvCore{
     /**
         MK_CONTROL 0x0008 Ctrl 键已按下。
@@ -3413,6 +3493,7 @@ public open class EvXMouse <: EvCore{
         xButton = ruRedefBit(HIWORD(wParam))
     }
 }
+/** @brief 鼠标滚轮滚动 - 事件参数 */
 public open class EvMouseWheel <: EvCore{
     /**
         MK_CONTROL 0x0008 Ctrl 键已按下。
@@ -3541,6 +3622,7 @@ public enum EmSizeEdge {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 窗口正在改变尺寸 - 事件参数 */
 public open class EvSizing <: EvCore{
     public let edge:EmSizeEdge
     public var rect:Rect
@@ -3570,6 +3652,7 @@ public open class EvCaptureChanged <: EvCore{
         hwnd = ruInt64SafeToUIntNative(lParam)
     }
 }
+/** @brief 窗口正在移动 - 事件参数 */
 public open class EvMoving <: EvCore{
     public var rect:Rect
 
@@ -3764,6 +3847,7 @@ public open class EvDeviceChange <: EvCore{
         ptr = unsafe{ rApiUll2Ptr(UIntNative(ruRedefBit<Int64,UInt64>(lParam)))}
     }
 }
+/** @brief 多文档窗口创建 - 事件参数 */
 public open class EvMDICreate <: EvCore{
     public var szClass:String;
     public var szTitle:String;
@@ -3929,6 +4013,7 @@ public enum EmPointerDeviceChange {
     }
 }
 */
+/** @brief 多指触控 - 事件参数 */
 public open class EvTouch <: EvCore{
     public let nInputsCount:UInt32
     public let handle:CPointer<Unit>
@@ -4205,6 +4290,7 @@ public open class EvGetDpiScaledSize <: EvCore{
         unsafe{ ptr.write(size.toStruct()) }
     }
 }
+/** @brief 剪贴板内容类型 */
 public enum EmClipboardFormat {
     | Unknow
     | Text
@@ -4400,6 +4486,7 @@ public open class EvPallette <: EvCore{
         hwnd = UIntNative(wParam)
     }
 }
+/** @brief 热键触发标识 */
 public enum EmHotKeyId {
     | Unknow
     | SnapWindow
@@ -4425,6 +4512,7 @@ public enum EmHotKeyId {
         return e2Num(this) != e2Num(right);
     }
 }
+/** @brief 热键触发 - 事件参数 */
 public open class EvHotKey <: EvCore{
     public let hotKeyId:EmHotKeyId
     public let keyFlags:UInt32
@@ -4438,6 +4526,7 @@ public open class EvHotKey <: EvCore{
         key = EmKey.num2e(ruRedefBit(HIWORD(ruRedefBit(lParam))))
     }
 }
+/** @brief 打印 - 事件参数 */
 public open class EvPrint <: EvCore{
     public let hdc:RgfHdc
     public let flags:UInt32
@@ -4526,7 +4615,9 @@ public open class EvGetTitleBarInfoEx <: EvCore{
 }
 
 
-
+/**
+*  @brief 事件分发接口
+*/
 public interface IEvent{
     /**
     *  @brief 方法 - 调用窗口过程

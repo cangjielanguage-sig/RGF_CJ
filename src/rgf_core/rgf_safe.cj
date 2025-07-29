@@ -27,7 +27,11 @@ package rgf.rgf_core
 * @note 使用此泛型包裹携带 IObjLink 接口的对象，则包裹对象会被GC接管（要求传入对象无其它引用）
 */
 public class Safe<T> where T <: IObjLink{
+    /** @brief 获取被安全接管的对象实例 */
     public let value:T
+    /**
+    * @brief 初始化接管类
+    */
     public init(obj:T){
         this.value = obj
     }
