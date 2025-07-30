@@ -1,57 +1,88 @@
 # RGF 编程接口(API)
 
--- 窗口相关 --
+## RGF API分类
 
-1. [WinCore](./api/window/WinCore.md)(核心窗口)
-2. [WinBase](./api/window/WinBase.md)(基础窗口)
+1. [窗口核心功能](./api/rgf.rgf_core)
+2. [窗口宏](./api/rgf.rgf_core.macros)
+3. [鼠标](./api/rgf.rgf_cursor)
+4. [小图标](./api/rgf.rgf_icon)
+5. [菜单](./api/rgf.rgf_menu)
+6. [Win32_常用](./api/rgf.win_def)
+7. [Win32_输入法](./api/rgf.win_imm)
 
--- 渲染相关(设备无关资源) --
 
-1. [MemBitmap](./api/devIndepRes/MemBitmap.md)(内存位图)
-2. [Matrix](./api/devIndepRes/Matrix.md)(矩阵)
+## RGF 核心API
 
--- 渲染相关(设备相关资源) --
+### 窗口类
 
-1. [Image](./api/devRes/Image.md)(图像)
-2. [Bitmap](./api/devRes/Bitmap.md)(位图)
-3. [Layer](./api/devRes/Layer.md)(图层)
-4. [Brush](./api/devRes/Brush.md)(画刷)
-5. [BitmapBrush](./api/devRes/BitmapBrush.md)(位图画刷)
-6. [LinearGradientBrush](./api/devRes/LinearGradientBrush.md)(线性渐变画刷)
-7. [SolidColorBrush](./api/devRes/SolidColorBrush.md)(纯色画刷)
-8. [Path](./api/devRes/Path.md)(路径)
-9. [StrokeStyle](./api/devRes/StrokeStyle.md)(线段风格)
-10. [TextCore](./api/devRes/TextCore.md)(文本渲染核心)
-11. [TextInlineObj](./api/devRes/TextInlineObj.md)(文本内联对象)
-12. [TextFormat](./api/devRes/TextFormat.md)(文本格式)
-13. [TextLayout](./api/devRes/TextLayout.md)(文本布局)
+|  名称   | 描述  |
+|  ----  | ----  |
+|[WinBase](./api/rgf.rgf_core/class/WinBase.md#class-WinBase)|基础窗口类|
+|[WinCore](./api/rgf.rgf_core/class/WinCore.md#class-WinCore)|RGF窗口核心|
 
--- 渲染表面 --
+### 渲染相关
 
-1. [Surface](./api/renderer/Surface.md)(渲染表面)
-2. [BindSurface](./api/renderer/BindSurface.md)(绑定式渲染表面)
+#### 渲染表面
 
--- 接口 --
+|  名称   | 描述  |
+|  ----  | ----  |
+|[Surface](./api/rgf.rgf_core/class/Surface.md#class-Surface)|窗口渲染表面|
+|[BindSurface](./api/rgf.rgf_core/class/BindSurface.md#class-BindSurface)|绑定式渲染表面|
 
-1. [IDraw](./api/interface/IDraw.md)(绘制内容接口)
-2. [ICreater](./api/interface/ICreater.md)(绘制创建者接口)
-3. [IEvent](./api/interface/IEvent.md)(事件方法接口)
-3. [IWinMethod](./api/interface/IWinMethod.md)(窗口基本方法接口)
+#### (设备无关资源)
 
--- 工具 --
+|  名称   | 描述  |
+|  ----  | ----  |
+|[MemBitmap](./api/rgf.rgf_core/class/MemBitmap.md#class-MemBitmap)|内存位图|
+|[Matrix](./api/rgf.rgf_core/class/Matrix.md#class-Matrix)|矩阵|
 
-1. [ColorUtils](./api/utils/ColorUtils.md)(色彩运算)
-2. [RectUtils](./api/utils/RectUtils.md)(矩形运算)
+#### (设备相关资源)
 
--- 结构 -- 
+|  名称   | 描述  |
+|  ----  | ----  |
+|[Image](./api/rgf.rgf_core/class/Image.md#class-Image)|图像父类|
+|[Bitmap](./api/rgf.rgf_core/class/Bitmap.md#class-Bitmap)|位图|
+|[Layer](./api/rgf.rgf_core/class/Layer.md#class-Layer)|图层|
+|[Brush](./api/rgf.rgf_core/class/Brush.md#class-Brush)|画刷父类|
+|[BitmapBrush](./api/rgf.rgf_core/class/BitmapBrush.md#class-BitmapBrush)|位图画刷|
+|[LinearGradientBrush](./api/rgf.rgf_core/class/LinearGradientBrush.md#class-LinearGradientBrush)|线性渐变画刷|
+|[SolidColorBrush](./api/rgf.rgf_core/class/SolidColorBrush.md#class-SolidColorBrush)|纯色画刷|
+|[Path](./api/rgf.rgf_core/class/Path.md#class-Path)|路径|
+|[StrokeStyle](./api/rgf.rgf_core/class/StrokeStyle.md#class-StrokeStyle)|笔划风格|
+|[TextCore](./api/rgf.rgf_core/class/TextCore.md#class-TextCore)|文本内核|
+|[TextFormat](./api/rgf.rgf_core/class/TextFormat.md#class-TextFormat)|文本格式|
+|[TextInlineObj](./api/rgf.rgf_core/class/TextInlineObj.md#class-TextInlineObj)|文本内联对象|
+|[TextLayout](./api/rgf.rgf_core/class/TextLayout.md#class-TextLayout)|文本布局|
 
-1. Size(尺寸)
-2. Rect(矩形)
-3. Point(点位)
-4. FRect(浮点矩形)
-5. Color(浮点色彩)
-6. FPoint(浮点点位)
-7. Matrix3X3(3X3矩阵)
-8. ColorPct(百分比色彩)
-9. Context(RGF上下文)
-10. WinContext(窗口上下文)
+
+### 接口
+
+|  名称   | 描述  |
+|  ----  | ----  |
+|[ICreater](./api/rgf.rgf_core/interface/ICreater.md#interface-ICreater)|设备相关资源创建者接口|
+|[IDraw](./api/rgf.rgf_core/interface/IDraw.md#interface-IDraw)|绘制方法接口|
+|[IEvent](./api/rgf.rgf_core/interface/IEvent.md#interface-IEvent)|事件分发接口|
+|[IObjLink](./api/rgf.rgf_core/interface/IObjLink.md#interface-IObjLink)|对象接口|
+|[IWinMethod](./api/rgf.rgf_core/interface/IWinMethod.md#interface-IWinMethod)|窗口常用方法接口|
+
+### 工具
+
+|  名称   | 描述  |
+|  ----  | ----  |
+|[ColorUtils](./api/rgf.rgf_core/class/ColorUtils.md#class-ColorUtils)|色彩工具类|
+|[RectUtils](./api/rgf.rgf_core/class/RectUtils.md#class-RectUtils)|矩形运算工具类|
+
+### 其他
+
+|  名称   | 描述  |
+|  ----  | ----  |
+|[Size](./api/rgf.rgf_core/class/Size.md#class-Size)|尺寸值|
+|[Rect](./api/rgf.rgf_core/class/Rect.md#class-Rect)|矩形值|
+|[Point](./api/rgf.rgf_core/class/Point.md#class-Point)|位置值|
+|[FPoint](./api/rgf.rgf_core/class/FPoint.md#class-FPoint)|浮点位置值|
+|[FRect](./api/rgf.rgf_core/class/FRect.md#class-FRect)|浮点矩形值|
+|[Color](./api/rgf.rgf_core/class/Color.md#class-Color)|色彩值|
+|[Matrix3X3](./api/rgf.rgf_core/class/Matrix3X3.md#class-Matrix3X3)|矩阵值|
+|[ColorPct](./api/rgf.rgf_core/struct/ColorPct.md#struct-ColorPct)|颜色及百分比值|
+|[Context](./api/rgf.rgf_core/struct/Context.md#struct-Context)|技术上下文|
+|[WinContext](./api/rgf.rgf_core/class/WinContext.md#class-WinContext)|窗口上下文|
