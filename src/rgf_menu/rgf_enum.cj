@@ -22,46 +22,73 @@
  */
 package rgf.rgf_menu
 
+/**
+*  @brief 菜单状态
+*/
 public enum MenuEnable{
     | Enabled
     | Disabled
     | Grayed
 }
+/**
+*  @brief 菜单内容
+*/
 public enum MenuContent{
     | Bitmap
     | OwnerDraw
     | String
 }
+/**
+*  @brief 行列状态
+*/
 public enum MenuBreak{
     | None
     | Break
     | BarBreak
 }
+/**
+*  @brief 水平对齐
+*/
 public enum MenuAlignH{
     | Center
     | Left
     | Right
 }
+/**
+*  @brief 垂直对齐
+*/
 public enum MenuAlignV{
     | Center
     | Top
     | Bottom
 }
+/**
+*  @brief 水平动画
+*/
 public enum MenuAnimationH{
     | None
     | RightToLeft
     | LeftToRight
 }
+/**
+*  @brief 垂直动画
+*/
 public enum MenuAnimationV{
     | None
     | BottomToTop
     | TopToBottom
 }
+/**
+*  @brief 菜单通知
+*/
 public enum MenuNotify{
     | None
     | NoNotify
     | ReturnCmd
 }
+/**
+*  @brief 菜单检索
+*/
 public enum MenuSearch{
     | None
     | UseDisabled

@@ -594,7 +594,7 @@ public open class Menu <: IObjLink {
     }
 }
 
-/** 窗口菜单栏 */
+/** @brief 窗口菜单栏 */
 public open class WinMenu <: Menu {
     internal var hWnd:HWND = HWND()
 

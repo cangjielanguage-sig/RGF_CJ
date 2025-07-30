@@ -1158,29 +1158,52 @@ public open class EvActivateApp <: EvCore{
 }
 /** @brief 命中类型 */
 public enum EmHitTest{
-    | Border //在没有大小调整边框的窗口边框中
-    | Bottom //在可调整大小的窗口的下水平边框中（用户可以单击鼠标以垂直调整窗口大小）
-    | BottomLeft //在可调整大小的窗口的边框左下角（用户可以单击鼠标以对角线调整窗口大小）
-    | BottomRight //在可调整大小的窗口的边框右下角（用户可以单击鼠标以对角线调整窗口大小）
-    | Caption //在标题栏中
-    | Client //在工作区中
-    | Close //在“关闭”按钮中
-    | Error //在屏幕背景上或窗口之间的分割线上（与 NowHere 相同，只是 DefWindowProc 函数会生成系统蜂鸣音以指示错误）
-    | Growbox //在大小框中（与 SIZE 相同）
-    | Help //在“帮助”按钮中
-    | HScroll //在水平滚动条中
-    | Left //在可调整大小的窗口的左边框中（用户可以单击鼠标以水平调整窗口大小）
-    | Menu //在菜单中
-    | MaxButton //在“最大化”按钮中
-    | MinButton //在“最小化”按钮中
-    | NowHere //在屏幕背景上，或在窗口之间的分隔线上
-    | Right //在可调整大小的窗口的右左边框中（用户可以单击鼠标以水平调整窗口大小）
-    | SysMenu // 在窗口菜单或子窗口的关闭按钮中
-    | Top //在窗口的上水平边框中
-    | TopLeft //在窗口边框的左上角
-    | TopRight //在窗口边框的右上角
-    | Transparent //在同一线程当前由另一个窗口覆盖的窗口中（消息将发送到同一线程中的基础窗口，直到其中一个窗口返回不是 HTTRANSPARENT 的代码）
-    | VScroll //在垂直滚动条中
+    // @brief 在没有大小调整边框的窗口边框中
+    | Border 
+    // @brief 在可调整大小的窗口的下水平边框中（用户可以单击鼠标以垂直调整窗口大小）
+    | Bottom 
+    // @brief 在可调整大小的窗口的边框左下角（用户可以单击鼠标以对角线调整窗口大小）
+    | BottomLeft 
+    // @brief 在可调整大小的窗口的边框右下角（用户可以单击鼠标以对角线调整窗口大小）
+    | BottomRight 
+    // @brief 在标题栏中
+    | Caption 
+    // @brief 在工作区中
+    | Client 
+    // @brief 在“关闭”按钮中
+    | Close 
+    // @brief 在屏幕背景上或窗口之间的分割线上（与 NowHere 相同，只是 DefWindowProc 函数会生成系统蜂鸣音以指示错误）
+    | Error 
+    // @brief 在大小框中（与 SIZE 相同）
+    | Growbox 
+    // @brief 在“帮助”按钮中
+    | Help 
+    // @brief 在水平滚动条中
+    | HScroll 
+    // @brief 在可调整大小的窗口的左边框中（用户可以单击鼠标以水平调整窗口大小）
+    | Left 
+    // @brief 在菜单中
+    | Menu 
+    // @brief 在“最大化”按钮中
+    | MaxButton 
+    // @brief 在“最小化”按钮中
+    | MinButton
+    // @brief 在屏幕背景上，或在窗口之间的分隔线上
+    | NowHere 
+    // @brief 在可调整大小的窗口的右左边框中（用户可以单击鼠标以水平调整窗口大小）
+    | Right 
+    // @brief  在窗口菜单或子窗口的关闭按钮中
+    | SysMenu 
+    // @brief 在窗口的上水平边框中
+    | Top 
+    // @brief 在窗口边框的左上角
+    | TopLeft 
+    // @brief 在窗口边框的右上角
+    | TopRight 
+    // @brief 在同一线程当前由另一个窗口覆盖的窗口中（消息将发送到同一线程中的基础窗口，直到其中一个窗口返回不是 HTTRANSPARENT 的代码）
+    | Transparent 
+    // @brief 在垂直滚动条中
+    | VScroll 
     public const static func e2Num(tk:EmHitTest):Int8{
         return match (tk) {
             case Border => 18i8
@@ -1244,10 +1267,14 @@ public enum EmHitTest{
 }
 /** @brief 鼠标激活类型 */
 public enum EmMouseActivate{
-    | Activate //激活窗口，并且不丢弃鼠标消息。
-    | ActivateAndEat //激活窗口，并丢弃鼠标消息。
-    | NoActivate //不激活窗口，并且不丢弃鼠标消息。
-    | NoActivateAndEat //不激活窗口，但丢弃鼠标消息。
+    // @brief 激活窗口，并且不丢弃鼠标消息。
+    | Activate 
+    // @brief 激活窗口，并丢弃鼠标消息。
+    | ActivateAndEat 
+    // @brief 不激活窗口，并且不丢弃鼠标消息。
+    | NoActivate 
+    // @brief 不激活窗口，但丢弃鼠标消息。
+    | NoActivateAndEat 
     public const static func e2Num(tk:EmMouseActivate):UInt8{
         return match (tk) {
             case Activate => 1u8
