@@ -5,7 +5,7 @@
   cjc-version = "0.57.3"
   compile-option = "--disable-reflection -Oz -Woff unused"
   description = "RGF Cangjie SDK Implementation"
-  version = "2.1.7"
+  version = "2.1.8"
   link-option = "-L ./libs -l user32"
   name = "rgf"
   output-type = "static"

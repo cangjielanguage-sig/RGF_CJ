@@ -1530,7 +1530,7 @@ internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
 public func rsMain(
     create:()->Unit,
     destroy:()->Unit,
-    mode!:RunMode = RunMode.SysThreadAndWait
+    mode!:RunMode
 ):Unit{
     // 设置控制台为 UTF-8 输出模式，允许显示中文
     // 本部分交由开发者自己决定
