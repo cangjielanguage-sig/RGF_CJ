@@ -1,3 +1,9 @@
+# [2.1.7]
+
+## Feature
+
++ 恢复 RunMode.CJMainThread 启动模式
+
 # [2.1.6]
 
 ## Feature

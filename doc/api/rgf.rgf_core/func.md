@@ -154,7 +154,7 @@ public func rsMain(create:() -> Unit, destroy:() -> Unit, mode!: RunMode = RunMo
 ```
 <h2 id="func-rsMain-Unit">func rsMain(()->Unit)</h2>
 
-RGF库主入口函数
+RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 > 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 
 - 参数
@@ -165,7 +165,58 @@ RGF库主入口函数
 - 代码
 
 ```cj
+@When[! debug]
 public func rsMain(create:() -> Unit): Unit
+```
+<h2 id="func-rsMain-Unit-Unit">func rsMain(()->Unit,()->Unit)</h2>
+
+RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
+> 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+
+- 参数
+
+|名称|类型|描述|
+|---|---|---|
+|create|()->Unit|用于创建窗口相关资源|
+|destroy|()->Unit|用于销毁窗口相关资源|
+- 代码
+
+```cj
+@When[! debug]
+public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
+```
+<h2 id="func-rsMain-Unit">func rsMain(()->Unit)</h2>
+
+RGF库主入口函数(Debug：直接基于仓颉主线程)
+> 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+
+- 参数
+
+|名称|类型|描述|
+|---|---|---|
+|create|()->Unit|用于创建窗口相关资源|
+- 代码
+
+```cj
+@When[debug]
+public func rsMain(create:() -> Unit): Unit
+```
+<h2 id="func-rsMain-Unit-Unit">func rsMain(()->Unit,()->Unit)</h2>
+
+RGF库主入口函数(Debug：直接基于仓颉主线程)
+> 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+
+- 参数
+
+|名称|类型|描述|
+|---|---|---|
+|create|()->Unit|用于创建窗口相关资源|
+|destroy|()->Unit|用于销毁窗口相关资源|
+- 代码
+
+```cj
+@When[debug]
+public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
 ```
 <h2 id="func-rsModRefToCurrDir">func rsModRefToCurrDir()</h2>
 

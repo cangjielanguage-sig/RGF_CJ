@@ -312,7 +312,9 @@ public func insertItem(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true):
 ```
 <h3 id="func-isValid">func isValid()</h3>
 
-TODO 待增加的相关于 位图 的菜单操作方法SetMenuItemBitmaps
+
+TODO 待增加的相关于 位图 的菜单操作方法
+SetMenuItemBitmaps
 - 代码
 
 ```cj

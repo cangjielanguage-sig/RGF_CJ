@@ -49,7 +49,9 @@ public let dwExStyle: UInt32
 ```
 <h3 id="let-hwndParent">let hwndParent</h3>
 
-public var lpCreateParams:LPVOID;public var hInstance:HINSTANCE;public var hMenu:HMENU;
+public var lpCreateParams:LPVOID;
+public var hInstance:HINSTANCE;
+public var hMenu:HMENU;
 - 代码
 
 ```cj

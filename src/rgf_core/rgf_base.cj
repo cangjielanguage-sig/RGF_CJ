@@ -1445,6 +1445,8 @@ public enum RunMode {
     | SysThreadAndAsyn
     // 新建系统线程，并等待执行结束
     | SysThreadAndWait
+    // 直接基于仓颉主线程
+    | CJMainThread
 }
 
 internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
@@ -1539,34 +1541,39 @@ public func rsMain(
         rgfCallBackCreate = create
         rgfCallBackDestroy = destroy
 
-        // 创建专属于UI的UI线程
-        let uiThread:HANDLE = wCreateThread(
-            CPointer<SECURITY_ATTRIBUTES>(),
-            0,
-            rsMainInner,
-            CPointer<Unit>(),
-            0,
-            CPointer<UInt32>()
-        )
+        if(match(mode){ case RunMode.CJMainThread => true; case _ => false }){
+            // 依赖仓颉主线程，则直接在主线程上调用窗口相关逻辑
+            unsafe{ rsMainInner(CPointer<Unit>()) }
+        }else{
+            // 创建专属于UI的UI线程
+            let uiThread:HANDLE = wCreateThread(
+                CPointer<SECURITY_ATTRIBUTES>(),
+                0,
+                rsMainInner,
+                CPointer<Unit>(),
+                0,
+                CPointer<UInt32>()
+            )
 
-        if (uiThread.toUIntNative() != 0) {
-            match(mode){
-                case RunMode.SysThreadAndWait =>{=>
-                    // 等待线程结束
-                    // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
-                    while(inInner.load()){
-                        sleep(Duration.second)
-                    }
-                    // 强制结束系统线程
-                    wTerminateThread(uiThread,0);
-                }()
-                case _ => ()
+            if (uiThread.toUIntNative() != 0) {
+                match(mode){
+                    case RunMode.SysThreadAndWait =>{=>
+                        // 等待线程结束
+                        // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
+                        while(inInner.load()){
+                            sleep(Duration.second)
+                        }
+                        // 强制结束系统线程
+                        wTerminateThread(uiThread,0);
+                    }()
+                    case _ => ()
+                }
+                // 关闭句柄
+                wCloseHandle(uiThread);
+            } else {
+                // 创建线程失败
+                throw WinException(wGetLastError())
             }
-            // 关闭句柄
-            wCloseHandle(uiThread);
-        } else {
-            // 创建线程失败
-            throw WinException(wGetLastError())
         }
     }else{
         // 主UI线程已被初始化
@@ -1574,14 +1581,52 @@ public func rsMain(
     }
 }
 /**
-*  @brief RGF库主入口函数
+*  @brief RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 *  @param create 用于创建窗口相关资源
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
+@When[!debug]
 public func rsMain(
     create:()->Unit
 ):Unit{
-    rsMain(create,{=>})
+    rsMain(create,{=>},mode:RunMode.SysThreadAndWait)
+}
+/**
+*  @brief RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
+*  @param create  用于创建窗口相关资源
+*  @param destroy 用于销毁窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
+@When[!debug]
+public func rsMain(
+    create:()->Unit,
+    destroy:()->Unit
+):Unit{
+    rsMain(create,destroy,mode:RunMode.SysThreadAndWait)
+}
+/**
+*  @brief RGF库主入口函数(Debug：直接基于仓颉主线程)
+*  @param create 用于创建窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
+@When[debug]
+public func rsMain(
+    create:()->Unit
+):Unit{
+    rsMain(create,{=>},mode:RunMode.CJMainThread)
+}
+/**
+*  @brief RGF库主入口函数(Debug：直接基于仓颉主线程)
+*  @param create 用于创建窗口相关资源
+*  @param destroy 用于销毁窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
+@When[debug]
+public func rsMain(
+    create:()->Unit,
+    destroy:()->Unit
+):Unit{
+    rsMain(create,destroy,mode:RunMode.CJMainThread)
 }
 
 /**

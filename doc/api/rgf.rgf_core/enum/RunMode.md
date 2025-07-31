@@ -8,6 +8,14 @@
 ```cj
 public enum RunMode
 ```
+<h3 id="CJMainThread">CJMainThread</h3>
+
+直接基于仓颉主线程
+- 代码
+
+```cj
+CJMainThread
+```
 <h3 id="SysThreadAndAsyn">SysThreadAndAsyn</h3>
 
 新建系统线程，并且异步不阻塞
