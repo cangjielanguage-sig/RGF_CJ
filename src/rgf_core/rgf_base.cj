@@ -1247,13 +1247,12 @@ public interface IWinMethod {
     }
     /**
     *  @brief 设置窗口是否显示
-    *  @param show     是否显示
-    *  @param activate 是否激活
+    *  @param cmd      显示窗口命令
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func show(show:Bool,activate: Bool):Unit{
+    func show(cmd: UInt32):Unit{
         let hwnd = ruToHwnd(hWnd)
-        unsafe{ wShowWindow(hwnd,if(show){ if(activate){1/*SW_SHOWNORMAL*/}else{4/*SW_SHOWNOACTIVATE*/} }else{ 0/*SW_HIDE*/ }) } 
+        unsafe{ wShowWindow(hwnd,cmd) } 
     }
     /**
     *  @brief 获取窗口是否显示
@@ -1418,6 +1417,15 @@ public open class WinBase <: WinCore & IWinMethod /*& IEvent*/ {
     */
     public func mouseLeave(use: Bool):Bool{
         return mouseLeave(use,false)
+    }
+    /**
+    *  @brief 设置窗口是否显示
+    *  @param show     是否显示
+    *  @param cmd      是否激活
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    func show(show:Bool,activate: Bool):Unit{
+        this.show(if(show){ if(activate){5/*SW_SHOW*/}else{4/*SW_SHOWNOACTIVATE*/} }else{ 0/*SW_HIDE*/ })
     }
     /**
     *  @brief 设置窗口是否显示

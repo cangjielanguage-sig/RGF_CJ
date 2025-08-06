@@ -1,3 +1,9 @@
+# [2.1.9]
+
+## Feature
+
++ 调整 WinCore.show() 函数
+
 # [2.1.8]
 
 ## Feature
