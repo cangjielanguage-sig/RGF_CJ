@@ -34,67 +34,71 @@ let FUNC_NAME_LIFECYCLE:String = "LifeCycle"
 *  本宏 @LifeCycle 会自动管理类内的设备相关资源生命周期，自动释放类内成员
 */
 public macro LifeCycle(input: Tokens): Tokens {
-    // 获取一个 Decl 声明节点
-    let decl = parseDecl(input)
-    // 确保获取到的是 Class 声明节点
-    if(let Some(classDecl) <- (decl as ClassDecl)){
-        // 待释放的设备相关资源
-        let resDependent: ArrayList<String> = ArrayList<String>()
-        // 待释放的设备无关资源
-        let resIndependent: ArrayList<String> = ArrayList<String>()
-        // 获取所有资源
-        traverseRes(classDecl.body.decls,{varDecl:VarDecl,typeName:String,resTp:ResType=>
-            match(resTp){
-                case ResType.Dependent => {=>
-                    resDependent.add(varDecl.identifier.value)
-                }()
-                case ResType.Independent => {=>
-                    resIndependent.add(varDecl.identifier.value)
-                }()
+    try {
+        // 获取一个 Decl 声明节点
+        let decl = parseDecl(input)
+        // 确保获取到的是 Class 声明节点
+        if(let Some(classDecl) <- (decl as ClassDecl)){
+            // 待释放的设备相关资源
+            let resDependent: ArrayList<String> = ArrayList<String>()
+            // 待释放的设备无关资源
+            let resIndependent: ArrayList<String> = ArrayList<String>()
+            // 获取所有资源
+            traverseRes(classDecl.body.decls,{varDecl:VarDecl,typeName:String,resTp:ResType=>
+                match(resTp){
+                    case ResType.Dependent => {=>
+                        resDependent.add(varDecl.identifier.value)
+                    }()
+                    case ResType.Independent => {=>
+                        resIndependent.add(varDecl.identifier.value)
+                    }()
+                }
+            })
+            // 获取需要跳过的内层宏
+            let skipMsg = getChildMessages(FUNC_NAME_SKIP)
+            for (m in skipMsg) {
+                let identName = m.getString(FLAG_SKIP)
+                resIndependent.removeIf({e:String=> return e == identName })
             }
-        })
-        // 获取需要跳过的内层宏
-        let skipMsg = getChildMessages(FUNC_NAME_SKIP)
-        for (m in skipMsg) {
-            let identName = m.getString(FLAG_SKIP)
-            resIndependent.removeIf({e:String=> return e == identName })
-        }
-        // 开始实现自动释放
-        let registerFuncs:ArrayList<RegisterFunc> = ArrayList<RegisterFunc>()
-        if(resDependent.size > 0){
-            // 向销毁设备相关资源函数内添加释放代码
-            registerFuncs.add(RegisterFunc(
-                "destroyDeviceResources",
-                quote(public func destroyDeviceResources():Bool{ return true; }),
-                {block:Block=>
-                    for(e in resDependent){
-                        block.nodes.add(parseExpr(
-                            quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
-                        ),at:0)
+            // 开始实现自动释放
+            let registerFuncs:ArrayList<RegisterFunc> = ArrayList<RegisterFunc>()
+            if(resDependent.size > 0){
+                // 向销毁设备相关资源函数内添加释放代码
+                registerFuncs.add(RegisterFunc(
+                    "destroyDeviceResources",
+                    quote(public func destroyDeviceResources():Bool{ return true; }),
+                    {block:Block=>
+                        for(e in resDependent){
+                            block.nodes.add(parseExpr(
+                                quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
+                            ),at:0)
+                        }
                     }
-                }
-            ))
-        }
-        if(resIndependent.size > 0){
-            // 向销毁函数内添加释放设备无关资源代码
-            registerFuncs.add(RegisterFunc(
-                "beforeDestroy",
-                quote(public func beforeDestroy():Unit{}),
-                {block:Block=>
-                    for(e in resIndependent){
-                        block.nodes.add(parseExpr(
-                            quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
-                        ))
+                ))
+            }
+            if(resIndependent.size > 0){
+                // 向销毁函数内添加释放设备无关资源代码
+                registerFuncs.add(RegisterFunc(
+                    "beforeDestroy",
+                    quote(public func beforeDestroy():Unit{}),
+                    {block:Block=>
+                        for(e in resIndependent){
+                            block.nodes.add(parseExpr(
+                                quote($(Token(TokenKind.IDENTIFIER,e)).release()$(Token(TokenKind.NL)))
+                            ))
+                        }
                     }
-                }
-            ))
-        }
+                ))
+            }
 
-        ensureExistFunc(classDecl.body.decls,registerFuncs)
-        return classDecl.toTokens()
-    }else{
-        diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Incorrect node declaration",   "Should be a class declaration")
-        return Tokens()
+            ensureExistFunc(classDecl.body.decls,registerFuncs)
+            return classDecl.toTokens()
+        }else{
+            diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Incorrect node declaration",   "Should be a class declaration")
+            return Tokens()
+        }
+    }catch(e:Exception){
+        return input
     }
     return input
 }

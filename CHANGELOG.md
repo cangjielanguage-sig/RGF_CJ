@@ -1,3 +1,10 @@
+# [2.1.10]
+
+## Feature
+
++ 优化 @LifeCycle 异常处理
++ 新增 AutoEquatable<T> 接口，自动化实现类比对
+
 # [2.1.9]
 
 ## Feature

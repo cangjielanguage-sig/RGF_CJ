@@ -21,6 +21,7 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_core
+import std.collection.ArrayList
 
 /**
 * @brief 安全接管泛型类
@@ -37,5 +38,70 @@ public class Safe<T> where T <: IObjLink{
     }
     ~init() {
         this.value.release()
+    }
+}
+
+/**
+* @brief 自动化相等判断接口
+* @note 此接口会让类实例具备判断相等和不等的能力
+* @example
+private var _hashCodeVal:Int64 = 0
+public mut prop hashCodeVal:Int64{
+    get(){_hashCodeVal} set(v){_hashCodeVal=v}
+}
+private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>())
+public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){
+    get(){_hashCodeMgr} set(v){_hashCodeMgr=v}
+}
+*/
+public interface AutoEquatable<T> <: Hashable & Equatable<T> where T <: Hashable {
+    /**
+    *  @brief 本类唯一码
+    */
+    mut prop hashCodeVal:Int64
+    /**
+    *  @brief 全局静态依赖
+    */
+    static mut prop hashCodeMgr:(Int64,ArrayList<Int64>)
+
+    /**
+    *  @brief 为当前实例分配唯一码（每个实例只执行一次）
+    */
+    func allocateCode():Unit{
+        if(hashCodeMgr[1].size == 0){
+            hashCodeVal = hashCodeMgr[0] + 1
+            hashCodeMgr = (hashCodeMgr[0] + 1,hashCodeMgr[1])
+        }else{
+            hashCodeVal = hashCodeMgr[1][0]
+            hashCodeMgr[1].remove(at:0)
+        }
+    }
+    /**
+    *  @brief 回收唯一码（每个实例只执行一次）
+    */
+    func recycleCode():Unit{
+        hashCodeMgr[1].add(hashCodeVal)
+    }
+    /**
+    *  @brief 唯一哈希值
+    *  @return 唯一值
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    func hashCode(): Int64{ hashCodeVal }
+    /**
+    *  @brief 窗口类相等判断
+    *  @return 是否相同
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    operator func ==(rhs: T): Bool{
+        return hashCode() == rhs.hashCode()
+    }
+    /**
+    *  @brief 窗口类不相等判断
+    *  @return 是否不同
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    operator func !=(rhs: T): Bool{
+        return hashCode() != rhs.hashCode()
     }
 }

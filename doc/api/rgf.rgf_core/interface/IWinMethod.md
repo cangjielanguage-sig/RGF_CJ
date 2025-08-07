@@ -493,19 +493,18 @@ func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UI
 ```cj
 func setWindowTop(top: Bool): Bool
 ```
-<h3 id="func-showBoolBool">func show(Bool,Bool)</h3>
+<h3 id="func-showUInt32">func show(UInt32)</h3>
 
 设置窗口是否显示
 - 参数
 
 |名称|类型|描述|
 |---|---|---|
-|show|Bool|是否显示|
-|activate|Bool|是否激活|
+|cmd|UInt32|显示窗口命令|
 - 代码
 
 ```cj
-func show(show: Bool, activate: Bool): Unit
+func show(cmd: UInt32): Unit
 ```
 <h3 id="prop-hWnd-RgfHwnd">prop hWnd: RgfHwnd</h3>
 

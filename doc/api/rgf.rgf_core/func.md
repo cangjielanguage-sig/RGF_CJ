@@ -150,7 +150,7 @@ RGF库主入口函数
 - 代码
 
 ```cj
-public func rsMain(create:() -> Unit, destroy:() -> Unit, mode!: RunMode = RunMode.SysThreadAndWait): Unit
+public func rsMain(create:() -> Unit, destroy:() -> Unit, mode!: RunMode): Unit
 ```
 <h2 id="func-rsMain-Unit">func rsMain(()->Unit)</h2>
 

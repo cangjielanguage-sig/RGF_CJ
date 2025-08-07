@@ -214,6 +214,7 @@
 ## 接口
 |  名称   | 描述  |
 |  ----  | ----  |
+|[AutoEquatable < T > where T <: Hashable](./interface/AutoEquatable.md#interface-AutoEquatable--T--where-T--Hashable)|自动化相等判断接口|
 |[ICreater](./interface/ICreater.md#interface-ICreater)|设备相关资源创建者接口|
 |[IDraw](./interface/IDraw.md#interface-IDraw)|绘制方法接口|
 |[IEvent](./interface/IEvent.md#interface-IEvent)|事件分发接口|
