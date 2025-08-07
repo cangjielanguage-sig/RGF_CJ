@@ -54,7 +54,7 @@ public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){
     get(){_hashCodeMgr} set(v){_hashCodeMgr=v}
 }
 */
-public interface AutoEquatable<T> <: Hashable & Equatable<T> where T <: Hashable {
+public interface IAutoEquatable<T> <: Hashable & Equatable<T> where T <: Hashable {
     /**
     *  @brief 本类唯一码
     */

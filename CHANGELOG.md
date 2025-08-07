@@ -1,3 +1,9 @@
+# [2.1.11]
+
+## Feature
+
++ 调整接口命名 IAutoEquatable<T>
+
 # [2.1.10]
 
 ## Feature
