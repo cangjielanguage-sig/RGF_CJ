@@ -1,3 +1,9 @@
+# [2.2.3]
+
+## Bugfix
+
++ 调整 WinCore 的判等和HashCode处理方式
+
 # [2.2.2]
 
 ## Bugfix

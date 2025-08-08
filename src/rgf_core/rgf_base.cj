@@ -337,6 +337,10 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
 *  @brief RGF窗口核心
 */
 public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
+    // Hash
+    private static var globalCode:Int64 = Int64.Min
+    private let hashCodeVal:Int64
+    // Link C/C++
     internal   var basePtr:CPointer<GFBase>
     internal   var basePackage:PackageClass;
     internal   var gfState:GFState
@@ -381,6 +385,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
         basePackage = CPointer()
         // 未初始化
         gfState = GFState.NotInitialized
+        // Hash （可预见不会有GUI应用程序不断创建累计数量超过 Int64 的数值范围，所以直接累加即可）
+        hashCodeVal = globalCode
+        globalCode++
     }
     // 初始化
     internal func initialize():Bool{
@@ -938,14 +945,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     /**
     *  @brief 窗口类哈希值
     *  @return 唯一值
-    *  @exception 若请求时窗口未创建，则抛出异常
     */
     public func hashCode(): Int64{
-        let hwnd = ruUIntNativeSafeToInt64(hWnd)
-        if(hwnd != 0){
-            return hwnd
-        }
-        throw Exception(rgfErrorWinUncreated)
+        return hashCodeVal
     }
     /**
     *  @brief 窗口类相等判断
@@ -953,7 +955,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @exception 若请求时窗口未创建，则抛出异常
     */
     public operator func ==(rhs: WinCore): Bool{
-        return hashCode() == rhs.hashCode()
+        return refEq(this,rhs)
     }
     /**
     *  @brief 窗口类不相等判断
@@ -961,7 +963,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     *  @exception 若请求时窗口未创建，则抛出异常
     */
     public operator func !=(rhs: WinCore): Bool{
-        return hashCode() != rhs.hashCode()
+        return !refEq(this,rhs)
     }
 }
 // ---------------------------------------------------------------------------------------------------- WinBase(RGF库窗口类,携带窗口方法)
