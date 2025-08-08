@@ -2,13 +2,14 @@
 
 ## RGF API分类
 
-1. [窗口核心功能](./api/rgf.rgf_core)
-2. [窗口宏](./api/rgf.rgf_core.macros)
-3. [鼠标](./api/rgf.rgf_cursor)
-4. [小图标](./api/rgf.rgf_icon)
-5. [菜单](./api/rgf.rgf_menu)
-6. [Win32_常用](./api/rgf.win_def)
-7. [Win32_输入法](./api/rgf.win_imm)
+1. [窗口核心功能](./api/rgf.rgf_core/readme.md)
+2. [窗口宏](./api/rgf.rgf_core.macros/readme.md)
+3. [鼠标](./api/rgf.rgf_cursor/readme.md)
+4. [小图标](./api/rgf.rgf_icon/readme.md)
+5. [菜单](./api/rgf.rgf_menu/readme.md)
+6. [工具](./api/rgf.rgf_utils/readme.md)
+7. [Win32_常用](./api/rgf.win_def/readme.md)
+8. [Win32_输入法](./api/rgf.win_imm/readme.md)
 
 
 ## RGF 核心API
@@ -69,8 +70,10 @@
 
 |  名称   | 描述  |
 |  ----  | ----  |
-|[ColorUtils](./api/rgf.rgf_core/class/ColorUtils.md#class-ColorUtils)|色彩工具类|
-|[RectUtils](./api/rgf.rgf_core/class/RectUtils.md#class-RectUtils)|矩形运算工具类|
+|[ColorUtils](./api/rgf.rgf_utils/class/ColorUtils.md#class-ColorUtils)|色彩工具类|
+|[RTimer](./api/rgf.rgf_utils/class/RTimer.md#class-RTimer)|RGF定时器|
+|[RectUtils](./api/rgf.rgf_utils/class/RectUtils.md#class-RectUtils)|矩形运算工具类|
+|[Tween](./api/rgf.rgf_utils/class/Tween.md#class-Tween)|缓动函数计算类|
 
 ### 其他
 

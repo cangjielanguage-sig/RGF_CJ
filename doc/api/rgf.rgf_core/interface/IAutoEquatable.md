@@ -1,6 +1,6 @@
 # 接口
 
-<h2 id="interface-AutoEquatable--T--where-T--Hashable">interface AutoEquatable < T > where T <: Hashable</h2>
+<h2 id="interface-IAutoEquatable--T--where-T--Hashable">interface IAutoEquatable < T > where T <: Hashable</h2>
 
 自动化相等判断接口
 > 此接口会让类实例具备判断相等和不等的能力
@@ -8,7 +8,7 @@
 - 代码
 
 ```cj
-public interface AutoEquatable < T > <: Hashable & Equatable < T > where T <: Hashable
+public interface IAutoEquatable < T > <: Hashable & Equatable < T > where T <: Hashable
 ```
 <h3 id="func-=T">func !=(T)</h3>
 

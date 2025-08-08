@@ -28,7 +28,6 @@
 |[ruStrToWStr(String)](./func.md#func-ruStrToWStrString)|将Cangjie字符串转换为C宽字符串(含编码转换)|
 |[ruToHdc(RgfHdc)](./func.md#func-ruToHdcRgfHdc)|RgfHdc 转 Win HDC|
 |[ruToHwnd(RgfHwnd)](./func.md#func-ruToHwndRgfHwnd)|RgfHwnd 转 Win Hwnd|
-|[ruTween(Float32,Float32,Float32,Tween)](./func.md#func-ruTweenFloat32Float32Float32Tween)|RGF缓动函数本函数用于将线性运动转为非线性运动|
 |[ruUllToPtr(UIntNative)](./func.md#func-ruUllToPtrUIntNative)|将无符号数值转换为C侧指针本函数用于明确指针地址值时，将地址恢复为指针|
 |[ruWStrToStr(LPWSTR)](./func.md#func-ruWStrToStrLPWSTR)|将C宽字符串转换为Cangjie字符串(含编码转换)|
 |[ruWStrlen(LPWSTR)](./func.md#func-ruWStrlenLPWSTR)|获取C宽字符串长度|
@@ -52,7 +51,6 @@
 |[Brush](./class/Brush.md#class-Brush)|画刷父类|
 |[ClusterMetrics](./class/ClusterMetrics.md#class-ClusterMetrics)|字形集群度量结果|
 |[Color](./class/Color.md#class-Color)|色彩值|
-|[ColorUtils](./class/ColorUtils.md#class-ColorUtils)|色彩工具类|
 |[EvActivate](./class/EvActivate.md#class-EvActivate)|窗口激活 - 事件参数|
 |[EvActivateApp](./class/EvActivateApp.md#class-EvActivateApp)|跨应用窗口激活变更 - 事件参数|
 |[EvAppCommand](./class/EvAppCommand.md#class-EvAppCommand)|应用程序命令 - 事件参数|
@@ -192,7 +190,6 @@
 |[RangeName](./class/RangeName.md#class-RangeName)|局部区域名称|
 |[RangeTextSize](./class/RangeTextSize.md#class-RangeTextSize)|局部文本大小|
 |[Rect](./class/Rect.md#class-Rect)|矩形值|
-|[RectUtils](./class/RectUtils.md#class-RectUtils)|矩形运算工具类|
 |[Safe < T > where T <: IObjLink](./class/Safe.md#class-Safe--T--where-T--IObjLink)|安全接管泛型类|
 |[Size](./class/Size.md#class-Size)|尺寸值|
 |[SolidColorBrush](./class/SolidColorBrush.md#class-SolidColorBrush)|纯色画刷|
@@ -214,7 +211,7 @@
 ## 接口
 |  名称   | 描述  |
 |  ----  | ----  |
-|[AutoEquatable < T > where T <: Hashable](./interface/AutoEquatable.md#interface-AutoEquatable--T--where-T--Hashable)|自动化相等判断接口|
+|[IAutoEquatable < T > where T <: Hashable](./interface/IAutoEquatable.md#interface-IAutoEquatable--T--where-T--Hashable)|自动化相等判断接口|
 |[ICreater](./interface/ICreater.md#interface-ICreater)|设备相关资源创建者接口|
 |[IDraw](./interface/IDraw.md#interface-IDraw)|绘制方法接口|
 |[IEvent](./interface/IEvent.md#interface-IEvent)|事件分发接口|
@@ -280,7 +277,6 @@
 |[Substrate](./enum/Substrate.md#enum-Substrate)|渲染后端技术栈|
 |[TextAlignment](./enum/TextAlignment.md#enum-TextAlignment)|文本对齐|
 |[TrimmingGranularity](./enum/TrimmingGranularity.md#enum-TrimmingGranularity)|溢出裁剪模式|
-|[Tween](./enum/Tween.md#enum-Tween)|缓动函数类型|
 |[WinClassStyle](./enum/WinClassStyle.md#enum-WinClassStyle)|窗口类风格|
 |[WinStyle](./enum/WinStyle.md#enum-WinStyle)|窗口风格|
 |[WinStyleEx](./enum/WinStyleEx.md#enum-WinStyleEx)|扩展窗口风格|

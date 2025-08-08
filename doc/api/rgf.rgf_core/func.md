@@ -374,27 +374,6 @@ RgfHwnd 转 Win Hwnd
 ```cj
 public func ruToHwnd(rgfHwnd: RgfHwnd): HWND
 ```
-<h2 id="func-ruTweenFloat32Float32Float32Tween">func ruTween(Float32,Float32,Float32,Tween)</h2>
-
-RGF缓动函数本函数用于将线性运动转为非线性运动
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|percentage|Float32|百分比(0.~1.)|
-|startValue|Float32|起始值|
-|targetValue|Float32|目标值|
-|curveType|Tween|缓动函数类型|
-- 返回
-
-|描述|
-|---|
-|指针|
-- 代码
-
-```cj
-public func ruTween(percentage: Float32, startValue: Float32, targetValue: Float32, curveType: Tween): Float32
-```
 <h2 id="func-ruUllToPtrUIntNative">func ruUllToPtr(UIntNative)</h2>
 
 将无符号数值转换为C侧指针本函数用于明确指针地址值时，将地址恢复为指针

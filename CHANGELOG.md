@@ -1,3 +1,13 @@
+# [2.2.0]
+
+## Feature
+
++ 新增 rgf.utils 包
++ 将 RectUtils、ColorUtils 收纳入 rgf.utils 包
++ 新增 RTimer 定时器（更符合UI动画开发需求的定时器）
++ 新增 Tween 类替代 ruTween 函数
++ 移除 ruTween 函数、Tween 枚举
+
 # [2.1.11]
 
 ## Feature
