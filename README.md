@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.2.1-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.2.2-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.0 LTS-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -54,7 +54,7 @@ GUI控件可见仓库：[链接 RGF_UI](https://gitcode.com/raozj/RGF_UI)
 
  - v\*.\*.\*
 
-&nbsp;&nbsp;&nbsp;&nbsp;计划基于DirectX 12实现RGF v2.0，以满足开发者的更多使用需求
+&nbsp;&nbsp;&nbsp;&nbsp;计划基于DirectX 12实现RGF v3.0，以满足开发者的更多使用需求
 
 *(注' 以上仅为粗略计划，详细计划后续将会逐步公开)*
 
@@ -204,7 +204,7 @@ cjpm build
 <table>
 	<tr>
 		<th>Windows 7<br/>(仓颉不支持)</th>
-		<th>Windows 8</th>
+		<th>Windows 8<br/>(仓颉不支持)</th>
 		<th>Windows 10</th>
 		<th>Windows 11</th>
 	</tr>
