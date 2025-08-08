@@ -1,3 +1,11 @@
+# [2.2.1]
+
+## Feature
+
++ 将 Safe<T> 和 AutoEquatable<T> 移入 rgf.utils 包
++ 将 AutoEquatable<T> 重命名为 IAutoEqSafe<T>
++ 新增 IAutoEqFast<T> 接口
+
 # [2.2.0]
 
 ## Feature

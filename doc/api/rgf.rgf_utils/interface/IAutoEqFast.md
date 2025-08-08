@@ -1,14 +1,14 @@
 # 接口
 
-<h2 id="interface-IAutoEquatable--T--where-T--Hashable">interface IAutoEquatable < T > where T <: Hashable</h2>
+<h2 id="interface-IAutoEqFast--T--where-T--Hashable">interface IAutoEqFast < T > where T <: Hashable</h2>
 
-自动化相等判断接口
-> 此接口会让类实例具备判断相等和不等的能力
+自动化相等判断接口（速度优先，理论层面不绝对安全）
+> 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()
 
 - 代码
 
 ```cj
-public interface IAutoEquatable < T > <: Hashable & Equatable < T > where T <: Hashable
+public interface IAutoEqFast < T > <: Hashable & Equatable < T > where T <: Hashable
 ```
 <h3 id="func-=T">func !=(T)</h3>
 
@@ -67,21 +67,13 @@ func allocateCode(): Unit
 ```cj
 func hashCode(): Int64
 ```
-<h3 id="func-recycleCode">func recycleCode()</h3>
-
-回收唯一码（每个实例只执行一次）
-- 代码
-
-```cj
-func recycleCode(): Unit
-```
-<h3 id="prop-hashCodeMgrInt64-ArrayList--Int64-">prop hashCodeMgr:(Int64, ArrayList < Int64 ></h3>
+<h3 id="prop-globalCode-Int64">prop globalCode: Int64</h3>
 
 全局静态依赖
 - 代码
 
 ```cj
-static mut prop hashCodeMgr:(Int64, ArrayList < Int64 >
+static mut prop globalCode: Int64
 ```
 <h3 id="prop-hashCodeVal-Int64">prop hashCodeVal: Int64</h3>
 

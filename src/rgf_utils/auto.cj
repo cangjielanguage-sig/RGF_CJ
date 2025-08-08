@@ -20,30 +20,12 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core
+package rgf.rgf_utils
 import std.collection.ArrayList
 
 /**
-* @brief 安全接管泛型类
-* @note 使用此泛型包裹携带 IObjLink 接口的对象，则包裹对象会被GC接管（要求传入对象无其它引用）
-*/
-public class Safe<T> where T <: IObjLink{
-    /** @brief 获取被安全接管的对象实例 */
-    public let value:T
-    /**
-    * @brief 初始化接管类
-    */
-    public init(obj:T){
-        this.value = obj
-    }
-    ~init() {
-        this.value.release()
-    }
-}
-
-/**
-* @brief 自动化相等判断接口
-* @note 此接口会让类实例具备判断相等和不等的能力
+* @brief 自动化相等判断接口（绝对安全的自动化机制）
+* @note 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()，释放时调用 recycleCode()
 * @example
 private var _hashCodeVal:Int64 = 0
 public mut prop hashCodeVal:Int64{
@@ -54,7 +36,7 @@ public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){
     get(){_hashCodeMgr} set(v){_hashCodeMgr=v}
 }
 */
-public interface IAutoEquatable<T> <: Hashable & Equatable<T> where T <: Hashable {
+public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
     /**
     *  @brief 本类唯一码
     */
@@ -81,6 +63,60 @@ public interface IAutoEquatable<T> <: Hashable & Equatable<T> where T <: Hashabl
     */
     func recycleCode():Unit{
         hashCodeMgr[1].add(hashCodeVal)
+    }
+    /**
+    *  @brief 唯一哈希值
+    *  @return 唯一值
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    func hashCode(): Int64{ hashCodeVal }
+    /**
+    *  @brief 窗口类相等判断
+    *  @return 是否相同
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    operator func ==(rhs: T): Bool{
+        return hashCode() == rhs.hashCode()
+    }
+    /**
+    *  @brief 窗口类不相等判断
+    *  @return 是否不同
+    *  @exception 若请求时窗口未创建，则抛出异常
+    */
+    operator func !=(rhs: T): Bool{
+        return hashCode() != rhs.hashCode()
+    }
+}
+
+/**
+* @brief 自动化相等判断接口（速度优先，理论层面不绝对安全）
+* @note 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()
+* @example
+private var _hashCodeVal:Int64 = 0
+public mut prop hashCodeVal:Int64{
+    get(){_hashCodeVal} set(v){_hashCodeVal=v}
+}
+private static var _globalCode:Int64 = Int64.Min
+public static mut prop globalCode:Int64{
+    get(){_hashCodeMgr} set(v){_hashCodeMgr=v}
+}
+*/
+public interface IAutoEqFast<T> <: Hashable & Equatable<T> where T <: Hashable {
+    /**
+    *  @brief 本类唯一码
+    */
+    mut prop hashCodeVal:Int64
+    /**
+    *  @brief 全局静态依赖
+    */
+    static mut prop globalCode:Int64
+
+    /**
+    *  @brief 为当前实例分配唯一码（每个实例只执行一次）
+    */
+    func allocateCode():Unit{
+        hashCodeVal = globalCode
+        globalCode += 1
     }
     /**
     *  @brief 唯一哈希值

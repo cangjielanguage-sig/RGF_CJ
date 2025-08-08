@@ -190,7 +190,6 @@
 |[RangeName](./class/RangeName.md#class-RangeName)|局部区域名称|
 |[RangeTextSize](./class/RangeTextSize.md#class-RangeTextSize)|局部文本大小|
 |[Rect](./class/Rect.md#class-Rect)|矩形值|
-|[Safe < T > where T <: IObjLink](./class/Safe.md#class-Safe--T--where-T--IObjLink)|安全接管泛型类|
 |[Size](./class/Size.md#class-Size)|尺寸值|
 |[SolidColorBrush](./class/SolidColorBrush.md#class-SolidColorBrush)|纯色画刷|
 |[StrokeStyle](./class/StrokeStyle.md#class-StrokeStyle)|笔划风格|
@@ -211,7 +210,6 @@
 ## 接口
 |  名称   | 描述  |
 |  ----  | ----  |
-|[IAutoEquatable < T > where T <: Hashable](./interface/IAutoEquatable.md#interface-IAutoEquatable--T--where-T--Hashable)|自动化相等判断接口|
 |[ICreater](./interface/ICreater.md#interface-ICreater)|设备相关资源创建者接口|
 |[IDraw](./interface/IDraw.md#interface-IDraw)|绘制方法接口|
 |[IEvent](./interface/IEvent.md#interface-IEvent)|事件分发接口|
