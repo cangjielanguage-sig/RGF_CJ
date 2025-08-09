@@ -354,28 +354,18 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
     // 自动刷新时钟在窗口创建完成时启动，渲染表面销毁前停止
     private    var autoRefresh:Option<Timer> = Option<Timer>.None
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
-    private    var callbackBeforeCreate:Option<()->Bool> = Option<()->Bool>.None
-    internal func callListenBeforeCreate():Bool{ this.callbackBeforeCreate?() ?? true }
-    private    var callbackRendererCreated:Option<(cSfc:Surface)->Bool> = Option<(cSfc:Surface)->Bool>.None
-    internal func callListenRendererCreated(cSfc:Surface):Bool{ this.callbackRendererCreated?(cSfc) ?? true }
-    private    var callbackCreateDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
-    internal func callListenCreateDeviceResources():(Bool,Bool){ this.callbackCreateDeviceResources?() ?? (true,true) }
-    private    var callbackOnPaint:Option<(wRect:Rect)->Bool> = Option<(wRect:Rect)->Bool>.None
-    internal func callListenOnPaint(wRect:Rect):Bool{ this.callbackOnPaint?(wRect) ?? true }
-    private    var callbackDestroyDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
-    internal func callListenDestroyDeviceResources():(Bool,Bool){ this.callbackDestroyDeviceResources?() ?? (true,true) }
-    private    var callbackRendererDestroyed:Option<()->Bool> = Option<()->Bool>.None
-    internal func callListenRendererDestroyed():Bool{ this.callbackRendererDestroyed?() ?? true }
-    private    var callbackBeforeDestroy:Option<()->Bool> = Option<()->Bool>.None
-    internal func callListenBeforeDestroy():Bool{ this.callbackBeforeDestroy?() ?? true }
+    private    var callbackBeforeCreate:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackRendererCreated:Option<(cSfc:Surface)->Unit> = Option<(cSfc:Surface)->Unit>.None
+    private    var callbackCreateDeviceResources:Option<()->Bool> = Option<()->Bool>.None
+    private    var callbackOnPaint:Option<(wRect:Rect)->Unit> = Option<(wRect:Rect)->Unit>.None
+    private    var callbackDestroyDeviceResources:Option<()->Bool> = Option<()->Bool>.None
+    private    var callbackRendererDestroyed:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackBeforeDestroy:Option<()->Unit> = Option<()->Unit>.None
     // 安全释放内容（本部分在窗口销毁后调用，适合用于释放C++内部类或者其它需要确保释放的资源）
     // 本方法被执行时，C++底层对象已经被释放
-    private    var callbackDestroyed:Option<()->Bool> = Option<()->Bool>.None
-    internal func callListenDestroyed():Bool{ this.callbackDestroyed?() ?? true }
-    private    var callbackCreated:Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Bool> = Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Bool>.None
-    internal func callListenCreated(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32):Bool{ this.callbackCreated?(hwnd,x,y,nWidth,nHeight) ?? true }
-    private    var callbackWndProc:Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->(Int64,Bool)> = Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->(Int64,Bool)>.None
-    internal func callListenWndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):(Int64,Bool){ this.callbackWndProc?(hwnd,uMsg,wParam,lParam) ?? (0,true) }
+    private    var callbackDestroyed:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackCreated:Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit> = Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit>.None
+    private    var callbackWndProc:Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->Int64> = Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->Int64>.None
 
     /**
     *  @brief 初始化类
@@ -413,13 +403,10 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                                 // 响应事件设置的可否渲染状态
                                 obj.allowRendering.store(wParam != 0);
                             }
-                            // 注册的监听事件优先与类自身，满足扩展修订类的需求
-                            let preRet:(Int64,Bool) = obj.callListenWndProc(hwnd.toUIntNative(), uMsg, wParam, lParam);
+                            // 注册的绑定式事件优先与类自身，满足扩展修订类的需求
                             var retv:LRESULT = 0
-                            if(preRet[1]){
+                            if(let Some(v) <- obj.bindWndProc?(hwnd.toUIntNative(), uMsg, wParam, lParam)){ retv = v }else{
                                 retv = obj.wndProc(hwnd.toUIntNative(), uMsg, wParam, lParam);
-                            }else{
-                                retv = preRet[0]
                             }
                             // 内置窗口过程函数逻辑
                             if(uMsg == 0x0082/*WM_NCDESTROY*/){
@@ -448,12 +435,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             let obj:WinCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
                                 // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
-                                let preRet:(Bool,Bool) = obj.callListenCreateDeviceResources();
                                 var retv:Bool = true
-                                if(preRet[1]){
+                                if(let Some(v) <- obj.bindCreateDeviceResources?()){ retv = v }else{
                                     retv = obj.createDeviceResources();
-                                }else{
-                                    retv = preRet[0]
                                 }
                                 return retv
                             }
@@ -468,12 +452,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             let obj:WinCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
                                 // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
-                                let preRet:(Bool,Bool) = obj.callListenDestroyDeviceResources();
                                 var retv:Bool = true
-                                if(preRet[1]){
+                                if(let Some(v) <- obj.bindDestroyDeviceResources?()){ retv = v }else{
                                     retv = obj.destroyDeviceResources();
-                                }else{
-                                    retv = preRet[0]
                                 }
                                 return retv
                             }
@@ -488,8 +469,8 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             let obj:WinCore = objOpt.getOrThrow()
                             if(obj.allowRendering.load()/*渲染条件满足*/){
                                 let tmp:Rect = Rect(wRect.left,wRect.top,wRect.right,wRect.bottom)
-                                if(obj.callListenOnPaint(tmp)){
-                                    obj.onPaint(tmp)
+                                if(let Some(v) <- obj.bindOnPaint?(tmp)){  }else{
+                                    obj.onPaint(tmp);
                                 }
                             }
                         }
@@ -504,7 +485,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             if(rwIsMainWin(obj)){
                                 mainWinHwnd = hwnd
                             }
-                            if(obj.callListenCreated(hwnd.toUIntNative(),x,y,nWidth,nHeight)){
+                            if(let Some(v) <- obj.bindCreated?(hwnd.toUIntNative(),x,y,nWidth,nHeight)){ }else{
                                 obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
                             }
                             // 就绪后开始定时渲染
@@ -523,7 +504,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             // 内部渲染表面就绪
                             obj.surface.objPtr = cSfc
                             // 调用事件
-                            if(obj.callListenRendererCreated(obj.surface)){
+                            if(let Some(v) <- obj.bindRendererCreated?(obj.surface)){ }else{
                                 obj.rendererCreated(obj.surface);
                             }
                             // 表面允许渲染
@@ -544,7 +525,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             // 表面不允许渲染
                             obj.allowRendering.store(false);
                             // 调用事件
-                            if(obj.callListenRendererDestroyed()){
+                            if(let Some(v) <- obj.bindRendererDestroyed?()){ }else{
                                 obj.rendererDestroyed();
                             }
                             // 内部渲染表面清除
@@ -557,7 +538,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                         let objOpt:Option<WinCore> = tmp.getObj()
                         if(objOpt.isSome()){
                             let obj:WinCore = objOpt.getOrThrow()
-                            if(obj.callListenBeforeCreate()){
+                            if(let Some(v) <- obj.bindBeforeCreate?()){ }else{
                                 obj.beforeCreate();
                             }
                         }
@@ -568,7 +549,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                         let objOpt:Option<WinCore> = tmp.getObj()
                         if(objOpt.isSome()){
                             let obj:WinCore = objOpt.getOrThrow()
-                            if(obj.callListenBeforeDestroy()){
+                            if(let Some(v) <- obj.bindBeforeDestroy?()){ }else{
                                 obj.beforeDestroy();
                             }
                         }
@@ -586,7 +567,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
                             }
                             // 此处自动释放C++类是安全的
                             obj.deinitialization()
-                            if(obj.callListenDestroyed()){
+                            if(let Some(v) <- obj.bindDestroyed?()){ }else{
                                 obj.destroyed();
                             }
                         }
@@ -847,26 +828,26 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore>{
 
     // ---- 以下为lambda事件回调注册
 
-    /** @brief 监听式事件 - 创建之前 */
-    public func listenBeforeCreate(callback:()->Bool){callbackBeforeCreate = callback}
-    /** @brief 监听式事件 - 渲染表面已创建 */
-    public func listenRendererCreated(callback:(cSfc:Surface)->Bool){callbackRendererCreated = callback}
-    /** @brief 监听式事件 - 创建设备相关/渲染相关资源 */
-    public func listenCreateDeviceResources(callback:()->(Bool,Bool)){callbackCreateDeviceResources = callback}
-    /** @brief 监听式事件 - 绘制 */
-    public func listenOnPaint(callback:(wRect:Rect)->Bool){callbackOnPaint = callback}
-    /** @brief 监听式事件 - 销毁设备相关/渲染相关资源 */
-    public func listenDestroyDeviceResources(callback:()->(Bool,Bool)){callbackDestroyDeviceResources = callback}
-    /** @brief 监听式事件 - 窗口渲染表面将释放 */
-    public func listenRendererDestroyed(callback:()->Bool){callbackRendererDestroyed = callback}
-    /** @brief 监听式事件 - 窗口销毁前 */
-    public func listenBeforeDestroy(callback:()->Bool){callbackBeforeDestroy = callback}
-    /** @brief 监听式事件 - 窗口已销毁 */
-    public func listenDestroyed(callback:()->Bool){callbackDestroyed = callback}
-    /** @brief 监听式事件 - 窗口已创建 */
-    public func listenCreated(callback:(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Bool){callbackCreated = callback}
-    /** @brief 监听式事件 - 窗口主过程函数 */
-    public func listenWndProc(callback:(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->(Int64,Bool)){callbackWndProc = callback}
+    /** @brief 绑定式事件 - 创建之前 */
+    public mut prop bindBeforeCreate:Option<()->Unit>{ get(){ callbackBeforeCreate }set(v){ callbackBeforeCreate = v } }
+    /** @brief 绑定式事件 - 渲染表面已创建 */
+    public mut prop bindRendererCreated:Option<(cSfc:Surface)->Unit>{ get(){ callbackRendererCreated }set(v){ callbackRendererCreated = v } }
+    /** @brief 绑定式事件 - 创建设备相关/渲染相关资源 */
+    public mut prop bindCreateDeviceResources:Option<()->Bool>{ get(){ callbackCreateDeviceResources }set(v){ callbackCreateDeviceResources = v } }
+    /** @brief 绑定式事件 - 绘制 */
+    public mut prop bindOnPaint:Option<(wRect:Rect)->Unit>{ get(){ callbackOnPaint }set(v){ callbackOnPaint = v } }
+    /** @brief 绑定式事件 - 销毁设备相关/渲染相关资源 */
+    public mut prop bindDestroyDeviceResources:Option<()->Bool>{ get(){ callbackDestroyDeviceResources }set(v){ callbackDestroyDeviceResources = v } }
+    /** @brief 绑定式事件 - 窗口渲染表面将释放 */
+    public mut prop bindRendererDestroyed:Option<()->Unit>{ get(){ callbackRendererDestroyed }set(v){ callbackRendererDestroyed = v } }
+    /** @brief 绑定式事件 - 窗口销毁前 */
+    public mut prop bindBeforeDestroy:Option<()->Unit>{ get(){ callbackBeforeDestroy }set(v){ callbackBeforeDestroy = v } }
+    /** @brief 绑定式事件 - 窗口已销毁 */
+    public mut prop bindDestroyed:Option<()->Unit>{ get(){ callbackDestroyed }set(v){ callbackDestroyed = v } }
+    /** @brief 绑定式事件 - 窗口已创建 */
+    public mut prop bindCreated:Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit>{ get(){ callbackCreated }set(v){ callbackCreated = v } }
+    /** @brief 绑定式事件 - 窗口主过程函数 */
+    public mut prop bindWndProc:Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->Int64>{ get(){ callbackWndProc }set(v){ callbackWndProc = v } }
 
     /**
     *  @brief 调用渲染

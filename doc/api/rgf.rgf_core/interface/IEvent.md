@@ -2,7 +2,18 @@
 
 <h2 id="interface-IEvent">interface IEvent</h2>
 
-事件分发接口
+
+
+接口分发函数调用示例：
+```cj
+public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
+if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
+return retv
+}else{
+return super.wndProc(hwnd,uMsg,wParam,lParam)
+}
+}
+```
 - 代码
 
 ```cj

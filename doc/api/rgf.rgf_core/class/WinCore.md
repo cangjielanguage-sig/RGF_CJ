@@ -242,136 +242,6 @@ public func isCreated(): Bool
 ```cj
 public func isRenderingAllowed(): Bool
 ```
-<h3 id="func-listenBeforeCreate-Bool">func listenBeforeCreate(()->Bool)</h3>
-
-监听式事件 - 创建之前
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->Bool||
-- 代码
-
-```cj
-public func listenBeforeCreate(callback:() -> Bool)
-```
-<h3 id="func-listenBeforeDestroy-Bool">func listenBeforeDestroy(()->Bool)</h3>
-
-监听式事件 - 窗口销毁前
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->Bool||
-- 代码
-
-```cj
-public func listenBeforeDestroy(callback:() -> Bool)
-```
-<h3 id="func-listenCreateDeviceResources-BoolBool">func listenCreateDeviceResources(()->(Bool,Bool))</h3>
-
-监听式事件 - 创建设备相关/渲染相关资源
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->(Bool,Bool)||
-- 代码
-
-```cj
-public func listenCreateDeviceResources(callback:() ->(Bool, Bool))
-```
-<h3 id="func-listenCreatedRgfHwndInt32Int32Int32Int32-Bool">func listenCreated((RgfHwnd,Int32,Int32,Int32,Int32)->Bool)</h3>
-
-监听式事件 - 窗口已创建
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|(RgfHwnd,Int32,Int32,Int32,Int32)->Bool||
-- 代码
-
-```cj
-public func listenCreated(callback:(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32) -> Bool)
-```
-<h3 id="func-listenDestroyDeviceResources-BoolBool">func listenDestroyDeviceResources(()->(Bool,Bool))</h3>
-
-监听式事件 - 销毁设备相关/渲染相关资源
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->(Bool,Bool)||
-- 代码
-
-```cj
-public func listenDestroyDeviceResources(callback:() ->(Bool, Bool))
-```
-<h3 id="func-listenDestroyed-Bool">func listenDestroyed(()->Bool)</h3>
-
-监听式事件 - 窗口已销毁
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->Bool||
-- 代码
-
-```cj
-public func listenDestroyed(callback:() -> Bool)
-```
-<h3 id="func-listenOnPaintRect-Bool">func listenOnPaint((Rect)->Bool)</h3>
-
-监听式事件 - 绘制
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|(Rect)->Bool||
-- 代码
-
-```cj
-public func listenOnPaint(callback:(wRect: Rect) -> Bool)
-```
-<h3 id="func-listenRendererCreatedSurface-Bool">func listenRendererCreated((Surface)->Bool)</h3>
-
-监听式事件 - 渲染表面已创建
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|(Surface)->Bool||
-- 代码
-
-```cj
-public func listenRendererCreated(callback:(cSfc: Surface) -> Bool)
-```
-<h3 id="func-listenRendererDestroyed-Bool">func listenRendererDestroyed(()->Bool)</h3>
-
-监听式事件 - 窗口渲染表面将释放
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->Bool||
-- 代码
-
-```cj
-public func listenRendererDestroyed(callback:() -> Bool)
-```
-<h3 id="func-listenWndProcRgfHwndUInt32UInt64Int64-Int64Bool">func listenWndProc((RgfHwnd,UInt32,UInt64,Int64)->(Int64,Bool))</h3>
-
-监听式事件 - 窗口主过程函数
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|callback|(RgfHwnd,UInt32,UInt64,Int64)->(Int64,Bool)||
-- 代码
-
-```cj
-public func listenWndProc(callback:(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64) ->(Int64, Bool))
-```
 <h3 id="func-onPaintRect">func onPaint(Rect)</h3>
 
 事件 - 绘制
@@ -442,6 +312,86 @@ public override open func toString(): String
 
 ```cj
 public open func wndProc(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64): Int64
+```
+<h3 id="prop-bindBeforeCreate-Option----Unit-">prop bindBeforeCreate: Option <() -> Unit ></h3>
+
+绑定式事件 - 创建之前
+- 代码
+
+```cj
+public mut prop bindBeforeCreate: Option <() -> Unit >
+```
+<h3 id="prop-bindBeforeDestroy-Option----Unit-">prop bindBeforeDestroy: Option <() -> Unit ></h3>
+
+绑定式事件 - 窗口销毁前
+- 代码
+
+```cj
+public mut prop bindBeforeDestroy: Option <() -> Unit >
+```
+<h3 id="prop-bindCreateDeviceResources-Option----Bool-">prop bindCreateDeviceResources: Option <() -> Bool ></h3>
+
+绑定式事件 - 创建设备相关/渲染相关资源
+- 代码
+
+```cj
+public mut prop bindCreateDeviceResources: Option <() -> Bool >
+```
+<h3 id="prop-bindCreated-Option-hwnd-RgfHwnd-x-Int32-y-Int32-nWidth-Int32-nHeight-Int32---Unit-">prop bindCreated: Option <(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32) -> Unit ></h3>
+
+绑定式事件 - 窗口已创建
+- 代码
+
+```cj
+public mut prop bindCreated: Option <(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32) -> Unit >
+```
+<h3 id="prop-bindDestroyDeviceResources-Option----Bool-">prop bindDestroyDeviceResources: Option <() -> Bool ></h3>
+
+绑定式事件 - 销毁设备相关/渲染相关资源
+- 代码
+
+```cj
+public mut prop bindDestroyDeviceResources: Option <() -> Bool >
+```
+<h3 id="prop-bindDestroyed-Option----Unit-">prop bindDestroyed: Option <() -> Unit ></h3>
+
+绑定式事件 - 窗口已销毁
+- 代码
+
+```cj
+public mut prop bindDestroyed: Option <() -> Unit >
+```
+<h3 id="prop-bindOnPaint-Option-wRect-Rect---Unit-">prop bindOnPaint: Option <(wRect: Rect) -> Unit ></h3>
+
+绑定式事件 - 绘制
+- 代码
+
+```cj
+public mut prop bindOnPaint: Option <(wRect: Rect) -> Unit >
+```
+<h3 id="prop-bindRendererCreated-Option-cSfc-Surface---Unit-">prop bindRendererCreated: Option <(cSfc: Surface) -> Unit ></h3>
+
+绑定式事件 - 渲染表面已创建
+- 代码
+
+```cj
+public mut prop bindRendererCreated: Option <(cSfc: Surface) -> Unit >
+```
+<h3 id="prop-bindRendererDestroyed-Option----Unit-">prop bindRendererDestroyed: Option <() -> Unit ></h3>
+
+绑定式事件 - 窗口渲染表面将释放
+- 代码
+
+```cj
+public mut prop bindRendererDestroyed: Option <() -> Unit >
+```
+<h3 id="prop-bindWndProc-Option-hwnd-RgfHwnd-uMsg-UInt32-wParam-UInt64-lParam-Int64---Int64-">prop bindWndProc: Option <(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64) -> Int64 ></h3>
+
+绑定式事件 - 窗口主过程函数
+- 代码
+
+```cj
+public mut prop bindWndProc: Option <(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64) -> Int64 >
 ```
 <h3 id="prop-hWnd-RgfHwnd">prop hWnd: RgfHwnd</h3>
 

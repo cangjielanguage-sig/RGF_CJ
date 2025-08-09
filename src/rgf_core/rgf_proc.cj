@@ -4705,6 +4705,17 @@ public open class EvGetTitleBarInfoEx <: EvCore{
 
 /**
 *  @brief 事件分发接口
+*  @explain
+接口分发函数调用示例：
+```cj
+public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
+    if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
+        return retv
+    }else{
+        return super.wndProc(hwnd,uMsg,wParam,lParam)
+    }
+}
+```
 */
 public interface IEvent{
     /**
@@ -4979,7 +4990,7 @@ public interface IEvent{
             case 0x0051 /*WM_INPUTLANGCHANGE*/ =>{=>
                 let eObj:EvInputLangChange = EvInputLangChange(wParam,lParam)
                 onInputLangChange(eObj)
-                return (if(eObj.isOverride){1}else{0},eObj.isOverride)
+                return (1,eObj.isOverride)
             }
             case 0x0052 /*WM_TCARD*/ =>{=>
                 let eObj:EvTCard = EvTCard(wParam,lParam)
@@ -5487,7 +5498,7 @@ public interface IEvent{
             case 0x0220 /*WM_MDICREATE*/ =>{=>
                 let eObj:EvMDICreate = EvMDICreate(wParam,lParam)
                 let retv = onMDICreate(eObj)
-                return if(retv){(1,false/*为真时向默认程序传递*/)}else{(0,true)}
+                return (if(retv){1}else{0},eObj.isOverride)
             }
             case 0x0221 /*WM_MDIDESTROY*/ =>{=>
                 let eObj:EvMDIHwnd = EvMDIHwnd(0x0221,wParam,lParam)
@@ -6240,7 +6251,7 @@ public interface IEvent{
     * WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
     * 此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
     */
-    func onCalcSize(e:EvCalcSize):Int64 {
+    func onCalcSize(e:EvCalcSize):Int64{
         e.isOverride = false
         return 0
     }
@@ -6981,5 +6992,1499 @@ public interface IEvent{
     func onGetTitleBarInfoEx(e:EvGetTitleBarInfoEx):Unit{
         e.isOverride = false
     }
-    
+}
+
+/**
+*  @brief 事件绑定式分发接口
+*  @explain
+接口分发函数调用示例：
+```cj
+public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
+    if(let Some(retv) <- callListen(hwnd,uMsg,wParam,lParam)){
+        return retv
+    }else{
+        return super.wndProc(hwnd,uMsg,wParam,lParam)
+    }
+}
+*/
+public interface IBindEvent {
+    /**
+    *  @brief 方法 - 调用窗口过程
+    *  @param uMsg      窗口消息
+    *  @param wParam    参数
+    *  @param lParam    参数
+    *  @return Int64 返回值 , Bool 是否被自定义事件方法处理
+    *  @note 凡是通过此函数传递的消息都会触发相关的方法
+    */
+    func callBind(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):?Int64{
+        return match (uMsg) {
+            case 0x0001 /*WM_CREATE*/ =>{=>
+                let eObj:EvCreate = EvCreate(0x0001,wParam,lParam)
+                return if(let Some(v) <- bindCreate?(eObj)){ if(v){0}else{-1} }else{ Option<Int64>.None }
+            }
+            case 0x0002 /*WM_DESTROY*/ =>{=>
+                let eObj:EvCore = EvCore(0x0002,wParam,lParam)
+                return if(let Some(v) <- bindDestroy?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0003 /*WM_MOVE*/ =>{=>
+                let eObj:EvMove = EvMove(wParam,lParam)
+                return if(let Some(v) <- bindMove?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0005 /*WM_SIZE*/ =>{=>
+                let eObj:EvSize = EvSize(wParam,lParam)
+                return if(let Some(v) <- bindSize?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0006 /*WM_ACTIVATE*/ =>{=>
+                let eObj:EvActivate = EvActivate(wParam,lParam)
+                return if(let Some(v) <- bindActivate?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0007 /*WM_SETFOCUS*/ =>{=>
+                let eObj:EvSetFocus = EvSetFocus(wParam,lParam)
+                return if(let Some(v) <- bindSetFocus?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0008 /*WM_KILLFOCUS*/ =>{=>
+                let eObj:EvKillFocus = EvKillFocus(wParam,lParam)
+                return if(let Some(v) <- bindKillFocus?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x000A /*WM_ENABLE*/ =>{=>
+                let eObj:EvEnable = EvEnable(wParam,lParam)
+                return if(let Some(v) <- bindEnable?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x000B /*WM_SETREDRAW*/ =>{=>
+                let eObj:EvSetRedraw = EvSetRedraw(wParam,lParam)
+                return if(let Some(v) <- bindSetRedraw?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x000C /*WM_SETTEXT*/ =>{=>
+                let eObj:EvSetText = EvSetText(wParam,lParam)
+                return if(let Some(v) <- bindSetText?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x000D /*WM_GETTEXT*/ =>{=>
+                let eObj:EvGetText = EvGetText(wParam,lParam)
+                return if(let Some(v) <- bindGetText?(eObj)){ eObj.postProcess(v) }else{ Option<Int64>.None }
+            }
+            case 0x000E /*WM_GETTEXTLENGTH*/ =>{=>
+                let eObj:EvCore = EvCore(0x000E,wParam,lParam)
+                return if(let Some(v) <- bindGetTextlength?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0010 /*WM_CLOSE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0010,wParam,lParam)
+                return if(let Some(v) <- bindCloss?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0011 /*WM_QUERYENDSESSION*/ =>{=>
+                let eObj:EvQueryEndSession = EvQueryEndSession(wParam,lParam)
+                return if(let Some(v) <- bindQueryEndSession?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0013 /*WM_QUERYOPEN*/ =>{=>
+                let eObj:EvCore = EvCore(0x0013,wParam,lParam)
+                return if(let Some(v) <- bindQueryOpen?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0016 /*WM_ENDSESSION*/ =>{=>
+                let eObj:EvEndSession = EvEndSession(wParam,lParam)
+                return if(let Some(v) <- bindEndSession?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0015 /*WM_SYSCOLORCHANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0015,wParam,lParam)
+                bindSysColorChange?(eObj)
+                return Option<Int64>.None // <-- 作为通知，始终具备传递属性
+            }
+            case 0x0018 /*WM_SHOWWINDOW*/ =>{=>
+                let eObj:EvShow = EvShow(wParam,lParam)
+                return if(let Some(v) <- bindShowWindow?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x001A /*WM_SETTINGCHANGE*/ =>{=>
+                let eObj:EvSettingChange = EvSettingChange(wParam,lParam)
+                return if(let Some(v) <- bindSettingChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x001B /*WM_DEVMODECHANGE*/ =>{=>
+                let eObj:EvDevModeChange = EvDevModeChange(wParam,lParam)
+                return if(let Some(v) <- bindDevModeChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x001C /*WM_ACTIVATEAPP*/ =>{=>
+                let eObj:EvActivateApp = EvActivateApp(wParam,lParam)
+                return if(let Some(v) <- bindActivateApp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x001D /*WM_FONTCHANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x001D,wParam,lParam)
+                return if(let Some(v) <- bindFontChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x001E /*WM_TIMECHANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x001E,wParam,lParam)
+                return if(let Some(v) <- bindTimeChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x001F /*WM_CANCELMODE*/ =>{=>
+                let eObj:EvCore = EvCore(0x001F,wParam,lParam)
+                return if(let Some(v) <- bindCancelMode?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0020 /*WM_SETCURSOR*/ =>{=>
+                let eObj:EvSetCursor = EvSetCursor(wParam,lParam)
+                return if(let Some(v) <- bindSetCursor?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0021 /*WM_MOUSEACTIVATE*/ =>{=>
+                let eObj:EvMouseActivate = EvMouseActivate(wParam,lParam)
+                return if(let Some(v) <- bindMouseActivate?(eObj)){ Int64(EmMouseActivate.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x0022 /*WM_CHILDACTIVATE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0022,wParam,lParam)
+                return if(let Some(v) <- bindChildActivate?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0023 /*WM_QUEUESYNC*/ =>{=>
+                let eObj:EvCore = EvCore(0x0023,wParam,lParam)
+                return if(let Some(v) <- bindQueueSync?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0024 /*WM_GETMINMAXINFO*/ =>{=>
+                let eObj:EvGetMinMaxInfo = EvGetMinMaxInfo(wParam,lParam)
+                return if(let Some(v) <- bindGetMinMaxInfo?(eObj)){ eObj.postProcess();0 }else{ Option<Int64>.None }
+            }
+            case 0x0028 /*WM_NEXTDLGCTL*/ =>{=>
+                let eObj:EvNextDlgCtl = EvNextDlgCtl(wParam,lParam)
+                return if(let Some(v) <- bindNextDlgCtl?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x002B /*WM_DRAWITEM*/ =>{=>
+                let eObj:EvDrawItem = EvDrawItem(wParam,lParam)
+                return if(let Some(v) <- bindDrawItem?(eObj)){ eObj.postProcess();if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x002C /*WM_MEASUREITEM*/ =>{=>
+                let eObj:EvMeasureItem = EvMeasureItem(wParam,lParam)
+                return if(let Some(v) <- bindMeasureItem?(eObj)){ eObj.postProcess();if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x002D /*WM_DELETEITEM*/ =>{=>
+                let eObj:EvDeleteItem = EvDeleteItem(wParam,lParam)
+                return if(let Some(v) <- bindDeleteItem?(eObj)){ eObj.postProcess();if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x002E /*WM_VKEYTOITEM*/ =>{=>
+                let eObj:EvVKeyToItem = EvVKeyToItem(wParam,lParam)
+                return if(let Some(v) <- bindVKeyToItem?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0030 /*WM_SETFONT*/ =>{=>
+                let eObj:EvSetFont = EvSetFont(wParam,lParam)
+                return if(let Some(v) <- bindSetFont?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0031 /*WM_GETFONT*/ =>{=>
+                let eObj:EvCore = EvCore(0x0031,wParam,lParam)
+                return if(let Some(v) <- bindGetFont?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0032 /*WM_SETHOTKEY*/ =>{=>
+                let eObj:EvSetHotKey = EvSetHotKey(wParam,lParam)
+                return if(let Some(v) <- bindSetHotKey?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0033 /*WM_GETHOTKEY*/ =>{=>
+                let eObj:EvCore = EvCore(0x0033,wParam,lParam)
+                return if(let Some(v) <- bindGetHotKey?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0037 /*WM_QUERYDRAGICON*/ =>{=>
+                let eObj:EvCore = EvCore(0x0037,wParam,lParam)
+                return if(let Some(v) <- bindQueryDragIcon?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0039 /*WM_COMPAREITEM*/ =>{=>
+                let eObj:EvCompareItem = EvCompareItem(wParam,lParam)
+                return if(let Some(v) <- bindCompareItem?(eObj)){ eObj.postProcess();Int64(EmCompare.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x003D /*WM_GETOBJECT*/ =>{=>
+                let eObj:EvGetObject = EvGetObject(wParam,lParam)
+                return if(let Some(v) <- bindGetObject?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0041 /*WM_COMPACTING*/ =>{=>
+                let eObj:EvCompacting = EvCompacting(wParam,lParam)
+                return if(let Some(v) <- bindCompacting?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0046 /*WM_WINDOWPOSCHANGING*/ =>{=>
+                let eObj:EvWindowPosChange = EvWindowPosChange(0x0046, wParam,lParam)
+                return if(let Some(v) <- bindWindowPosChanging?(eObj)){ eObj.postProcess();0 }else{ Option<Int64>.None }
+            }
+            case 0x0047 /*WM_WINDOWPOSCHANGED*/ =>{=>
+                let eObj:EvWindowPosChange = EvWindowPosChange(0x0047, wParam,lParam)
+                return if(let Some(v) <- bindWindowPosChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x004A /*WM_COPYDATA*/ =>{=>
+                let eObj:EvCopyData = EvCopyData(wParam,lParam)
+                return if(let Some(v) <- bindCopyData?(eObj)){ eObj.postProcess();if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x004E /*WM_NOTIFY*/ =>{=>
+                let eObj:EvCore = EvCore(0x004E,wParam,lParam)
+                return if(let Some(v) <- bindNotify?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0050 /*WM_INPUTLANGCHANGEREQUEST*/ =>{=>
+                let eObj:EvInputLangChangeRequest = EvInputLangChangeRequest(wParam,lParam)
+                bindInputLangChangeRequest?(eObj)
+                return Option<Int64>.None // <-- 作为通知，始终具备传递属性
+            }
+            case 0x0051 /*WM_INPUTLANGCHANGE*/ =>{=>
+                let eObj:EvInputLangChange = EvInputLangChange(wParam,lParam)
+                return if(let Some(v) <- bindInputLangChange?(eObj)){ 1 }else{ Option<Int64>.None }
+            }
+            case 0x0052 /*WM_TCARD*/ =>{=>
+                let eObj:EvTCard = EvTCard(wParam,lParam)
+                return if(let Some(v) <- bindTCard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0053 /*WM_HELP*/ =>{=>
+                let eObj:EvHelp = EvHelp(wParam,lParam)
+                return if(let Some(v) <- bindHelp?(eObj)){ 1 }else{ Option<Int64>.None }
+            }
+            case 0x0055 /*WM_NOTIFYFORMAT*/ =>{=>
+                let eObj:EvNotifyFormat = EvNotifyFormat(wParam,lParam)
+                return if(let Some(v) <- bindNotifyFormat?(eObj)){ Int64(EmNotifyRtv.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x007B /*WM_CONTEXTMENU*/ =>{=>
+                let eObj:EvContextMenu = EvContextMenu(wParam,lParam)
+                return if(let Some(v) <- bindContextMenu?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x007C /*WM_STYLECHANGING*/ =>{=>
+                let eObj:EvStyleChange = EvStyleChange(0x007C,wParam,lParam)
+                return if(let Some(v) <- bindStyleChanging?(eObj)){ eObj.postProcess();0 }else{ Option<Int64>.None }
+            }
+            case 0x007D /*WM_STYLECHANGED*/ =>{=>
+                let eObj:EvStyleChange = EvStyleChange(0x007D,wParam,lParam)
+                return if(let Some(v) <- bindStyleChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x007E /*WM_DISPLAYCHANGE*/ =>{=>
+                let eObj:EvDisplayChange = EvDisplayChange(wParam,lParam)
+                bindDisplayChange?(eObj)
+                return Option<Int64>.None // <-- 作为通知，始终具备传递属性
+            }
+            case 0x007F /*WM_GETICON*/ =>{=>
+                let eObj:EvGetIcon = EvGetIcon(wParam,lParam)
+                return if(let Some(v) <- bindGetIcon?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0080 /*WM_SETICON*/ =>{=>
+                let eObj:EvSetIcon = EvSetIcon(wParam,lParam)
+                return if(let Some(v) <- bindSetIcon?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0081 /*WM_NCCREATE*/ =>{=>
+                let eObj:EvCreate = EvCreate(0x0081,wParam,lParam)
+                return if(let Some(v) <- bindNCCreate?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0082 /*WM_NCDESTROY*/ =>{=>
+                let eObj:EvCore = EvCore(0x0082,wParam,lParam)
+                return if(let Some(v) <- bindNCDestroy?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0083 /*WM_NCCALCSIZE*/ =>{=>
+                // TODO 此处结构可以被优化
+                let eObj:EvCalcSize = EvCalcSize(wParam,lParam)
+                return if(let Some(v) <- bindCalcSize?(eObj)){ eObj.postProcess();v }else{ Option<Int64>.None }
+            }
+            case 0x0084 /*WM_NCHITTEST*/ =>{=>
+                let eObj:EvNcHitTest = EvNcHitTest(wParam,lParam)
+                return if(let Some(v) <- bindNcHitTest?(eObj)){ Int64(EmHitTest.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x0085 /*WM_NCPAINT*/ =>{=>
+                let eObj:EvNcPaint = EvNcPaint(hwnd,wParam,lParam)
+                let retv = bindNcPaint?(eObj)
+                eObj.postProcess(hwnd)
+                return if(retv.isSome()){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0086 /*WM_NCACTIVATE*/ =>{=>
+                let eObj:EvNcActivate = EvNcActivate(wParam,lParam)
+                return if(let Some(v) <- bindNcActivate?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0087 /*WM_GETDLGCODE*/ =>{=>
+                let eObj:EvGetDlgCode = EvGetDlgCode(wParam,lParam)
+                return if(let Some(v) <- bindGetDlgCode?(eObj)){ eObj.postProcess();v }else{ Option<Int64>.None }
+            }
+            case 0x0088 /*WM_SYNCPAINT*/ =>{=>
+                let eObj:EvCore = EvCore(0x0088,wParam,lParam)
+                return if(let Some(v) <- bindSyncPaint?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x00A0 /*WM_NCMOUSEMOVE*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A0,wParam,lParam)
+                return if(let Some(v) <- bindNcMouseMove?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A1 /*WM_NCLBUTTONDOWN*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A1,wParam,lParam)
+                return if(let Some(v) <- bindNcLButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A2 /*WM_NCLBUTTONUP*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A2,wParam,lParam)
+                return if(let Some(v) <- bindNcLButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A3 /*WM_NCLBUTTONDBLCLK*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A3,wParam,lParam)
+                return if(let Some(v) <- bindNcLButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A4 /*WM_NCRBUTTONDOWN*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A4,wParam,lParam)
+                return if(let Some(v) <- bindNcRButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A5 /*WM_NCRBUTTONUP*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A5,wParam,lParam)
+                return if(let Some(v) <- bindNcRButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A6 /*WM_NCRBUTTONDBLCLK*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A6,wParam,lParam)
+                return if(let Some(v) <- bindNcRButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A7 /*WM_NCMBUTTONDOWN*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A7,wParam,lParam)
+                return if(let Some(v) <- bindNcMButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A8 /*WM_NCMBUTTONUP*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A8,wParam,lParam)
+                return if(let Some(v) <- bindNcMButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00A9 /*WM_NCMBUTTONDBLCLK*/ =>{=>
+                let eObj:EvNcMouse = EvNcMouse(0x00A9,wParam,lParam)
+                return if(let Some(v) <- bindNcMButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00AB /*WM_NCXBUTTONDOWN*/ =>{=>
+                let eObj:EvNcXMouse = EvNcXMouse(0x00AB,wParam,lParam)
+                return if(let Some(v) <- bindNcXButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00AC /*WM_NCXBUTTONUP*/ =>{=>
+                let eObj:EvNcXMouse = EvNcXMouse(0x00AC,wParam,lParam)
+                return if(let Some(v) <- bindNcXButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00AD /*WM_NCXBUTTONDBLCLK*/ =>{=>
+                let eObj:EvNcXMouse = EvNcXMouse(0x00AD,wParam,lParam)
+                return if(let Some(v) <- bindNcXButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00FE /*WM_INPUT_DEVICE_CHANGE*/ =>{=>
+                let eObj:EvInputDeviceChange = EvInputDeviceChange(wParam,lParam)
+                return if(let Some(v) <- bindInputDeviceChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x00FF /*WM_INPUT*/ =>{=>
+                let eObj:EvInput = EvInput(wParam,lParam)
+                bindInput?(eObj)
+                return Option<Int64>.None // <-- 此事件要求始终传递，以便执行清理
+            }
+            case 0x0100 /*WM_KEYDOWN*/ =>{=>
+                let eObj:EvKey = EvKey(0x0100,wParam,lParam)
+                return if(let Some(v) <- bindKeyDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0101 /*WM_KEYUP*/ =>{=>
+                let eObj:EvKey = EvKey(0x0101,wParam,lParam)
+                return if(let Some(v) <- bindKeyUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0102 /*WM_CHAR*/ =>{=>
+                let eObj:EvChar = EvChar(0x0102,wParam,lParam)
+                return if(let Some(v) <- bindChar?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0103 /*WM_DEADCHAR*/ =>{=>
+                let eObj:EvChar = EvChar(0x0103,wParam,lParam)
+                return if(let Some(v) <- bindDeadChar?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0104 /*WM_SYSKEYDOWN*/ =>{=>
+                let eObj:EvKey = EvKey(0x0104,wParam,lParam)
+                return if(let Some(v) <- bindSysKeyDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0105 /*WM_SYSKEYUP*/ =>{=>
+                let eObj:EvKey = EvKey(0x0105,wParam,lParam)
+                return if(let Some(v) <- bindSysKeyUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0106 /*WM_SYSCHAR*/ =>{=>
+                let eObj:EvChar = EvChar(0x0106,wParam,lParam)
+                return if(let Some(v) <- bindSysChar?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0107 /*WM_SYSDEADCHAR*/ =>{=>
+                let eObj:EvChar = EvChar(0x0107,wParam,lParam)
+                return if(let Some(v) <- bindSysDeadChar?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0109 /*WM_UNICHAR*/ =>{=>
+                let eObj:EvChar = EvChar(0x0109,wParam,lParam)
+                return if(let Some(v) <- bindUniChar?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x010D /*WM_IME_STARTCOMPOSITION*/ =>{=>
+                let eObj:EvCore = EvCore(0x010D,wParam,lParam)
+                return if(let Some(v) <- bindImeStartComposition?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x010E /*WM_IME_ENDCOMPOSITION*/ =>{=>
+                let eObj:EvCore = EvCore(0x010E,wParam,lParam)
+                return if(let Some(v) <- bindImeEndComposition?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x010F /*WM_IME_COMPOSITION*/ =>{=>
+                let eObj:EvImeComposition = EvImeComposition(wParam,lParam)
+                return if(let Some(v) <- bindImeComposition?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0110 /*WM_INITDIALOG*/ =>{=>
+                let eObj:EvInitDialog = EvInitDialog(wParam,lParam)
+                return if(let Some(v) <- bindInitDialog?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0111 /*WM_COMMAND*/ =>{=>
+                let eObj:EvCore = EvCore(0x0111,wParam,lParam)
+                return if(let Some(v) <- bindCommand?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0112 /*WM_SYSCOMMAND*/ =>{=>
+                let eObj:EvSysCommand = EvSysCommand(wParam,lParam)
+                return if(let Some(v) <- bindSysCommand?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0113 /*WM_TIMER*/ =>{=>
+                let eObj:EvTimer = EvTimer(wParam,lParam)
+                return if(let Some(v) <- bindTimer?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0114 /*WM_HSCROLL*/ =>{=>
+                let eObj:EvScroll = EvScroll(0x0114,wParam,lParam)
+                return if(let Some(v) <- bindHScroll?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0115 /*WM_VSCROLL*/ =>{=>
+                let eObj:EvScroll = EvScroll(0x0115,wParam,lParam)
+                return if(let Some(v) <- bindVScroll?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0116 /*WM_INITMENU*/ =>{=>
+                let eObj:EvInitMenu = EvInitMenu(wParam,lParam)
+                return if(let Some(v) <- bindInitMenu?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0117 /*WM_INITMENUPOPUP*/ =>{=>
+                let eObj:EvInitMenuPopup = EvInitMenuPopup(wParam,lParam)
+                return if(let Some(v) <- bindInitMenuPopup?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x011F /*WM_MENUSELECT*/ =>{=>
+                let eObj:EvMenuSelect = EvMenuSelect(wParam,lParam)
+                return if(let Some(v) <- bindMenuSelect?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0119 /*WM_GESTURE*/ =>{=>
+                let eObj:EvGesture = EvGesture(wParam,lParam)
+                return if(let Some(v) <- bindGesture?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x011A /*WM_GESTURENOTIFY*/ =>{=>
+                let eObj:EvGestureNotify = EvGestureNotify(wParam,lParam)
+                bindGestureNotify?(eObj)
+                return Option<Int64>.None // 本消息始终应该从 DefWindowProc 返回值
+            }
+            case 0x0120 /*WM_MENUCHAR*/ =>{=>
+                let eObj:EvMenuChar = EvMenuChar(wParam,lParam)
+                return if(let Some(v) <- bindMenuChar?(eObj)){ Int64(EmMenuCharRet.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x0121 /*WM_ENTERIDLE*/ =>{=>
+                let eObj:EvEnterIdle = EvEnterIdle(wParam,lParam)
+                return if(let Some(v) <- bindEnterIdle?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0122 /*WM_MENURBUTTONUP*/ =>{=>
+                let eObj:EvMenuIdx = EvMenuIdx(0x0122, wParam,lParam)
+                return if(let Some(v) <- bindMenuRButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0123 /*WM_MENUDRAG*/ =>{=>
+                let eObj:EvMenuIdx = EvMenuIdx(0x0123, wParam,lParam)
+                return if(let Some(v) <- bindMenuDrag?(eObj)){ Int64(EmMenuDragRet.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x0124 /*WM_MENUGETOBJECT*/ =>{=>
+                let eObj:EvMenuGetObject = EvMenuGetObject(wParam,lParam)
+                return if(let Some(v) <- bindMenuGetObject?(eObj)){ eObj.postProcess();Int64(EmMenuGetObjectRet.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x0125 /*WM_UNINITMENUPOPUP*/ =>{=>
+                let eObj:EvUnInitMenuPopup = EvUnInitMenuPopup(wParam,lParam)
+                return if(let Some(v) <- bindUnInitMenuPopup?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0126 /*WM_MENUCOMMAND*/ =>{=>
+                let eObj:EvMenuIdx = EvMenuIdx(0x0126, wParam,lParam)
+                return if(let Some(v) <- bindMenuCommand?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0127 /*WM_CHANGEUISTATE*/ =>{=>
+                let eObj:EvUIState = EvUIState(0x0127,wParam,lParam)
+                return if(let Some(v) <- bindChangeUIState?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0128 /*WM_UPDATEUISTATE*/ =>{=>
+                let eObj:EvUIState = EvUIState(0x0128,wParam,lParam)
+                return if(let Some(v) <- bindUpdateUIState?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0129 /*WM_QUERYUISTATE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0129,wParam,lParam)
+                return if(let Some(v) <- bindQueryUIState?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0132 /*WM_CTLCOLORMSGBOX*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0132 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorMsgBox?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0133 /*WM_CTLCOLOREDIT*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0133 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorEdit?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0134 /*WM_CTLCOLORLISTBOX*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0134 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorListBox?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0135 /*WM_CTLCOLORBTN*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0135 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorBtn?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0136 /*WM_CTLCOLORDLG*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0136 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorDlg?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0137 /*WM_CTLCOLORSCROLLBAR*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0137 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorScrollBar?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0138 /*WM_CTLCOLORSTATIC*/ =>{=>
+                let eObj:EvCtlColor = EvCtlColor(0x0138 ,wParam,lParam)
+                return if(let Some(v) <- bindCtlColorStatic?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0200 /*WM_MOUSEMOVE*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0200,wParam,lParam)
+                return if(let Some(v) <- bindMouseMove?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0201 /*WM_LBUTTONDOWN*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0201,wParam,lParam)
+                return if(let Some(v) <- bindLButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0202 /*WM_LBUTTONUP*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0202,wParam,lParam)
+                return if(let Some(v) <- bindLButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0203 /*WM_LBUTTONDBLCLK*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0203,wParam,lParam)
+                return if(let Some(v) <- bindLButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0204 /*WM_RBUTTONDOWN*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0204,wParam,lParam)
+                return if(let Some(v) <- bindRButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0205 /*WM_RBUTTONUP*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0205,wParam,lParam)
+                return if(let Some(v) <- bindRButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0206 /*WM_RBUTTONDBLCLK*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0206,wParam,lParam)
+                return if(let Some(v) <- bindRButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0207 /*WM_MBUTTONDOWN*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0207,wParam,lParam)
+                return if(let Some(v) <- bindMButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0208 /*WM_MBUTTONUP*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0208,wParam,lParam)
+                return if(let Some(v) <- bindMButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0209 /*WM_MBUTTONDBLCLK*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x0209,wParam,lParam)
+                return if(let Some(v) <- bindMButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x020A /*WM_MOUSEWHEEL*/ =>{=>
+                let eObj:EvMouseWheel = EvMouseWheel(0x020A,wParam,lParam)
+                return if(let Some(v) <- bindMouseWheel?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x020B /*WM_XBUTTONDOWN*/ =>{=>
+                let eObj:EvXMouse = EvXMouse(0x020B,wParam,lParam)
+                return if(let Some(v) <- bindXButtonDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x020C /*WM_XBUTTONUP*/ =>{=>
+                let eObj:EvXMouse = EvXMouse(0x020C,wParam,lParam)
+                return if(let Some(v) <- bindXButtonUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x020D /*WM_XBUTTONDBLCLK*/ =>{=>
+                let eObj:EvXMouse = EvXMouse(0x020D,wParam,lParam)
+                return if(let Some(v) <- bindXButtonDblClk?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x020E /*WM_MOUSEHWHEEL*/ =>{=>
+                let eObj:EvMouseWheel = EvMouseWheel(0x020E,wParam,lParam)
+                return if(let Some(v) <- bindMouseHWheel?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0210 /*WM_PARENTNOTIFY*/ =>{=>
+                let eObj:EvParentNotify = EvParentNotify(wParam,lParam)
+                return if(let Some(v) <- bindParentNotify?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0211 /*WM_ENTERMENULOOP*/ =>{=>
+                let eObj:EvMenuLoop = EvMenuLoop(0x0211,wParam,lParam)
+                return if(let Some(v) <- bindEnterMenuLoop?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0212 /*WM_EXITMENULOOP*/ =>{=>
+                let eObj:EvMenuLoop = EvMenuLoop(0x0212,wParam,lParam)
+                return if(let Some(v) <- bindExitMenuLoop?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0213 /*WM_NEXTMENU*/ =>{=>
+                let eObj:EvNextMenu = EvNextMenu(wParam,lParam)
+                return if(let Some(v) <- bindNextMenu?(eObj)){ eObj.postProcess();0 }else{ Option<Int64>.None }
+            }
+            case 0x0214 /*WM_SIZING*/ =>{=>
+                let eObj:EvSizing = EvSizing(wParam,lParam)
+                return if(let Some(v) <- bindSizing?(eObj)){ eObj.postProcess();1 }else{ Option<Int64>.None }
+            }
+            case 0x0215 /*WM_CAPTURECHANGED*/ =>{=>
+                let eObj:EvCaptureChanged = EvCaptureChanged(wParam,lParam)
+                return if(let Some(v) <- bindCaptureChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0216 /*WM_MOVING*/ =>{=>
+                let eObj:EvMoving = EvMoving(wParam,lParam)
+                return if(let Some(v) <- bindMoving?(eObj)){ eObj.postProcess();1 }else{ Option<Int64>.None }
+            }
+            case 0x0218 /*WM_POWERBROADCAST*/ =>{=>
+                let eObj:EvPowerBroadcast = EvPowerBroadcast(wParam,lParam)
+                return if(let Some(v) <- bindPowerBroadcast?(eObj)){ 1 }else{ Option<Int64>.None }
+            }
+            case 0x0219 /*WM_DEVICECHANGE*/ =>{=>
+                let eObj:EvDeviceChange = EvDeviceChange(wParam,lParam)
+                return if(let Some(v) <- bindDeviceChange?(eObj)){ if(v){1}else{0x424D5144/*BROADCAST_QUERY_DENY*/} }else{ Option<Int64>.None }
+            }
+            case 0x0220 /*WM_MDICREATE*/ =>{=>
+                let eObj:EvMDICreate = EvMDICreate(wParam,lParam)
+                return if(let Some(v) <- bindMDICreate?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0221 /*WM_MDIDESTROY*/ =>{=>
+                let eObj:EvMDIHwnd = EvMDIHwnd(0x0221,wParam,lParam)
+                return if(let Some(v) <- bindMDIDestroy?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0222 /*WM_MDIACTIVATE*/ =>{=>
+                let eObj:EvMDIHwnd = EvMDIHwnd(0x0222,wParam,lParam)
+                return if(let Some(v) <- bindMDIActivate?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0223 /*WM_MDIRESTORE*/ =>{=>
+                let eObj:EvMDIHwnd = EvMDIHwnd(0x0223,wParam,lParam)
+                return if(let Some(v) <- bindMDIRestore?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0224 /*WM_MDINEXT*/ =>{=>
+                let eObj:EvMDINext = EvMDINext(wParam,lParam)
+                return if(let Some(v) <- bindMDINext?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0225 /*WM_MDIMAXIMIZE*/ =>{=>
+                let eObj:EvMDIHwnd = EvMDIHwnd(0x0225,wParam,lParam)
+                return if(let Some(v) <- bindMDIMaximize?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0226 /*WM_MDITILE*/ =>{=>
+                let eObj:EvMDIDistributed = EvMDIDistributed(0x0226,wParam,lParam)
+                return if(let Some(v) <- bindMDITile?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0227 /*WM_MDICASCADE*/ =>{=>
+                let eObj:EvMDIDistributed = EvMDIDistributed(0x0227,wParam,lParam)
+                return if(let Some(v) <- bindMDICascade?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0228 /*WM_MDIICONARRANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0228,wParam,lParam)
+                return if(let Some(v) <- bindMDIIconArrange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0229 /*WM_MDIGETACTIVE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0229,wParam,lParam)
+                return if(let Some(v) <- bindMDIGetActive?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v)) }else{ Option<Int64>.None }
+            }
+            case 0x0230 /*WM_MDISETMENU*/ =>{=>
+                let eObj:EvMDISetMenu = EvMDISetMenu(wParam,lParam)
+                return if(let Some(v) <- bindMDISetMenu?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x0231 /*WM_ENTERSIZEMOVE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0231,wParam,lParam)
+                return if(let Some(v) <- bindEnterSizeMove?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0232 /*WM_EXITSIZEMOVE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0232,wParam,lParam)
+                return if(let Some(v) <- bindExitSizeMove?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0233 /*WM_DROPFILES*/ =>{=>
+                let eObj:EvDropFiles = EvDropFiles(wParam,lParam)
+                return if(let Some(v) <- bindDropFiles?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0234 /*WM_MDIREFRESHMENU*/ =>{=>
+                let eObj:EvCore = EvCore(0x0234,wParam,lParam)
+                return if(let Some(v) <- bindMDIRefreshMenu?(eObj)){ ruRedefBit<UInt64,Int64>(UInt64(v.toUIntNative())) }else{ Option<Int64>.None }
+            }
+            case 0x238 /*WM_POINTERDEVICECHANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x238,wParam,lParam)
+                return if(let Some(v) <- bindPointerDeviceChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x239 /*WM_POINTERDEVICEINRANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x239,wParam,lParam)
+                return if(let Some(v) <- bindPointerDeviceInRange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x23a /*WM_POINTERDEVICEOUTOFRANGE*/ =>{=>
+                let eObj:EvCore = EvCore(0x23a,wParam,lParam)
+                return if(let Some(v) <- bindPointerDeviceOutOfRange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0240 /*WM_TOUCH*/ =>{=>
+                let eObj:EvTouch = EvTouch(wParam,lParam)
+                return if(let Some(v) <- bindTouch?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0241 /*WM_NCPOINTERUPDATE*/ =>{=>
+                let eObj:EvNcPointer = EvNcPointer(0x0241,wParam,lParam)
+                return if(let Some(v) <- bindNcPointerUpdate?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0242 /*WM_NCPOINTERDOWN*/ =>{=>
+                let eObj:EvNcPointer = EvNcPointer(0x0242,wParam,lParam)
+                return if(let Some(v) <- bindNcPointerDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0243 /*WM_NCPOINTERUP*/ =>{=>
+                let eObj:EvNcPointer = EvNcPointer(0x0243,wParam,lParam)
+                return if(let Some(v) <- bindNcPointerUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0245 /*WM_POINTERUPDATE*/ =>{=>
+                let eObj:EvPointer = EvPointer(0x0245,wParam,lParam)
+                return if(let Some(v) <- bindPointerUpdate?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0246 /*WM_POINTERDOWN*/ =>{=>
+                let eObj:EvPointer = EvPointer(0x0246,wParam,lParam)
+                return if(let Some(v) <- bindPointerDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0247 /*WM_POINTERUP*/ =>{=>
+                let eObj:EvPointer = EvPointer(0x0247,wParam,lParam)
+                return if(let Some(v) <- bindPointerUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0249 /*WM_POINTERENTER*/ =>{=>
+                let eObj:EvPointer = EvPointer(0x0247,wParam,lParam)
+                return if(let Some(v) <- bindPointerEnter?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x024a /*WM_POINTERLEAVE*/ =>{=>
+                let eObj:EvPointer = EvPointer(0x024a,wParam,lParam)
+                return if(let Some(v) <- bindPointerLeave?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x024b /*WM_POINTERACTIVATE*/ =>{=>
+                let eObj:EvPointerActivate = EvPointerActivate(wParam,lParam)
+                return if(let Some(v) <- bindPointerActivate?(eObj)){ Int64(EmPointerActivate.e2Num(v)) }else{ Option<Int64>.None }
+            }
+            case 0x024c /*WM_POINTERCAPTURECHANGED*/ =>{=>
+                let eObj:EvPointerCaptureChanged = EvPointerCaptureChanged(wParam,lParam)
+                return if(let Some(v) <- bindPointerCaptureChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x024d /*WM_TOUCHHITTESTING*/ =>{=>
+                let eObj:EvTouchHitTesting = EvTouchHitTesting(wParam,lParam)
+                return if(let Some(v) <- bindTouchHitTesting?(eObj)){ eObj.postProcess();v }else{ Option<Int64>.None }
+            }
+            case 0x024e /*WM_POINTERWHEEL*/ =>{=>
+                let eObj:EvPointerWheel = EvPointerWheel(0x024e,wParam,lParam)
+                return if(let Some(v) <- bindPointerWheel?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x024f /*WM_POINTERHWHEEL*/ =>{=>
+                let eObj:EvPointerWheel = EvPointerWheel(0x024f,wParam,lParam)
+                return if(let Some(v) <- bindPointerHWheel?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0250 /*DM_POINTERHITTEST*/ =>{=>
+                let eObj:EvCore = EvCore(0x0250,wParam,lParam)
+                return if(let Some(v) <- bindPointerHitTest?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0251 /*WM_POINTERROUTEDTO*/ =>{=>
+                let eObj:EvCore = EvCore(0x0251,wParam,lParam)
+                return if(let Some(v) <- bindPointerRoutedTo?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0252 /*WM_POINTERROUTEDAWAY*/ =>{=>
+                let eObj:EvCore = EvCore(0x0252,wParam,lParam)
+                return if(let Some(v) <- bindPointerRoutedAway?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0253 /*WM_POINTERROUTEDRELEASED*/ =>{=>
+                let eObj:EvCore = EvCore(0x0253,wParam,lParam)
+                return if(let Some(v) <- bindPointerRoutedReleased?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0281 /*WM_IME_SETCONTEXT*/ =>{=>
+                let eObj:EvImeSetContext = EvImeSetContext(wParam,lParam)
+                return if(let Some(v) <- bindImeSetContext?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0282 /*WM_IME_NOTIFY*/ =>{=>
+                let eObj:EvCore = EvCore(0x0282,wParam,lParam)
+                return if(let Some(v) <- bindImeNotify?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0283 /*WM_IME_CONTROL*/ =>{=>
+                let eObj:EvCore = EvCore(0x0283,wParam,lParam)
+                return if(let Some(v) <- bindImeControl?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0284 /*WM_IME_COMPOSITIONFULL*/ =>{=>
+                let eObj:EvCore = EvCore(0x0284,wParam,lParam)
+                return if(let Some(v) <- bindImeCompositionFull?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0285 /*WM_IME_SELECT*/ =>{=>
+                let eObj:EvImeSelect = EvImeSelect(wParam,lParam)
+                return if(let Some(v) <- bindImeSelect?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0286 /*WM_IME_CHAR*/ =>{=>
+                let eObj:EvChar = EvChar(0x0286,wParam,lParam)
+                return if(let Some(v) <- bindImeChar?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0288 /*WM_IME_REQUEST*/ =>{=>
+                let eObj:EvCore = EvCore(0x0288,wParam,lParam)
+                return if(let Some(v) <- bindImeRequest?(eObj)){ v }else{ Option<Int64>.None }
+            }
+            case 0x0290 /*WM_IME_KEYDOWN*/ =>{=>
+                let eObj:EvKey = EvKey(0x0290,wParam,lParam)
+                return if(let Some(v) <- bindImeKeyDown?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0291 /*WM_IME_KEYUP*/ =>{=>
+                let eObj:EvKey = EvKey(0x0291,wParam,lParam)
+                return if(let Some(v) <- bindImeKeyUp?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02A1 /*WM_MOUSEHOVER*/ =>{=>
+                let eObj:EvMouse = EvMouse(0x02A1,wParam,lParam)
+                return if(let Some(v) <- bindMouseHover?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02A3 /*WM_MOUSELEAVE*/ =>{=>
+                let eObj:EvCore = EvCore(0x02A3,wParam,lParam)
+                return if(let Some(v) <- bindMouseLeave?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02A0 /*WM_NCMOUSELEAVE*/ =>{=>
+                let eObj:EvNcMouseHit = EvNcMouseHit(wParam,lParam)
+                return if(let Some(v) <- bindNcMouseHover?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02A2 /*WM_MOUSELEAVE*/ =>{=>
+                let eObj:EvCore = EvCore(0x02A2,wParam,lParam)
+                return if(let Some(v) <- bindNcMouseLeave?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02B1 /*WM_WTSSESSION_CHANGE*/ =>{=>
+                let eObj:EvWtsSessionChange = EvWtsSessionChange(wParam,lParam)
+                return if(let Some(v) <- bindWtsSessionChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02e0 /*WM_DPICHANGED*/ =>{=>
+                let eObj:EvDpiChanged = EvDpiChanged(wParam,lParam)
+                return if(let Some(v) <- bindDpiChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02e2 /*WM_DPICHANGED_BEFOREPARENT*/ =>{=>
+                let eObj:EvCore = EvCore(0x02e2,wParam,lParam)
+                return if(let Some(v) <- bindDpiChangedBeforeParent?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02e3 /*WM_DPICHANGED_AFTERPARENT*/ =>{=>
+                let eObj:EvCore = EvCore(0x02e3,wParam,lParam)
+                return if(let Some(v) <- bindDpiChangedAfterParent?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x02e4 /*WM_GETDPISCALEDSIZE*/ =>{=>
+                let eObj:EvGetDpiScaledSize = EvGetDpiScaledSize(wParam,lParam)
+                return if(let Some(v) <- bindGetDpiScaledSize?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0300 /*WM_CUT*/ =>{=>
+                let eObj:EvCore = EvCore(0x0300,wParam,lParam)
+                return if(let Some(v) <- bindCut?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0301 /*WM_COPY*/ =>{=>
+                let eObj:EvCore = EvCore(0x0300,wParam,lParam)
+                return if(let Some(v) <- bindCopy?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0302 /*WM_PASTE*/ =>{=>
+                let eObj:EvCore = EvCore(0x0302,wParam,lParam)
+                return if(let Some(v) <- bindPaste?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0303 /*WM_CLEAR*/ =>{=>
+                let eObj:EvCore = EvCore(0x0303,wParam,lParam)
+                return if(let Some(v) <- bindClear?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0304 /*WM_UNDO*/ =>{=>
+                let eObj:EvCore = EvCore(0x0304,wParam,lParam)
+                return if(let Some(v) <- bindUnDo?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0305 /*WM_RENDERFORMAT*/ =>{=>
+                let eObj:EvRenderFormat = EvRenderFormat(wParam,lParam)
+                return if(let Some(v) <- bindRenderFormat?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0306 /*WM_RENDERALLFORMATS*/ =>{=>
+                let eObj:EvCore = EvCore(0x0306,wParam,lParam)
+                return if(let Some(v) <- bindRenderAllFormats?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0307 /*WM_DESTROYCLIPBOARD*/ =>{=>
+                let eObj:EvCore = EvCore(0x0307,wParam,lParam)
+                return if(let Some(v) <- bindDestroyClipboard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0308 /*WM_DRAWCLIPBOARD*/ =>{=>
+                let eObj:EvCore = EvCore(0x0308,wParam,lParam)
+                return if(let Some(v) <- bindDrawClipboard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0309 /*WM_PAINTCLIPBOARD*/ =>{=>
+                let eObj:EvPaintClipboard = EvPaintClipboard(wParam,lParam)
+                return if(let Some(v) <- bindPaintClipboard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x030A /*WM_VSCROLLCLIPBOARD*/ =>{=>
+                let eObj:EvScrollClipboard = EvScrollClipboard(0x030A,wParam,lParam)
+                return if(let Some(v) <- bindVScrollClipboard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x030E /*WM_HSCROLLCLIPBOARD*/ =>{=>
+                let eObj:EvScrollClipboard = EvScrollClipboard(0x030E,wParam,lParam)
+                return if(let Some(v) <- bindHScrollClipboard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x030B /*WM_SIZECLIPBOARD*/ =>{=>
+                let eObj:EvSizeClipboard = EvSizeClipboard(wParam,lParam)
+                return if(let Some(v) <- bindSizeClipboard?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x030C /*WM_ASKCBFORMATNAME*/ =>{=>
+                let eObj:EvAskCbFormatName = EvAskCbFormatName(wParam,lParam)
+                return if(let Some(v) <- bindAskCbFormatName?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x030D /*WM_CHANGECBCHAIN*/ =>{=>
+                let eObj:EvChangeCbChain = EvChangeCbChain(wParam,lParam)
+                return if(let Some(v) <- bindChangeCbChain?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x030F /*WM_QUERYNEWPALETTE*/ =>{=>
+                let eObj:EvCore = EvCore(0x030F,wParam,lParam)
+                return if(let Some(v) <- bindQueryNewPalette?(eObj)){ if(v){1}else{0} }else{ Option<Int64>.None }
+            }
+            case 0x0310 /*WM_PALETTEISCHANGING*/ =>{=>
+                let eObj:EvPallette = EvPallette(0x0310,wParam,lParam)
+                return if(let Some(v) <- bindPalletteIsChanging?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0311 /*WM_PALETTECHANGED*/ =>{=>
+                let eObj:EvPallette = EvPallette(0x0311,wParam,lParam)
+                return if(let Some(v) <- bindPalletteChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0312 /*WM_HOTKEY*/ =>{=>
+                let eObj:EvHotKey = EvHotKey(wParam,lParam)
+                return if(let Some(v) <- bindHotKey?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0317 /*WM_PRINT*/ =>{=>
+                let eObj:EvPrint = EvPrint(0x0317,wParam,lParam)
+                return if(let Some(v) <- bindPrint?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0318 /*WM_PRINTCLIENT*/ =>{=>
+                let eObj:EvPrint = EvPrint(0x0318,wParam,lParam)
+                return if(let Some(v) <- bindPrintClient?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0319 /*WM_APPCOMMAND*/ =>{=>
+                let eObj:EvAppCommand = EvAppCommand(wParam,lParam)
+                return if(let Some(v) <- bindAppCommand?(eObj)){ 1 }else{ Option<Int64>.None }
+            }
+            case 0x031A /*WM_THEMECHANGED*/ =>{=>
+                let eObj:EvCore = EvCore(0x031A,wParam,lParam)
+                return if(let Some(v) <- bindThemeChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x031d /*WM_CLIPBOARDUPDATE*/ =>{=>
+                let eObj:EvCore = EvCore(0x031d,wParam,lParam)
+                return if(let Some(v) <- bindClipboardUpdate?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x031e /*WM_DWMCOMPOSITIONCHANGED*/ =>{=>
+                let eObj:EvCore = EvCore(0x031e,wParam,lParam)
+                return if(let Some(v) <- bindDwmCompositionChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x031f /*WM_DWMNCRENDERINGCHANGED*/ =>{=>
+                let eObj:EvDwmNcRenderingChanged = EvDwmNcRenderingChanged(wParam,lParam)
+                return if(let Some(v) <- bindDwmNcRenderingChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0320 /*WM_DWMCOLORIZATIONCOLORCHANGED*/ =>{=>
+                let eObj:EvDwmColorizationColorChanged = EvDwmColorizationColorChanged(wParam,lParam)
+                return if(let Some(v) <- bindDwmColorizationColorChanged?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0321 /*WM_DWMWINDOWMAXIMIZEDCHANGE*/ =>{=>
+                let eObj:EvDwmWindowMaximizedChange = EvDwmWindowMaximizedChange(wParam,lParam)
+                return if(let Some(v) <- bindDwmWindowMaximizedChange?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0323 /*WM_DWMSENDICONICTHUMBNAIL*/ =>{=>
+                let eObj:EvDwmSendIconicThumbnail = EvDwmSendIconicThumbnail(wParam,lParam)
+                return if(let Some(v) <- bindDwmSendIconicThumbnail?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x0326 /*WM_DWMSENDICONICLIVEPREVIEWBITMAP*/ =>{=>
+                let eObj:EvCore = EvCore(0x0326,wParam,lParam)
+                return if(let Some(v) <- bindDwmSendIconicLivePreviewBitmap?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case 0x033f /*WM_GETTITLEBARINFOEX*/ =>{=>
+                let eObj:EvGetTitleBarInfoEx = EvGetTitleBarInfoEx(wParam,lParam)
+                return if(let Some(v) <- bindGetTitleBarInfoEx?(eObj)){ 0 }else{ Option<Int64>.None }
+            }
+            case _ =>{=>
+                return Option<Int64>.None
+            }
+        }()
+    }
+    //0x0014 WM_ERASEBKGND 由窗口类接管
+    //0x000F WM_PAINT      由窗口类接管
+    //0x0012 WM_QUIT       不经过窗口处理过程
+    //0x0026 WM_PAINTICON  在现代的 Windows 编程实践中，WM_PAINTICON 已经很少使用了，通常它被 WM_PAINT 消息结合其他方法来替代实现图标的绘制
+    //0x0024 WM_ICONERASEBKGND 其使用已经大大减少，并且在现代Windows应用程序开发中很少见到，因为有更有效的绘图和更新机制
+    //0x002A WM_SPOOLERSTATUS 在 Windows XP 后不支持WM_SPOOLERSTATUS消息。若要收到打印队列状态更改的通知，可以使用 FindFirstPrinterChangeNotification 和 FindNextPrinterChangeNotification
+    //0x0044 WM_COMMNOTIFY 在Win32中，WM_COMMNOTIFY消息已经取消，系统不会产生该消息
+    //0x0048 WM_POWER 消息已过时。 它仅用于与基于 16 位 Windows 的应用程序兼容
+    //0x004B WM_CANCELJOURNAL Win11 起，本消息不再受支持
+    //0x0054 WM_USERCHANGED 自 Windows Vista 起，不支持此消息
+    //WM_KEYFIRST 和 WM_KEYLAST 用于类似 PeekMessage(&msg, NULL, WM_KEYFIRST, WM_KEYLAST, PM_REMOVE) 的方式获取键盘序列消息，无消息意义，仅为定界存在
+    //WM_IME_KEYLAST 类似 WM_KEYLAST
+    //WM_MOUSEFIRST 和 WM_MOUSELAST 同上
+    //WM_TABLET_FIRST 和 WM_TABLET_LAST 同上
+
+    // @brief 窗口创建
+    mut prop bindCreate:Option<(EvCreate)->Bool>{ get(){ None }set(v){  } }
+    // @brief 窗口非客户区创建
+    mut prop bindNCCreate:Option<(EvCreate)->Bool>{ get(){ None }set(v){  } }
+    // @brief 窗口销毁
+    mut prop bindDestroy:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口非客户区销毁
+    mut prop bindNCDestroy:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口移动
+    mut prop bindMove:Option<(EvMove)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口尺寸调整
+    mut prop bindSize:Option<(EvSize)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口激活
+    mut prop bindActivate:Option<(EvActivate)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口获得焦点
+    mut prop bindSetFocus:Option<(EvSetFocus)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口失去焦点
+    mut prop bindKillFocus:Option<(EvKillFocus)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口启用或禁用
+    mut prop bindEnable:Option<(EvEnable)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口是否可重绘
+    mut prop bindSetRedraw:Option<(EvSetRedraw)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口设置文本
+    mut prop bindSetText:Option<(EvSetText)->Bool>{ get(){ None }set(v){  } }
+    // @brief 获取窗口指定长度字符串
+    mut prop bindGetText:Option<(EvGetText)->Int64>{ get(){ None }set(v){  } }
+    // @brief 获取字符串长度
+    mut prop bindGetTextlength:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 获取字符串长度
+    mut prop bindCloss:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户选择结束会话或应用程序调用某个系统关闭函数时触发
+    mut prop bindQueryEndSession:Option<(EvQueryEndSession)->Bool>{ get(){ None }set(v){  } }
+    // @brief 当用户请求将窗口还原到其以前的大小和位置时，发送到图标
+    mut prop bindQueryOpen:Option<(EvCore)->Bool>{ get(){ None }set(v){  } }
+    // @brief 系统处理onQueryEndSession的结果后，会将onEndSession发送到应用程序。 onEndSession消息通知应用程序会话是否已结束
+    mut prop bindEndSession:Option<(EvEndSession)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统配色更改
+    mut prop bindSysColorChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口显示或隐藏
+    mut prop bindShowWindow:Option<(EvShow)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统在参数设置更改时触发
+    mut prop bindSettingChange:Option<(EvSettingChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在用户更改设备模式设置时触发
+    mut prop bindDevModeChange:Option<(EvDevModeChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 激活应用状态更改
+    mut prop bindActivateApp:Option<(EvActivateApp)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统字体资源更改
+    mut prop bindFontChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统时间被更改
+    mut prop bindTimeChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 取消某些模式，例如鼠标捕获。或当显示对话框或消息框时触发
+    mut prop bindCancelMode:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 未捕获鼠标输入并且鼠标光标在窗口内移动
+    mut prop bindSetCursor:Option<(EvSetCursor)->Unit>{ get(){ None }set(v){  } }
+    // @brief 鼠标激活窗口
+    mut prop bindMouseActivate:Option<(EvMouseActivate)->EmMouseActivate>{ get(){ None }set(v){  } }
+    // @brief 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
+    mut prop bindChildActivate:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 由基于计算机的训练 (CBT) 应用程序发送触发
+    mut prop bindQueueSync:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
+    mut prop bindGetMinMaxInfo:Option<(EvGetMinMaxInfo)->Unit>{ get(){ None }set(v){  } }
+    // @brief 发送到对话框过程，以将键盘焦点设置为对话框中的其他控件
+    mut prop bindNextDlgCtl:Option<(EvNextDlgCtl)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当按钮、组合框、列表框或菜单的可视方面发生更改时，发送到所有者绘制的按钮、组合框、列表框或菜单的父窗口
+    mut prop bindDrawItem:Option<(EvDrawItem)->Bool>{ get(){ None }set(v){  } }
+    // @brief 通知系统所有者绘制的控件或菜单项的尺寸。 这允许系统正确处理用户与控件的交互
+    mut prop bindMeasureItem:Option<(EvMeasureItem)->Bool>{ get(){ None }set(v){  } }
+    // @brief 框架调用此成员函数来告知所有者绘制列表框或组合框的所有者该列表框或组合框已销毁，或者项已经被销毁
+    mut prop bindDeleteItem:Option<(EvDeleteItem)->Bool>{ get(){ None }set(v){  } }
+    /**
+     * @brief 列表框发送给其所有者，以响应 KeyDown 事件
+     * @note
+     * 返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。
+     * 返回值 -1 表示列表框应执行默认操作来响应击键。
+     * 不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作
+    */
+    mut prop bindVKeyToItem:Option<(EvVKeyToItem)->Int64>{ get(){ None }set(v){  } }
+    // @brief 设置控件在绘制文本时要使用的字体
+    mut prop bindSetFont:Option<(EvSetFont)->Unit>{ get(){ None }set(v){  } }
+    // @brief 获取控件在绘制文本时要使用的字体
+    mut prop bindGetFont:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    /**
+     * @brief 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
+     * @note
+     * 返回值 -1 函数不成功;热键无效。
+     * 返回值 0 函数不成功;窗口无效。
+     * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
+     * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
+    */
+    mut prop bindSetHotKey:Option<(EvSetHotKey)->Int64>{ get(){ None }set(v){  } }
+    /**
+     * @brief 发送确定与窗口关联的热键
+     * @note
+     * 返回值 -1 函数不成功;热键无效。
+     * 返回值 0 函数不成功;窗口无效。
+     * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
+     * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
+    */
+    mut prop bindGetHotKey:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    /**
+     * @brief 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。 
+     * @note
+     * 应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标
+     * 应用程序应返回光标或图标的句柄，系统将在用户拖动图标时显示该光标或图标。 
+     * 该光标或图标必须与显示驱动程序的分辨率兼容。 
+     * 如果应用程序返回 NULL，则系统将显示默认游标
+    */ 
+    mut prop bindQueryDragIcon:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
+    mut prop bindCompareItem:Option<(EvCompareItem)->EmCompare>{ get(){ None }set(v){  } }
+    // @brief 请求获取对象
+    mut prop bindGetObject:Option<(EvGetObject)->Int64>{ get(){ None }set(v){  } }
+    // @brief 系统内存不足，当系统在 30 到 60 秒间隔内检测到超过 12.5% 的系统时间用于压缩内存时触发
+    mut prop bindCompacting:Option<(EvCompacting)->Unit>{ get(){ None }set(v){  } }
+    // @brief 即将更改大小、位置或 Z 顺序时触发
+    mut prop bindWindowPosChanging:Option<(EvWindowPosChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 更改大小、位置或 Z 顺序时触发
+    mut prop bindWindowPosChanged:Option<(EvWindowPosChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 将数据从一个应用程序复制到另一个应用程序
+    mut prop bindCopyData:Option<(EvCopyData)->Bool>{ get(){ None }set(v){  } }
+    // @brief 消息通知，当事件发生或控件需要一些信息时，由公共控件发送到其父窗口
+    mut prop bindNotify:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 当用户选择新的输入语言时触发
+    mut prop bindInputLangChangeRequest:Option<(EvInputLangChangeRequest)->Unit>{ get(){ None }set(v){  } }
+    // @brief 更改应用程序的输入语言后触发
+    mut prop bindInputLangChange:Option<(EvInputLangChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户单击可创作型按钮时触发
+    mut prop bindTCard:Option<(EvTCard)->Unit>{ get(){ None }set(v){  } }
+    // @brief 用户按下 F1 打开帮助
+    mut prop bindHelp:Option<(EvHelp)->Unit>{ get(){ None }set(v){  } }
+    // @brief 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
+    mut prop bindNotifyFormat:Option<(EvNotifyFormat)->EmNotifyRtv>{ get(){ None }set(v){  } }
+    // @brief 通知窗口用户希望显示上下文菜单。 用户可能单击了鼠标右键 (在窗口中右键单击) ，按下了 Shift+F10 或按下了应用程序键， (上下文菜单键) 某些键盘上可用
+    mut prop bindContextMenu:Option<(EvContextMenu)->Unit>{ get(){ None }set(v){  } }
+    // @brief 将更改窗口的一个或多个样式时触发
+    mut prop bindStyleChanging:Option<(EvStyleChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口的一个或多个样式已更改时触发
+    mut prop bindStyleChanged:Option<(EvStyleChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统显示分辨率更改
+    mut prop bindDisplayChange:Option<(EvDisplayChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 获取图标
+    mut prop bindGetIcon:Option<(EvGetIcon)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 设置新图标
+    mut prop bindSetIcon:Option<(EvSetIcon)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    /** 
+    * @brief 在必须计算窗口工作区的大小和位置时触发
+    * @note
+    * 当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
+    * WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
+    * WVR_ALIGNRIGHT 0x0080 指定保留窗口的工作区，并与窗口新位置的右侧对齐。 例如，若要将工作区与右下角对齐，请返回 WVR_ALIGNRIGHT 和WVR_ALIGNBOTTOM值。
+    * WVR_ALIGNLEFT 0x0020 指定保留窗口的工作区，并与窗口新位置的左侧对齐。 例如，若要将工作区与左下角对齐，请返回 WVR_ALIGNLEFT 和 WVR_ALIGNBOTTOM 值。
+    * WVR_ALIGNBOTTOM 0x0040 指定保留窗口的工作区，并与窗口新位置的底部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
+    * WVR_HREDRAW 0x0100 与除 WVR_VALIDRECTS以外的任何其他值结合使用，如果客户端矩形水平更改大小，则窗口将完全重新绘制。 此值类似于 CS_HREDRAW 类样式
+    * WVR_VREDRAW 0x0200 如果客户端矩形垂直更改大小，则与其他任何值（ WVR_VALIDRECTS除外）结合使用会导致完全重绘窗口。 此值类似于 CS_VREDRAW 类样式
+    * WVR_REDRAW 0x0300 此值会导致重新绘制整个窗口。 它是 WVR_HREDRAW 和 WVR_VREDRAW 值的组合。
+    * WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
+    * 此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
+    */
+    mut prop bindCalcSize:Option<(EvCalcSize)->Int64>{ get(){ None }set(v){  } }
+    // @brief 非客户区命中测试
+    mut prop bindNcHitTest:Option<(EvNcHitTest)->EmHitTest>{ get(){ None }set(v){  } }
+    // @brief 绘制非客户区
+    mut prop bindNcPaint:Option<(EvNcPaint)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区激活
+    mut prop bindNcActivate:Option<(EvNcActivate)->Bool>{ get(){ None }set(v){  } }
+    /**
+        
+    */
+    /**
+    * @brief 针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
+    * @note
+    * DLGC_BUTTON 0x2000 按钮。
+    * DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。
+    * DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。
+    * DLGC_RADIOBUTTON 0x0040 单选按钮。
+    * DLGC_STATIC 0x0100 静态控件。
+    * DLGC_UNDEFPUSHBUTTON 0x0020 非默认的按下按钮。
+    * DLGC_WANTALLKEYS 0x0004 所有键盘输入。
+    * DLGC_WANTARROWS 0x0001 方向键。
+    * DLGC_WANTCHARS 0x0080 WM_CHAR 消息。
+    * DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
+    * DLGC_WANTTAB 0x0002
+    */
+    mut prop bindGetDlgCode:Option<(EvGetDlgCode)->Int64>{ get(){ None }set(v){  } }
+    // @brief 用于同步绘制，同时避免链接独立的 GUI 线程
+    mut prop bindSyncPaint:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 非客户区光标移动
+    mut prop bindNcMouseMove:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区按下鼠标左键
+    mut prop bindNcLButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区释放鼠标左键
+    mut prop bindNcLButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区双击鼠标左键
+    mut prop bindNcLButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区按下鼠标右键
+    mut prop bindNcRButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区释放鼠标右键
+    mut prop bindNcRButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区双击鼠标右键
+    mut prop bindNcRButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区按下鼠标中键
+    mut prop bindNcMButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区释放鼠标中键
+    mut prop bindNcMButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区双击鼠标中键
+    mut prop bindNcMButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区按下鼠标X键
+    mut prop bindNcXButtonDown:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区释放鼠标X键
+    mut prop bindNcXButtonUp:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 非客户区双击鼠标X键
+    mut prop bindNcXButtonDblClk:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 注册接收原始输入的窗口会触发此方法
+    mut prop bindInputDeviceChange:Option<(EvInputDeviceChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口正在获取原始输入
+    mut prop bindInput:Option<(EvInput)->Unit>{ get(){ None }set(v){  } }
+    // @brief 键按下
+    mut prop bindKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief 键释放
+    mut prop bindKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief 字符输入
+    mut prop bindChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    /**
+     * @brief 死键字符输入 
+     * @note （死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+     */
+    mut prop bindDeadChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统键按下（当用户释放按住 Alt 键时按下的键）
+    mut prop bindSysKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统键释放（当用户释放按住 Alt 键时按下的键）
+    mut prop bindSysKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统字符输入
+    mut prop bindSysChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    // @brief 系统死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
+    mut prop bindSysDeadChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    // @brief Unicode字符输入 UTF-32
+    mut prop bindUniChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在输入法生成组合字符串之前立即触发
+    mut prop bindImeStartComposition:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在输入法生成组合字符串之后触发
+    mut prop bindImeEndComposition:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当输入法因击键而更改组合状态时触发
+    mut prop bindImeComposition:Option<(EvImeComposition)->Unit>{ get(){ None }set(v){  } }
+    // @brief 初始化对话框触发
+    mut prop bindInitDialog:Option<(EvInitDialog)->Bool>{ get(){ None }set(v){  } }
+    // @brief 命令触发
+    mut prop bindCommand:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 系统命令触发
+    mut prop bindSysCommand:Option<(EvSysCommand)->Int64>{ get(){ None }set(v){  } }
+    // @brief 时钟事件
+    mut prop bindTimer:Option<(EvTimer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 水平滚动条事件
+    mut prop bindHScroll:Option<(EvScroll)->Unit>{ get(){ None }set(v){  } }
+    // @brief 垂直滚动条事件
+    mut prop bindVScroll:Option<(EvScroll)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当菜单即将变为活动状态时发送
+    mut prop bindInitMenu:Option<(EvInitMenu)->Unit>{ get(){ None }set(v){  } }
+    // @brief 弹出菜单即将变为获得状态
+    mut prop bindInitMenuPopup:Option<(EvInitMenuPopup)->Unit>{ get(){ None }set(v){  } }
+    // @brief 选择菜单
+    mut prop bindMenuSelect:Option<(EvMenuSelect)->Unit>{ get(){ None }set(v){  } }
+    // @brief 手势触发
+    mut prop bindGesture:Option<(EvGesture)->Unit>{ get(){ None }set(v){  } }
+    // @brief 本消息可设置手势配置
+    mut prop bindGestureNotify:Option<(EvGestureNotify)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
+    mut prop bindMenuChar:Option<(EvMenuChar)->EmMenuCharRet>{ get(){ None }set(v){  } }
+    // @brief 对话框或消息框进入空闲状态
+    mut prop bindEnterIdle:Option<(EvEnterIdle)->Unit>{ get(){ None }set(v){  } }
+    // @brief 菜单上释放鼠标右键
+    mut prop bindMenuRButtonUp:Option<(EvMenuIdx)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户拖动菜单项时触发
+    mut prop bindMenuDrag:Option<(EvMenuIdx)->EmMenuDragRet>{ get(){ None }set(v){  } }
+    // @brief 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
+    mut prop bindMenuGetObject:Option<(EvMenuGetObject)->EmMenuGetObjectRet>{ get(){ None }set(v){  } }
+    // @brief 在下拉菜单或子菜单已销毁时触发
+    mut prop bindUnInitMenuPopup:Option<(EvUnInitMenuPopup)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户从菜单进行选择时触发
+    mut prop bindMenuCommand:Option<(EvMenuIdx)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在应更改用户界面 (UI) 状态时触发
+    mut prop bindChangeUIState:Option<(EvUIState)->Unit>{ get(){ None }set(v){  } }
+    // @brief 调用以更改指定窗口及其所有子窗口的用户界面 (UI) 状态
+    mut prop bindUpdateUIState:Option<(EvUIState)->Unit>{ get(){ None }set(v){  } }
+    /**
+    * @brief 调用以检索窗口的用户界面 (UI) 状态
+    * @note
+    * 如果焦点指示器和键盘快捷键可见，则返回值为 0
+    * UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。
+    * UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
+    * UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。
+    */
+    mut prop bindQueryUIState:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制消息框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorMsgBox:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制编辑框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorEdit:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制列表框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorListBox:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制按钮之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorBtn:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制对话框之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorDlg:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制滚动条之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorScrollBar:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 在系统绘制静态控件之前发送到父窗口，用于修改色彩，返回画刷句柄
+    mut prop bindCtlColorStatic:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 客户区光标移动
+    mut prop bindMouseMove:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区按下鼠标左键
+    mut prop bindLButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区释放鼠标左键
+    mut prop bindLButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区双击鼠标左键
+    mut prop bindLButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区按下鼠标右键
+    mut prop bindRButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区释放鼠标右键
+    mut prop bindRButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区双击鼠标右键
+    mut prop bindRButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区按下鼠标中键
+    mut prop bindMButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区释放鼠标中键
+    mut prop bindMButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区双击鼠标中键
+    mut prop bindMButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当鼠标滚轮倾斜或旋转时触发
+    mut prop bindMouseWheel:Option<(EvMouseWheel)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区按下鼠标X键
+    mut prop bindXButtonDown:Option<(EvXMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区释放鼠标X键
+    mut prop bindXButtonUp:Option<(EvXMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 客户区双击鼠标X键
+    mut prop bindXButtonDblClk:Option<(EvXMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当鼠标水平滚轮倾斜或旋转时触发
+    mut prop bindMouseHWheel:Option<(EvMouseWheel)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当创建或销毁父级的子窗口时，或者在光标位于子窗口上的情况下当用户单击鼠标按钮时触发
+    mut prop bindParentNotify:Option<(EvParentNotify)->Unit>{ get(){ None }set(v){  } }
+    // @brief 进入菜单模式循环后触发
+    mut prop bindEnterMenuLoop:Option<(EvMenuLoop)->Unit>{ get(){ None }set(v){  } }
+    // @brief 退出菜单模式循环后触发
+    mut prop bindExitMenuLoop:Option<(EvMenuLoop)->Unit>{ get(){ None }set(v){  } }
+    // @brief 使用向右键或向左键在菜单栏和系统菜单之间切换时触发
+    mut prop bindNextMenu:Option<(EvNextMenu)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口正在调整尺寸中
+    mut prop bindSizing:Option<(EvSizing)->Unit>{ get(){ None }set(v){  } }
+    // @brief 丢失鼠标捕获时触发
+    mut prop bindCaptureChanged:Option<(EvCaptureChanged)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口正在移动中
+    mut prop bindMoving:Option<(EvMoving)->Unit>{ get(){ None }set(v){  } }
+    // @brief 通知应用程序发生了某个电源管理事件
+    mut prop bindPowerBroadcast:Option<(EvPowerBroadcast)->Unit>{ get(){ None }set(v){  } }
+    // @brief 通知应用程序设备或计算机的硬件配置发生更改
+    mut prop bindDeviceChange:Option<(EvDeviceChange)->Bool>{ get(){ None }set(v){  } }
+    // @brief MDI窗口创建
+    mut prop bindMDICreate:Option<(EvMDICreate)->Bool>{ get(){ None }set(v){  } }
+    // @brief MDI窗口销毁
+    mut prop bindMDIDestroy:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    // @brief MDI窗口激活
+    mut prop bindMDIActivate:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    // @brief MDI窗口恢复
+    mut prop bindMDIRestore:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    // @brief MDI激活下一个或上一个子窗口
+    mut prop bindMDINext:Option<(EvMDINext)->Unit>{ get(){ None }set(v){  } }
+    // @brief MDI客户端窗口最大化 MDI 子窗口
+    mut prop bindMDIMaximize:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    // @brief MDI 子窗口平铺
+    mut prop bindMDITile:Option<(EvMDIDistributed)->Bool>{ get(){ None }set(v){  } }
+    // @brief MDI 子窗口层叠
+    mut prop bindMDICascade:Option<(EvMDIDistributed)->Bool>{ get(){ None }set(v){  } }
+    // @brief MDI 客户端窗口排列所有最小化的 MDI 子窗口
+    mut prop bindMDIIconArrange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 检索活动 MDI 子窗口的句柄
+    mut prop bindMDIGetActive:Option<(EvCore)->RgfHwnd>{ get(){ None }set(v){  } }
+    // @brief MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的窗口菜单
+    mut prop bindMDISetMenu:Option<(EvMDISetMenu)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 进入窗口移动或缩放周期
+    mut prop bindEnterSizeMove:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 退出窗口移动或缩放周期
+    mut prop bindExitSizeMove:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户在一个已将自身注册为所放置文件的接收方的窗口上释放鼠标左键时触发
+    mut prop bindDropFiles:Option<(EvDropFiles)->Unit>{ get(){ None }set(v){  } }
+    // @brief 刷新MDI框架窗口菜单
+    mut prop bindMDIRefreshMenu:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    // @brief 当附加了数字化器的监视器的设置发生更改时触发
+    mut prop bindPointerDeviceChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在输入数字化器的监视器的范围内检测到指针设备时触发
+    mut prop bindPointerDeviceInRange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当设备离开输入数字化器的监视器的范围时时触发
+    mut prop bindPointerDeviceOutOfRange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 触屏事件
+    mut prop bindTouch:Option<(EvTouch)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当指针在窗口的非客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的非客户端区域上方时触发
+    mut prop bindNcPointerUpdate:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当指针在窗口的非工作区上触摸时触发
+    mut prop bindNcPointerDown:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在窗口的非客户端区域上进行触摸的指针断开触摸时触发
+    mut prop bindNcPointerUp:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当指针在窗口的客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的客户端区域上方时触发
+    mut prop bindPointerUpdate:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当指针在窗口的工作区上触摸时触发
+    mut prop bindPointerDown:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在窗口的客户端区域上进行触摸的指针断开触摸时触发
+    mut prop bindPointerUp:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当触摸点指针进入时触发
+    mut prop bindPointerEnter:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当触摸点指针离开时触发
+    mut prop bindPointerLeave:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当触摸点指针激活窗口时触发
+    mut prop bindPointerActivate:Option<(EvPointerActivate)->EmPointerActivate>{ get(){ None }set(v){  } }
+    // @brief 当触摸点指针被窗口捕获时触发
+    mut prop bindPointerCaptureChanged:Option<(EvPointerCaptureChanged)->Unit>{ get(){ None }set(v){  } }
+    // @brief 向下发送到触摸的窗口，以确定最有可能的触摸目标
+    mut prop bindTouchHitTesting:Option<(EvTouchHitTesting)->Int64>{ get(){ None }set(v){  } }
+    // @brief 旋转滚轮时，使用前台键盘焦点发布到窗口
+    mut prop bindPointerWheel:Option<(EvPointerWheel)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在水平滚轮旋转时，使用前台键盘焦点发布到窗口
+    mut prop bindPointerHWheel:Option<(EvPointerWheel)->Unit>{ get(){ None }set(v){  } }
+    // @brief 首次检测到指针输入时发送到窗口
+    mut prop bindPointerHitTest:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在正在进行的指针输入时发送，对于现有指针 ID，跨为跨进程链接配置的内容从一个进程转换到另一个进程。此消息将发送到当前未接收指针输入的进程
+    mut prop bindPointerRoutedTo:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当指针输入从一个进程转换到另一个进程之间跨为跨进程链接配置的内容时触发
+    mut prop bindPointerRoutedAway:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在当前进程上收到 PointerUp 消息时，发送到所有进程
+    mut prop bindPointerRoutedReleased:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 激活窗口时发送到输入法应用程序
+    mut prop bindImeSetContext:Option<(EvImeSetContext)->Int64>{ get(){ None }set(v){  } }
+    // @brief 通知其输入法窗口变动的消息
+    mut prop bindImeNotify:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 指示 IME 窗口执行请求的命令
+    mut prop bindImeControl:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief 当 IME 窗口找不到用于扩展合成窗口区域的空间时触发
+    mut prop bindImeCompositionFull:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当操作系统即将更改当前 IME 时触发
+    mut prop bindImeSelect:Option<(EvImeSelect)->Unit>{ get(){ None }set(v){  } }
+    // @brief IME 字符输入
+    mut prop bindImeChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    // @brief 提供 IME 命令和请求信息
+    mut prop bindImeRequest:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    // @brief IME 键按下
+    mut prop bindImeKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief IME 键释放
+    mut prop bindImeKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当光标将鼠标悬停在窗口的工作区上时触发
+    mut prop bindMouseHover:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当光标离开指定注册的窗口工作区上时触发
+    mut prop bindMouseLeave:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当光标将鼠标悬停在窗口的非工作区上时触发
+    mut prop bindNcMouseHover:Option<(EvNcMouseHit)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当光标离开指定注册的窗口非工作区上时触发
+    mut prop bindNcMouseLeave:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 通知应用程序会话状态的更改
+    mut prop bindWtsSessionChange:Option<(EvWtsSessionChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief DPI 已更改
+    mut prop bindDpiChanged:Option<(EvDpiChanged)->Unit>{ get(){ None }set(v){  } }
+    // @brief DPI 已更改前所有子组件触发
+    mut prop bindDpiChangedBeforeParent:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief DPI 已更改后所有子组件触发
+    mut prop bindDpiChangedAfterParent:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 操作系统告知窗口的大小将调整为默认值以外的其他尺寸
+    mut prop bindGetDpiScaledSize:Option<(EvGetDpiScaledSize)->Bool>{ get(){ None }set(v){  } }
+    // @brief 剪切到剪贴板
+    mut prop bindCut:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 复制到剪贴板
+    mut prop bindCopy:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 从剪贴板粘贴
+    mut prop bindPaste:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 清除当前选择
+    mut prop bindClear:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 撤销编辑控件的上一次操作
+    mut prop bindUnDo:Option<(EvCore)->Bool>{ get(){ None }set(v){  } }
+    // @brief 呈现剪贴板触发
+    mut prop bindRenderFormat:Option<(EvRenderFormat)->Unit>{ get(){ None }set(v){  } }
+    // @brief 如果剪贴板所有者延迟了呈现一种或多种剪贴板格式，在销毁剪贴板之前将其发送给剪贴板所有者
+    mut prop bindRenderAllFormats:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当对 EmptyClipboard 函数的调用清空剪贴板时，发送给剪贴板所有者
+    mut prop bindDestroyClipboard:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当剪贴板的内容发生更改时，发送到剪贴板查看器链中的第一个窗口
+    mut prop bindDrawClipboard:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当剪贴板包含 OwnerDisplay 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
+    mut prop bindPaintClipboard:Option<(EvPaintClipboard)->Unit>{ get(){ None }set(v){  } }
+    // @brief 剪贴板查看器垂直滚动条事件
+    mut prop bindVScrollClipboard:Option<(EvScrollClipboard)->Unit>{ get(){ None }set(v){  } }
+    // @brief 剪贴板查看器尺寸更改
+    mut prop bindSizeClipboard:Option<(EvSizeClipboard)->Unit>{ get(){ None }set(v){  } }
+    // @brief 剪贴板查看器窗口发送给剪贴板所有者
+    mut prop bindAskCbFormatName:Option<(EvAskCbFormatName)->Unit>{ get(){ None }set(v){  } }
+    // @brief 从链中删除窗口时，发送到剪贴板查看器链中的第一个窗口
+    mut prop bindChangeCbChain:Option<(EvChangeCbChain)->Unit>{ get(){ None }set(v){  } }
+    // @brief 剪贴板查看器水平滚动条事件
+    mut prop bindHScrollClipboard:Option<(EvScrollClipboard)->Unit>{ get(){ None }set(v){  } }
+    // @brief 窗口即将接收键盘焦点，使窗口有机会在接收焦点时实现其逻辑调色板
+    mut prop bindQueryNewPalette:Option<(EvCore)->Bool>{ get(){ None }set(v){  } }
+    // @brief 通知应用程序应用程序将实现其逻辑调色板
+    mut prop bindPalletteIsChanging:Option<(EvPallette)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在具有键盘焦点的窗口实现其逻辑调色板后，触发到所有顶级窗口和重叠窗口
+    mut prop bindPalletteChanged:Option<(EvPallette)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当用户按下注册的热键时触发
+    mut prop bindHotKey:Option<(EvHotKey)->Unit>{ get(){ None }set(v){  } }
+    // @brief 请求它在指定的设备上下文（最常见的是打印机设备上下文）中绘制自身
+    mut prop bindPrint:Option<(EvPrint)->Unit>{ get(){ None }set(v){  } }
+    // @brief 请求它在指定的设备上下文中绘制其工作区，最常见的是在打印机设备上下文中
+    mut prop bindPrintClient:Option<(EvPrint)->Unit>{ get(){ None }set(v){  } }
+    // @brief 通知窗口用户生成应用程序命令事件
+    mut prop bindAppCommand:Option<(EvAppCommand)->Unit>{ get(){ None }set(v){  } }
+    // @brief 在系统主题更改事件后触发
+    mut prop bindThemeChanged:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 剪贴板的内容发生更改时触发
+    mut prop bindClipboardUpdate:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
+    mut prop bindDwmCompositionChanged:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 桌面窗口管理器 (DWM) 组合已启用或禁用时触发（在非工作区呈现策略更改时发送）
+    mut prop bindDwmNcRenderingChanged:Option<(EvDwmNcRenderingChanged)->Unit>{ get(){ None }set(v){  } }
+    // @brief 通知所有顶级窗口着色颜色已更改
+    mut prop bindDwmColorizationColorChanged:Option<(EvDwmColorizationColorChanged)->Unit>{ get(){ None }set(v){  } }
+    // @brief 当桌面窗口管理器 (DWM) 组合窗口最大化时发送
+    mut prop bindDwmWindowMaximizedChange:Option<(EvDwmWindowMaximizedChange)->Unit>{ get(){ None }set(v){  } }
+    // @brief 指示窗口提供一个静态位图，用作该窗口的缩略图表示形式
+    mut prop bindDwmSendIconicThumbnail:Option<(EvDwmSendIconicThumbnail)->Unit>{ get(){ None }set(v){  } }
+    // @brief 指示窗口提供静态位图，用作 实时预览 (也称为该窗口的 速览预览)
+    mut prop bindDwmSendIconicLivePreviewBitmap:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    // @brief 发送请求扩展标题栏信息
+    mut prop bindGetTitleBarInfoEx:Option<(EvGetTitleBarInfoEx)->Unit>{ get(){ None }set(v){  } }
 }
