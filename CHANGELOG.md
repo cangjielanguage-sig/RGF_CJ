@@ -1,3 +1,9 @@
+# [2.3.1]
+
+## Feature
+
++ 调整 onMDICreate 事件的宏代码生成结果
+
 # [2.3.0]
 
 ## Feature

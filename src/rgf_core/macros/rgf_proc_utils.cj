@@ -768,7 +768,7 @@ func canConstituteEvent(funName:String,param:String,ret:String):String{
         case ("onMDICreate","EvMDICreate","Bool") => ##"            case 0x0220 /*WM_MDICREATE*/ =>{=>
                 let eObj:EvMDICreate = EvMDICreate(wParam,lParam)
                 let retv = onMDICreate(eObj)
-                return 0
+                return if(retv){1}else{0}
             }
             case 0x0221 /*WM_MDIDESTROY*/ =>{=>
                 let eObj:EvMDIHwnd = EvMDIHwnd(0x0221,wParam,lParam)
