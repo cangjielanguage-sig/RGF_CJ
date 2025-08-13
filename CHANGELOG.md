@@ -1,3 +1,9 @@
+# [2.3.3]
+
+## Feature
+
++ 增强 @HookProc 对含事件接口类的处理（允许含事件接口IEvnet/IBindEvent使用@HookProc宏并自动构建wndProc事件函数）
+
 # [2.3.2]
 
 ## Feature
