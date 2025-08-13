@@ -1,3 +1,9 @@
+# [2.3.2]
+
+## Feature
+
++ 增强 @HookProc 对 prop 绑定式的事件注入处理
+
 # [2.3.1]
 
 ## Feature

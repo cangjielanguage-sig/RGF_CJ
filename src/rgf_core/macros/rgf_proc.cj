@@ -22,7 +22,7 @@
  */
 macro package rgf.rgf_core.macros
 import std.ast.*
-import std.collection.{ ArrayList }
+import std.collection.{ ArrayList,HashMap }
 
 /**
 *  @HookProc 事件钩子宏
@@ -35,11 +35,34 @@ public macro HookProc(input: Tokens): Tokens {
     if(let Some(classDecl) <- (decl as ClassDecl)){
         // 待追加 case 的代码
         let matchCase: ArrayList<String> = ArrayList<String>()
+        let record: HashMap<String,Bool> = HashMap<String,Bool>()
         traverseFunc(classDecl.body.decls,{funDecl,param,ret=>
+            // 获取一致标识名（排除开头的on）
+            let arr = funDecl.identifier.value.toRuneArray()
+            let strB = StringBuilder()
+            strB.append(arr.slice(2,arr.size - 2))
+            let name = strB.toString()
+            record.add(name,true)
             // 获取函数名
             let funName = funDecl.identifier.value
             // 判断能否构成某个回调函数
             let caseCode = canConstituteEvent(funName,param,ret)
+            // 如果返回值非空，则代表当前函数为可挂接代码
+            if(caseCode != ""){
+                matchCase.add(caseCode)
+            }
+        })
+        traverseProp(classDecl.body.decls,{propDecl,param,ret=>
+            // 获取一致标识名（排除开头的on）
+            let arr = propDecl.identifier.value.toRuneArray()
+            let strB = StringBuilder()
+            strB.append(arr.slice(4,arr.size - 4))
+            let name = strB.toString()
+            if(record.contains(name)){ diagReport(DiagReportLevel.ERROR, input, "[RGF]>> There are duplicate event handling logic named '${name}' in member functions and member properties!",   "Incorrect type") }
+            // 获取函数名
+            let funName = propDecl.identifier.value
+            // 判断能否构成某个回调函数
+            let caseCode = canConstituteBindEvent(funName,param,ret)
             // 如果返回值非空，则代表当前函数为可挂接代码
             if(caseCode != ""){
                 matchCase.add(caseCode)

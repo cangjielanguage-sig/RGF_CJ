@@ -99,34 +99,70 @@ func traverseFunc(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl,param:String,
             // 为函数则获取关键信息
             // 1. 要求事件方法不关联接口，通过 重载 判断
             // 2. 要求必须仅携带一个 非命名参数
-            var paramCount = 0
-            for(e in funcDecl.funcParams){
-                if(e.not.value != "!"){
-                    paramCount++
+            // 3. 函数名以 on 开头
+            if(funcDecl.identifier.value.startsWith("on") && funcDecl.identifier.value.size > 2){
+                var paramCount = 0
+                for(e in funcDecl.funcParams){
+                    if(e.not.value != "!"){
+                        paramCount++
+                    }
                 }
-            }
-            if(funcDecl.overloadOp.size == 0 && paramCount == 1){
-                // 获取返回值
-                var retTksTmp:Option<Tokens> = Option<Tokens>.None
-                try{
-                    retTksTmp = funcDecl.declType.toTokens()
-                }catch (e:ASTException) {
-                    // 无需报错
-                    // diagReport(DiagReportLevel.WARNING, retTks, "[RGF]>> Invalid return type declaration",   "Return type is not declared")
-                    // retType = ""
-                }finally{
-                    if(let Some(retTks) <- retTksTmp){
-                        var retType:String;
-                        // 返回第一个Token，因为返回值不会有复杂的构成，都是基础类型
-                        retType = retTks[0].value
-                        // 获取参数类型
-                        let paramTks = funcDecl.funcParams[0].paramType.toTokens()
-                        if(paramTks.size != 0){
-                            let paramType:String = paramTks[0].value
-                            // 回调
-                            callback(funcDecl,paramType,retType)
+                if(funcDecl.overloadOp.size == 0 && paramCount == 1){
+                    // 获取返回值
+                    var retTksTmp:Option<Tokens> = Option<Tokens>.None
+                    try{
+                        retTksTmp = funcDecl.declType.toTokens()
+                    }catch (e:ASTException) {
+                        // 无需报错
+                        // diagReport(DiagReportLevel.WARNING, retTks, "[RGF]>> Invalid return type declaration",   "Return type is not declared")
+                        // retType = ""
+                    }finally{
+                        if(let Some(retTks) <- retTksTmp){
+                            var retType:String;
+                            // 返回第一个Token，因为返回值不会有复杂的构成，都是基础类型
+                            retType = retTks[0].value
+                            // 获取参数类型
+                            let paramTks = funcDecl.funcParams[0].paramType.toTokens()
+                            if(paramTks.size != 0){
+                                let paramType:String = paramTks[0].value
+                                // 回调
+                                callback(funcDecl,paramType,retType)
+                            }
                         }
                     }
+                }
+            }
+        }
+    }
+}
+// 本方法要求属性必须是 过程调用方法 模板的属性
+func traverseProp(decls:ArrayList<Decl>,callback:(propDecl:PropDecl,param:String,ret:String)->Unit){
+    for (decl in decls) {
+        if(let Some(propDecl) <- (decl as PropDecl)){
+            // 为属性则获取关键信息
+            // 1. 要求属性名称必须以 bind 开头
+            // 2. 要求类型必须为Option<(一个参数)->返回类型> 或 ? (一个参数)->返回类型
+            if(propDecl.identifier.value.startsWith("bind") && propDecl.identifier.value.size > 4){
+                if(let Some(refType) <- (propDecl.declType as RefType) && 
+                    refType.identifier.value == "Option" &&
+                    refType.typeArguments.size == 1 &&
+                    (
+                        let Some(funType) <- (refType.typeArguments[0] as FuncType) &&
+                        funType.types.size == 1 && let Some(param) <- (funType.types[0] as RefType) &&
+                        let Some(retType) <- (funType.returnType as PrimitiveType)
+                    )
+                ){
+                    callback(propDecl,param.identifier.value,retType.keyword.value)
+                }else if(
+                    let Some(preType) <- (propDecl.declType as PrefixType) &&
+                    preType.prefixOps.size == 1 && preType.prefixOps[0].kind == TokenKind.QUEST &&
+                    (
+                        let Some(funType) <- (preType.baseType as FuncType) &&
+                        funType.types.size == 1 && let Some(param) <- (funType.types[0] as RefType) &&
+                        let Some(retType) <- (funType.returnType as PrimitiveType)
+                    )
+                ){
+                    callback(propDecl,param.identifier.value,retType.keyword.value)
                 }
             }
         }
@@ -140,6 +176,7 @@ func traverseFuncAll(decls:ArrayList<Decl>,callback:(funDecl:FuncDecl)->Unit){
         }
     }
 }
+
 // 在类中确保始终存在指定的成员函数，并且对成员函数体进行操作
 func ensureExistFunc(decls:ArrayList<Decl>,list:ArrayList<RegisterFunc>){
     for (decl in decls) {
