@@ -112,7 +112,7 @@ public macro HookProc(input: Tokens): Tokens {
                             if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
                                 return retv;
                             }else{
-                                ${if(old==""){"0"}else{old}}
+                                ${if(old==""){"return super.wndProc(hwnd,uMsg,wParam,lParam);"}else{old}}
                             }
                             """
                         }else if(haveIBindEvent){
@@ -120,11 +120,11 @@ public macro HookProc(input: Tokens): Tokens {
                             if(let Some(retv) <- callBind(hwnd,uMsg,wParam,lParam)){
                                 return retv;
                             }else{
-                                ${if(old==""){"0"}else{old}}
+                                ${if(old==""){"return super.wndProc(hwnd,uMsg,wParam,lParam);"}else{old}}
                             }
                             """
                         }else{
-                            codeAppend += if(old==""){"0"}else{old}
+                            codeAppend += if(old==""){"return super.wndProc(hwnd,uMsg,wParam,lParam);"}else{old}
                         }
                         codeAppend += "}})()\n"
                         // 将代码加入到节点内部
@@ -154,7 +154,7 @@ public macro HookProc(input: Tokens): Tokens {
                         }else if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
                             return retv;
                         }else{
-                            ${if(old==""){"0"}else{old}}
+                            ${if(old==""){"return super.wndProc(hwnd,uMsg,wParam,lParam);"}else{old}}
                         }"""
                         // 将代码加入到节点内部
                         block.nodes.add(parseExpr(cangjieLex(codeAppend)))
