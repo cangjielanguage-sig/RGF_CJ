@@ -102,11 +102,14 @@ public macro HookProc(input: Tokens): Tokens {
                         let old = oldCode.toString()
                         block.nodes.clear()
                         // 构建默认 match
-                        var codeAppend = "return (match (uMsg) {"
-                        for(e in matchCase){
-                            codeAppend += e+""
+                        var codeAppend = if(matchCase.size==0){""}else{"return (match (uMsg) {"}
+                        if(matchCase.size>0){
+                            for(e in matchCase){
+                                codeAppend += e+""
+                            }
+                            codeAppend += "\ncase _ =>{=> "
                         }
-                        codeAppend += "\ncase _ =>{=> "
+
                         if(haveIEvent){
                             codeAppend += """
                             if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
@@ -126,7 +129,9 @@ public macro HookProc(input: Tokens): Tokens {
                         }else{
                             codeAppend += if(old==""){"return super.wndProc(hwnd,uMsg,wParam,lParam);"}else{old}
                         }
-                        codeAppend += "}})()\n"
+                        if(matchCase.size>0){
+                            codeAppend += "}})()\n"
+                        }
                         // 将代码加入到节点内部
                         block.nodes.add(parseExpr(cangjieLex(codeAppend)))
                     }
