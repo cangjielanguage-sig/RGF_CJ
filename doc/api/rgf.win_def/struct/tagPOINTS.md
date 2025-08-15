@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagPOINTS">struct tagPOINTS</h2>
+<h2 id="struct-tagpoints">struct tagPOINTS</h2>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagPOINTS
 ```cj
 public init()
 ```
-<h3 id="func-initSHORTSHORT">func init(SHORT,SHORT)</h3>
+<h3 id="func-initshortshort">func init(SHORT,SHORT)</h3>
 
 
 - 参数

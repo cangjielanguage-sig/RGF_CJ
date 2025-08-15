@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Color">class Color</h2>
+<h2 id="class-color">class Color</h2>
 
 色彩值
 - 代码
@@ -16,7 +16,7 @@ public class Color <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initFloat32Float32Float32Float32">func init(Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-initfloat32float32float32float32">func init(Float32,Float32,Float32,Float32)</h3>
 
 
 - 参数
@@ -32,7 +32,7 @@ public init()
 ```cj
 public init(r: Float32, g: Float32, b: Float32, a: Float32)
 ```
-<h3 id="func-initFloat32Float32Float32">func init(Float32,Float32,Float32)</h3>
+<h3 id="func-initfloat32float32float32">func init(Float32,Float32,Float32)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public init(r: Float32, g: Float32, b: Float32, a: Float32)
 ```cj
 public init(r: Float32, g: Float32, b: Float32)
 ```
-<h3 id="func-initUInt8UInt8UInt8UInt8">func init(UInt8,UInt8,UInt8,UInt8)</h3>
+<h3 id="func-inituint8uint8uint8uint8">func init(UInt8,UInt8,UInt8,UInt8)</h3>
 
 
 - 参数
@@ -63,7 +63,7 @@ public init(r: Float32, g: Float32, b: Float32)
 ```cj
 public init(r: UInt8, g: UInt8, b: UInt8, a: UInt8)
 ```
-<h3 id="func-initUInt8UInt8UInt8">func init(UInt8,UInt8,UInt8)</h3>
+<h3 id="func-inituint8uint8uint8">func init(UInt8,UInt8,UInt8)</h3>
 
 
 - 参数
@@ -78,7 +78,7 @@ public init(r: UInt8, g: UInt8, b: UInt8, a: UInt8)
 ```cj
 public init(r: UInt8, g: UInt8, b: UInt8)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

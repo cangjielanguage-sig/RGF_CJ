@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-MemBitmap">class MemBitmap</h2>
+<h2 id="class-membitmap">class MemBitmap</h2>
 
 内存位图
 > 设备无关资源
@@ -18,7 +18,7 @@ public open class MemBitmap <: SfcSubObjBase
 ```cj
 public init()
 ```
-<h3 id="func-initString">func init(String)</h3>
+<h3 id="func-initstring">func init(String)</h3>
 
 从文件加载位图
 - 参数
@@ -31,7 +31,7 @@ public init()
 ```cj
 public init(uri: String)
 ```
-<h3 id="func-loadFromFileString">func loadFromFile(String)</h3>
+<h3 id="func-loadfromfilestring">func loadFromFile(String)</h3>
 
 从文件加载位图
 - 参数
@@ -49,7 +49,7 @@ public init(uri: String)
 ```cj
 public func loadFromFile(uri: String): Bool
 ```
-<h3 id="func-loadFromScreen">func loadFromScreen()</h3>
+<h3 id="func-loadfromscreen">func loadFromScreen()</h3>
 
 从屏幕截取图像作为位图
 - 返回
@@ -62,7 +62,7 @@ public func loadFromFile(uri: String): Bool
 ```cj
 public func loadFromScreen(): Bool
 ```
-<h3 id="func-saveToFileStringImgFormat">func saveToFile(String,ImgFormat)</h3>
+<h3 id="func-savetofilestringimgformat">func saveToFile(String,ImgFormat)</h3>
 
 将内存位图保存到文件中
 - 参数
@@ -81,7 +81,7 @@ public func loadFromScreen(): Bool
 ```cj
 public func saveToFile(uri: String, format: ImgFormat): Bool
 ```
-<h3 id="func-traversePixelsUInt32UInt32UInt32UInt32ImgLockBoxColor-Unit">func traversePixels(UInt32,UInt32,UInt32,UInt32,ImgLock,(Box<Color>)->Unit)</h3>
+<h3 id="func-traversepixelsuint32uint32uint32uint32imglockboxcolor-unit">func traversePixels(UInt32,UInt32,UInt32,UInt32,ImgLock,(Box<Color>)->Unit)</h3>
 
 根据指定模式遍历像素
 - 参数
@@ -104,7 +104,7 @@ public func saveToFile(uri: String, format: ImgFormat): Bool
 ```cj
 public func traversePixels(x: UInt32, y: UInt32, width: UInt32, height: UInt32, lockMod: ImgLock, callback:(color: Box < Color >) -> Unit): Bool
 ```
-<h3 id="func-traversePixelsRectImgLockBoxColor-Unit">func traversePixels(Rect,ImgLock,(Box<Color>)->Unit)</h3>
+<h3 id="func-traversepixelsrectimglockboxcolor-unit">func traversePixels(Rect,ImgLock,(Box<Color>)->Unit)</h3>
 
 根据指定模式遍历像素
 - 参数
@@ -124,7 +124,7 @@ public func traversePixels(x: UInt32, y: UInt32, width: UInt32, height: UInt32, 
 ```cj
 public func traversePixels(rect: Rect, lockMod: ImgLock, callback:(color: Box < Color >) -> Unit): Bool
 ```
-<h3 id="func-traversePixelsFRectImgLockBoxColor-Unit">func traversePixels(FRect,ImgLock,(Box<Color>)->Unit)</h3>
+<h3 id="func-traversepixelsfrectimglockboxcolor-unit">func traversePixels(FRect,ImgLock,(Box<Color>)->Unit)</h3>
 
 根据指定模式遍历像素
 - 参数

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagCREATESTRUCTA">struct tagCREATESTRUCTA</h2>
+<h2 id="struct-tagcreatestructa">struct tagCREATESTRUCTA</h2>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cx: INT = 0
 ```cj
 public var cy: INT = 0
 ```
-<h3 id="var-dwExStyle">var dwExStyle</h3>
+<h3 id="var-dwexstyle">var dwExStyle</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var cy: INT = 0
 ```cj
 public var dwExStyle: DWORD = 0
 ```
-<h3 id="var-hInstance">var hInstance</h3>
+<h3 id="var-hinstance">var hInstance</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var dwExStyle: DWORD = 0
 ```cj
 public var hInstance: HINSTANCE = HINSTANCE()
 ```
-<h3 id="var-hMenu">var hMenu</h3>
+<h3 id="var-hmenu">var hMenu</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var hInstance: HINSTANCE = HINSTANCE()
 ```cj
 public var hMenu: HMENU = HMENU()
 ```
-<h3 id="var-hwndParent">var hwndParent</h3>
+<h3 id="var-hwndparent">var hwndParent</h3>
 
 
 - 代码
@@ -57,7 +57,7 @@ public var hMenu: HMENU = HMENU()
 ```cj
 public var hwndParent: HWND = HWND()
 ```
-<h3 id="var-lpCreateParams">var lpCreateParams</h3>
+<h3 id="var-lpcreateparams">var lpCreateParams</h3>
 
 
 - 代码
@@ -65,7 +65,7 @@ public var hwndParent: HWND = HWND()
 ```cj
 public var lpCreateParams: LPVOID = LPVOID()
 ```
-<h3 id="var-lpszClass">var lpszClass</h3>
+<h3 id="var-lpszclass">var lpszClass</h3>
 
 
 - 代码
@@ -73,7 +73,7 @@ public var lpCreateParams: LPVOID = LPVOID()
 ```cj
 public var lpszClass: LPCTSTR = LPCTSTR()
 ```
-<h3 id="var-lpszName">var lpszName</h3>
+<h3 id="var-lpszname">var lpszName</h3>
 
 
 - 代码

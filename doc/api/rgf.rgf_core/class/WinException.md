@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-WinException">class WinException</h2>
+<h2 id="class-winexception">class WinException</h2>
 
 Win异常类本异常为系统相关异常
 - 代码
@@ -8,7 +8,7 @@ Win异常类本异常为系统相关异常
 ```cj
 public open class WinException <: Exception
 ```
-<h3 id="func-getClassName">func getClassName()</h3>
+<h3 id="func-getclassname">func getClassName()</h3>
 
 获取类名
 - 返回
@@ -21,7 +21,7 @@ public open class WinException <: Exception
 ```cj
 public open override func getClassName(): String
 ```
-<h3 id="func-getErrorCode">func getErrorCode()</h3>
+<h3 id="func-geterrorcode">func getErrorCode()</h3>
 
 获取错误码
 - 返回
@@ -34,7 +34,7 @@ public open override func getClassName(): String
 ```cj
 public open func getErrorCode(): UInt32
 ```
-<h3 id="func-initUInt32">func init(UInt32)</h3>
+<h3 id="func-inituint32">func init(UInt32)</h3>
 
 创建异常
 - 参数

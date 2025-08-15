@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmCompare">enum EmCompare</h2>
+<h2 id="enum-emcompare">enum EmCompare</h2>
 
 比较
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmCompare
 ```
-<h3 id="func-=EmCompare">func !=(EmCompare)</h3>
+<h3 id="func-=emcompare">func !=(EmCompare)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmCompare
 ```cj
 public operator func !=(right: EmCompare): Bool
 ```
-<h3 id="func-==EmCompare">func ==(EmCompare)</h3>
+<h3 id="func-==emcompare">func ==(EmCompare)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmCompare): Bool
 ```cj
 public operator func ==(right: EmCompare): Bool
 ```
-<h3 id="func-e2NumEmCompare">func e2Num(EmCompare)</h3>
+<h3 id="func-e2numemcompare">func e2Num(EmCompare)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmCompare): Bool
 ```cj
 public const static func e2Num(tk: EmCompare): Int8
 ```
-<h3 id="func-num2eInt8">func num2e(Int8)</h3>
+<h3 id="func-num2eint8">func num2e(Int8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmCompare): Int8
 ```cj
 public const static func num2e(num: Int8): EmCompare
 ```
-<h3 id="Equal">Equal</h3>
+<h3 id="equal">Equal</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: Int8): EmCompare
 ```cj
 Equal
 ```
-<h3 id="Greater">Greater</h3>
+<h3 id="greater">Greater</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Equal
 ```cj
 Greater
 ```
-<h3 id="Less">Less</h3>
+<h3 id="less">Less</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmHotKeyId">enum EmHotKeyId</h2>
+<h2 id="enum-emhotkeyid">enum EmHotKeyId</h2>
 
 热键触发标识
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmHotKeyId
 ```
-<h3 id="func-=EmHotKeyId">func !=(EmHotKeyId)</h3>
+<h3 id="func-=emhotkeyid">func !=(EmHotKeyId)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmHotKeyId
 ```cj
 public operator func !=(right: EmHotKeyId): Bool
 ```
-<h3 id="func-==EmHotKeyId">func ==(EmHotKeyId)</h3>
+<h3 id="func-==emhotkeyid">func ==(EmHotKeyId)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmHotKeyId): Bool
 ```cj
 public operator func ==(right: EmHotKeyId): Bool
 ```
-<h3 id="func-e2NumEmHotKeyId">func e2Num(EmHotKeyId)</h3>
+<h3 id="func-e2numemhotkeyid">func e2Num(EmHotKeyId)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmHotKeyId): Bool
 ```cj
 public const static func e2Num(tk: EmHotKeyId): Int8
 ```
-<h3 id="func-num2eInt8">func num2e(Int8)</h3>
+<h3 id="func-num2eint8">func num2e(Int8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmHotKeyId): Int8
 ```cj
 public const static func num2e(num: Int8): EmHotKeyId
 ```
-<h3 id="SnapDesktop">SnapDesktop</h3>
+<h3 id="snapdesktop">SnapDesktop</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: Int8): EmHotKeyId
 ```cj
 SnapDesktop
 ```
-<h3 id="SnapWindow">SnapWindow</h3>
+<h3 id="snapwindow">SnapWindow</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ SnapDesktop
 ```cj
 SnapWindow
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-TextFormat">class TextFormat</h2>
+<h2 id="class-textformat">class TextFormat</h2>
 
 文本格式
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class TextFormat <: SfcSubObjBase
 ```
-<h3 id="func-getFlowDirection">func getFlowDirection()</h3>
+<h3 id="func-getflowdirection">func getFlowDirection()</h3>
 
 获取文字流方向
 - 返回
@@ -23,7 +23,7 @@ public open class TextFormat <: SfcSubObjBase
 ```cj
 public func getFlowDirection(): FlowDirection
 ```
-<h3 id="func-getFontFamilyName">func getFontFamilyName()</h3>
+<h3 id="func-getfontfamilyname">func getFontFamilyName()</h3>
 
 获取字体族名
 - 返回
@@ -36,7 +36,7 @@ public func getFlowDirection(): FlowDirection
 ```cj
 public func getFontFamilyName(): String
 ```
-<h3 id="func-getFontSize">func getFontSize()</h3>
+<h3 id="func-getfontsize">func getFontSize()</h3>
 
 获取字体尺寸(DPI单位)
 - 返回
@@ -49,7 +49,7 @@ public func getFontFamilyName(): String
 ```cj
 public func getFontSize(): Float32
 ```
-<h3 id="func-getFontStretch">func getFontStretch()</h3>
+<h3 id="func-getfontstretch">func getFontStretch()</h3>
 
 获取字体延展
 - 返回
@@ -62,7 +62,7 @@ public func getFontSize(): Float32
 ```cj
 public func getFontStretch(): FontStretch
 ```
-<h3 id="func-getFontStyle">func getFontStyle()</h3>
+<h3 id="func-getfontstyle">func getFontStyle()</h3>
 
 获取字体风格
 - 返回
@@ -75,7 +75,7 @@ public func getFontStretch(): FontStretch
 ```cj
 public func getFontStyle(): FontStyle
 ```
-<h3 id="func-getFontWeight">func getFontWeight()</h3>
+<h3 id="func-getfontweight">func getFontWeight()</h3>
 
 获取字体权重
 - 返回
@@ -88,7 +88,7 @@ public func getFontStyle(): FontStyle
 ```cj
 public func getFontWeight(): FontWeight
 ```
-<h3 id="func-getIncrementalTabStop">func getIncrementalTabStop()</h3>
+<h3 id="func-getincrementaltabstop">func getIncrementalTabStop()</h3>
 
 获取增量制表位值
 - 返回
@@ -101,7 +101,7 @@ public func getFontWeight(): FontWeight
 ```cj
 public func getIncrementalTabStop(): Float32
 ```
-<h3 id="func-getLineSpacing">func getLineSpacing()</h3>
+<h3 id="func-getlinespacing">func getLineSpacing()</h3>
 
 获取行间距
 - 返回
@@ -114,7 +114,7 @@ public func getIncrementalTabStop(): Float32
 ```cj
 public func getLineSpacing(): Option < LineSpacing >
 ```
-<h3 id="func-getLocaleName">func getLocaleName()</h3>
+<h3 id="func-getlocalename">func getLocaleName()</h3>
 
 获取区域设置名
 - 返回
@@ -127,7 +127,7 @@ public func getLineSpacing(): Option < LineSpacing >
 ```cj
 public func getLocaleName(): String
 ```
-<h3 id="func-getParagraphAlignment">func getParagraphAlignment()</h3>
+<h3 id="func-getparagraphalignment">func getParagraphAlignment()</h3>
 
 获取当前段落对齐选项
 - 返回
@@ -140,7 +140,7 @@ public func getLocaleName(): String
 ```cj
 public func getParagraphAlignment(): ParagraphAlignment
 ```
-<h3 id="func-getReadingDirection">func getReadingDirection()</h3>
+<h3 id="func-getreadingdirection">func getReadingDirection()</h3>
 
 获取阅读方向
 - 返回
@@ -153,7 +153,7 @@ public func getParagraphAlignment(): ParagraphAlignment
 ```cj
 public func getReadingDirection(): ReadingDirection
 ```
-<h3 id="func-getTextAlignment">func getTextAlignment()</h3>
+<h3 id="func-gettextalignment">func getTextAlignment()</h3>
 
 获取文本对齐
 - 返回
@@ -166,7 +166,7 @@ public func getReadingDirection(): ReadingDirection
 ```cj
 public func getTextAlignment(): TextAlignment
 ```
-<h3 id="func-getTrimming">func getTrimming()</h3>
+<h3 id="func-gettrimming">func getTrimming()</h3>
 
 获取行裁剪
 - 返回
@@ -179,7 +179,7 @@ public func getTextAlignment(): TextAlignment
 ```cj
 public func getTrimming(): Option < TrimmingPck >
 ```
-<h3 id="func-getWordWrapping">func getWordWrapping()</h3>
+<h3 id="func-getwordwrapping">func getWordWrapping()</h3>
 
 获取换行选项
 - 返回
@@ -200,7 +200,7 @@ public func getWordWrapping(): WordWrapping
 ```cj
 public init()
 ```
-<h3 id="func-setFlowDirectionFlowDirection">func setFlowDirection(FlowDirection)</h3>
+<h3 id="func-setflowdirectionflowdirection">func setFlowDirection(FlowDirection)</h3>
 
 设置文字流方向
 - 参数
@@ -213,7 +213,7 @@ public init()
 ```cj
 public func setFlowDirection(flowDirection: FlowDirection): Bool
 ```
-<h3 id="func-setIncrementalTabStopFloat32">func setIncrementalTabStop(Float32)</h3>
+<h3 id="func-setincrementaltabstopfloat32">func setIncrementalTabStop(Float32)</h3>
 
 设置增量制表位值
 - 参数
@@ -231,7 +231,7 @@ public func setFlowDirection(flowDirection: FlowDirection): Bool
 ```cj
 public func setIncrementalTabStop(incrementalTabStop: Float32): Bool
 ```
-<h3 id="func-setLineSpacingLineSpacingMethodFloat32Float32">func setLineSpacing(LineSpacingMethod,Float32,Float32)</h3>
+<h3 id="func-setlinespacinglinespacingmethodfloat32float32">func setLineSpacing(LineSpacingMethod,Float32,Float32)</h3>
 
 设置行间距
 - 参数
@@ -251,7 +251,7 @@ public func setIncrementalTabStop(incrementalTabStop: Float32): Bool
 ```cj
 public func setLineSpacing(lineSpacingMethod: LineSpacingMethod, lineSpacing: Float32, baseline: Float32): Bool
 ```
-<h3 id="func-setLineSpacingLineSpacing">func setLineSpacing(LineSpacing)</h3>
+<h3 id="func-setlinespacinglinespacing">func setLineSpacing(LineSpacing)</h3>
 
 设置行间距
 - 参数
@@ -269,7 +269,7 @@ public func setLineSpacing(lineSpacingMethod: LineSpacingMethod, lineSpacing: Fl
 ```cj
 public func setLineSpacing(lineSpacin: LineSpacing): Bool
 ```
-<h3 id="func-setParagraphAlignmentParagraphAlignment">func setParagraphAlignment(ParagraphAlignment)</h3>
+<h3 id="func-setparagraphalignmentparagraphalignment">func setParagraphAlignment(ParagraphAlignment)</h3>
 
 设置当前段落对齐选项
 - 参数
@@ -282,7 +282,7 @@ public func setLineSpacing(lineSpacin: LineSpacing): Bool
 ```cj
 public func setParagraphAlignment(paragraphAlignment: ParagraphAlignment): Bool
 ```
-<h3 id="func-setReadingDirectionReadingDirection">func setReadingDirection(ReadingDirection)</h3>
+<h3 id="func-setreadingdirectionreadingdirection">func setReadingDirection(ReadingDirection)</h3>
 
 设置阅读方向
 - 参数
@@ -295,7 +295,7 @@ public func setParagraphAlignment(paragraphAlignment: ParagraphAlignment): Bool
 ```cj
 public func setReadingDirection(readingDirection: ReadingDirection): Bool
 ```
-<h3 id="func-setTextAlignmentTextAlignment">func setTextAlignment(TextAlignment)</h3>
+<h3 id="func-settextalignmenttextalignment">func setTextAlignment(TextAlignment)</h3>
 
 设置文本对齐
 - 参数
@@ -308,7 +308,7 @@ public func setReadingDirection(readingDirection: ReadingDirection): Bool
 ```cj
 public func setTextAlignment(textAlignment: TextAlignment): Bool
 ```
-<h3 id="func-setTrimmingTrimmingOptionTextInlineObj">func setTrimming(Trimming,Option<TextInlineObj>)</h3>
+<h3 id="func-settrimmingtrimmingoptiontextinlineobj">func setTrimming(Trimming,Option<TextInlineObj>)</h3>
 
 设置行裁剪为溢出布局宽度的文本设置剪裁选项
 - 参数
@@ -322,7 +322,7 @@ public func setTextAlignment(textAlignment: TextAlignment): Bool
 ```cj
 public func setTrimming(trimmingOptions: Trimming, trimmingSign: Option < TextInlineObj >): Bool
 ```
-<h3 id="func-setTrimmingTrimmingPck">func setTrimming(TrimmingPck)</h3>
+<h3 id="func-settrimmingtrimmingpck">func setTrimming(TrimmingPck)</h3>
 
 设置行裁剪为溢出布局宽度的文本设置剪裁选项
 - 参数
@@ -335,7 +335,7 @@ public func setTrimming(trimmingOptions: Trimming, trimmingSign: Option < TextIn
 ```cj
 public func setTrimming(trimming: TrimmingPck): Bool
 ```
-<h3 id="func-setWordWrappingWordWrapping">func setWordWrapping(WordWrapping)</h3>
+<h3 id="func-setwordwrappingwordwrapping">func setWordWrapping(WordWrapping)</h3>
 
 设置换行选项
 - 参数

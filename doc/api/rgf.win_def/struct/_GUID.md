@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-_GUID">struct _GUID</h2>
+<h2 id="struct-_guid">struct _GUID</h2>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct _GUID
 ```cj
 public const init()
 ```
-<h3 id="func-initUINT32UINT16UINT16UCHARUCHARUCHARUCHARUCHARUCHARUCHARUCHAR">func init(UINT32,UINT16,UINT16,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR)</h3>
+<h3 id="func-inituint32uint16uint16ucharucharucharucharucharucharucharuchar">func init(UINT32,UINT16,UINT16,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR)</h3>
 
 
 - 参数
@@ -40,7 +40,7 @@ public const init()
 ```cj
 public const init(l: UINT32, w1: UINT16, w2: UINT16, b1: UCHAR, b2: UCHAR, b3: UCHAR, b4: UCHAR, b5: UCHAR, b6: UCHAR, b7: UCHAR, b8: UCHAR)
 ```
-<h3 id="let-Data1">let Data1</h3>
+<h3 id="let-data1">let Data1</h3>
 
 
 - 代码
@@ -48,7 +48,7 @@ public const init(l: UINT32, w1: UINT16, w2: UINT16, b1: UCHAR, b2: UCHAR, b3: U
 ```cj
 public let Data1: UINT32
 ```
-<h3 id="let-Data2">let Data2</h3>
+<h3 id="let-data2">let Data2</h3>
 
 
 - 代码
@@ -56,7 +56,7 @@ public let Data1: UINT32
 ```cj
 public let Data2: UINT16
 ```
-<h3 id="let-Data3">let Data3</h3>
+<h3 id="let-data3">let Data3</h3>
 
 
 - 代码
@@ -64,7 +64,7 @@ public let Data2: UINT16
 ```cj
 public let Data3: UINT16
 ```
-<h3 id="let-Data4">let Data4</h3>
+<h3 id="let-data4">let Data4</h3>
 
 
 - 代码

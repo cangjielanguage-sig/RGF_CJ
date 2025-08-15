@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvNotifyFormat">class EvNotifyFormat</h2>
+<h2 id="class-evnotifyformat">class EvNotifyFormat</h2>
 
 确定窗口接受 ANSI 或 Unicode 结构 - 事件参数
 > 建议都采用 Unicode
@@ -10,7 +10,7 @@
 ```cj
 public open class EvNotifyFormat <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

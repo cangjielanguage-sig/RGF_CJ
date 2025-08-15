@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-TextCore">class TextCore</h2>
+<h2 id="class-textcore">class TextCore</h2>
 
 文本内核
 > 设备相关资源

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMSG">struct tagMSG</h2>
+<h2 id="struct-tagmsg">struct tagMSG</h2>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagMSG
 ```cj
 public var hwnd: HWND = HWND()
 ```
-<h3 id="var-lParam">var lParam</h3>
+<h3 id="var-lparam">var lParam</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var pt: POINT = POINT()
 ```cj
 public var time: DWORD = 0
 ```
-<h3 id="var-wParam">var wParam</h3>
+<h3 id="var-wparam">var wParam</h3>
 
 
 - 代码

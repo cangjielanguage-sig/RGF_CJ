@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvDwmColorizationColorChanged">class EvDwmColorizationColorChanged</h2>
+<h2 id="class-evdwmcolorizationcolorchanged">class EvDwmColorizationColorChanged</h2>
 
 DWM着色器色彩变更 - 事件参数
 - 代码
@@ -8,7 +8,7 @@ DWM着色器色彩变更 - 事件参数
 ```cj
 public open class EvDwmColorizationColorChanged <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvDwmColorizationColorChanged <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-colorizationColor">let colorizationColor</h3>
+<h3 id="let-colorizationcolor">let colorizationColor</h3>
 
 0xAARRGGBB
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-TextMetrics">class TextMetrics</h2>
+<h2 id="class-textmetrics">class TextMetrics</h2>
 
 文本度量结果
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class TextMetrics
 ```
-<h3 id="func-initFloat32Float32Float32Float32Float32Float32Float32UInt32UInt32">func init(Float32,Float32,Float32,Float32,Float32,Float32,Float32,UInt32,UInt32)</h3>
+<h3 id="func-initfloat32float32float32float32float32float32float32uint32uint32">func init(Float32,Float32,Float32,Float32,Float32,Float32,Float32,UInt32,UInt32)</h3>
 
 
 - 参数
@@ -37,7 +37,7 @@ public init(left!: Float32 = 0.0, top!: Float32 = 0.0, width!: Float32 = 0.0, wi
 ```cj
 public let height: Float32
 ```
-<h3 id="let-layoutHeight">let layoutHeight</h3>
+<h3 id="let-layoutheight">let layoutHeight</h3>
 
 
 - 代码
@@ -45,7 +45,7 @@ public let height: Float32
 ```cj
 public let layoutHeight: Float32
 ```
-<h3 id="let-layoutWidth">let layoutWidth</h3>
+<h3 id="let-layoutwidth">let layoutWidth</h3>
 
 
 - 代码
@@ -61,7 +61,7 @@ public let layoutWidth: Float32
 ```cj
 public let left: Float32
 ```
-<h3 id="let-lineCount">let lineCount</h3>
+<h3 id="let-linecount">let lineCount</h3>
 
 
 - 代码
@@ -69,7 +69,7 @@ public let left: Float32
 ```cj
 public let lineCount: UInt32
 ```
-<h3 id="let-maxBidiReorderingDepth">let maxBidiReorderingDepth</h3>
+<h3 id="let-maxbidireorderingdepth">let maxBidiReorderingDepth</h3>
 
 
 - 代码
@@ -93,7 +93,7 @@ public let top: Float32
 ```cj
 public let width: Float32
 ```
-<h3 id="let-widthIncludingTrailingWhitespace">let widthIncludingTrailingWhitespace</h3>
+<h3 id="let-widthincludingtrailingwhitespace">let widthIncludingTrailingWhitespace</h3>
 
 
 - 代码

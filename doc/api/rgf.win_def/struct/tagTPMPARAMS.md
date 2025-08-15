@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagTPMPARAMS">struct tagTPMPARAMS</h2>
+<h2 id="struct-tagtpmparams">struct tagTPMPARAMS</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagTPMPARAMS
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagTPMPARAMS
 ```cj
 public var cbSize: UINT = 0
 ```
-<h3 id="var-rcExclude">var rcExclude</h3>
+<h3 id="var-rcexclude">var rcExclude</h3>
 
 
 - 代码

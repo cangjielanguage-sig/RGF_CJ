@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmMDIDistributed">enum EmMDIDistributed</h2>
+<h2 id="enum-emmdidistributed">enum EmMDIDistributed</h2>
 
 多文档窗口子窗口分布类型 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmMDIDistributed
 ```
-<h3 id="func-=EmMDIDistributed">func !=(EmMDIDistributed)</h3>
+<h3 id="func-=emmdidistributed">func !=(EmMDIDistributed)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmMDIDistributed
 ```cj
 public operator func !=(right: EmMDIDistributed): Bool
 ```
-<h3 id="func-==EmMDIDistributed">func ==(EmMDIDistributed)</h3>
+<h3 id="func-==emmdidistributed">func ==(EmMDIDistributed)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmMDIDistributed): Bool
 ```cj
 public operator func ==(right: EmMDIDistributed): Bool
 ```
-<h3 id="func-e2NumEmMDIDistributed">func e2Num(EmMDIDistributed)</h3>
+<h3 id="func-e2numemmdidistributed">func e2Num(EmMDIDistributed)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmMDIDistributed): Bool
 ```cj
 public const static func e2Num(tk: EmMDIDistributed): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmMDIDistributed): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmMDIDistributed
 ```
-<h3 id="Horizontal">Horizontal</h3>
+<h3 id="horizontal">Horizontal</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmMDIDistributed
 ```cj
 Horizontal
 ```
-<h3 id="SkipDisabled">SkipDisabled</h3>
+<h3 id="skipdisabled">SkipDisabled</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Horizontal
 ```cj
 SkipDisabled
 ```
-<h3 id="Vertical">Vertical</h3>
+<h3 id="vertical">Vertical</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ SkipDisabled
 ```cj
 Vertical
 ```
-<h3 id="ZOrder">ZOrder</h3>
+<h3 id="zorder">ZOrder</h3>
 
 
 - 代码

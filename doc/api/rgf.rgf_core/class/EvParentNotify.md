@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvParentNotify">class EvParentNotify</h2>
+<h2 id="class-evparentnotify">class EvParentNotify</h2>
 
 父级通知 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvParentNotify <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvParentNotify <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-high16Bit">let high16Bit</h3>
+<h3 id="let-high16bit">let high16Bit</h3>
 
 
 - 代码

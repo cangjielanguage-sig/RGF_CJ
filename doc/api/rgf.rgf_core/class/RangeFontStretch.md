@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RangeFontStretch">class RangeFontStretch</h2>
+<h2 id="class-rangefontstretch">class RangeFontStretch</h2>
 
 局部字体拉伸
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RangeFontStretch
 ```
-<h3 id="func-initFontStretchTextRange">func init(FontStretch,TextRange)</h3>
+<h3 id="func-initfontstretchtextrange">func init(FontStretch,TextRange)</h3>
 
 
 - 参数

@@ -1,6 +1,6 @@
 # 接口
 
-<h2 id="interface-IWinMethod">interface IWinMethod</h2>
+<h2 id="interface-iwinmethod">interface IWinMethod</h2>
 
 窗口常用方法接口
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public interface IWinMethod
 ```
-<h3 id="func-clientToScreenPoint">func clientToScreen(Point)</h3>
+<h3 id="func-clienttoscreenpoint">func clientToScreen(Point)</h3>
 
 客户区转屏幕将当前客户区坐标转换为屏幕坐标
 - 参数
@@ -26,7 +26,7 @@ public interface IWinMethod
 ```cj
 func clientToScreen(point: Point): Point
 ```
-<h3 id="func-enableBool">func enable(Bool)</h3>
+<h3 id="func-enablebool">func enable(Bool)</h3>
 
 设置窗口是否可用
 - 参数
@@ -39,7 +39,7 @@ func clientToScreen(point: Point): Point
 ```cj
 func enable(enable: Bool): Unit
 ```
-<h3 id="func-getActiveWindow">func getActiveWindow()</h3>
+<h3 id="func-getactivewindow">func getActiveWindow()</h3>
 
 获取当前激活的窗口句柄
 - 返回
@@ -52,7 +52,7 @@ func enable(enable: Bool): Unit
 ```cj
 func getActiveWindow(): RgfHwnd
 ```
-<h3 id="func-getClientRect">func getClientRect()</h3>
+<h3 id="func-getclientrect">func getClientRect()</h3>
 
 获取客户区矩形
 - 返回
@@ -65,7 +65,7 @@ func getActiveWindow(): RgfHwnd
 ```cj
 func getClientRect(): Rect
 ```
-<h3 id="func-getFocus">func getFocus()</h3>
+<h3 id="func-getfocus">func getFocus()</h3>
 
 获取当前持有焦点的窗口
 - 返回
@@ -78,7 +78,7 @@ func getClientRect(): Rect
 ```cj
 func getFocus(): RgfHwnd
 ```
-<h3 id="func-getNextFocusBool">func getNextFocus(Bool)</h3>
+<h3 id="func-getnextfocusbool">func getNextFocus(Bool)</h3>
 
 获取应该持有焦点的下一个窗口句柄
 - 参数
@@ -96,7 +96,7 @@ func getFocus(): RgfHwnd
 ```cj
 func getNextFocus(previous: Bool): Option < RgfHwnd >
 ```
-<h3 id="func-getParent">func getParent()</h3>
+<h3 id="func-getparent">func getParent()</h3>
 
 获取当前窗口的父窗口
 - 返回
@@ -109,7 +109,7 @@ func getNextFocus(previous: Bool): Option < RgfHwnd >
 ```cj
 func getParent(): RgfHwnd
 ```
-<h3 id="func-getWindowRect">func getWindowRect()</h3>
+<h3 id="func-getwindowrect">func getWindowRect()</h3>
 
 获取窗口矩形
 - 返回
@@ -122,7 +122,7 @@ func getParent(): RgfHwnd
 ```cj
 func getWindowRect(): Rect
 ```
-<h3 id="func-hdcAcquire">func hdcAcquire()</h3>
+<h3 id="func-hdcacquire">func hdcAcquire()</h3>
 
 获取窗口DC
 - 返回
@@ -135,7 +135,7 @@ func getWindowRect(): Rect
 ```cj
 func hdcAcquire(): RgfHdc
 ```
-<h3 id="func-hdcReleaseRgfHdc">func hdcRelease(RgfHdc)</h3>
+<h3 id="func-hdcreleasergfhdc">func hdcRelease(RgfHdc)</h3>
 
 释放窗口DC
 - 参数
@@ -148,7 +148,7 @@ func hdcAcquire(): RgfHdc
 ```cj
 func hdcRelease(hdc: RgfHdc): Int32
 ```
-<h3 id="func-isChildWinCore">func isChild(WinCore)</h3>
+<h3 id="func-ischildwincore">func isChild(WinCore)</h3>
 
 判断当前窗口是否为指定窗口的子窗口
 - 参数
@@ -166,7 +166,7 @@ func hdcRelease(hdc: RgfHdc): Int32
 ```cj
 func isChild(parent: WinCore): Bool
 ```
-<h3 id="func-isChildIWinMethod">func isChild(IWinMethod)</h3>
+<h3 id="func-ischildiwinmethod">func isChild(IWinMethod)</h3>
 
 判断当前窗口是否为指定窗口的子窗口
 - 参数
@@ -184,7 +184,7 @@ func isChild(parent: WinCore): Bool
 ```cj
 func isChild(parent: IWinMethod): Bool
 ```
-<h3 id="func-isChildRgfHwnd">func isChild(RgfHwnd)</h3>
+<h3 id="func-ischildrgfhwnd">func isChild(RgfHwnd)</h3>
 
 判断当前窗口是否为指定窗口的子窗口
 - 参数
@@ -202,7 +202,7 @@ func isChild(parent: IWinMethod): Bool
 ```cj
 func isChild(parent: RgfHwnd): Bool
 ```
-<h3 id="func-isEnable">func isEnable()</h3>
+<h3 id="func-isenable">func isEnable()</h3>
 
 获取窗口是否可用
 - 返回
@@ -215,7 +215,7 @@ func isChild(parent: RgfHwnd): Bool
 ```cj
 func isEnable(): Bool
 ```
-<h3 id="func-isShow">func isShow()</h3>
+<h3 id="func-isshow">func isShow()</h3>
 
 获取窗口是否显示
 - 返回
@@ -228,7 +228,7 @@ func isEnable(): Bool
 ```cj
 func isShow(): Bool
 ```
-<h3 id="func-killTimerUInt64">func killTimer(UInt64)</h3>
+<h3 id="func-killtimeruint64">func killTimer(UInt64)</h3>
 
 销毁一个窗口时钟
 - 参数
@@ -241,7 +241,7 @@ func isShow(): Bool
 ```cj
 func killTimer(id: UInt64): Bool
 ```
-<h3 id="func-mouseCapture">func mouseCapture()</h3>
+<h3 id="func-mousecapture">func mouseCapture()</h3>
 
 捕获鼠标
 - 返回
@@ -254,7 +254,7 @@ func killTimer(id: UInt64): Bool
 ```cj
 func mouseCapture(): Bool
 ```
-<h3 id="func-mouseHoverUInt32Bool">func mouseHover(UInt32,Bool)</h3>
+<h3 id="func-mousehoveruint32bool">func mouseHover(UInt32,Bool)</h3>
 
 设置监听鼠标悬停
 - 参数
@@ -273,7 +273,7 @@ func mouseCapture(): Bool
 ```cj
 func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 ```
-<h3 id="func-mouseLeaveBoolBool">func mouseLeave(Bool,Bool)</h3>
+<h3 id="func-mouseleaveboolbool">func mouseLeave(Bool,Bool)</h3>
 
 设置监听鼠标离开
 - 参数
@@ -292,7 +292,7 @@ func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 ```cj
 func mouseLeave(use: Bool, noNClient: Bool): Bool
 ```
-<h3 id="func-mouseRelease">func mouseRelease()</h3>
+<h3 id="func-mouserelease">func mouseRelease()</h3>
 
 释放鼠标
 - 返回
@@ -305,7 +305,7 @@ func mouseLeave(use: Bool, noNClient: Bool): Bool
 ```cj
 func mouseRelease(): Bool
 ```
-<h3 id="func-moveInt32Int32Int32Int32">func move(Int32,Int32,Int32,Int32)</h3>
+<h3 id="func-moveint32int32int32int32">func move(Int32,Int32,Int32,Int32)</h3>
 
 移动窗口
 - 参数
@@ -326,7 +326,7 @@ func mouseRelease(): Bool
 ```cj
 func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 ```
-<h3 id="func-moveRect">func move(Rect)</h3>
+<h3 id="func-moverect">func move(Rect)</h3>
 
 移动窗口
 - 参数
@@ -344,7 +344,7 @@ func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 ```cj
 func move(rect: Rect): Bool
 ```
-<h3 id="func-moveFRect">func move(FRect)</h3>
+<h3 id="func-movefrect">func move(FRect)</h3>
 
 移动窗口
 - 参数
@@ -362,7 +362,7 @@ func move(rect: Rect): Bool
 ```cj
 func move(rect: FRect): Bool
 ```
-<h3 id="func-screenToClientPoint">func screenToClient(Point)</h3>
+<h3 id="func-screentoclientpoint">func screenToClient(Point)</h3>
 
 屏幕转客户区将当前屏幕坐标转换为客户区坐标
 - 参数
@@ -380,7 +380,7 @@ func move(rect: FRect): Bool
 ```cj
 func screenToClient(point: Point): Point
 ```
-<h3 id="func-setActiveWindow">func setActiveWindow()</h3>
+<h3 id="func-setactivewindow">func setActiveWindow()</h3>
 
 设置窗口激活
 - 返回
@@ -393,7 +393,7 @@ func screenToClient(point: Point): Point
 ```cj
 func setActiveWindow(): RgfHwnd
 ```
-<h3 id="func-setFocus">func setFocus()</h3>
+<h3 id="func-setfocus">func setFocus()</h3>
 
 设置窗口获得焦点
 - 返回
@@ -406,7 +406,7 @@ func setActiveWindow(): RgfHwnd
 ```cj
 func setFocus(): RgfHwnd
 ```
-<h3 id="func-setParentWinCore">func setParent(WinCore)</h3>
+<h3 id="func-setparentwincore">func setParent(WinCore)</h3>
 
 为窗口设置新父窗口
 - 参数
@@ -424,7 +424,7 @@ func setFocus(): RgfHwnd
 ```cj
 func setParent(parent: WinCore): RgfHwnd
 ```
-<h3 id="func-setParentIWinMethod">func setParent(IWinMethod)</h3>
+<h3 id="func-setparentiwinmethod">func setParent(IWinMethod)</h3>
 
 为窗口设置新父窗口
 - 参数
@@ -442,7 +442,7 @@ func setParent(parent: WinCore): RgfHwnd
 ```cj
 func setParent(parent: IWinMethod): RgfHwnd
 ```
-<h3 id="func-setParentRgfHwnd">func setParent(RgfHwnd)</h3>
+<h3 id="func-setparentrgfhwnd">func setParent(RgfHwnd)</h3>
 
 为窗口设置新父窗口
 - 参数
@@ -460,7 +460,7 @@ func setParent(parent: IWinMethod): RgfHwnd
 ```cj
 func setParent(parent: RgfHwnd): RgfHwnd
 ```
-<h3 id="func-setTimerUInt64UInt32OptionCFuncHWNDUINTUINT_PTRDWORD-Unit">func setTimer(UInt64,UInt32,Option<CFunc<(HWND,UINT,UINT_PTR,DWORD)->Unit>>)</h3>
+<h3 id="func-settimeruint64uint32optioncfunchwnduintuint_ptrdword-unit">func setTimer(UInt64,UInt32,Option<CFunc<(HWND,UINT,UINT_PTR,DWORD)->Unit>>)</h3>
 
 创建一个窗口时钟
 - 参数
@@ -475,7 +475,7 @@ func setParent(parent: RgfHwnd): RgfHwnd
 ```cj
 func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UINT, UINT_PTR, DWORD) -> Unit >>)
 ```
-<h3 id="func-setWindowTopBool">func setWindowTop(Bool)</h3>
+<h3 id="func-setwindowtopbool">func setWindowTop(Bool)</h3>
 
 设置窗口置顶
 - 参数
@@ -493,7 +493,7 @@ func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UI
 ```cj
 func setWindowTop(top: Bool): Bool
 ```
-<h3 id="func-showUInt32">func show(UInt32)</h3>
+<h3 id="func-showuint32">func show(UInt32)</h3>
 
 设置窗口是否显示
 - 参数
@@ -506,7 +506,7 @@ func setWindowTop(top: Bool): Bool
 ```cj
 func show(cmd: UInt32): Unit
 ```
-<h3 id="prop-hWnd-RgfHwnd">prop hWnd: RgfHwnd</h3>
+<h3 id="prop-hwnd-rgfhwnd">prop hWnd: RgfHwnd</h3>
 
 扩展实现 hWnd 时应该确保其中进行了窗口的有效性验证 例如：if(obj.gfState >= GFState.Created) 或 isCreated()
 - 代码

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMEASUREITEMSTRUCT">struct tagMEASUREITEMSTRUCT</h2>
+<h2 id="struct-tagmeasureitemstruct">struct tagMEASUREITEMSTRUCT</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagMEASUREITEMSTRUCT
 ```
-<h3 id="var-CtlID">var CtlID</h3>
+<h3 id="var-ctlid">var CtlID</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagMEASUREITEMSTRUCT
 ```cj
 public var CtlID: UINT = 0
 ```
-<h3 id="var-CtlType">var CtlType</h3>
+<h3 id="var-ctltype">var CtlType</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var CtlID: UINT = 0
 ```cj
 public var CtlType: UINT = 0
 ```
-<h3 id="var-itemData">var itemData</h3>
+<h3 id="var-itemdata">var itemData</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var CtlType: UINT = 0
 ```cj
 public var itemData: ULONG_PTR = 0
 ```
-<h3 id="var-itemHeight">var itemHeight</h3>
+<h3 id="var-itemheight">var itemHeight</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var itemData: ULONG_PTR = 0
 ```cj
 public var itemHeight: UINT = 0
 ```
-<h3 id="var-itemID">var itemID</h3>
+<h3 id="var-itemid">var itemID</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var itemHeight: UINT = 0
 ```cj
 public var itemID: UINT = 0
 ```
-<h3 id="var-itemWidth">var itemWidth</h3>
+<h3 id="var-itemwidth">var itemWidth</h3>
 
 
 - 代码

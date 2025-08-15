@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMENUGETOBJECTINFO">struct tagMENUGETOBJECTINFO</h2>
+<h2 id="struct-tagmenugetobjectinfo">struct tagMENUGETOBJECTINFO</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagMENUGETOBJECTINFO
 ```
-<h3 id="var-dwFlags">var dwFlags</h3>
+<h3 id="var-dwflags">var dwFlags</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var dwFlags: DWORD = 0
 ```cj
 public var hmenu: HMENU = HMENU()
 ```
-<h3 id="var-pvObj">var pvObj</h3>
+<h3 id="var-pvobj">var pvObj</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var pvObj: PVOID = PVOID()
 ```cj
 public var riid: PVOID = PVOID()
 ```
-<h3 id="var-uPos">var uPos</h3>
+<h3 id="var-upos">var uPos</h3>
 
 
 - 代码

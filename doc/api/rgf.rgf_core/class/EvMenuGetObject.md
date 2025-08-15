@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvMenuGetObject">class EvMenuGetObject</h2>
+<h2 id="class-evmenugetobject">class EvMenuGetObject</h2>
 
 菜单获取对象
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvMenuGetObject <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvMenuGetObject <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcess">func postProcess()</h3>
+<h3 id="func-postprocess">func postProcess()</h3>
 
 
 - 代码
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public func postProcess()
 ```
-<h3 id="var-dwFlags">var dwFlags</h3>
+<h3 id="var-dwflags">var dwFlags</h3>
 
 
 - 代码
@@ -47,7 +47,7 @@ public var dwFlags: UInt32
 ```cj
 public var hmenu: CPointer < Unit >
 ```
-<h3 id="var-pvObj">var pvObj</h3>
+<h3 id="var-pvobj">var pvObj</h3>
 
 
 - 代码
@@ -63,7 +63,7 @@ public var pvObj: CPointer < Unit >
 ```cj
 public var riid: CPointer < Unit >
 ```
-<h3 id="var-uPos">var uPos</h3>
+<h3 id="var-upos">var uPos</h3>
 
 
 - 代码

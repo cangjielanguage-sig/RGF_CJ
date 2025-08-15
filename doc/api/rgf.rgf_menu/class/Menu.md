@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Menu">class Menu</h2>
+<h2 id="class-menu">class Menu</h2>
 
 基础菜单
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class Menu <: IObjLink
 ```
-<h3 id="func-appendStringUInt32MenuEnableBoolMenuBreakBool">func append(String,UInt32,MenuEnable,Bool,MenuBreak,Bool)</h3>
+<h3 id="func-appendstringuint32menuenableboolmenubreakbool">func append(String,UInt32,MenuEnable,Bool,MenuBreak,Bool)</h3>
 
 添加 文本 菜单项
 - 参数
@@ -31,7 +31,7 @@ public open class Menu <: IObjLink
 ```cj
 public func append(content: String, itemId: UInt32, enable!: MenuEnable = MenuEnable.Enabled, checked!: Bool = false, barBreak!: MenuBreak = MenuBreak.None, ownerDraw!: Bool = false)
 ```
-<h3 id="func-appendStringMenuMenuEnableBoolMenuBreakBool">func append(String,Menu,MenuEnable,Bool,MenuBreak,Bool)</h3>
+<h3 id="func-appendstringmenumenuenableboolmenubreakbool">func append(String,Menu,MenuEnable,Bool,MenuBreak,Bool)</h3>
 
 添加 文本 子菜单项
 - 参数
@@ -54,7 +54,7 @@ public func append(content: String, itemId: UInt32, enable!: MenuEnable = MenuEn
 ```cj
 public func append(content: String, menu: Menu, enable!: MenuEnable = MenuEnable.Enabled, checked!: Bool = false, barBreak!: MenuBreak = MenuBreak.None, ownerDraw!: Bool = false)
 ```
-<h3 id="func-deleteUInt32Bool">func delete(UInt32,Bool)</h3>
+<h3 id="func-deleteuint32bool">func delete(UInt32,Bool)</h3>
 
 删除指定项
 - 参数
@@ -73,7 +73,7 @@ public func append(content: String, menu: Menu, enable!: MenuEnable = MenuEnable
 ```cj
 public func delete(itemId: UInt32, useId!: Bool = true): Bool
 ```
-<h3 id="func-enableItemUInt32MenuEnableBool">func enableItem(UInt32,MenuEnable,Bool)</h3>
+<h3 id="func-enableitemuint32menuenablebool">func enableItem(UInt32,MenuEnable,Bool)</h3>
 
 检查菜单项
 - 参数
@@ -106,7 +106,7 @@ public func enableItem(itemId: UInt32, enable: MenuEnable, useId!: Bool = true):
 ```cj
 public func end(): Bool
 ```
-<h3 id="func-getInt32">func get(Int32)</h3>
+<h3 id="func-getint32">func get(Int32)</h3>
 
 
 - 参数
@@ -119,7 +119,7 @@ public func end(): Bool
 ```cj
 public func get(vType: Int32): Option < Any >
 ```
-<h3 id="func-getDefaultItemBoolBoolBool">func getDefaultItem(Bool,Bool,Bool)</h3>
+<h3 id="func-getdefaultitemboolboolbool">func getDefaultItem(Bool,Bool,Bool)</h3>
 
 搜索默认项
 - 参数
@@ -139,7 +139,7 @@ public func get(vType: Int32): Option < Any >
 ```cj
 public func getDefaultItem(goIntoPopups!: Bool = false, useDisabled!: Bool = false, useId!: Bool = true): UInt32
 ```
-<h3 id="func-getInfo">func getInfo()</h3>
+<h3 id="func-getinfo">func getInfo()</h3>
 
 获取 菜单 信息
 - 返回
@@ -152,7 +152,7 @@ public func getDefaultItem(goIntoPopups!: Bool = false, useDisabled!: Bool = fal
 ```cj
 public func getInfo(): Option < MenuInfo >
 ```
-<h3 id="func-getItemCount">func getItemCount()</h3>
+<h3 id="func-getitemcount">func getItemCount()</h3>
 
 获取菜单项数量
 - 返回
@@ -165,7 +165,7 @@ public func getInfo(): Option < MenuInfo >
 ```cj
 public func getItemCount(): Int32
 ```
-<h3 id="func-getItemIdInt32">func getItemId(Int32)</h3>
+<h3 id="func-getitemidint32">func getItemId(Int32)</h3>
 
 检索位于菜单中指定位置的菜单项的菜单项标识符
 - 参数
@@ -183,7 +183,7 @@ public func getItemCount(): Int32
 ```cj
 public func getItemId(pos: Int32): Option < UInt32 >
 ```
-<h3 id="func-getItemInfoUInt32Bool">func getItemInfo(UInt32,Bool)</h3>
+<h3 id="func-getiteminfouint32bool">func getItemInfo(UInt32,Bool)</h3>
 
 获取 菜单项信息
 - 参数
@@ -202,7 +202,7 @@ public func getItemId(pos: Int32): Option < UInt32 >
 ```cj
 public func getItemInfo(itemId: UInt32, useId!: Bool = true): Option < MenuItemInfo >
 ```
-<h3 id="func-getItemRectOptionHWNDUInt32">func getItemRect(Option<HWND>,UInt32)</h3>
+<h3 id="func-getitemrectoptionhwnduint32">func getItemRect(Option<HWND>,UInt32)</h3>
 
 获取菜单项矩形
 - 参数
@@ -221,7 +221,7 @@ public func getItemInfo(itemId: UInt32, useId!: Bool = true): Option < MenuItemI
 ```cj
 public func getItemRect(hWnd: Option < HWND >, itemPos: UInt32): Option < Rect >
 ```
-<h3 id="func-getItemRectOptionRgfHwndUInt32">func getItemRect(Option<RgfHwnd>,UInt32)</h3>
+<h3 id="func-getitemrectoptionrgfhwnduint32">func getItemRect(Option<RgfHwnd>,UInt32)</h3>
 
 获取菜单项矩形
 - 参数
@@ -240,7 +240,7 @@ public func getItemRect(hWnd: Option < HWND >, itemPos: UInt32): Option < Rect >
 ```cj
 public func getItemRect(hWnd: Option < RgfHwnd >, itemPos: UInt32): Option < Rect >
 ```
-<h3 id="func-getItemRectOptionWinCoreUInt32">func getItemRect(Option<WinCore>,UInt32)</h3>
+<h3 id="func-getitemrectoptionwincoreuint32">func getItemRect(Option<WinCore>,UInt32)</h3>
 
 获取菜单项矩形
 - 参数
@@ -259,7 +259,7 @@ public func getItemRect(hWnd: Option < RgfHwnd >, itemPos: UInt32): Option < Rec
 ```cj
 public func getItemRect(win: Option < WinCore >, itemPos: UInt32): Option < Rect >
 ```
-<h3 id="func-getSubInt32">func getSub(Int32)</h3>
+<h3 id="func-getsubint32">func getSub(Int32)</h3>
 
 该函数取得被指定菜单激活的下拉式菜单或子菜单的句柄
 - 参数
@@ -277,7 +277,7 @@ public func getItemRect(win: Option < WinCore >, itemPos: UInt32): Option < Rect
 ```cj
 public func getSub(pos: Int32): Option < Menu >
 ```
-<h3 id="func-initHMENU">func init(HMENU)</h3>
+<h3 id="func-inithmenu">func init(HMENU)</h3>
 
 从菜单句柄创建菜单实例
 - 参数
@@ -290,7 +290,7 @@ public func getSub(pos: Int32): Option < Menu >
 ```cj
 public init(menu: HMENU)
 ```
-<h3 id="func-insertItemUInt32MenuItemInfoBool">func insertItem(UInt32,MenuItemInfo,Bool)</h3>
+<h3 id="func-insertitemuint32menuiteminfobool">func insertItem(UInt32,MenuItemInfo,Bool)</h3>
 
 插入 菜单项
 - 参数
@@ -310,7 +310,7 @@ public init(menu: HMENU)
 ```cj
 public func insertItem(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true): Bool
 ```
-<h3 id="func-isValid">func isValid()</h3>
+<h3 id="func-isvalid">func isValid()</h3>
 
 
 TODO 待增加的相关于 位图 的菜单操作方法
@@ -320,7 +320,7 @@ SetMenuItemBitmaps
 ```cj
 public func isValid(): Bool
 ```
-<h3 id="func-itemFromPointOptionHWNDPoint">func itemFromPoint(Option<HWND>,Point)</h3>
+<h3 id="func-itemfrompointoptionhwndpoint">func itemFromPoint(Option<HWND>,Point)</h3>
 
 获取点位菜单项
 - 参数
@@ -339,7 +339,7 @@ public func isValid(): Bool
 ```cj
 public func itemFromPoint(hWnd: Option < HWND >, screenPos: Point): Option < Int32 >
 ```
-<h3 id="func-itemFromPointOptionRgfHwndPoint">func itemFromPoint(Option<RgfHwnd>,Point)</h3>
+<h3 id="func-itemfrompointoptionrgfhwndpoint">func itemFromPoint(Option<RgfHwnd>,Point)</h3>
 
 获取点位菜单项
 - 参数
@@ -358,7 +358,7 @@ public func itemFromPoint(hWnd: Option < HWND >, screenPos: Point): Option < Int
 ```cj
 public func itemFromPoint(hWnd: Option < RgfHwnd >, screenPos: Point): Option < Int32 >
 ```
-<h3 id="func-itemFromPointOptionWinCorePoint">func itemFromPoint(Option<WinCore>,Point)</h3>
+<h3 id="func-itemfrompointoptionwincorepoint">func itemFromPoint(Option<WinCore>,Point)</h3>
 
 获取点位菜单项
 - 参数
@@ -385,7 +385,7 @@ public func itemFromPoint(win: Option < WinCore >, screenPos: Point): Option < I
 ```cj
 public func release(): Bool
 ```
-<h3 id="func-removeUInt32Bool">func remove(UInt32,Bool)</h3>
+<h3 id="func-removeuint32bool">func remove(UInt32,Bool)</h3>
 
 移除指定项
 - 参数
@@ -404,7 +404,7 @@ public func release(): Bool
 ```cj
 public func remove(itemId: UInt32, useId!: Bool = true): Bool
 ```
-<h3 id="func-setAnyInt32">func set(Any,Int32)</h3>
+<h3 id="func-setanyint32">func set(Any,Int32)</h3>
 
 
 - 参数
@@ -418,7 +418,7 @@ public func remove(itemId: UInt32, useId!: Bool = true): Bool
 ```cj
 public func set(vAny: Any, vType: Int32): Bool
 ```
-<h3 id="func-setDefaultItemUInt32Bool">func setDefaultItem(UInt32,Bool)</h3>
+<h3 id="func-setdefaultitemuint32bool">func setDefaultItem(UInt32,Bool)</h3>
 
 设置默认项
 - 参数
@@ -437,7 +437,7 @@ public func set(vAny: Any, vType: Int32): Bool
 ```cj
 public func setDefaultItem(itemId: UInt32, useId!: Bool = true): Bool
 ```
-<h3 id="func-setInfoMenuInfo">func setInfo(MenuInfo)</h3>
+<h3 id="func-setinfomenuinfo">func setInfo(MenuInfo)</h3>
 
 设置 菜单 信息
 - 参数
@@ -455,7 +455,7 @@ public func setDefaultItem(itemId: UInt32, useId!: Bool = true): Bool
 ```cj
 public func setInfo(info: MenuInfo): Bool
 ```
-<h3 id="func-setItemInfoUInt32MenuItemInfoBool">func setItemInfo(UInt32,MenuItemInfo,Bool)</h3>
+<h3 id="func-setiteminfouint32menuiteminfobool">func setItemInfo(UInt32,MenuItemInfo,Bool)</h3>
 
 设置 菜单项信息
 - 参数
@@ -475,7 +475,7 @@ public func setInfo(info: MenuInfo): Bool
 ```cj
 public func setItemInfo(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true): Bool
 ```
-<h3 id="func-trackPopupINTINTHWNDMenuAlignHMenuAlignVMenuAnimationHMenuAnimationVMenuNotifyBool">func trackPopup(INT,INT,HWND,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
+<h3 id="func-trackpopupintinthwndmenualignhmenualignvmenuanimationhmenuanimationvmenunotifybool">func trackPopup(INT,INT,HWND,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
 
 弹出菜单
 - 参数
@@ -501,7 +501,7 @@ public func setItemInfo(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true)
 ```cj
 public func trackPopup(x: INT, y: INT, hWnd: HWND, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
-<h3 id="func-trackPopupINTINTRgfHwndMenuAlignHMenuAlignVMenuAnimationHMenuAnimationVMenuNotifyBool">func trackPopup(INT,INT,RgfHwnd,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
+<h3 id="func-trackpopupintintrgfhwndmenualignhmenualignvmenuanimationhmenuanimationvmenunotifybool">func trackPopup(INT,INT,RgfHwnd,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
 
 弹出菜单
 - 参数
@@ -527,7 +527,7 @@ public func trackPopup(x: INT, y: INT, hWnd: HWND, horizontal!: MenuAlignH = Men
 ```cj
 public func trackPopup(x: INT, y: INT, hWnd: RgfHwnd, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
-<h3 id="func-trackPopupINTINTWinCoreMenuAlignHMenuAlignVMenuAnimationHMenuAnimationVMenuNotifyBool">func trackPopup(INT,INT,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
+<h3 id="func-trackpopupintintwincoremenualignhmenualignvmenuanimationhmenuanimationvmenunotifybool">func trackPopup(INT,INT,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
 
 弹出菜单
 - 参数
@@ -553,7 +553,7 @@ public func trackPopup(x: INT, y: INT, hWnd: RgfHwnd, horizontal!: MenuAlignH = 
 ```cj
 public func trackPopup(x: INT, y: INT, win: WinCore, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
-<h3 id="func-trackPopupPointHWNDMenuAlignHMenuAlignVMenuAnimationHMenuAnimationVMenuNotifyBool">func trackPopup(Point,HWND,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
+<h3 id="func-trackpopuppointhwndmenualignhmenualignvmenuanimationhmenuanimationvmenunotifybool">func trackPopup(Point,HWND,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
 
 弹出菜单
 - 参数
@@ -578,7 +578,7 @@ public func trackPopup(x: INT, y: INT, win: WinCore, horizontal!: MenuAlignH = M
 ```cj
 public func trackPopup(pos: Point, hWnd: HWND, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
-<h3 id="func-trackPopupPointRgfHwndMenuAlignHMenuAlignVMenuAnimationHMenuAnimationVMenuNotifyBool">func trackPopup(Point,RgfHwnd,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
+<h3 id="func-trackpopuppointrgfhwndmenualignhmenualignvmenuanimationhmenuanimationvmenunotifybool">func trackPopup(Point,RgfHwnd,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
 
 弹出菜单
 - 参数
@@ -603,7 +603,7 @@ public func trackPopup(pos: Point, hWnd: HWND, horizontal!: MenuAlignH = MenuAli
 ```cj
 public func trackPopup(pos: Point, hWnd: RgfHwnd, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
-<h3 id="func-trackPopupPointWinCoreMenuAlignHMenuAlignVMenuAnimationHMenuAnimationVMenuNotifyBool">func trackPopup(Point,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
+<h3 id="func-trackpopuppointwincoremenualignhmenualignvmenuanimationhmenuanimationvmenunotifybool">func trackPopup(Point,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool)</h3>
 
 弹出菜单
 - 参数
@@ -628,7 +628,7 @@ public func trackPopup(pos: Point, hWnd: RgfHwnd, horizontal!: MenuAlignH = Menu
 ```cj
 public func trackPopup(pos: Point, win: WinCore, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
-<h3 id="prop-menu-RgfMenu">prop menu: RgfMenu</h3>
+<h3 id="prop-menu-rgfmenu">prop menu: RgfMenu</h3>
 
 获取菜单句柄
 - 代码

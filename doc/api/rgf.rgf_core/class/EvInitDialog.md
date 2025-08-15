@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvInitDialog">class EvInitDialog</h2>
+<h2 id="class-evinitdialog">class EvInitDialog</h2>
 
 初始化对话框 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvInitDialog <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

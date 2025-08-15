@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvPrint">class EvPrint</h2>
+<h2 id="class-evprint">class EvPrint</h2>
 
 打印 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvPrint <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数

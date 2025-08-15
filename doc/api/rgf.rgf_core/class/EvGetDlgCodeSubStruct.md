@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvGetDlgCodeSubStruct">class EvGetDlgCodeSubStruct</h2>
+<h2 id="class-evgetdlgcodesubstruct">class EvGetDlgCodeSubStruct</h2>
 
 获取对话框代码子结构 - 事件参数
 - 代码
@@ -24,7 +24,7 @@ public var hwnd: RgfHwnd = 0
 ```cj
 public var msg: UInt32 = 0
 ```
-<h3 id="var-paramL">var paramL</h3>
+<h3 id="var-paraml">var paramL</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ public var msg: UInt32 = 0
 ```cj
 public var paramL: Int64 = 0
 ```
-<h3 id="var-paramW">var paramW</h3>
+<h3 id="var-paramw">var paramW</h3>
 
 
 - 代码

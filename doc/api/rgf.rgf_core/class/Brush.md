@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Brush">class Brush</h2>
+<h2 id="class-brush">class Brush</h2>
 
 画刷父类
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class Brush <: SfcSubObjBase
 ```
-<h3 id="func-getLineWidth">func getLineWidth()</h3>
+<h3 id="func-getlinewidth">func getLineWidth()</h3>
 
 获取画刷线宽
 - 返回
@@ -31,7 +31,7 @@ public func getLineWidth(): Float32
 ```cj
 public init()
 ```
-<h3 id="func-setLineWidthFloat32">func setLineWidth(Float32)</h3>
+<h3 id="func-setlinewidthfloat32">func setLineWidth(Float32)</h3>
 
 设置画刷线宽
 - 参数

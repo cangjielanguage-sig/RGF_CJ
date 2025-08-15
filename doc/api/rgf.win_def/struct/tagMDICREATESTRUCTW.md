@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMDICREATESTRUCTW">struct tagMDICREATESTRUCTW</h2>
+<h2 id="struct-tagmdicreatestructw">struct tagMDICREATESTRUCTW</h2>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cx: INT = 0
 ```cj
 public var cy: INT = 0
 ```
-<h3 id="var-hOwner">var hOwner</h3>
+<h3 id="var-howner">var hOwner</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var cy: INT = 0
 ```cj
 public var hOwner: HANDLE = HANDLE()
 ```
-<h3 id="var-lParam">var lParam</h3>
+<h3 id="var-lparam">var lParam</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var lParam: LPARAM = 0
 ```cj
 public var style: DWORD = 0
 ```
-<h3 id="var-szClass">var szClass</h3>
+<h3 id="var-szclass">var szClass</h3>
 
 
 - 代码
@@ -57,7 +57,7 @@ public var style: DWORD = 0
 ```cj
 public var szClass: LPCWSTR = LPCWSTR()
 ```
-<h3 id="var-szTitle">var szTitle</h3>
+<h3 id="var-sztitle">var szTitle</h3>
 
 
 - 代码

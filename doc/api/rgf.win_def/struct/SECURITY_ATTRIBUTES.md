@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-SECURITY_ATTRIBUTES">struct SECURITY_ATTRIBUTES</h2>
+<h2 id="struct-security_attributes">struct SECURITY_ATTRIBUTES</h2>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct SECURITY_ATTRIBUTES
 ```cj
 public init()
 ```
-<h3 id="var-bInheritHandle">var bInheritHandle</h3>
+<h3 id="var-binherithandle">var bInheritHandle</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public init()
 ```cj
 public var bInheritHandle: WINBOOL
 ```
-<h3 id="var-lpSecurityDescriptor">var lpSecurityDescriptor</h3>
+<h3 id="var-lpsecuritydescriptor">var lpSecurityDescriptor</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var bInheritHandle: WINBOOL
 ```cj
 public var lpSecurityDescriptor: LPVOID
 ```
-<h3 id="var-nLength">var nLength</h3>
+<h3 id="var-nlength">var nLength</h3>
 
 
 - 代码

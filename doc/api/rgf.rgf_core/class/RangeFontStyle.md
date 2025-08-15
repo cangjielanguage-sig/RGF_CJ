@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RangeFontStyle">class RangeFontStyle</h2>
+<h2 id="class-rangefontstyle">class RangeFontStyle</h2>
 
 局部字体风格
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RangeFontStyle
 ```
-<h3 id="func-initFontStyleTextRange">func init(FontStyle,TextRange)</h3>
+<h3 id="func-initfontstyletextrange">func init(FontStyle,TextRange)</h3>
 
 
 - 参数

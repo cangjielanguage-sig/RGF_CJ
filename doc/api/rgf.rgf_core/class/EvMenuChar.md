@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvMenuChar">class EvMenuChar</h2>
+<h2 id="class-evmenuchar">class EvMenuChar</h2>
 
 菜单字符处理 - 事件参数
 > 当菜单处于活动状态且用户按下与任何助记键或快捷键都不对应的键时触发
@@ -10,7 +10,7 @@
 ```cj
 public open class EvMenuChar <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

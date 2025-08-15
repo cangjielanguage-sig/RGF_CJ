@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-LineSpacing">class LineSpacing</h2>
+<h2 id="class-linespacing">class LineSpacing</h2>
 
 行距
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class LineSpacing
 ```
-<h3 id="func-initLineSpacingMethodFloat32Float32">func init(LineSpacingMethod,Float32,Float32)</h3>
+<h3 id="func-initlinespacingmethodfloat32float32">func init(LineSpacingMethod,Float32,Float32)</h3>
 
 
 - 参数
@@ -31,7 +31,7 @@ public init(lineSpacingMethod!: LineSpacingMethod = LineSpacingMethod.Default, l
 ```cj
 public var baseline: Float32
 ```
-<h3 id="var-lineSpacing">var lineSpacing</h3>
+<h3 id="var-linespacing">var lineSpacing</h3>
 
 
 - 代码
@@ -39,7 +39,7 @@ public var baseline: Float32
 ```cj
 public var lineSpacing: Float32
 ```
-<h3 id="var-lineSpacingMethod">var lineSpacingMethod</h3>
+<h3 id="var-linespacingmethod">var lineSpacingMethod</h3>
 
 
 - 代码

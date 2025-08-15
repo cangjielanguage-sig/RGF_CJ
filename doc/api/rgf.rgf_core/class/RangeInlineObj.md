@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RangeInlineObj">class RangeInlineObj</h2>
+<h2 id="class-rangeinlineobj">class RangeInlineObj</h2>
 
 局部内联对象
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RangeInlineObj
 ```
-<h3 id="func-initOptionTextInlineObjTextRange">func init(Option<TextInlineObj>,TextRange)</h3>
+<h3 id="func-initoptiontextinlineobjtextrange">func init(Option<TextInlineObj>,TextRange)</h3>
 
 
 - 参数

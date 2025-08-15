@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmShow">enum EmShow</h2>
+<h2 id="enum-emshow">enum EmShow</h2>
 
 窗口可视状态
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmShow
 ```
-<h3 id="func-=EmShow">func !=(EmShow)</h3>
+<h3 id="func-=emshow">func !=(EmShow)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmShow
 ```cj
 public operator func !=(right: EmShow): Bool
 ```
-<h3 id="func-==EmShow">func ==(EmShow)</h3>
+<h3 id="func-==emshow">func ==(EmShow)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmShow): Bool
 ```cj
 public operator func ==(right: EmShow): Bool
 ```
-<h3 id="func-e2NumEmShow">func e2Num(EmShow)</h3>
+<h3 id="func-e2numemshow">func e2Num(EmShow)</h3>
 
 未定义
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmShow): Bool
 ```cj
 public const static func e2Num(tk: EmShow): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmShow): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmShow
 ```
-<h3 id="Null">Null</h3>
+<h3 id="null">Null</h3>
 
 正在还原窗口的所有者(父级)窗口。
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmShow
 ```cj
 Null
 ```
-<h3 id="OtherUnzoom">OtherUnzoom</h3>
+<h3 id="otherunzoom">OtherUnzoom</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Null
 ```cj
 OtherUnzoom
 ```
-<h3 id="OtherZoom">OtherZoom</h3>
+<h3 id="otherzoom">OtherZoom</h3>
 
 正在展示窗口，因为最大化窗口已还原或最小化。
 - 代码
@@ -84,7 +84,7 @@ OtherUnzoom
 ```cj
 OtherZoom
 ```
-<h3 id="ParentClosing">ParentClosing</h3>
+<h3 id="parentclosing">ParentClosing</h3>
 
 窗口正被已最大化的另一个窗口覆盖。
 - 代码
@@ -92,7 +92,7 @@ OtherZoom
 ```cj
 ParentClosing
 ```
-<h3 id="ParentOpening">ParentOpening</h3>
+<h3 id="parentopening">ParentOpening</h3>
 
 窗口的所有者(父级)窗口正在最小化。
 - 代码

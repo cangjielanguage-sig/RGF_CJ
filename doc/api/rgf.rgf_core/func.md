@@ -1,6 +1,6 @@
 # 函数
 
-<h2 id="func-rsCreateSysTimerCFuncCPointerUnitUInt8-UnitCPointerUnitUInt32UInt32">func rsCreateSysTimer(CFunc<(CPointer<Unit>,UInt8)->Unit>,CPointer<Unit>,UInt32,UInt32)</h2>
+<h2 id="func-rscreatesystimercfunccpointerunituint8-unitcpointerunituint32uint32">func rsCreateSysTimer(CFunc<(CPointer<Unit>,UInt8)->Unit>,CPointer<Unit>,UInt32,UInt32)</h2>
 
 设置一个定时器
 > 凡是本函数创建的定时器，都需要销毁
@@ -23,7 +23,7 @@
 ```cj
 public func rsCreateSysTimer(callback: CFunc <(CPointer < Unit >, UInt8) -> Unit >, parameter: CPointer < Unit >, dueTime: UInt32, period: UInt32): RgfTimer
 ```
-<h2 id="func-rsDestroyContextPtr">func rsDestroy(ContextPtr)</h2>
+<h2 id="func-rsdestroycontextptr">func rsDestroy(ContextPtr)</h2>
 
 RGF绘制库全局释放
 - 参数
@@ -41,7 +41,7 @@ RGF绘制库全局释放
 ```cj
 public func rsDestroy(token: ContextPtr): Bool
 ```
-<h2 id="func-rsDestroySysTimerRgfTimer">func rsDestroySysTimer(RgfTimer)</h2>
+<h2 id="func-rsdestroysystimerrgftimer">func rsDestroySysTimer(RgfTimer)</h2>
 
 注销一个定时器
 - 参数
@@ -54,7 +54,7 @@ public func rsDestroy(token: ContextPtr): Bool
 ```cj
 public func rsDestroySysTimer(timer: RgfTimer): Unit
 ```
-<h2 id="func-rsGetContext">func rsGetContext()</h2>
+<h2 id="func-rsgetcontext">func rsGetContext()</h2>
 
 获取全局上下文
 - 返回
@@ -67,7 +67,7 @@ public func rsDestroySysTimer(timer: RgfTimer): Unit
 ```cj
 public func rsGetContext(): Option < Context >
 ```
-<h2 id="func-rsGetMonitorFromPointInt32Int32">func rsGetMonitorFromPoint(Int32,Int32)</h2>
+<h2 id="func-rsgetmonitorfrompointint32int32">func rsGetMonitorFromPoint(Int32,Int32)</h2>
 
 获取点所在的显示器工作区宽高
 - 参数
@@ -86,7 +86,7 @@ public func rsGetContext(): Option < Context >
 ```cj
 public func rsGetMonitorFromPoint(x: Int32, y: Int32): Rect
 ```
-<h2 id="func-rsGetMonitorFromPointPoint">func rsGetMonitorFromPoint(Point)</h2>
+<h2 id="func-rsgetmonitorfrompointpoint">func rsGetMonitorFromPoint(Point)</h2>
 
 获取点所在的显示器工作区宽高
 - 参数
@@ -104,7 +104,7 @@ public func rsGetMonitorFromPoint(x: Int32, y: Int32): Rect
 ```cj
 public func rsGetMonitorFromPoint(pos: Point): Rect
 ```
-<h2 id="func-rsGetMonitorFromPointFPoint">func rsGetMonitorFromPoint(FPoint)</h2>
+<h2 id="func-rsgetmonitorfrompointfpoint">func rsGetMonitorFromPoint(FPoint)</h2>
 
 获取点所在的显示器工作区宽高
 - 参数
@@ -122,7 +122,7 @@ public func rsGetMonitorFromPoint(pos: Point): Rect
 ```cj
 public func rsGetMonitorFromPoint(pos: FPoint): Rect
 ```
-<h2 id="func-rsInitialize">func rsInitialize()</h2>
+<h2 id="func-rsinitialize">func rsInitialize()</h2>
 
 RGF绘制库全局初始化
 - 返回
@@ -135,7 +135,7 @@ RGF绘制库全局初始化
 ```cj
 public func rsInitialize(): ContextPtr
 ```
-<h2 id="func-rsMain-Unit-UnitRunMode">func rsMain(()->Unit,()->Unit,RunMode)</h2>
+<h2 id="func-rsmain-unit-unitrunmode">func rsMain(()->Unit,()->Unit,RunMode)</h2>
 
 RGF库主入口函数
 > 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
@@ -152,7 +152,7 @@ RGF库主入口函数
 ```cj
 public func rsMain(create:() -> Unit, destroy:() -> Unit, mode!: RunMode): Unit
 ```
-<h2 id="func-rsMain-Unit">func rsMain(()->Unit)</h2>
+<h2 id="func-rsmain-unit">func rsMain(()->Unit)</h2>
 
 RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 > 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
@@ -168,7 +168,7 @@ RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 @When[! debug]
 public func rsMain(create:() -> Unit): Unit
 ```
-<h2 id="func-rsMain-Unit-Unit">func rsMain(()->Unit,()->Unit)</h2>
+<h2 id="func-rsmain-unit-unit">func rsMain(()->Unit,()->Unit)</h2>
 
 RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 > 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
@@ -185,7 +185,7 @@ RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 @When[! debug]
 public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
 ```
-<h2 id="func-rsMain-Unit">func rsMain(()->Unit)</h2>
+<h2 id="func-rsmain-unit">func rsMain(()->Unit)</h2>
 
 RGF库主入口函数(Debug：直接基于仓颉主线程)
 > 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
@@ -201,7 +201,7 @@ RGF库主入口函数(Debug：直接基于仓颉主线程)
 @When[debug]
 public func rsMain(create:() -> Unit): Unit
 ```
-<h2 id="func-rsMain-Unit-Unit">func rsMain(()->Unit,()->Unit)</h2>
+<h2 id="func-rsmain-unit-unit">func rsMain(()->Unit,()->Unit)</h2>
 
 RGF库主入口函数(Debug：直接基于仓颉主线程)
 > 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
@@ -218,7 +218,7 @@ RGF库主入口函数(Debug：直接基于仓颉主线程)
 @When[debug]
 public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
 ```
-<h2 id="func-rsModRefToCurrDir">func rsModRefToCurrDir()</h2>
+<h2 id="func-rsmodreftocurrdir">func rsModRefToCurrDir()</h2>
 
 模块当前路径配置本函数将当前程序的存储路径作为相对路径的起始点
 - 代码
@@ -226,7 +226,7 @@ public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
 ```cj
 public func rsModRefToCurrDir(): Unit
 ```
-<h2 id="func-ruFinished">func ruFinished()</h2>
+<h2 id="func-rufinished">func ruFinished()</h2>
 
 判断RGF库是否执行完成
 > 本函数一般用于 rsMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
@@ -241,7 +241,7 @@ public func rsModRefToCurrDir(): Unit
 ```cj
 public func ruFinished(): Bool
 ```
-<h2 id="func-ruFreeCPointerUnit">func ruFree(CPointer<Unit>)</h2>
+<h2 id="func-rufreecpointerunit">func ruFree(CPointer<Unit>)</h2>
 
 释放宽字符串本函数用于释放 ruStrToWStr 函数申请的内存空间
 - 参数
@@ -254,7 +254,7 @@ public func ruFinished(): Bool
 ```cj
 public func ruFree(cPtr: CPointer < Unit >): Unit
 ```
-<h2 id="func-ruLlToPtrIntNative">func ruLlToPtr(IntNative)</h2>
+<h2 id="func-rulltoptrintnative">func ruLlToPtr(IntNative)</h2>
 
 将有符号数值转换为C侧指针本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
 - 参数
@@ -272,7 +272,7 @@ public func ruFree(cPtr: CPointer < Unit >): Unit
 ```cj
 public func ruLlToPtr(ptrVal: IntNative): CPointer < Unit >
 ```
-<h2 id="func-ruRedefBitT1where-T1--LittleEndianOrder--T1---CTypeT2--LittleEndianOrder--T2---CType">func ruRedefBit(T1)where T1 <: LittleEndianOrder < T1 > & CTypeT2 <: LittleEndianOrder < T2 > & CType</h2>
+<h2 id="func-ruredefbitt1where-t1-littleendianorder-t1-ctypet2-littleendianorder-t2-ctype">func ruRedefBit(T1)where T1 <: LittleEndianOrder < T1 > & CTypeT2 <: LittleEndianOrder < T2 > & CType</h2>
 
 从内存比特层面重解释数据值(类似C++的联合体类型)
 - 参数
@@ -290,7 +290,7 @@ public func ruLlToPtr(ptrVal: IntNative): CPointer < Unit >
 ```cj
 public func ruRedefBit < T1, T2 >(v: T1): T2 where T1 <: LittleEndianOrder < T1 > & CType, T2 <: LittleEndianOrder < T2 > & CType
 ```
-<h2 id="func-ruSafeCStructInt64CPointerT-RTwhere-T--CType">func ruSafeCStruct(Int64,(CPointer<T>)->RT)where T <: CType</h2>
+<h2 id="func-rusafecstructint64cpointert-rtwhere-t-ctype">func ruSafeCStruct(Int64,(CPointer<T>)->RT)where T <: CType</h2>
 
 自动创建CType内存，并且自动释放
 - 参数
@@ -304,7 +304,7 @@ public func ruRedefBit < T1, T2 >(v: T1): T2 where T1 <: LittleEndianOrder < T1 
 ```cj
 public func ruSafeCStruct < T, RT >(count: Int64, callback:(data: CPointer < T >) -> RT) where T <: CType
 ```
-<h2 id="func-ruStrToCStrStringLPWSTR-T">func ruStrToCStr(String,(LPWSTR)->T)</h2>
+<h2 id="func-rustrtocstrstringlpwstr-t">func ruStrToCStr(String,(LPWSTR)->T)</h2>
 
 字符串编码转换与自动释放
 - 参数
@@ -318,7 +318,7 @@ public func ruSafeCStruct < T, RT >(count: Int64, callback:(data: CPointer < T >
 ```cj
 public func ruStrToCStr < T >(str: String, callback:(cStr: LPWSTR) -> T)
 ```
-<h2 id="func-ruStrToWStrString">func ruStrToWStr(String)</h2>
+<h2 id="func-rustrtowstrstring">func ruStrToWStr(String)</h2>
 
 将Cangjie字符串转换为C宽字符串(含编码转换)
 > 本函数创建的字符串需要使用  rgfReleaseWcharStr() 方法释放
@@ -338,7 +338,7 @@ public func ruStrToCStr < T >(str: String, callback:(cStr: LPWSTR) -> T)
 ```cj
 public func ruStrToWStr(str: String): LPWSTR
 ```
-<h2 id="func-ruToHdcRgfHdc">func ruToHdc(RgfHdc)</h2>
+<h2 id="func-rutohdcrgfhdc">func ruToHdc(RgfHdc)</h2>
 
 RgfHdc 转 Win HDC
 - 参数
@@ -356,7 +356,7 @@ RgfHdc 转 Win HDC
 ```cj
 public func ruToHdc(rgfHdc: RgfHdc): HDC
 ```
-<h2 id="func-ruToHwndRgfHwnd">func ruToHwnd(RgfHwnd)</h2>
+<h2 id="func-rutohwndrgfhwnd">func ruToHwnd(RgfHwnd)</h2>
 
 RgfHwnd 转 Win Hwnd
 - 参数
@@ -374,7 +374,7 @@ RgfHwnd 转 Win Hwnd
 ```cj
 public func ruToHwnd(rgfHwnd: RgfHwnd): HWND
 ```
-<h2 id="func-ruUllToPtrUIntNative">func ruUllToPtr(UIntNative)</h2>
+<h2 id="func-ruulltoptruintnative">func ruUllToPtr(UIntNative)</h2>
 
 将无符号数值转换为C侧指针本函数用于明确指针地址值时，将地址恢复为指针
 - 参数
@@ -392,7 +392,7 @@ public func ruToHwnd(rgfHwnd: RgfHwnd): HWND
 ```cj
 public func ruUllToPtr(ptrVal: UIntNative): CPointer < Unit >
 ```
-<h2 id="func-ruWStrToStrLPWSTR">func ruWStrToStr(LPWSTR)</h2>
+<h2 id="func-ruwstrtostrlpwstr">func ruWStrToStr(LPWSTR)</h2>
 
 将C宽字符串转换为Cangjie字符串(含编码转换)
 - 参数
@@ -410,7 +410,7 @@ public func ruUllToPtr(ptrVal: UIntNative): CPointer < Unit >
 ```cj
 public func ruWStrToStr(str: LPWSTR): String
 ```
-<h2 id="func-ruWStrlenLPWSTR">func ruWStrlen(LPWSTR)</h2>
+<h2 id="func-ruwstrlenlpwstr">func ruWStrlen(LPWSTR)</h2>
 
 获取C宽字符串长度
 - 参数
@@ -428,7 +428,7 @@ public func ruWStrToStr(str: LPWSTR): String
 ```cj
 public func ruWStrlen(wcharPtr: LPWSTR): UInt32
 ```
-<h2 id="func-rwBatchMoveArrayRgfHwndInt32Int32Int32Int32">func rwBatchMove(Array<(RgfHwnd,Int32,Int32,Int32,Int32)>)</h2>
+<h2 id="func-rwbatchmovearrayrgfhwndint32int32int32int32">func rwBatchMove(Array<(RgfHwnd,Int32,Int32,Int32,Int32)>)</h2>
 
 批量移动窗口
 - 参数
@@ -446,7 +446,7 @@ public func ruWStrlen(wcharPtr: LPWSTR): UInt32
 ```cj
 public func rwBatchMove(batch: Array <(RgfHwnd, Int32, Int32, Int32, Int32) >): Bool
 ```
-<h2 id="func-rwBatchMoveArrayWinCoreInt32Int32Int32Int32">func rwBatchMove(Array<(WinCore,Int32,Int32,Int32,Int32)>)</h2>
+<h2 id="func-rwbatchmovearraywincoreint32int32int32int32">func rwBatchMove(Array<(WinCore,Int32,Int32,Int32,Int32)>)</h2>
 
 批量移动窗口
 - 参数
@@ -464,7 +464,7 @@ public func rwBatchMove(batch: Array <(RgfHwnd, Int32, Int32, Int32, Int32) >): 
 ```cj
 public func rwBatchMove(batch: Array <(WinCore, Int32, Int32, Int32, Int32) >): Bool
 ```
-<h2 id="func-rwBatchMoveArrayIWinMethodInt32Int32Int32Int32">func rwBatchMove(Array<(IWinMethod,Int32,Int32,Int32,Int32)>)</h2>
+<h2 id="func-rwbatchmovearrayiwinmethodint32int32int32int32">func rwBatchMove(Array<(IWinMethod,Int32,Int32,Int32,Int32)>)</h2>
 
 批量移动窗口
 - 参数
@@ -482,7 +482,7 @@ public func rwBatchMove(batch: Array <(WinCore, Int32, Int32, Int32, Int32) >): 
 ```cj
 public func rwBatchMove(batch: Array <(IWinMethod, Int32, Int32, Int32, Int32) >): Bool
 ```
-<h2 id="func-rwDefWindowProcRgfHwndUInt32UInt64Int64">func rwDefWindowProc(RgfHwnd,UInt32,UInt64,Int64)</h2>
+<h2 id="func-rwdefwindowprocrgfhwnduint32uint64int64">func rwDefWindowProc(RgfHwnd,UInt32,UInt64,Int64)</h2>
 
 DefWindowProc 包装函数
 - 参数
@@ -498,7 +498,7 @@ DefWindowProc 包装函数
 ```cj
 public func rwDefWindowProc(hWnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```
-<h2 id="func-rwGetRgfClassRgfHwnd">func rwGetRgfClass(RgfHwnd)</h2>
+<h2 id="func-rwgetrgfclassrgfhwnd">func rwGetRgfClass(RgfHwnd)</h2>
 
 通过句柄获取窗口类
 - 参数
@@ -516,7 +516,7 @@ public func rwDefWindowProc(hWnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam:
 ```cj
 public func rwGetRgfClass(rgfHwnd: RgfHwnd): Option < WinCore >
 ```
-<h2 id="func-rwIsMainWinWinCore">func rwIsMainWin(WinCore)</h2>
+<h2 id="func-rwismainwinwincore">func rwIsMainWin(WinCore)</h2>
 
 判断窗口是否为主窗口
 - 参数
@@ -534,7 +534,7 @@ public func rwGetRgfClass(rgfHwnd: RgfHwnd): Option < WinCore >
 ```cj
 public func rwIsMainWin(rw: WinCore): Bool
 ```
-<h2 id="func-rwIsMainWinRgfHwnd">func rwIsMainWin(RgfHwnd)</h2>
+<h2 id="func-rwismainwinrgfhwnd">func rwIsMainWin(RgfHwnd)</h2>
 
 判断窗口是否为主窗口
 - 参数
@@ -552,7 +552,7 @@ public func rwIsMainWin(rw: WinCore): Bool
 ```cj
 public func rwIsMainWin(hWnd: RgfHwnd): Bool
 ```
-<h2 id="func-rwIsMainWinIWinMethod">func rwIsMainWin(IWinMethod)</h2>
+<h2 id="func-rwismainwiniwinmethod">func rwIsMainWin(IWinMethod)</h2>
 
 判断窗口是否为主窗口
 - 参数
@@ -570,7 +570,7 @@ public func rwIsMainWin(hWnd: RgfHwnd): Bool
 ```cj
 public func rwIsMainWin(rw: IWinMethod): Bool
 ```
-<h2 id="func-rwRegisterWinContextStringUInt32Int32">func rwRegister(WinContext,String,UInt32,Int32)</h2>
+<h2 id="func-rwregisterwincontextstringuint32int32">func rwRegister(WinContext,String,UInt32,Int32)</h2>
 
 RGF绘制库封装的窗口类注册方法
 > 非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件
@@ -588,7 +588,7 @@ RGF绘制库封装的窗口类注册方法
 ```cj
 public func rwRegister(ctxt: WinContext, className: String, style: UInt32, hbrBackground!: Int32 = 5): Bool
 ```
-<h2 id="func-rwUnregisterWinContext">func rwUnregister(WinContext)</h2>
+<h2 id="func-rwunregisterwincontext">func rwUnregister(WinContext)</h2>
 
 RGF绘制库封装的窗口类注销方法
 > 凡注册的窗口类都应该由本方法注销

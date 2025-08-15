@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvHelp">class EvHelp</h2>
+<h2 id="class-evhelp">class EvHelp</h2>
 
 用户请求帮助 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvHelp <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -22,7 +22,7 @@ public open class EvHelp <: EvCore
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcess">func postProcess()</h3>
+<h3 id="func-postprocess">func postProcess()</h3>
 
 
 - 代码
@@ -30,7 +30,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public func postProcess()
 ```
-<h3 id="var-contextId">var contextId</h3>
+<h3 id="var-contextid">var contextId</h3>
 
 
 - 代码
@@ -38,7 +38,7 @@ public func postProcess()
 ```cj
 public var contextId: UInt64
 ```
-<h3 id="var-contextType">var contextType</h3>
+<h3 id="var-contexttype">var contextType</h3>
 
 
 - 代码
@@ -46,7 +46,7 @@ public var contextId: UInt64
 ```cj
 public var contextType: Int32
 ```
-<h3 id="var-ctrlId">var ctrlId</h3>
+<h3 id="var-ctrlid">var ctrlId</h3>
 
 
 - 代码
@@ -54,7 +54,7 @@ public var contextType: Int32
 ```cj
 public var ctrlId: Int32
 ```
-<h3 id="var-itemHandle">var itemHandle</h3>
+<h3 id="var-itemhandle">var itemHandle</h3>
 
 
 - 代码
@@ -62,7 +62,7 @@ public var ctrlId: Int32
 ```cj
 public var itemHandle: CPointer < Unit >
 ```
-<h3 id="var-mousePos">var mousePos</h3>
+<h3 id="var-mousepos">var mousePos</h3>
 
 
 - 代码

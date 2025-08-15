@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvNextMenu">class EvNextMenu</h2>
+<h2 id="class-evnextmenu">class EvNextMenu</h2>
 
 下一个菜单项 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvNextMenu <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvNextMenu <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcess">func postProcess()</h3>
+<h3 id="func-postprocess">func postProcess()</h3>
 
 
 - 代码
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public func postProcess()
 ```
-<h3 id="var-hmenuIn">var hmenuIn</h3>
+<h3 id="var-hmenuin">var hmenuIn</h3>
 
 
 - 代码
@@ -39,7 +39,7 @@ public func postProcess()
 ```cj
 public var hmenuIn: CPointer < Unit >
 ```
-<h3 id="var-hmenuNext">var hmenuNext</h3>
+<h3 id="var-hmenunext">var hmenuNext</h3>
 
 
 - 代码
@@ -47,7 +47,7 @@ public var hmenuIn: CPointer < Unit >
 ```cj
 public var hmenuNext: CPointer < Unit >
 ```
-<h3 id="var-hwndNext">var hwndNext</h3>
+<h3 id="var-hwndnext">var hwndNext</h3>
 
 
 - 代码

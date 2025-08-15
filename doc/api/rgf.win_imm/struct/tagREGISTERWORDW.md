@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagREGISTERWORDW">struct tagREGISTERWORDW</h2>
+<h2 id="struct-tagregisterwordw">struct tagREGISTERWORDW</h2>
 
 
 - 代码

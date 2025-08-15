@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvTCard">class EvTCard</h2>
+<h2 id="class-evtcard">class EvTCard</h2>
 
 用户触发帮助卡片 - 事件参数
 > 这个消息通常发送给那些通过 Windows Help 系统启动了培训卡片（Training Card）的应用程序
@@ -10,7 +10,7 @@
 ```cj
 public open class EvTCard <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -25,7 +25,7 @@ public open class EvTCard <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-actionData">let actionData</h3>
+<h3 id="let-actiondata">let actionData</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public let actionData: UInt32
 ```
-<h3 id="let-actionId">let actionId</h3>
+<h3 id="let-actionid">let actionId</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagLOGFONTW">struct tagLOGFONTW</h2>
+<h2 id="struct-taglogfontw">struct tagLOGFONTW</h2>
 
 
 - 代码

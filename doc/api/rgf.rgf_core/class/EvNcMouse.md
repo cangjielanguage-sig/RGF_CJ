@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvNcMouse">class EvNcMouse</h2>
+<h2 id="class-evncmouse">class EvNcMouse</h2>
 
 非客户区鼠标操作 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvNcMouse <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数

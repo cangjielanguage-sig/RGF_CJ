@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-TrimmingPck">class TrimmingPck</h2>
+<h2 id="class-trimmingpck">class TrimmingPck</h2>
 
 
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class TrimmingPck
 ```
-<h3 id="func-initTrimmingOptionTextInlineObj">func init(Trimming,Option<TextInlineObj>)</h3>
+<h3 id="func-inittrimmingoptiontextinlineobj">func init(Trimming,Option<TextInlineObj>)</h3>
 
 
 - 参数
@@ -22,7 +22,7 @@ public class TrimmingPck
 ```cj
 public init(trimmingOptions!: Trimming = Trimming(), trimmingSign!: Option < TextInlineObj >= Option < TextInlineObj >.None)
 ```
-<h3 id="let-trimmingOptions">let trimmingOptions</h3>
+<h3 id="let-trimmingoptions">let trimmingOptions</h3>
 
 
 - 代码
@@ -30,7 +30,7 @@ public init(trimmingOptions!: Trimming = Trimming(), trimmingSign!: Option < Tex
 ```cj
 public let trimmingOptions: Trimming
 ```
-<h3 id="let-trimmingSign">let trimmingSign</h3>
+<h3 id="let-trimmingsign">let trimmingSign</h3>
 
 
 - 代码

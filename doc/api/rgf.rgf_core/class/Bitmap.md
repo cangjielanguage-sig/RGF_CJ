@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Bitmap">class Bitmap</h2>
+<h2 id="class-bitmap">class Bitmap</h2>
 
 位图
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class Bitmap <: Image
 ```
-<h3 id="func-getDpiX">func getDpiX()</h3>
+<h3 id="func-getdpix">func getDpiX()</h3>
 
 
 - 代码
@@ -18,7 +18,7 @@ public open class Bitmap <: Image
 ```cj
 public open func getDpiX(): Float32
 ```
-<h3 id="func-getDpiY">func getDpiY()</h3>
+<h3 id="func-getdpiy">func getDpiY()</h3>
 
 
 - 代码
@@ -26,7 +26,7 @@ public open func getDpiX(): Float32
 ```cj
 public open func getDpiY(): Float32
 ```
-<h3 id="func-getHeight">func getHeight()</h3>
+<h3 id="func-getheight">func getHeight()</h3>
 
 
 - 代码
@@ -34,7 +34,7 @@ public open func getDpiY(): Float32
 ```cj
 public open func getHeight(): Float32
 ```
-<h3 id="func-getWidth">func getWidth()</h3>
+<h3 id="func-getwidth">func getWidth()</h3>
 
 
 - 代码
@@ -50,7 +50,7 @@ public open func getWidth(): Float32
 ```cj
 public init()
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 转文本
 - 返回

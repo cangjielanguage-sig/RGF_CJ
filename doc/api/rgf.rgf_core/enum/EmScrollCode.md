@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmScrollCode">enum EmScrollCode</h2>
+<h2 id="enum-emscrollcode">enum EmScrollCode</h2>
 
 滚动条代码
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmScrollCode
 ```
-<h3 id="func-=EmScrollCode">func !=(EmScrollCode)</h3>
+<h3 id="func-=emscrollcode">func !=(EmScrollCode)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmScrollCode
 ```cj
 public operator func !=(right: EmScrollCode): Bool
 ```
-<h3 id="func-==EmScrollCode">func ==(EmScrollCode)</h3>
+<h3 id="func-==emscrollcode">func ==(EmScrollCode)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmScrollCode): Bool
 ```cj
 public operator func ==(right: EmScrollCode): Bool
 ```
-<h3 id="func-e2NumEmScrollCode">func e2Num(EmScrollCode)</h3>
+<h3 id="func-e2numemscrollcode">func e2Num(EmScrollCode)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmScrollCode): Bool
 ```cj
 public const static func e2Num(tk: EmScrollCode): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmScrollCode): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmScrollCode
 ```
-<h3 id="BottomOrRight">BottomOrRight</h3>
+<h3 id="bottomorright">BottomOrRight</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmScrollCode
 ```cj
 BottomOrRight
 ```
-<h3 id="EndScroll">EndScroll</h3>
+<h3 id="endscroll">EndScroll</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ BottomOrRight
 ```cj
 EndScroll
 ```
-<h3 id="LineDownOrLineRight">LineDownOrLineRight</h3>
+<h3 id="linedownorlineright">LineDownOrLineRight</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ EndScroll
 ```cj
 LineDownOrLineRight
 ```
-<h3 id="LineUpOrLineLeft">LineUpOrLineLeft</h3>
+<h3 id="lineuporlineleft">LineUpOrLineLeft</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ LineDownOrLineRight
 ```cj
 LineUpOrLineLeft
 ```
-<h3 id="PageDownOrPageRight">PageDownOrPageRight</h3>
+<h3 id="pagedownorpageright">PageDownOrPageRight</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ LineUpOrLineLeft
 ```cj
 PageDownOrPageRight
 ```
-<h3 id="PageUpOrPageLeft">PageUpOrPageLeft</h3>
+<h3 id="pageuporpageleft">PageUpOrPageLeft</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ PageDownOrPageRight
 ```cj
 PageUpOrPageLeft
 ```
-<h3 id="ThumbPosition">ThumbPosition</h3>
+<h3 id="thumbposition">ThumbPosition</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ PageUpOrPageLeft
 ```cj
 ThumbPosition
 ```
-<h3 id="ThumbTrack">ThumbTrack</h3>
+<h3 id="thumbtrack">ThumbTrack</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ ThumbPosition
 ```cj
 ThumbTrack
 ```
-<h3 id="TopOrLeft">TopOrLeft</h3>
+<h3 id="toporleft">TopOrLeft</h3>
 
 
 - 代码

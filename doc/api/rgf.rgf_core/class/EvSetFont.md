@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvSetFont">class EvSetFont</h2>
+<h2 id="class-evsetfont">class EvSetFont</h2>
 
 设置字体 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvSetFont <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

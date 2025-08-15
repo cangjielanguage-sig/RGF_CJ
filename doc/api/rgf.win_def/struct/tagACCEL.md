@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagACCEL">struct tagACCEL</h2>
+<h2 id="struct-tagaccel">struct tagACCEL</h2>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 接口
 
-<h2 id="interface-ICreater">interface ICreater</h2>
+<h2 id="interface-icreater">interface ICreater</h2>
 
 设备相关资源创建者接口
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public interface ICreater
 ```
-<h3 id="func-createBitmapInt32Int32">func createBitmap(Int32,Int32)</h3>
+<h3 id="func-createbitmapint32int32">func createBitmap(Int32,Int32)</h3>
 
 创建位图
 - 参数
@@ -27,7 +27,7 @@ public interface ICreater
 ```cj
 func createBitmap(width: Int32, height: Int32): Bitmap
 ```
-<h3 id="func-createBitmapSize">func createBitmap(Size)</h3>
+<h3 id="func-createbitmapsize">func createBitmap(Size)</h3>
 
 创建位图
 - 参数
@@ -45,7 +45,7 @@ func createBitmap(width: Int32, height: Int32): Bitmap
 ```cj
 func createBitmap(size: Size): Bitmap
 ```
-<h3 id="func-createBitmapBitmapInt32Int32">func createBitmap(Bitmap,Int32,Int32)</h3>
+<h3 id="func-createbitmapbitmapint32int32">func createBitmap(Bitmap,Int32,Int32)</h3>
 
 创建位图
 - 参数
@@ -60,7 +60,7 @@ func createBitmap(size: Size): Bitmap
 ```cj
 func createBitmap(ref: Bitmap, width: Int32, height: Int32): ICreater
 ```
-<h3 id="func-createBitmapBitmapSize">func createBitmap(Bitmap,Size)</h3>
+<h3 id="func-createbitmapbitmapsize">func createBitmap(Bitmap,Size)</h3>
 
 创建位图
 - 参数
@@ -74,7 +74,7 @@ func createBitmap(ref: Bitmap, width: Int32, height: Int32): ICreater
 ```cj
 func createBitmap(ref: Bitmap, size: Size): ICreater
 ```
-<h3 id="func-createBitmapBrushImage">func createBitmapBrush(Image)</h3>
+<h3 id="func-createbitmapbrushimage">func createBitmapBrush(Image)</h3>
 
 创建位图画刷
 - 参数
@@ -92,7 +92,7 @@ func createBitmap(ref: Bitmap, size: Size): ICreater
 ```cj
 func createBitmapBrush(img: Image): BitmapBrush
 ```
-<h3 id="func-createBitmapBrushBitmapBrushImage">func createBitmapBrush(BitmapBrush,Image)</h3>
+<h3 id="func-createbitmapbrushbitmapbrushimage">func createBitmapBrush(BitmapBrush,Image)</h3>
 
 创建位图画刷
 - 参数
@@ -106,7 +106,7 @@ func createBitmapBrush(img: Image): BitmapBrush
 ```cj
 func createBitmapBrush(ref: BitmapBrush, img: Image): ICreater
 ```
-<h3 id="func-createBitmapFromFileString">func createBitmapFromFile(String)</h3>
+<h3 id="func-createbitmapfromfilestring">func createBitmapFromFile(String)</h3>
 
 创建位图(从文件)
 - 参数
@@ -124,7 +124,7 @@ func createBitmapBrush(ref: BitmapBrush, img: Image): ICreater
 ```cj
 func createBitmapFromFile(uri: String): Bitmap
 ```
-<h3 id="func-createBitmapFromFileBitmapString">func createBitmapFromFile(Bitmap,String)</h3>
+<h3 id="func-createbitmapfromfilebitmapstring">func createBitmapFromFile(Bitmap,String)</h3>
 
 创建位图(从文件)
 - 参数
@@ -138,7 +138,7 @@ func createBitmapFromFile(uri: String): Bitmap
 ```cj
 func createBitmapFromFile(ref: Bitmap, uri: String): ICreater
 ```
-<h3 id="func-createBitmapFromMemoryMemBitmap">func createBitmapFromMemory(MemBitmap)</h3>
+<h3 id="func-createbitmapfrommemorymembitmap">func createBitmapFromMemory(MemBitmap)</h3>
 
 创建位图(从内存位图)
 - 参数
@@ -156,7 +156,7 @@ func createBitmapFromFile(ref: Bitmap, uri: String): ICreater
 ```cj
 func createBitmapFromMemory(pMemBmp: MemBitmap): Bitmap
 ```
-<h3 id="func-createBitmapFromMemoryBitmapMemBitmap">func createBitmapFromMemory(Bitmap,MemBitmap)</h3>
+<h3 id="func-createbitmapfrommemorybitmapmembitmap">func createBitmapFromMemory(Bitmap,MemBitmap)</h3>
 
 创建位图(从内存位图)
 - 参数
@@ -170,7 +170,7 @@ func createBitmapFromMemory(pMemBmp: MemBitmap): Bitmap
 ```cj
 func createBitmapFromMemory(ref: Bitmap, pMemBmp: MemBitmap): ICreater
 ```
-<h3 id="func-createLayerInt32Int32">func createLayer(Int32,Int32)</h3>
+<h3 id="func-createlayerint32int32">func createLayer(Int32,Int32)</h3>
 
 创建图层
 - 参数
@@ -189,7 +189,7 @@ func createBitmapFromMemory(ref: Bitmap, pMemBmp: MemBitmap): ICreater
 ```cj
 func createLayer(width: Int32, height: Int32): Layer
 ```
-<h3 id="func-createLayerSize">func createLayer(Size)</h3>
+<h3 id="func-createlayersize">func createLayer(Size)</h3>
 
 创建图层
 - 参数
@@ -207,7 +207,7 @@ func createLayer(width: Int32, height: Int32): Layer
 ```cj
 func createLayer(size: Size): Layer
 ```
-<h3 id="func-createLayerLayerInt32Int32">func createLayer(Layer,Int32,Int32)</h3>
+<h3 id="func-createlayerlayerint32int32">func createLayer(Layer,Int32,Int32)</h3>
 
 创建图层
 - 参数
@@ -222,7 +222,7 @@ func createLayer(size: Size): Layer
 ```cj
 func createLayer(ref: Layer, width: Int32, height: Int32): ICreater
 ```
-<h3 id="func-createLayerLayerSize">func createLayer(Layer,Size)</h3>
+<h3 id="func-createlayerlayersize">func createLayer(Layer,Size)</h3>
 
 创建图层
 - 参数
@@ -236,7 +236,7 @@ func createLayer(ref: Layer, width: Int32, height: Int32): ICreater
 ```cj
 func createLayer(ref: Layer, size: Size): ICreater
 ```
-<h3 id="func-createLinearGradientBrushColorColorFPointFPointArrayColorPctBool">func createLinearGradientBrush(Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
+<h3 id="func-createlineargradientbrushcolorcolorfpointfpointarraycolorpctbool">func createLinearGradientBrush(Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
 
 创建线性渐变画刷
 - 参数
@@ -259,7 +259,7 @@ func createLayer(ref: Layer, size: Size): ICreater
 ```cj
 func createLinearGradientBrush(startColor: Color, endColor: Color, startPoint: FPoint, endPoint: FPoint, midPctColor!: Array < ColorPct >, useGammaCorrection!: Bool): LinearGradientBrush
 ```
-<h3 id="func-createLinearGradientBrushLinearGradientBrushColorColorFPointFPointArrayColorPctBool">func createLinearGradientBrush(LinearGradientBrush,Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
+<h3 id="func-createlineargradientbrushlineargradientbrushcolorcolorfpointfpointarraycolorpctbool">func createLinearGradientBrush(LinearGradientBrush,Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
 
 创建线性渐变画刷
 - 参数
@@ -278,7 +278,7 @@ func createLinearGradientBrush(startColor: Color, endColor: Color, startPoint: F
 ```cj
 func createLinearGradientBrush(ref: LinearGradientBrush, startColor: Color, endColor: Color, startPoint: FPoint, endPoint: FPoint, midPctColor!: Array < ColorPct >, useGammaCorrection!: Bool): ICreater
 ```
-<h3 id="func-createPath">func createPath()</h3>
+<h3 id="func-createpath">func createPath()</h3>
 
 创建路径
 - 返回
@@ -291,7 +291,7 @@ func createLinearGradientBrush(ref: LinearGradientBrush, startColor: Color, endC
 ```cj
 func createPath(): Path
 ```
-<h3 id="func-createPathPath">func createPath(Path)</h3>
+<h3 id="func-createpathpath">func createPath(Path)</h3>
 
 创建路径
 - 参数
@@ -304,7 +304,7 @@ func createPath(): Path
 ```cj
 func createPath(ref: Path): ICreater
 ```
-<h3 id="func-createSolidColorBrushFloat32Float32Float32Float32Float32">func createSolidColorBrush(Float32,Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-createsolidcolorbrushfloat32float32float32float32float32">func createSolidColorBrush(Float32,Float32,Float32,Float32,Float32)</h3>
 
 创建纯色画刷
 - 参数
@@ -326,7 +326,7 @@ func createPath(ref: Path): ICreater
 ```cj
 func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width: Float32): SolidColorBrush
 ```
-<h3 id="func-createSolidColorBrushColorFloat32">func createSolidColorBrush(Color,Float32)</h3>
+<h3 id="func-createsolidcolorbrushcolorfloat32">func createSolidColorBrush(Color,Float32)</h3>
 
 创建纯色画刷
 - 参数
@@ -345,7 +345,7 @@ func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width
 ```cj
 func createSolidColorBrush(color: Color, width: Float32): SolidColorBrush
 ```
-<h3 id="func-createSolidColorBrushSolidColorBrushFloat32Float32Float32Float32Float32">func createSolidColorBrush(SolidColorBrush,Float32,Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-createsolidcolorbrushsolidcolorbrushfloat32float32float32float32float32">func createSolidColorBrush(SolidColorBrush,Float32,Float32,Float32,Float32,Float32)</h3>
 
 创建纯色画刷
 - 参数
@@ -363,7 +363,7 @@ func createSolidColorBrush(color: Color, width: Float32): SolidColorBrush
 ```cj
 func createSolidColorBrush(ref: SolidColorBrush, r: Float32, g: Float32, b: Float32, a: Float32, width: Float32): ICreater
 ```
-<h3 id="func-createSolidColorBrushSolidColorBrushColorFloat32">func createSolidColorBrush(SolidColorBrush,Color,Float32)</h3>
+<h3 id="func-createsolidcolorbrushsolidcolorbrushcolorfloat32">func createSolidColorBrush(SolidColorBrush,Color,Float32)</h3>
 
 创建纯色画刷
 - 参数
@@ -378,7 +378,7 @@ func createSolidColorBrush(ref: SolidColorBrush, r: Float32, g: Float32, b: Floa
 ```cj
 func createSolidColorBrush(ref: SolidColorBrush, color: Color, width: Float32): ICreater
 ```
-<h3 id="func-createStrokeStyleCapStyleCapStyleCapStyleLineJoinFloat32DashStyleFloat32ArrayFloat32">func createStrokeStyle(CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
+<h3 id="func-createstrokestylecapstylecapstylecapstylelinejoinfloat32dashstylefloat32arrayfloat32">func createStrokeStyle(CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
 
 创建线段风格
 - 参数
@@ -403,7 +403,7 @@ func createSolidColorBrush(ref: SolidColorBrush, color: Color, width: Float32): 
 ```cj
 func createStrokeStyle(startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyle, lineJoin!: LineJoin, miterLimit!: Float32, dashStyle!: DashStyle, dashOffset!: Float32, dashes!: Array < Float32 >): StrokeStyle
 ```
-<h3 id="func-createStrokeStyleStrokeStyleCapStyleCapStyleCapStyleLineJoinFloat32DashStyleFloat32ArrayFloat32">func createStrokeStyle(StrokeStyle,CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
+<h3 id="func-createstrokestylestrokestylecapstylecapstylecapstylelinejoinfloat32dashstylefloat32arrayfloat32">func createStrokeStyle(StrokeStyle,CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
 
 创建线段风格
 - 参数
@@ -424,7 +424,7 @@ func createStrokeStyle(startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyl
 ```cj
 func createStrokeStyle(ref: StrokeStyle, startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyle, lineJoin!: LineJoin, miterLimit!: Float32, dashStyle!: DashStyle, dashOffset!: Float32, dashes!: Array < Float32 >): ICreater
 ```
-<h3 id="func-createTextCoreFloat32Float32Float32RenderingMode">func createTextCore(Float32,Float32,Float32,RenderingMode)</h3>
+<h3 id="func-createtextcorefloat32float32float32renderingmode">func createTextCore(Float32,Float32,Float32,RenderingMode)</h3>
 
 创建文本核心
 - 参数
@@ -445,7 +445,7 @@ func createStrokeStyle(ref: StrokeStyle, startCap!: CapStyle, endCap!: CapStyle,
 ```cj
 func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!: Float32, renderingMode!: RenderingMode): TextCore
 ```
-<h3 id="func-createTextCoreTextCoreFloat32Float32Float32RenderingMode">func createTextCore(TextCore,Float32,Float32,Float32,RenderingMode)</h3>
+<h3 id="func-createtextcoretextcorefloat32float32float32renderingmode">func createTextCore(TextCore,Float32,Float32,Float32,RenderingMode)</h3>
 
 创建文本核心
 - 参数
@@ -462,7 +462,7 @@ func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!
 ```cj
 func createTextCore(ref: TextCore, gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!: Float32, renderingMode!: RenderingMode): ICreater
 ```
-<h3 id="func-createTextFormatFloat32StringStringFontWeightFontStyleFontStretch">func createTextFormat(Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
+<h3 id="func-createtextformatfloat32stringstringfontweightfontstylefontstretch">func createTextFormat(Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
 
 创建文本格式
 - 参数
@@ -485,7 +485,7 @@ func createTextCore(ref: TextCore, gamma!: Float32, enhancedContrast!: Float32, 
 ```cj
 func createTextFormat(size: Float32, familyName!: String, locale!: String, weight!: FontWeight, style!: FontStyle, stretch!: FontStretch): TextFormat
 ```
-<h3 id="func-createTextFormatTextFormatFloat32StringStringFontWeightFontStyleFontStretch">func createTextFormat(TextFormat,Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
+<h3 id="func-createtextformattextformatfloat32stringstringfontweightfontstylefontstretch">func createTextFormat(TextFormat,Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
 
 创建文本格式
 - 参数
@@ -504,7 +504,7 @@ func createTextFormat(size: Float32, familyName!: String, locale!: String, weigh
 ```cj
 func createTextFormat(ref: TextFormat, size: Float32, familyName!: String, locale!: String, weight!: FontWeight, style!: FontStyle, stretch!: FontStretch): ICreater
 ```
-<h3 id="func-createTextInlineObjectFloat32Float32Float32Float32Image">func createTextInlineObject(Float32,Float32,Float32,Float32,Image)</h3>
+<h3 id="func-createtextinlineobjectfloat32float32float32float32image">func createTextInlineObject(Float32,Float32,Float32,Float32,Image)</h3>
 
 创建文本行内对象
 - 参数
@@ -526,7 +526,7 @@ func createTextFormat(ref: TextFormat, size: Float32, familyName!: String, local
 ```cj
 func createTextInlineObject(x: Float32, y: Float32, width: Float32, height: Float32, img: Image): TextInlineObj
 ```
-<h3 id="func-createTextInlineObjectFRectImage">func createTextInlineObject(FRect,Image)</h3>
+<h3 id="func-createtextinlineobjectfrectimage">func createTextInlineObject(FRect,Image)</h3>
 
 创建文本行内对象
 - 参数
@@ -545,7 +545,7 @@ func createTextInlineObject(x: Float32, y: Float32, width: Float32, height: Floa
 ```cj
 func createTextInlineObject(rect: FRect, img: Image): TextInlineObj
 ```
-<h3 id="func-createTextInlineObjectRectImage">func createTextInlineObject(Rect,Image)</h3>
+<h3 id="func-createtextinlineobjectrectimage">func createTextInlineObject(Rect,Image)</h3>
 
 创建文本行内对象
 - 参数
@@ -564,7 +564,7 @@ func createTextInlineObject(rect: FRect, img: Image): TextInlineObj
 ```cj
 func createTextInlineObject(rect: Rect, img: Image): TextInlineObj
 ```
-<h3 id="func-createTextInlineObjectTextInlineObjFloat32Float32Float32Float32Image">func createTextInlineObject(TextInlineObj,Float32,Float32,Float32,Float32,Image)</h3>
+<h3 id="func-createtextinlineobjecttextinlineobjfloat32float32float32float32image">func createTextInlineObject(TextInlineObj,Float32,Float32,Float32,Float32,Image)</h3>
 
 创建文本行内对象
 - 参数
@@ -582,7 +582,7 @@ func createTextInlineObject(rect: Rect, img: Image): TextInlineObj
 ```cj
 func createTextInlineObject(ref: TextInlineObj, x: Float32, y: Float32, width: Float32, height: Float32, img: Image): ICreater
 ```
-<h3 id="func-createTextInlineObjectTextInlineObjFRectImage">func createTextInlineObject(TextInlineObj,FRect,Image)</h3>
+<h3 id="func-createtextinlineobjecttextinlineobjfrectimage">func createTextInlineObject(TextInlineObj,FRect,Image)</h3>
 
 创建文本行内对象
 - 参数
@@ -597,7 +597,7 @@ func createTextInlineObject(ref: TextInlineObj, x: Float32, y: Float32, width: F
 ```cj
 func createTextInlineObject(ref: TextInlineObj, rect: FRect, img: Image): ICreater
 ```
-<h3 id="func-createTextInlineObjectTextInlineObjRectImage">func createTextInlineObject(TextInlineObj,Rect,Image)</h3>
+<h3 id="func-createtextinlineobjecttextinlineobjrectimage">func createTextInlineObject(TextInlineObj,Rect,Image)</h3>
 
 创建文本行内对象
 - 参数
@@ -612,7 +612,7 @@ func createTextInlineObject(ref: TextInlineObj, rect: FRect, img: Image): ICreat
 ```cj
 func createTextInlineObject(ref: TextInlineObj, rect: Rect, img: Image): ICreater
 ```
-<h3 id="func-createTextLayoutStringTextFormatFloat32Float32">func createTextLayout(String,TextFormat,Float32,Float32)</h3>
+<h3 id="func-createtextlayoutstringtextformatfloat32float32">func createTextLayout(String,TextFormat,Float32,Float32)</h3>
 
 创建文本布局
 - 参数
@@ -633,7 +633,7 @@ func createTextInlineObject(ref: TextInlineObj, rect: Rect, img: Image): ICreate
 ```cj
 func createTextLayout(string: String, format: TextFormat, maxWidth: Float32, maxHeight: Float32): TextLayout
 ```
-<h3 id="func-createTextLayoutStringTextFormatSize">func createTextLayout(String,TextFormat,Size)</h3>
+<h3 id="func-createtextlayoutstringtextformatsize">func createTextLayout(String,TextFormat,Size)</h3>
 
 创建文本布局
 - 参数
@@ -653,7 +653,7 @@ func createTextLayout(string: String, format: TextFormat, maxWidth: Float32, max
 ```cj
 func createTextLayout(string: String, format: TextFormat, maxSize: Size): TextLayout
 ```
-<h3 id="func-createTextLayoutTextLayoutStringTextFormatFloat32Float32">func createTextLayout(TextLayout,String,TextFormat,Float32,Float32)</h3>
+<h3 id="func-createtextlayouttextlayoutstringtextformatfloat32float32">func createTextLayout(TextLayout,String,TextFormat,Float32,Float32)</h3>
 
 创建文本布局
 - 参数
@@ -670,7 +670,7 @@ func createTextLayout(string: String, format: TextFormat, maxSize: Size): TextLa
 ```cj
 func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxWidth: Float32, maxHeight: Float32): ICreater
 ```
-<h3 id="func-createTextLayoutTextLayoutStringTextFormatSize">func createTextLayout(TextLayout,String,TextFormat,Size)</h3>
+<h3 id="func-createtextlayouttextlayoutstringtextformatsize">func createTextLayout(TextLayout,String,TextFormat,Size)</h3>
 
 创建文本布局
 - 参数
@@ -686,7 +686,7 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxWi
 ```cj
 func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSize: Size): ICreater
 ```
-<h3 id="func-resetLayerSizeLayerInt32Int32Bool">func resetLayerSize(Layer,Int32,Int32,Bool)</h3>
+<h3 id="func-resetlayersizelayerint32int32bool">func resetLayerSize(Layer,Int32,Int32,Bool)</h3>
 
 重置图层尺寸
 - 参数
@@ -707,7 +707,7 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSi
 ```cj
 func resetLayerSize(layer: Layer, width: Int32, height: Int32, copyBitmap!: Bool): Bool
 ```
-<h3 id="func-resetLayerSizeLayerSizeBool">func resetLayerSize(Layer,Size,Bool)</h3>
+<h3 id="func-resetlayersizelayersizebool">func resetLayerSize(Layer,Size,Bool)</h3>
 
 重置图层尺寸
 - 参数

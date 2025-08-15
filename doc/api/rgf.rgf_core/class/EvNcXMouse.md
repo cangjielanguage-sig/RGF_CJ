@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvNcXMouse">class EvNcXMouse</h2>
+<h2 id="class-evncxmouse">class EvNcXMouse</h2>
 
 非客户区X鼠标操作 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvNcXMouse <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -40,7 +40,7 @@ public let key: EmKey
 ```cj
 public let point: Point
 ```
-<h3 id="let-xButton">let xButton</h3>
+<h3 id="let-xbutton">let xButton</h3>
 
 
 - 代码

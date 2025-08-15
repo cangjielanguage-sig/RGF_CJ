@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvUIState">class EvUIState</h2>
+<h2 id="class-evuistate">class EvUIState</h2>
 
 修改用户界面状态 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvUIState <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -32,7 +32,7 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```cj
 public let action: UInt32
 ```
-<h3 id="let-uiElement">let uiElement</h3>
+<h3 id="let-uielement">let uiElement</h3>
 
 
 - 代码

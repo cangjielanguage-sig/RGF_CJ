@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmClipboardFormat">enum EmClipboardFormat</h2>
+<h2 id="enum-emclipboardformat">enum EmClipboardFormat</h2>
 
 剪贴板内容类型
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmClipboardFormat
 ```
-<h3 id="func-=EmClipboardFormat">func !=(EmClipboardFormat)</h3>
+<h3 id="func-=emclipboardformat">func !=(EmClipboardFormat)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmClipboardFormat
 ```cj
 public operator func !=(right: EmClipboardFormat): Bool
 ```
-<h3 id="func-==EmClipboardFormat">func ==(EmClipboardFormat)</h3>
+<h3 id="func-==emclipboardformat">func ==(EmClipboardFormat)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmClipboardFormat): Bool
 ```cj
 public operator func ==(right: EmClipboardFormat): Bool
 ```
-<h3 id="func-e2NumEmClipboardFormat">func e2Num(EmClipboardFormat)</h3>
+<h3 id="func-e2numemclipboardformat">func e2Num(EmClipboardFormat)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmClipboardFormat): Bool
 ```cj
 public const static func e2Num(tk: EmClipboardFormat): UInt16
 ```
-<h3 id="func-num2eUInt16">func num2e(UInt16)</h3>
+<h3 id="func-num2euint16">func num2e(UInt16)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmClipboardFormat): UInt16
 ```cj
 public const static func num2e(num: UInt16): EmClipboardFormat
 ```
-<h3 id="Bitmap">Bitmap</h3>
+<h3 id="bitmap">Bitmap</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt16): EmClipboardFormat
 ```cj
 Bitmap
 ```
-<h3 id="Dib">Dib</h3>
+<h3 id="dib">Dib</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Bitmap
 ```cj
 Dib
 ```
-<h3 id="DibV5">DibV5</h3>
+<h3 id="dibv5">DibV5</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ Dib
 ```cj
 DibV5
 ```
-<h3 id="Dif">Dif</h3>
+<h3 id="dif">Dif</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ DibV5
 ```cj
 Dif
 ```
-<h3 id="DspBitmap">DspBitmap</h3>
+<h3 id="dspbitmap">DspBitmap</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ Dif
 ```cj
 DspBitmap
 ```
-<h3 id="DspEnhMetafile">DspEnhMetafile</h3>
+<h3 id="dspenhmetafile">DspEnhMetafile</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ DspBitmap
 ```cj
 DspEnhMetafile
 ```
-<h3 id="DspMetafilePict">DspMetafilePict</h3>
+<h3 id="dspmetafilepict">DspMetafilePict</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ DspEnhMetafile
 ```cj
 DspMetafilePict
 ```
-<h3 id="DspText">DspText</h3>
+<h3 id="dsptext">DspText</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ DspMetafilePict
 ```cj
 DspText
 ```
-<h3 id="EnhMetafile">EnhMetafile</h3>
+<h3 id="enhmetafile">EnhMetafile</h3>
 
 
 - 代码
@@ -132,7 +132,7 @@ DspText
 ```cj
 EnhMetafile
 ```
-<h3 id="GdiObjFirst">GdiObjFirst</h3>
+<h3 id="gdiobjfirst">GdiObjFirst</h3>
 
 
 - 代码
@@ -140,7 +140,7 @@ EnhMetafile
 ```cj
 GdiObjFirst
 ```
-<h3 id="GdiObjLast">GdiObjLast</h3>
+<h3 id="gdiobjlast">GdiObjLast</h3>
 
 
 - 代码
@@ -148,7 +148,7 @@ GdiObjFirst
 ```cj
 GdiObjLast
 ```
-<h3 id="Hdrop">Hdrop</h3>
+<h3 id="hdrop">Hdrop</h3>
 
 
 - 代码
@@ -156,7 +156,7 @@ GdiObjLast
 ```cj
 Hdrop
 ```
-<h3 id="Locale">Locale</h3>
+<h3 id="locale">Locale</h3>
 
 
 - 代码
@@ -164,7 +164,7 @@ Hdrop
 ```cj
 Locale
 ```
-<h3 id="MetafilePict">MetafilePict</h3>
+<h3 id="metafilepict">MetafilePict</h3>
 
 
 - 代码
@@ -172,7 +172,7 @@ Locale
 ```cj
 MetafilePict
 ```
-<h3 id="OemText">OemText</h3>
+<h3 id="oemtext">OemText</h3>
 
 
 - 代码
@@ -180,7 +180,7 @@ MetafilePict
 ```cj
 OemText
 ```
-<h3 id="OwnerDisplay">OwnerDisplay</h3>
+<h3 id="ownerdisplay">OwnerDisplay</h3>
 
 
 - 代码
@@ -188,7 +188,7 @@ OemText
 ```cj
 OwnerDisplay
 ```
-<h3 id="Palette">Palette</h3>
+<h3 id="palette">Palette</h3>
 
 
 - 代码
@@ -196,7 +196,7 @@ OwnerDisplay
 ```cj
 Palette
 ```
-<h3 id="PenData">PenData</h3>
+<h3 id="pendata">PenData</h3>
 
 
 - 代码
@@ -204,7 +204,7 @@ Palette
 ```cj
 PenData
 ```
-<h3 id="PrivateFirst">PrivateFirst</h3>
+<h3 id="privatefirst">PrivateFirst</h3>
 
 
 - 代码
@@ -212,7 +212,7 @@ PenData
 ```cj
 PrivateFirst
 ```
-<h3 id="PrivateLast">PrivateLast</h3>
+<h3 id="privatelast">PrivateLast</h3>
 
 
 - 代码
@@ -220,7 +220,7 @@ PrivateFirst
 ```cj
 PrivateLast
 ```
-<h3 id="Riff">Riff</h3>
+<h3 id="riff">Riff</h3>
 
 
 - 代码
@@ -228,7 +228,7 @@ PrivateLast
 ```cj
 Riff
 ```
-<h3 id="Sylk">Sylk</h3>
+<h3 id="sylk">Sylk</h3>
 
 
 - 代码
@@ -236,7 +236,7 @@ Riff
 ```cj
 Sylk
 ```
-<h3 id="Text">Text</h3>
+<h3 id="text">Text</h3>
 
 
 - 代码
@@ -244,7 +244,7 @@ Sylk
 ```cj
 Text
 ```
-<h3 id="Tiff">Tiff</h3>
+<h3 id="tiff">Tiff</h3>
 
 
 - 代码
@@ -252,7 +252,7 @@ Text
 ```cj
 Tiff
 ```
-<h3 id="UnicodeText">UnicodeText</h3>
+<h3 id="unicodetext">UnicodeText</h3>
 
 
 - 代码
@@ -260,7 +260,7 @@ Tiff
 ```cj
 UnicodeText
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码
@@ -268,7 +268,7 @@ UnicodeText
 ```cj
 Unknow
 ```
-<h3 id="Wave">Wave</h3>
+<h3 id="wave">Wave</h3>
 
 
 - 代码

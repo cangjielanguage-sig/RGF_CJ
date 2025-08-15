@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvUnInitMenuPopup">class EvUnInitMenuPopup</h2>
+<h2 id="class-evuninitmenupopup">class EvUnInitMenuPopup</h2>
 
 下拉菜单或子菜单已销毁 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvUnInitMenuPopup <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

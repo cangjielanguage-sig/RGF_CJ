@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvImeComposition">class EvImeComposition</h2>
+<h2 id="class-evimecomposition">class EvImeComposition</h2>
 
 输入法IME组合窗 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvImeComposition <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvImeComposition <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-dbcsChar">let dbcsChar</h3>
+<h3 id="let-dbcschar">let dbcsChar</h3>
 
 DBCS 字符
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvDwmSendIconicThumbnail">class EvDwmSendIconicThumbnail</h2>
+<h2 id="class-evdwmsendiconicthumbnail">class EvDwmSendIconicThumbnail</h2>
 
 DWM获取缩略图 - 事件参数
 - 代码
@@ -8,7 +8,7 @@ DWM获取缩略图 - 事件参数
 ```cj
 public open class EvDwmSendIconicThumbnail <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

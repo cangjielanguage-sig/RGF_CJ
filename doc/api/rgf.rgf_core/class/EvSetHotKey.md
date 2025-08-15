@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvSetHotKey">class EvSetHotKey</h2>
+<h2 id="class-evsethotkey">class EvSetHotKey</h2>
 
 设置热键 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvSetHotKey <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 Shift 键 是否按下
 - 参数

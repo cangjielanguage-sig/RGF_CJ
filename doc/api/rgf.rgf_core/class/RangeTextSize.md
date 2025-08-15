@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RangeTextSize">class RangeTextSize</h2>
+<h2 id="class-rangetextsize">class RangeTextSize</h2>
 
 局部文本大小
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RangeTextSize
 ```
-<h3 id="func-initFloat32TextRange">func init(Float32,TextRange)</h3>
+<h3 id="func-initfloat32textrange">func init(Float32,TextRange)</h3>
 
 
 - 参数

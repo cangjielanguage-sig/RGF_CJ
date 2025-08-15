@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagWINDOWPOS">struct tagWINDOWPOS</h2>
+<h2 id="struct-tagwindowpos">struct tagWINDOWPOS</h2>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var flags: UINT = 0
 ```cj
 public var hwnd: HWND = HWND()
 ```
-<h3 id="var-hwndInsertAfter">var hwndInsertAfter</h3>
+<h3 id="var-hwndinsertafter">var hwndInsertAfter</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmSysCommand">enum EmSysCommand</h2>
+<h2 id="enum-emsyscommand">enum EmSysCommand</h2>
 
 系统命令
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmSysCommand
 ```
-<h3 id="func-=EmSysCommand">func !=(EmSysCommand)</h3>
+<h3 id="func-=emsyscommand">func !=(EmSysCommand)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmSysCommand
 ```cj
 public operator func !=(right: EmSysCommand): Bool
 ```
-<h3 id="func-==EmSysCommand">func ==(EmSysCommand)</h3>
+<h3 id="func-==emsyscommand">func ==(EmSysCommand)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmSysCommand): Bool
 ```cj
 public operator func ==(right: EmSysCommand): Bool
 ```
-<h3 id="func-e2NumEmSysCommand">func e2Num(EmSysCommand)</h3>
+<h3 id="func-e2numemsyscommand">func e2Num(EmSysCommand)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmSysCommand): Bool
 ```cj
 public const static func e2Num(tk: EmSysCommand): UInt16
 ```
-<h3 id="func-num2eUInt16">func num2e(UInt16)</h3>
+<h3 id="func-num2euint16">func num2e(UInt16)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmSysCommand): UInt16
 ```cj
 public const static func num2e(num: UInt16): EmSysCommand
 ```
-<h3 id="Arrange">Arrange</h3>
+<h3 id="arrange">Arrange</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt16): EmSysCommand
 ```cj
 Arrange
 ```
-<h3 id="Close">Close</h3>
+<h3 id="close">Close</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Arrange
 ```cj
 Close
 ```
-<h3 id="ContextHelp">ContextHelp</h3>
+<h3 id="contexthelp">ContextHelp</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ Close
 ```cj
 ContextHelp
 ```
-<h3 id="Default">Default</h3>
+<h3 id="default">Default</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ ContextHelp
 ```cj
 Default
 ```
-<h3 id="HScroll">HScroll</h3>
+<h3 id="hscroll">HScroll</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ Default
 ```cj
 HScroll
 ```
-<h3 id="HotKey">HotKey</h3>
+<h3 id="hotkey">HotKey</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ HScroll
 ```cj
 HotKey
 ```
-<h3 id="KeyMenu">KeyMenu</h3>
+<h3 id="keymenu">KeyMenu</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ HotKey
 ```cj
 KeyMenu
 ```
-<h3 id="Maximize">Maximize</h3>
+<h3 id="maximize">Maximize</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ KeyMenu
 ```cj
 Maximize
 ```
-<h3 id="Minimize">Minimize</h3>
+<h3 id="minimize">Minimize</h3>
 
 
 - 代码
@@ -132,7 +132,7 @@ Maximize
 ```cj
 Minimize
 ```
-<h3 id="MonitorPower">MonitorPower</h3>
+<h3 id="monitorpower">MonitorPower</h3>
 
 
 - 代码
@@ -140,7 +140,7 @@ Minimize
 ```cj
 MonitorPower
 ```
-<h3 id="MouseMenu">MouseMenu</h3>
+<h3 id="mousemenu">MouseMenu</h3>
 
 
 - 代码
@@ -148,7 +148,7 @@ MonitorPower
 ```cj
 MouseMenu
 ```
-<h3 id="Move">Move</h3>
+<h3 id="move">Move</h3>
 
 
 - 代码
@@ -156,7 +156,7 @@ MouseMenu
 ```cj
 Move
 ```
-<h3 id="NextWindow">NextWindow</h3>
+<h3 id="nextwindow">NextWindow</h3>
 
 
 - 代码
@@ -164,7 +164,7 @@ Move
 ```cj
 NextWindow
 ```
-<h3 id="PrevWindow">PrevWindow</h3>
+<h3 id="prevwindow">PrevWindow</h3>
 
 
 - 代码
@@ -172,7 +172,7 @@ NextWindow
 ```cj
 PrevWindow
 ```
-<h3 id="Restore">Restore</h3>
+<h3 id="restore">Restore</h3>
 
 
 - 代码
@@ -180,7 +180,7 @@ PrevWindow
 ```cj
 Restore
 ```
-<h3 id="ScreenSave">ScreenSave</h3>
+<h3 id="screensave">ScreenSave</h3>
 
 
 - 代码
@@ -188,7 +188,7 @@ Restore
 ```cj
 ScreenSave
 ```
-<h3 id="Separator">Separator</h3>
+<h3 id="separator">Separator</h3>
 
 
 - 代码
@@ -196,7 +196,7 @@ ScreenSave
 ```cj
 Separator
 ```
-<h3 id="Size">Size</h3>
+<h3 id="size">Size</h3>
 
 
 - 代码
@@ -204,7 +204,7 @@ Separator
 ```cj
 Size
 ```
-<h3 id="TaskList">TaskList</h3>
+<h3 id="tasklist">TaskList</h3>
 
 
 - 代码
@@ -212,7 +212,7 @@ Size
 ```cj
 TaskList
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码
@@ -220,7 +220,7 @@ TaskList
 ```cj
 Unknow
 ```
-<h3 id="VScroll">VScroll</h3>
+<h3 id="vscroll">VScroll</h3>
 
 
 - 代码

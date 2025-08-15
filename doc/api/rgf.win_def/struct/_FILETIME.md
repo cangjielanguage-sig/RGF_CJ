@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-_FILETIME">struct _FILETIME</h2>
+<h2 id="struct-_filetime">struct _FILETIME</h2>
 
 
 - 代码

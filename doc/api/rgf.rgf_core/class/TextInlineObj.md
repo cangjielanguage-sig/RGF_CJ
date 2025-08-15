@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-TextInlineObj">class TextInlineObj</h2>
+<h2 id="class-textinlineobj">class TextInlineObj</h2>
 
 文本内联对象
 > 设备相关资源

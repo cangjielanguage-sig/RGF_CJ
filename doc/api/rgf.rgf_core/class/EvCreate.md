@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvCreate">class EvCreate</h2>
+<h2 id="class-evcreate">class EvCreate</h2>
 
 创建窗口 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvCreate <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -39,7 +39,7 @@ public let cx: Int32
 ```cj
 public let cy: Int32
 ```
-<h3 id="let-dwExStyle">let dwExStyle</h3>
+<h3 id="let-dwexstyle">let dwExStyle</h3>
 
 
 - 代码
@@ -47,7 +47,7 @@ public let cy: Int32
 ```cj
 public let dwExStyle: UInt32
 ```
-<h3 id="let-hwndParent">let hwndParent</h3>
+<h3 id="let-hwndparent">let hwndParent</h3>
 
 public var lpCreateParams:LPVOID;
 public var hInstance:HINSTANCE;
@@ -57,7 +57,7 @@ public var hMenu:HMENU;
 ```cj
 public let hwndParent: RgfHwnd
 ```
-<h3 id="let-lpszClass">let lpszClass</h3>
+<h3 id="let-lpszclass">let lpszClass</h3>
 
 
 - 代码
@@ -65,7 +65,7 @@ public let hwndParent: RgfHwnd
 ```cj
 public let lpszClass: String
 ```
-<h3 id="let-lpszName">let lpszName</h3>
+<h3 id="let-lpszname">let lpszName</h3>
 
 
 - 代码

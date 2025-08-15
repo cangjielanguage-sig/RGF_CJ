@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-WinMenu">class WinMenu</h2>
+<h2 id="class-winmenu">class WinMenu</h2>
 
 窗口菜单栏
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class WinMenu <: Menu
 ```
-<h3 id="func-createRgfHwnd">func create(RgfHwnd)</h3>
+<h3 id="func-creatergfhwnd">func create(RgfHwnd)</h3>
 
 创建窗口菜单
 - 参数
@@ -26,7 +26,7 @@ public open class WinMenu <: Menu
 ```cj
 public func create(hwnd: RgfHwnd): Bool
 ```
-<h3 id="func-createHWND">func create(HWND)</h3>
+<h3 id="func-createhwnd">func create(HWND)</h3>
 
 创建窗口菜单
 - 参数
@@ -44,7 +44,7 @@ public func create(hwnd: RgfHwnd): Bool
 ```cj
 public func create(hwnd: HWND): Bool
 ```
-<h3 id="func-createWinCore">func create(WinCore)</h3>
+<h3 id="func-createwincore">func create(WinCore)</h3>
 
 创建窗口菜单
 - 参数
@@ -62,7 +62,7 @@ public func create(hwnd: HWND): Bool
 ```cj
 public func create(win: WinCore): Bool
 ```
-<h3 id="func-createPopup">func createPopup()</h3>
+<h3 id="func-createpopup">func createPopup()</h3>
 
 创建弹出式菜单
 - 返回
@@ -75,7 +75,7 @@ public func create(win: WinCore): Bool
 ```cj
 public static func createPopup(): Menu
 ```
-<h3 id="func-drawBar">func drawBar()</h3>
+<h3 id="func-drawbar">func drawBar()</h3>
 
 重绘菜单栏
 - 返回
@@ -88,7 +88,7 @@ public static func createPopup(): Menu
 ```cj
 public func drawBar(): Bool
 ```
-<h3 id="func-getItemRectUInt32">func getItemRect(UInt32)</h3>
+<h3 id="func-getitemrectuint32">func getItemRect(UInt32)</h3>
 
 获取菜单项矩形
 - 参数
@@ -106,7 +106,7 @@ public func drawBar(): Bool
 ```cj
 public func getItemRect(itemPos: UInt32): Option < Rect >
 ```
-<h3 id="func-getSystemRgfHwndBool">func getSystem(RgfHwnd,Bool)</h3>
+<h3 id="func-getsystemrgfhwndbool">func getSystem(RgfHwnd,Bool)</h3>
 
 获取窗口系统菜单
 - 参数
@@ -125,7 +125,7 @@ public func getItemRect(itemPos: UInt32): Option < Rect >
 ```cj
 public static func getSystem(hwnd: RgfHwnd, revert: Bool): Option < Menu >
 ```
-<h3 id="func-getSystemHWNDBool">func getSystem(HWND,Bool)</h3>
+<h3 id="func-getsystemhwndbool">func getSystem(HWND,Bool)</h3>
 
 获取窗口系统菜单
 - 参数
@@ -144,7 +144,7 @@ public static func getSystem(hwnd: RgfHwnd, revert: Bool): Option < Menu >
 ```cj
 public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 ```
-<h3 id="func-getSystemWinCoreBool">func getSystem(WinCore,Bool)</h3>
+<h3 id="func-getsystemwincorebool">func getSystem(WinCore,Bool)</h3>
 
 获取窗口系统菜单
 - 参数
@@ -163,7 +163,7 @@ public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 ```cj
 public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 ```
-<h3 id="func-hiliteItemUInt32BoolBool">func hiliteItem(UInt32,Bool,Bool)</h3>
+<h3 id="func-hiliteitemuint32boolbool">func hiliteItem(UInt32,Bool,Bool)</h3>
 
 突出显示菜单项
 - 参数
@@ -183,7 +183,7 @@ public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 ```cj
 public func hiliteItem(itemId: UInt32, hilite: Bool, useId!: Bool = true): Bool
 ```
-<h3 id="func-itemFromPointPoint">func itemFromPoint(Point)</h3>
+<h3 id="func-itemfrompointpoint">func itemFromPoint(Point)</h3>
 
 获取点位菜单项
 - 参数

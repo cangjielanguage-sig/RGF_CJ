@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvDeviceChange">class EvDeviceChange</h2>
+<h2 id="class-evdevicechange">class EvDeviceChange</h2>
 
 设备变更 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvDeviceChange <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvDeviceChange <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-deviceEvent">let deviceEvent</h3>
+<h3 id="let-deviceevent">let deviceEvent</h3>
 
 
 - 代码

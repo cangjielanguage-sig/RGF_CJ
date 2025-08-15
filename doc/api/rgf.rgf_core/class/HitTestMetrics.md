@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-HitTestMetrics">class HitTestMetrics</h2>
+<h2 id="class-hittestmetrics">class HitTestMetrics</h2>
 
 命中测试度量结果
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class HitTestMetrics
 ```
-<h3 id="func-initUInt32UInt32Float32Float32Float32Float32UInt32Int32Int32">func init(UInt32,UInt32,Float32,Float32,Float32,Float32,UInt32,Int32,Int32)</h3>
+<h3 id="func-inituint32uint32float32float32float32float32uint32int32int32">func init(UInt32,UInt32,Float32,Float32,Float32,Float32,UInt32,Int32,Int32)</h3>
 
 
 - 参数
@@ -29,7 +29,7 @@ public class HitTestMetrics
 ```cj
 public init(textPosition!: UInt32 = 0, length!: UInt32 = 0, left!: Float32 = 0.0, top!: Float32 = 0.0, width!: Float32 = 0.0, height!: Float32 = 0.0, bidiLevel!: UInt32 = 0, isText!: Int32 = 0, isTrimmed!: Int32 = 0)
 ```
-<h3 id="let-bidiLevel">let bidiLevel</h3>
+<h3 id="let-bidilevel">let bidiLevel</h3>
 
 
 - 代码
@@ -45,7 +45,7 @@ public let bidiLevel: UInt32
 ```cj
 public let height: Float32
 ```
-<h3 id="let-isText">let isText</h3>
+<h3 id="let-istext">let isText</h3>
 
 
 - 代码
@@ -53,7 +53,7 @@ public let height: Float32
 ```cj
 public let isText: Int32
 ```
-<h3 id="let-isTrimmed">let isTrimmed</h3>
+<h3 id="let-istrimmed">let isTrimmed</h3>
 
 
 - 代码
@@ -77,7 +77,7 @@ public let left: Float32
 ```cj
 public let length: UInt32
 ```
-<h3 id="let-textPosition">let textPosition</h3>
+<h3 id="let-textposition">let textPosition</h3>
 
 
 - 代码

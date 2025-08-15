@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvEndSession">class EvEndSession</h2>
+<h2 id="class-evendsession">class EvEndSession</h2>
 
 结束会话
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvEndSession <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvEndSession <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-clossApp">let clossApp</h3>
+<h3 id="let-clossapp">let clossApp</h3>
 
 
 如果 wParam 为 TRUE，则必须关闭应用程序。任何数据都应自动保存，而不提示用户。 
@@ -43,7 +43,7 @@ public let clossApp: Bool
 ```cj
 public let critical: Bool
 ```
-<h3 id="let-isEnding">let isEnding</h3>
+<h3 id="let-isending">let isEnding</h3>
 
 如果会话正在结束，则此参数为 TRUE;会话可以在所有应用程序返回处理此消息后的任何时间结束。 否则为 FALSE。
 - 代码
@@ -51,7 +51,7 @@ public let critical: Bool
 ```cj
 public let isEnding: Bool
 ```
-<h3 id="let-loggingOff">let loggingOff</h3>
+<h3 id="let-loggingoff">let loggingOff</h3>
 
 用户正在注销
 - 代码

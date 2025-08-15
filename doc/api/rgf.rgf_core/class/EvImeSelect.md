@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvImeSelect">class EvImeSelect</h2>
+<h2 id="class-evimeselect">class EvImeSelect</h2>
 
 输入法IME选择 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvImeSelect <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-LineSpacingMethod">enum LineSpacingMethod</h2>
+<h2 id="enum-linespacingmethod">enum LineSpacingMethod</h2>
 
 行距模式
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum LineSpacingMethod
 ```
-<h3 id="Default">Default</h3>
+<h3 id="default">Default</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum LineSpacingMethod
 ```cj
 Default
 ```
-<h3 id="Proportional">Proportional</h3>
+<h3 id="proportional">Proportional</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ Default
 ```cj
 Proportional
 ```
-<h3 id="Uniform">Uniform</h3>
+<h3 id="uniform">Uniform</h3>
 
 
 - 代码

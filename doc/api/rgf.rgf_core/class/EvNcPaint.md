@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvNcPaint">class EvNcPaint</h2>
+<h2 id="class-evncpaint">class EvNcPaint</h2>
 
 非客户区绘制 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvNcPaint <: EvCore
 ```
-<h3 id="func-initRgfHwndUInt64Int64">func init(RgfHwnd,UInt64,Int64)</h3>
+<h3 id="func-initrgfhwnduint64int64">func init(RgfHwnd,UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvNcPaint <: EvCore
 ```cj
 public init(hwnd: RgfHwnd, wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcessRgfHwnd">func postProcess(RgfHwnd)</h3>
+<h3 id="func-postprocessrgfhwnd">func postProcess(RgfHwnd)</h3>
 
 
 - 参数

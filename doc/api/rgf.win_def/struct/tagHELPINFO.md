@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagHELPINFO">struct tagHELPINFO</h2>
+<h2 id="struct-taghelpinfo">struct tagHELPINFO</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagHELPINFO
 ```
-<h3 id="var-MousePos">var MousePos</h3>
+<h3 id="var-mousepos">var MousePos</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagHELPINFO
 ```cj
 public var MousePos: POINT = POINT()
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var MousePos: POINT = POINT()
 ```cj
 public var cbSize: UINT = 0
 ```
-<h3 id="var-dwContextId">var dwContextId</h3>
+<h3 id="var-dwcontextid">var dwContextId</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var cbSize: UINT = 0
 ```cj
 public var dwContextId: DWORD_PTR = 0
 ```
-<h3 id="var-hItemHandle">var hItemHandle</h3>
+<h3 id="var-hitemhandle">var hItemHandle</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var dwContextId: DWORD_PTR = 0
 ```cj
 public var hItemHandle: HANDLE = HANDLE()
 ```
-<h3 id="var-iContextType">var iContextType</h3>
+<h3 id="var-icontexttype">var iContextType</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var hItemHandle: HANDLE = HANDLE()
 ```cj
 public var iContextType: INT = 0
 ```
-<h3 id="var-iCtrlId">var iCtrlId</h3>
+<h3 id="var-ictrlid">var iCtrlId</h3>
 
 
 - 代码

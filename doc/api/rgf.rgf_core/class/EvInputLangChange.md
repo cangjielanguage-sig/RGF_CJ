@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvInputLangChange">class EvInputLangChange</h2>
+<h2 id="class-evinputlangchange">class EvInputLangChange</h2>
 
 输入语言变更 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvInputLangChange <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvInputLangChange <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-charSet">let charSet</h3>
+<h3 id="let-charset">let charSet</h3>
 
 
 - 代码
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public let charSet: UInt32
 ```
-<h3 id="let-devHandle">let devHandle</h3>
+<h3 id="let-devhandle">let devHandle</h3>
 
 
 - 代码
@@ -39,7 +39,7 @@ public let charSet: UInt32
 ```cj
 public let devHandle: UInt16
 ```
-<h3 id="let-primaryLangId">let primaryLangId</h3>
+<h3 id="let-primarylangid">let primaryLangId</h3>
 
 
 - 代码
@@ -47,7 +47,7 @@ public let devHandle: UInt16
 ```cj
 public let primaryLangId: UInt16
 ```
-<h3 id="let-subLangId">let subLangId</h3>
+<h3 id="let-sublangid">let subLangId</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvHotKey">class EvHotKey</h2>
+<h2 id="class-evhotkey">class EvHotKey</h2>
 
 热键触发 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvHotKey <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvHotKey <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-hotKeyId">let hotKeyId</h3>
+<h3 id="let-hotkeyid">let hotKeyId</h3>
 
 
 - 代码
@@ -39,7 +39,7 @@ public let hotKeyId: EmHotKeyId
 ```cj
 public let key: EmKey
 ```
-<h3 id="let-keyFlags">let keyFlags</h3>
+<h3 id="let-keyflags">let keyFlags</h3>
 
 
 - 代码

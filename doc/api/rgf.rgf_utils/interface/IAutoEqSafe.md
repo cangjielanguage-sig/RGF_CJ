@@ -1,6 +1,6 @@
 # 接口
 
-<h2 id="interface-IAutoEqSafe--T--where-T--Hashable">interface IAutoEqSafe < T > where T <: Hashable</h2>
+<h2 id="interface-iautoeqsafe-t-where-t-hashable">interface IAutoEqSafe < T > where T <: Hashable</h2>
 
 自动化相等判断接口（绝对安全的自动化机制）
 > 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()，释放时调用 recycleCode()
@@ -10,7 +10,7 @@
 ```cj
 public interface IAutoEqSafe < T > <: Hashable & Equatable < T > where T <: Hashable
 ```
-<h3 id="func-=T">func !=(T)</h3>
+<h3 id="func-=t">func !=(T)</h3>
 
 窗口类不相等判断
 - 参数
@@ -28,7 +28,7 @@ public interface IAutoEqSafe < T > <: Hashable & Equatable < T > where T <: Hash
 ```cj
 operator func !=(rhs: T): Bool
 ```
-<h3 id="func-==T">func ==(T)</h3>
+<h3 id="func-==t">func ==(T)</h3>
 
 窗口类相等判断
 - 参数
@@ -46,7 +46,7 @@ operator func !=(rhs: T): Bool
 ```cj
 operator func ==(rhs: T): Bool
 ```
-<h3 id="func-allocateCode">func allocateCode()</h3>
+<h3 id="func-allocatecode">func allocateCode()</h3>
 
 为当前实例分配唯一码（每个实例只执行一次）
 - 代码
@@ -54,7 +54,7 @@ operator func ==(rhs: T): Bool
 ```cj
 func allocateCode(): Unit
 ```
-<h3 id="func-hashCode">func hashCode()</h3>
+<h3 id="func-hashcode">func hashCode()</h3>
 
 唯一哈希值
 - 返回
@@ -67,7 +67,7 @@ func allocateCode(): Unit
 ```cj
 func hashCode(): Int64
 ```
-<h3 id="func-recycleCode">func recycleCode()</h3>
+<h3 id="func-recyclecode">func recycleCode()</h3>
 
 回收唯一码（每个实例只执行一次）
 - 代码
@@ -75,7 +75,7 @@ func hashCode(): Int64
 ```cj
 func recycleCode(): Unit
 ```
-<h3 id="prop-hashCodeMgrInt64-ArrayList--Int64-">prop hashCodeMgr:(Int64, ArrayList < Int64 ></h3>
+<h3 id="prop-hashcodemgrint64-arraylist-int64-">prop hashCodeMgr:(Int64, ArrayList < Int64 ></h3>
 
 全局静态依赖
 - 代码
@@ -83,7 +83,7 @@ func recycleCode(): Unit
 ```cj
 static mut prop hashCodeMgr:(Int64, ArrayList < Int64 >
 ```
-<h3 id="prop-hashCodeVal-Int64">prop hashCodeVal: Int64</h3>
+<h3 id="prop-hashcodeval-int64">prop hashCodeVal: Int64</h3>
 
 本类唯一码
 - 代码

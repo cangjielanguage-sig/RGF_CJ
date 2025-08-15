@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvMouseWheel">class EvMouseWheel</h2>
+<h2 id="class-evmousewheel">class EvMouseWheel</h2>
 
 鼠标滚轮滚动 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvMouseWheel <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -32,7 +32,7 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```cj
 public let delta: Int16
 ```
-<h3 id="let-keyFlags">let keyFlags</h3>
+<h3 id="let-keyflags">let keyFlags</h3>
 
 
 MK_CONTROL 0x0008 Ctrl 键已按下。

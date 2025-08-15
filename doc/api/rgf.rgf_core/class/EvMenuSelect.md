@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvMenuSelect">class EvMenuSelect</h2>
+<h2 id="class-evmenuselect">class EvMenuSelect</h2>
 
 菜单选中 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvMenuSelect <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -48,7 +48,7 @@ public let flags: UInt32
 ```cj
 public let handle: CPointer < Unit >
 ```
-<h3 id="let-itemID">let itemID</h3>
+<h3 id="let-itemid">let itemID</h3>
 
 菜单索引
 - 代码

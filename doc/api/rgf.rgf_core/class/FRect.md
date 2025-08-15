@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-FRect">class FRect</h2>
+<h2 id="class-frect">class FRect</h2>
 
 浮点矩形值
 - 代码
@@ -16,7 +16,7 @@ public class FRect <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initFloat32Float32Float32Float32">func init(Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-initfloat32float32float32float32">func init(Float32,Float32,Float32,Float32)</h3>
 
 
 - 参数
@@ -32,7 +32,7 @@ public init()
 ```cj
 public init(l: Float32, t: Float32, r: Float32, b: Float32)
 ```
-<h3 id="func-initRect">func init(Rect)</h3>
+<h3 id="func-initrect">func init(Rect)</h3>
 
 
 - 参数
@@ -45,7 +45,7 @@ public init(l: Float32, t: Float32, r: Float32, b: Float32)
 ```cj
 public init(rect: Rect)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

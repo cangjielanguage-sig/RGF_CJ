@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-WinStyle">enum WinStyle</h2>
+<h2 id="enum-winstyle">enum WinStyle</h2>
 
 窗口风格
 > 与Win32窗口风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-styles]
@@ -10,7 +10,7 @@
 ```cj
 public enum WinStyle
 ```
-<h3 id="func-WinStyle">func &(WinStyle)</h3>
+<h3 id="func-winstyle">func &(WinStyle)</h3>
 
 与运算
 - 参数
@@ -28,7 +28,7 @@ public enum WinStyle
 ```cj
 public operator func &(right: WinStyle): UInt32
 ```
-<h3 id="func-UInt32">func &(UInt32)</h3>
+<h3 id="func-uint32">func &(UInt32)</h3>
 
 与运算
 - 参数
@@ -46,7 +46,7 @@ public operator func &(right: WinStyle): UInt32
 ```cj
 public operator func &(right: UInt32): UInt32
 ```
-<h3 id="func-e2nWinStyle">func e2n(WinStyle)</h3>
+<h3 id="func-e2nwinstyle">func e2n(WinStyle)</h3>
 
 枚举类型转数值
 - 参数
@@ -64,7 +64,7 @@ public operator func &(right: UInt32): UInt32
 ```cj
 public const static func e2n(tk: WinStyle): UInt32
 ```
-<h3 id="func-n2eUInt32">func n2e(UInt32)</h3>
+<h3 id="func-n2euint32">func n2e(UInt32)</h3>
 
 数值转枚举类型
 - 参数
@@ -82,7 +82,7 @@ public const static func e2n(tk: WinStyle): UInt32
 ```cj
 public const static func n2e(num: UInt32): WinStyle
 ```
-<h3 id="func-WinStyle">func |(WinStyle)</h3>
+<h3 id="func-winstyle">func |(WinStyle)</h3>
 
 或运算
 - 参数
@@ -100,7 +100,7 @@ public const static func n2e(num: UInt32): WinStyle
 ```cj
 public operator func |(right: WinStyle): UInt32
 ```
-<h3 id="func-UInt32">func |(UInt32)</h3>
+<h3 id="func-uint32">func |(UInt32)</h3>
 
 或运算
 - 参数
@@ -118,7 +118,7 @@ public operator func |(right: WinStyle): UInt32
 ```cj
 public operator func |(right: UInt32): UInt32
 ```
-<h3 id="Border">Border</h3>
+<h3 id="border">Border</h3>
 
 
 - 代码
@@ -126,7 +126,7 @@ public operator func |(right: UInt32): UInt32
 ```cj
 Border
 ```
-<h3 id="Caption">Caption</h3>
+<h3 id="caption">Caption</h3>
 
 
 - 代码
@@ -134,7 +134,7 @@ Border
 ```cj
 Caption
 ```
-<h3 id="Child">Child</h3>
+<h3 id="child">Child</h3>
 
 
 - 代码
@@ -142,7 +142,7 @@ Caption
 ```cj
 Child
 ```
-<h3 id="ClipChildren">ClipChildren</h3>
+<h3 id="clipchildren">ClipChildren</h3>
 
 
 - 代码
@@ -150,7 +150,7 @@ Child
 ```cj
 ClipChildren
 ```
-<h3 id="ClipSiblings">ClipSiblings</h3>
+<h3 id="clipsiblings">ClipSiblings</h3>
 
 
 - 代码
@@ -158,7 +158,7 @@ ClipChildren
 ```cj
 ClipSiblings
 ```
-<h3 id="Disabled">Disabled</h3>
+<h3 id="disabled">Disabled</h3>
 
 
 - 代码
@@ -166,7 +166,7 @@ ClipSiblings
 ```cj
 Disabled
 ```
-<h3 id="DlgFrame">DlgFrame</h3>
+<h3 id="dlgframe">DlgFrame</h3>
 
 
 - 代码
@@ -174,7 +174,7 @@ Disabled
 ```cj
 DlgFrame
 ```
-<h3 id="GroupOrMinimizeBox">GroupOrMinimizeBox</h3>
+<h3 id="grouporminimizebox">GroupOrMinimizeBox</h3>
 
 
 - 代码
@@ -182,7 +182,7 @@ DlgFrame
 ```cj
 GroupOrMinimizeBox
 ```
-<h3 id="HScroll">HScroll</h3>
+<h3 id="hscroll">HScroll</h3>
 
 
 - 代码
@@ -190,7 +190,7 @@ GroupOrMinimizeBox
 ```cj
 HScroll
 ```
-<h3 id="Maximize">Maximize</h3>
+<h3 id="maximize">Maximize</h3>
 
 
 - 代码
@@ -198,7 +198,7 @@ HScroll
 ```cj
 Maximize
 ```
-<h3 id="Minimize">Minimize</h3>
+<h3 id="minimize">Minimize</h3>
 
 
 - 代码
@@ -206,7 +206,7 @@ Maximize
 ```cj
 Minimize
 ```
-<h3 id="Overlapped">Overlapped</h3>
+<h3 id="overlapped">Overlapped</h3>
 
 
 - 代码
@@ -214,7 +214,7 @@ Minimize
 ```cj
 Overlapped
 ```
-<h3 id="OverlappedWindow">OverlappedWindow</h3>
+<h3 id="overlappedwindow">OverlappedWindow</h3>
 
 
 - 代码
@@ -222,7 +222,7 @@ Overlapped
 ```cj
 OverlappedWindow
 ```
-<h3 id="Popup">Popup</h3>
+<h3 id="popup">Popup</h3>
 
 
 - 代码
@@ -230,7 +230,7 @@ OverlappedWindow
 ```cj
 Popup
 ```
-<h3 id="PopupWindow">PopupWindow</h3>
+<h3 id="popupwindow">PopupWindow</h3>
 
 
 - 代码
@@ -238,7 +238,7 @@ Popup
 ```cj
 PopupWindow
 ```
-<h3 id="SysMenu">SysMenu</h3>
+<h3 id="sysmenu">SysMenu</h3>
 
 
 - 代码
@@ -246,7 +246,7 @@ PopupWindow
 ```cj
 SysMenu
 ```
-<h3 id="TabStopOrMaximizeBox">TabStopOrMaximizeBox</h3>
+<h3 id="tabstopormaximizebox">TabStopOrMaximizeBox</h3>
 
 
 - 代码
@@ -254,7 +254,7 @@ SysMenu
 ```cj
 TabStopOrMaximizeBox
 ```
-<h3 id="ThickFrame">ThickFrame</h3>
+<h3 id="thickframe">ThickFrame</h3>
 
 
 - 代码
@@ -262,7 +262,7 @@ TabStopOrMaximizeBox
 ```cj
 ThickFrame
 ```
-<h3 id="VScroll">VScroll</h3>
+<h3 id="vscroll">VScroll</h3>
 
 
 - 代码
@@ -270,7 +270,7 @@ ThickFrame
 ```cj
 VScroll
 ```
-<h3 id="Visible">Visible</h3>
+<h3 id="visible">Visible</h3>
 
 
 - 代码

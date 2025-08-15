@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Cursor">class Cursor</h2>
+<h2 id="class-cursor">class Cursor</h2>
 
 光标管理类
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class Cursor
 ```
-<h3 id="func-setCursorIcon">func setCursor(Icon)</h3>
+<h3 id="func-setcursoricon">func setCursor(Icon)</h3>
 
 设置光标句柄
 - 参数
@@ -26,7 +26,7 @@ public open class Cursor
 ```cj
 public static func setCursor(h: Icon): Option < Icon >
 ```
-<h3 id="func-setSystemCursorIconSysCursorId">func setSystemCursor(Icon,SysCursorId)</h3>
+<h3 id="func-setsystemcursoriconsyscursorid">func setSystemCursor(Icon,SysCursorId)</h3>
 
 替代系统光标
 - 参数
@@ -45,7 +45,7 @@ public static func setCursor(h: Icon): Option < Icon >
 ```cj
 public static func setSystemCursor(h: Icon, id: SysCursorId): Unit
 ```
-<h3 id="func-showBool">func show(Bool)</h3>
+<h3 id="func-showbool">func show(Bool)</h3>
 
 光标显示状态修改
 - 参数
@@ -63,7 +63,7 @@ public static func setSystemCursor(h: Icon, id: SysCursorId): Unit
 ```cj
 public static func show(show: Bool): Int32
 ```
-<h3 id="prop-clip-Rect">prop clip: Rect</h3>
+<h3 id="prop-clip-rect">prop clip: Rect</h3>
 
 设置或获取光标裁剪空间，限制光标位置
 - 代码
@@ -71,7 +71,7 @@ public static func show(show: Bool): Int32
 ```cj
 public static mut prop clip: Rect
 ```
-<h3 id="prop-cursor-Icon">prop cursor: Icon</h3>
+<h3 id="prop-cursor-icon">prop cursor: Icon</h3>
 
 获取光标句柄
 - 代码
@@ -79,7 +79,7 @@ public static mut prop clip: Rect
 ```cj
 public static prop cursor: Icon
 ```
-<h3 id="prop-pos-Point">prop pos: Point</h3>
+<h3 id="prop-pos-point">prop pos: Point</h3>
 
 设置或获取光标位置信息
 - 代码

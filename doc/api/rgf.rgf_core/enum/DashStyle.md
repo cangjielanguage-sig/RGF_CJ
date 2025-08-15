@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-DashStyle">enum DashStyle</h2>
+<h2 id="enum-dashstyle">enum DashStyle</h2>
 
 线条线段样式
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum DashStyle
 ```
-<h3 id="Custom">Custom</h3>
+<h3 id="custom">Custom</h3>
 
 自定义
 - 代码
@@ -16,7 +16,7 @@ public enum DashStyle
 ```cj
 Custom
 ```
-<h3 id="Dash">Dash</h3>
+<h3 id="dash">Dash</h3>
 
 划线
 - 代码
@@ -24,7 +24,7 @@ Custom
 ```cj
 Dash
 ```
-<h3 id="DashDot">DashDot</h3>
+<h3 id="dashdot">DashDot</h3>
 
 点划线
 - 代码
@@ -32,7 +32,7 @@ Dash
 ```cj
 DashDot
 ```
-<h3 id="DashDotDot">DashDotDot</h3>
+<h3 id="dashdotdot">DashDotDot</h3>
 
 双点划线
 - 代码
@@ -40,7 +40,7 @@ DashDot
 ```cj
 DashDotDot
 ```
-<h3 id="Dot">Dot</h3>
+<h3 id="dot">Dot</h3>
 
 点
 - 代码
@@ -48,7 +48,7 @@ DashDotDot
 ```cj
 Dot
 ```
-<h3 id="Solid">Solid</h3>
+<h3 id="solid">Solid</h3>
 
 实线
 - 代码

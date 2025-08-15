@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagTITLEBARINFOEX">struct tagTITLEBARINFOEX</h2>
+<h2 id="struct-tagtitlebarinfoex">struct tagTITLEBARINFOEX</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagTITLEBARINFOEX
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagTITLEBARINFOEX
 ```cj
 public var cbSize: DWORD = 0
 ```
-<h3 id="var-rcTitleBar">var rcTitleBar</h3>
+<h3 id="var-rctitlebar">var rcTitleBar</h3>
 
 
 - 代码

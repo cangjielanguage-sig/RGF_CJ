@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmActivate">enum EmActivate</h2>
+<h2 id="enum-emactivate">enum EmActivate</h2>
 
 窗口激活类型
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmActivate
 ```
-<h3 id="func-=EmActivate">func !=(EmActivate)</h3>
+<h3 id="func-=emactivate">func !=(EmActivate)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmActivate
 ```cj
 public operator func !=(right: EmActivate): Bool
 ```
-<h3 id="func-==EmActivate">func ==(EmActivate)</h3>
+<h3 id="func-==emactivate">func ==(EmActivate)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmActivate): Bool
 ```cj
 public operator func ==(right: EmActivate): Bool
 ```
-<h3 id="func-e2NumEmActivate">func e2Num(EmActivate)</h3>
+<h3 id="func-e2numemactivate">func e2Num(EmActivate)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmActivate): Bool
 ```cj
 public const static func e2Num(tk: EmActivate): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmActivate): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmActivate
 ```
-<h3 id="Active">Active</h3>
+<h3 id="active">Active</h3>
 
 正在通过除鼠标单击以外的某种方法激活窗口（例如，通过使用键盘接口选择窗口）。
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmActivate
 ```cj
 Active
 ```
-<h3 id="ClickActive">ClickActive</h3>
+<h3 id="clickactive">ClickActive</h3>
 
 正在通过鼠标单击激活窗口。
 - 代码
@@ -76,7 +76,7 @@ Active
 ```cj
 ClickActive
 ```
-<h3 id="InActive">InActive</h3>
+<h3 id="inactive">InActive</h3>
 
 正在停用窗口。
 - 代码

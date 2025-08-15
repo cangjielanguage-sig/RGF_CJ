@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-HitTestMetricsTxtPck">class HitTestMetricsTxtPck</h2>
+<h2 id="class-hittestmetricstxtpck">class HitTestMetricsTxtPck</h2>
 
 命中测试度量结果文本包装
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class HitTestMetricsTxtPck
 ```
-<h3 id="func-initHitTestMetricsFPoint">func init(HitTestMetrics,FPoint)</h3>
+<h3 id="func-inithittestmetricsfpoint">func init(HitTestMetrics,FPoint)</h3>
 
 
 - 参数
@@ -22,7 +22,7 @@ public class HitTestMetricsTxtPck
 ```cj
 public init(hitInfo!: HitTestMetrics = HitTestMetrics(), point!: FPoint = FPoint())
 ```
-<h3 id="var-hitInfo">var hitInfo</h3>
+<h3 id="var-hitinfo">var hitInfo</h3>
 
 
 - 代码

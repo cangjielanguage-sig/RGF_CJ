@@ -1,6 +1,6 @@
 # 函数
 
-<h2 id="func-ruToHCursorRgfHCursor">func ruToHCursor(RgfHCursor)</h2>
+<h2 id="func-rutohcursorrgfhcursor">func ruToHCursor(RgfHCursor)</h2>
 
 RgfHCursor 转 Win HCURSOR
 - 参数

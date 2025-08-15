@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-ColorUtils">class ColorUtils</h2>
+<h2 id="class-colorutils">class ColorUtils</h2>
 
 色彩工具类
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class ColorUtils
 ```
-<h3 id="func-lerpColorColorFloat32">func lerp(Color,Color,Float32)</h3>
+<h3 id="func-lerpcolorcolorfloat32">func lerp(Color,Color,Float32)</h3>
 
 色彩线性差值
 - 参数

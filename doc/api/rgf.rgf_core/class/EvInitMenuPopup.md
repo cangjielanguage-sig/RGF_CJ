@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvInitMenuPopup">class EvInitMenuPopup</h2>
+<h2 id="class-evinitmenupopup">class EvInitMenuPopup</h2>
 
 初始化弹出式菜单 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvInitMenuPopup <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -39,7 +39,7 @@ public let hwnd: RgfHwnd
 ```cj
 public let index: UInt32
 ```
-<h3 id="let-sysMenu">let sysMenu</h3>
+<h3 id="let-sysmenu">let sysMenu</h3>
 
 是否为系统菜单
 - 代码

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagRECT">struct tagRECT</h2>
+<h2 id="struct-tagrect">struct tagRECT</h2>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagRECT
 ```cj
 public init()
 ```
-<h3 id="func-initLONGLONGLONGLONG">func init(LONG,LONG,LONG,LONG)</h3>
+<h3 id="func-initlonglonglonglong">func init(LONG,LONG,LONG,LONG)</h3>
 
 
 - 参数

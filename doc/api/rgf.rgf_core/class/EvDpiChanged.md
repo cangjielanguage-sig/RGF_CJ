@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvDpiChanged">class EvDpiChanged</h2>
+<h2 id="class-evdpichanged">class EvDpiChanged</h2>
 
 DPI变更 - 事件参数
 - 代码
@@ -8,7 +8,7 @@ DPI变更 - 事件参数
 ```cj
 public open class EvDpiChanged <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvDpiChanged <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-dpiX">let dpiX</h3>
+<h3 id="let-dpix">let dpiX</h3>
 
 
 - 代码
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public let dpiX: UInt32
 ```
-<h3 id="let-dpiY">let dpiY</h3>
+<h3 id="let-dpiy">let dpiY</h3>
 
 
 - 代码

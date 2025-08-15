@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-MenuAnimationV">enum MenuAnimationV</h2>
+<h2 id="enum-menuanimationv">enum MenuAnimationV</h2>
 
 垂直动画
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum MenuAnimationV
 ```
-<h3 id="BottomToTop">BottomToTop</h3>
+<h3 id="bottomtotop">BottomToTop</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum MenuAnimationV
 ```cj
 BottomToTop
 ```
-<h3 id="None">None</h3>
+<h3 id="none">None</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ BottomToTop
 ```cj
 None
 ```
-<h3 id="TopToBottom">TopToBottom</h3>
+<h3 id="toptobottom">TopToBottom</h3>
 
 
 - 代码

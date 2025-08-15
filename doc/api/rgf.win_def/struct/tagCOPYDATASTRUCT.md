@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagCOPYDATASTRUCT">struct tagCOPYDATASTRUCT</h2>
+<h2 id="struct-tagcopydatastruct">struct tagCOPYDATASTRUCT</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagCOPYDATASTRUCT
 ```
-<h3 id="var-cbData">var cbData</h3>
+<h3 id="var-cbdata">var cbData</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagCOPYDATASTRUCT
 ```cj
 public var cbData: DWORD = 0
 ```
-<h3 id="var-dwData">var dwData</h3>
+<h3 id="var-dwdata">var dwData</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cbData: DWORD = 0
 ```cj
 public var dwData: ULONG_PTR = 0
 ```
-<h3 id="var-lpData">var lpData</h3>
+<h3 id="var-lpdata">var lpData</h3>
 
 
 - 代码

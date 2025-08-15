@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagSIZE">struct tagSIZE</h2>
+<h2 id="struct-tagsize">struct tagSIZE</h2>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagSIZE
 ```cj
 public init()
 ```
-<h3 id="func-initLONGLONG">func init(LONG,LONG)</h3>
+<h3 id="func-initlonglong">func init(LONG,LONG)</h3>
 
 
 - 参数

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Icon">class Icon</h2>
+<h2 id="class-icon">class Icon</h2>
 
 基础小图标
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class Icon <: IObjLink
 ```
-<h3 id="func-getInt32">func get(Int32)</h3>
+<h3 id="func-getint32">func get(Int32)</h3>
 
 底层内部对象获取接口
 - 参数
@@ -26,7 +26,7 @@ public open class Icon <: IObjLink
 ```cj
 public func get(vType: Int32): Option < Any >
 ```
-<h3 id="func-initHANDLEIconType">func init(HANDLE,IconType)</h3>
+<h3 id="func-inithandleicontype">func init(HANDLE,IconType)</h3>
 
 从句柄加载句柄
 - 参数
@@ -40,7 +40,7 @@ public func get(vType: Int32): Option < Any >
 ```cj
 public init(handle: HANDLE, tp: IconType)
 ```
-<h3 id="func-initStringIconType">func init(String,IconType)</h3>
+<h3 id="func-initstringicontype">func init(String,IconType)</h3>
 
 从文件加载句柄
 - 参数
@@ -62,7 +62,7 @@ public init(iconPath: String, tp: IconType)
 ```cj
 public init()
 ```
-<h3 id="func-isValid">func isValid()</h3>
+<h3 id="func-isvalid">func isValid()</h3>
 
 有效性验证
 - 返回
@@ -75,7 +75,7 @@ public init()
 ```cj
 public func isValid(): Bool
 ```
-<h3 id="func-loadStringIconType">func load(String,IconType)</h3>
+<h3 id="func-loadstringicontype">func load(String,IconType)</h3>
 
 从指定文件加载图标
 - 参数
@@ -107,7 +107,7 @@ public func load(iconPath: String, tp: IconType): Bool
 ```cj
 public func release(): Bool
 ```
-<h3 id="func-setAnyInt32">func set(Any,Int32)</h3>
+<h3 id="func-setanyint32">func set(Any,Int32)</h3>
 
 底层内部对象设置接口
 - 参数
@@ -126,7 +126,7 @@ public func release(): Bool
 ```cj
 public func set(vAny: Any, vType: Int32): Bool
 ```
-<h3 id="func-setCursor">func setCursor()</h3>
+<h3 id="func-setcursor">func setCursor()</h3>
 
 设置光标句柄
 - 返回
@@ -139,7 +139,7 @@ public func set(vAny: Any, vType: Int32): Bool
 ```cj
 public func setCursor(): Option < Icon >
 ```
-<h3 id="func-setWinIconRgfHwnd">func setWinIcon(RgfHwnd)</h3>
+<h3 id="func-setwiniconrgfhwnd">func setWinIcon(RgfHwnd)</h3>
 
 设置窗口图标
 - 参数
@@ -157,7 +157,7 @@ public func setCursor(): Option < Icon >
 ```cj
 public func setWinIcon(hWnd: RgfHwnd): Bool
 ```
-<h3 id="func-setWinIconWinCore">func setWinIcon(WinCore)</h3>
+<h3 id="func-setwiniconwincore">func setWinIcon(WinCore)</h3>
 
 设置窗口图标
 - 参数
@@ -175,7 +175,7 @@ public func setWinIcon(hWnd: RgfHwnd): Bool
 ```cj
 public func setWinIcon(win: WinCore): Bool
 ```
-<h3 id="func-setWinIconIWinMethod">func setWinIcon(IWinMethod)</h3>
+<h3 id="func-setwiniconiwinmethod">func setWinIcon(IWinMethod)</h3>
 
 设置窗口图标
 - 参数

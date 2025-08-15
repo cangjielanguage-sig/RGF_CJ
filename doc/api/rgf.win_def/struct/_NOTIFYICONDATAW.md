@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-_NOTIFYICONDATAW">struct _NOTIFYICONDATAW</h2>
+<h2 id="struct-_notifyicondataw">struct _NOTIFYICONDATAW</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct _NOTIFYICONDATAW
 ```
-<h3 id="prop-uTimeout-UINT">prop uTimeout: UINT</h3>
+<h3 id="prop-utimeout-uint">prop uTimeout: UINT</h3>
 
 联合体
 - 代码
@@ -17,7 +17,7 @@ public struct _NOTIFYICONDATAW
 ```cj
 public prop uTimeout: UINT
 ```
-<h3 id="prop-uVersion-UINT">prop uVersion: UINT</h3>
+<h3 id="prop-uversion-uint">prop uVersion: UINT</h3>
 
 
 - 代码

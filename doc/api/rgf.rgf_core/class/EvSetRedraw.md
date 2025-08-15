@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvSetRedraw">class EvSetRedraw</h2>
+<h2 id="class-evsetredraw">class EvSetRedraw</h2>
 
 设置是否可以重绘 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvSetRedraw <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvScrollClipboard">class EvScrollClipboard</h2>
+<h2 id="class-evscrollclipboard">class EvScrollClipboard</h2>
 
 剪贴板滚动 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvScrollClipboard <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -40,7 +40,7 @@ public let hwnd: RgfHwnd
 ```cj
 public let pos:?UInt32
 ```
-<h3 id="let-sbCode">let sbCode</h3>
+<h3 id="let-sbcode">let sbCode</h3>
 
 滚动条代码
 - 代码

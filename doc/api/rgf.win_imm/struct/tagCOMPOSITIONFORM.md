@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagCOMPOSITIONFORM">struct tagCOMPOSITIONFORM</h2>
+<h2 id="struct-tagcompositionform">struct tagCOMPOSITIONFORM</h2>
 
 
 - 代码

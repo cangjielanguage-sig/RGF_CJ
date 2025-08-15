@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RangeName">class RangeName</h2>
+<h2 id="class-rangename">class RangeName</h2>
 
 局部区域名称
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RangeName
 ```
-<h3 id="func-initStringTextRange">func init(String,TextRange)</h3>
+<h3 id="func-initstringtextrange">func init(String,TextRange)</h3>
 
 
 - 参数

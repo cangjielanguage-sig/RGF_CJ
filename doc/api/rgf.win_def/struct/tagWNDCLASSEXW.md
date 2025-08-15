@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagWNDCLASSEXW">struct tagWNDCLASSEXW</h2>
+<h2 id="struct-tagwndclassexw">struct tagWNDCLASSEXW</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagWNDCLASSEXW
 ```
-<h3 id="var-cbClsExtra">var cbClsExtra</h3>
+<h3 id="var-cbclsextra">var cbClsExtra</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagWNDCLASSEXW
 ```cj
 public var cbClsExtra: INT = 0
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cbClsExtra: INT = 0
 ```cj
 public var cbSize: UINT = 0
 ```
-<h3 id="var-cbWndExtra">var cbWndExtra</h3>
+<h3 id="var-cbwndextra">var cbWndExtra</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var cbSize: UINT = 0
 ```cj
 public var cbWndExtra: INT = 0
 ```
-<h3 id="var-hCursor">var hCursor</h3>
+<h3 id="var-hcursor">var hCursor</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var cbWndExtra: INT = 0
 ```cj
 public var hCursor: HCURSOR = HCURSOR()
 ```
-<h3 id="var-hIcon">var hIcon</h3>
+<h3 id="var-hicon">var hIcon</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var hCursor: HCURSOR = HCURSOR()
 ```cj
 public var hIcon: HICON = HICON()
 ```
-<h3 id="var-hIconSm">var hIconSm</h3>
+<h3 id="var-hiconsm">var hIconSm</h3>
 
 
 - 代码
@@ -57,7 +57,7 @@ public var hIcon: HICON = HICON()
 ```cj
 public var hIconSm: HICON = HICON()
 ```
-<h3 id="var-hInstance">var hInstance</h3>
+<h3 id="var-hinstance">var hInstance</h3>
 
 
 - 代码
@@ -65,7 +65,7 @@ public var hIconSm: HICON = HICON()
 ```cj
 public var hInstance: HINSTANCE = HINSTANCE()
 ```
-<h3 id="var-hbrBackground">var hbrBackground</h3>
+<h3 id="var-hbrbackground">var hbrBackground</h3>
 
 
 - 代码
@@ -73,7 +73,7 @@ public var hInstance: HINSTANCE = HINSTANCE()
 ```cj
 public var hbrBackground: HBRUSH = HBRUSH()
 ```
-<h3 id="var-lpfnWndProc">var lpfnWndProc</h3>
+<h3 id="var-lpfnwndproc">var lpfnWndProc</h3>
 
 
 - 代码
@@ -81,7 +81,7 @@ public var hbrBackground: HBRUSH = HBRUSH()
 ```cj
 public var lpfnWndProc: WNDPROC = DefWindowProcW
 ```
-<h3 id="var-lpszClassName">var lpszClassName</h3>
+<h3 id="var-lpszclassname">var lpszClassName</h3>
 
 
 - 代码
@@ -89,7 +89,7 @@ public var lpfnWndProc: WNDPROC = DefWindowProcW
 ```cj
 public var lpszClassName: LPCWSTR = LPCWSTR()
 ```
-<h3 id="var-lpszMenuName">var lpszMenuName</h3>
+<h3 id="var-lpszmenuname">var lpszMenuName</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagNCCALCSIZE_PARAMS">struct tagNCCALCSIZE_PARAMS</h2>
+<h2 id="struct-tagnccalcsize_params">struct tagNCCALCSIZE_PARAMS</h2>
 
 
 - 代码

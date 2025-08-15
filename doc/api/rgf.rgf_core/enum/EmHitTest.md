@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmHitTest">enum EmHitTest</h2>
+<h2 id="enum-emhittest">enum EmHitTest</h2>
 
 命中类型
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmHitTest
 ```
-<h3 id="func-=EmHitTest">func !=(EmHitTest)</h3>
+<h3 id="func-=emhittest">func !=(EmHitTest)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmHitTest
 ```cj
 public operator func !=(right: EmHitTest): Bool
 ```
-<h3 id="func-==EmHitTest">func ==(EmHitTest)</h3>
+<h3 id="func-==emhittest">func ==(EmHitTest)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmHitTest): Bool
 ```cj
 public operator func ==(right: EmHitTest): Bool
 ```
-<h3 id="func-e2NumEmHitTest">func e2Num(EmHitTest)</h3>
+<h3 id="func-e2numemhittest">func e2Num(EmHitTest)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmHitTest): Bool
 ```cj
 public const static func e2Num(tk: EmHitTest): Int8
 ```
-<h3 id="func-num2eInt8">func num2e(Int8)</h3>
+<h3 id="func-num2eint8">func num2e(Int8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmHitTest): Int8
 ```cj
 public const static func num2e(num: Int8): EmHitTest
 ```
-<h3 id="Border">Border</h3>
+<h3 id="border">Border</h3>
 
 在没有大小调整边框的窗口边框中
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: Int8): EmHitTest
 ```cj
 Border
 ```
-<h3 id="Bottom">Bottom</h3>
+<h3 id="bottom">Bottom</h3>
 
 在可调整大小的窗口的下水平边框中（用户可以单击鼠标以垂直调整窗口大小）
 - 代码
@@ -76,7 +76,7 @@ Border
 ```cj
 Bottom
 ```
-<h3 id="BottomLeft">BottomLeft</h3>
+<h3 id="bottomleft">BottomLeft</h3>
 
 在可调整大小的窗口的边框左下角（用户可以单击鼠标以对角线调整窗口大小）
 - 代码
@@ -84,7 +84,7 @@ Bottom
 ```cj
 BottomLeft
 ```
-<h3 id="BottomRight">BottomRight</h3>
+<h3 id="bottomright">BottomRight</h3>
 
 在可调整大小的窗口的边框右下角（用户可以单击鼠标以对角线调整窗口大小）
 - 代码
@@ -92,7 +92,7 @@ BottomLeft
 ```cj
 BottomRight
 ```
-<h3 id="Caption">Caption</h3>
+<h3 id="caption">Caption</h3>
 
 在标题栏中
 - 代码
@@ -100,7 +100,7 @@ BottomRight
 ```cj
 Caption
 ```
-<h3 id="Client">Client</h3>
+<h3 id="client">Client</h3>
 
 在工作区中
 - 代码
@@ -108,7 +108,7 @@ Caption
 ```cj
 Client
 ```
-<h3 id="Close">Close</h3>
+<h3 id="close">Close</h3>
 
 在“关闭”按钮中
 - 代码
@@ -116,7 +116,7 @@ Client
 ```cj
 Close
 ```
-<h3 id="Error">Error</h3>
+<h3 id="error">Error</h3>
 
 在屏幕背景上或窗口之间的分割线上（与 NowHere 相同，只是 DefWindowProc 函数会生成系统蜂鸣音以指示错误）
 - 代码
@@ -124,7 +124,7 @@ Close
 ```cj
 Error
 ```
-<h3 id="Growbox">Growbox</h3>
+<h3 id="growbox">Growbox</h3>
 
 在大小框中（与 SIZE 相同）
 - 代码
@@ -132,7 +132,7 @@ Error
 ```cj
 Growbox
 ```
-<h3 id="HScroll">HScroll</h3>
+<h3 id="hscroll">HScroll</h3>
 
 在水平滚动条中
 - 代码
@@ -140,7 +140,7 @@ Growbox
 ```cj
 HScroll
 ```
-<h3 id="Help">Help</h3>
+<h3 id="help">Help</h3>
 
 在“帮助”按钮中
 - 代码
@@ -148,7 +148,7 @@ HScroll
 ```cj
 Help
 ```
-<h3 id="Left">Left</h3>
+<h3 id="left">Left</h3>
 
 在可调整大小的窗口的左边框中（用户可以单击鼠标以水平调整窗口大小）
 - 代码
@@ -156,7 +156,7 @@ Help
 ```cj
 Left
 ```
-<h3 id="MaxButton">MaxButton</h3>
+<h3 id="maxbutton">MaxButton</h3>
 
 在“最大化”按钮中
 - 代码
@@ -164,7 +164,7 @@ Left
 ```cj
 MaxButton
 ```
-<h3 id="Menu">Menu</h3>
+<h3 id="menu">Menu</h3>
 
 在菜单中
 - 代码
@@ -172,7 +172,7 @@ MaxButton
 ```cj
 Menu
 ```
-<h3 id="MinButton">MinButton</h3>
+<h3 id="minbutton">MinButton</h3>
 
 在“最小化”按钮中
 - 代码
@@ -180,7 +180,7 @@ Menu
 ```cj
 MinButton
 ```
-<h3 id="NowHere">NowHere</h3>
+<h3 id="nowhere">NowHere</h3>
 
 在屏幕背景上，或在窗口之间的分隔线上
 - 代码
@@ -188,7 +188,7 @@ MinButton
 ```cj
 NowHere
 ```
-<h3 id="Right">Right</h3>
+<h3 id="right">Right</h3>
 
 在可调整大小的窗口的右左边框中（用户可以单击鼠标以水平调整窗口大小）
 - 代码
@@ -196,7 +196,7 @@ NowHere
 ```cj
 Right
 ```
-<h3 id="SysMenu">SysMenu</h3>
+<h3 id="sysmenu">SysMenu</h3>
 
 在窗口菜单或子窗口的关闭按钮中
 - 代码
@@ -204,7 +204,7 @@ Right
 ```cj
 SysMenu
 ```
-<h3 id="Top">Top</h3>
+<h3 id="top">Top</h3>
 
 在窗口的上水平边框中
 - 代码
@@ -212,7 +212,7 @@ SysMenu
 ```cj
 Top
 ```
-<h3 id="TopLeft">TopLeft</h3>
+<h3 id="topleft">TopLeft</h3>
 
 在窗口边框的左上角
 - 代码
@@ -220,7 +220,7 @@ Top
 ```cj
 TopLeft
 ```
-<h3 id="TopRight">TopRight</h3>
+<h3 id="topright">TopRight</h3>
 
 在窗口边框的右上角
 - 代码
@@ -228,7 +228,7 @@ TopLeft
 ```cj
 TopRight
 ```
-<h3 id="Transparent">Transparent</h3>
+<h3 id="transparent">Transparent</h3>
 
 在同一线程当前由另一个窗口覆盖的窗口中（消息将发送到同一线程中的基础窗口，直到其中一个窗口返回不是 HTTRANSPARENT 的代码）
 - 代码
@@ -236,7 +236,7 @@ TopRight
 ```cj
 Transparent
 ```
-<h3 id="VScroll">VScroll</h3>
+<h3 id="vscroll">VScroll</h3>
 
 在垂直滚动条中
 - 代码

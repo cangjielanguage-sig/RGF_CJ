@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-_ACL">struct _ACL</h2>
+<h2 id="struct-_acl">struct _ACL</h2>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-FontStretch">enum FontStretch</h2>
+<h2 id="enum-fontstretch">enum FontStretch</h2>
 
 文本拉伸
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum FontStretch
 ```
-<h3 id="Condensed">Condensed</h3>
+<h3 id="condensed">Condensed</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum FontStretch
 ```cj
 Condensed
 ```
-<h3 id="Expanded">Expanded</h3>
+<h3 id="expanded">Expanded</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ Condensed
 ```cj
 Expanded
 ```
-<h3 id="ExtraCondensed">ExtraCondensed</h3>
+<h3 id="extracondensed">ExtraCondensed</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ Expanded
 ```cj
 ExtraCondensed
 ```
-<h3 id="ExtraExpanded">ExtraExpanded</h3>
+<h3 id="extraexpanded">ExtraExpanded</h3>
 
 
 - 代码
@@ -40,7 +40,7 @@ ExtraCondensed
 ```cj
 ExtraExpanded
 ```
-<h3 id="Normal">Normal</h3>
+<h3 id="normal">Normal</h3>
 
 
 - 代码
@@ -48,7 +48,7 @@ ExtraExpanded
 ```cj
 Normal
 ```
-<h3 id="SemiCondensed">SemiCondensed</h3>
+<h3 id="semicondensed">SemiCondensed</h3>
 
 
 - 代码
@@ -56,7 +56,7 @@ Normal
 ```cj
 SemiCondensed
 ```
-<h3 id="SemiExpanded">SemiExpanded</h3>
+<h3 id="semiexpanded">SemiExpanded</h3>
 
 
 - 代码
@@ -64,7 +64,7 @@ SemiCondensed
 ```cj
 SemiExpanded
 ```
-<h3 id="UltraCondensed">UltraCondensed</h3>
+<h3 id="ultracondensed">UltraCondensed</h3>
 
 
 - 代码
@@ -72,7 +72,7 @@ SemiExpanded
 ```cj
 UltraCondensed
 ```
-<h3 id="UltraExpanded">UltraExpanded</h3>
+<h3 id="ultraexpanded">UltraExpanded</h3>
 
 
 - 代码
@@ -80,7 +80,7 @@ UltraCondensed
 ```cj
 UltraExpanded
 ```
-<h3 id="Undefined">Undefined</h3>
+<h3 id="undefined">Undefined</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagSTYLESTRUCT">struct tagSTYLESTRUCT</h2>
+<h2 id="struct-tagstylestruct">struct tagSTYLESTRUCT</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagSTYLESTRUCT
 ```
-<h3 id="var-styleNew">var styleNew</h3>
+<h3 id="var-stylenew">var styleNew</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagSTYLESTRUCT
 ```cj
 public var styleNew: DWORD = 0
 ```
-<h3 id="var-styleOld">var styleOld</h3>
+<h3 id="var-styleold">var styleOld</h3>
 
 
 - 代码

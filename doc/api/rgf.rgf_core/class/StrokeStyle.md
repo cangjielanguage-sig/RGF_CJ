@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-StrokeStyle">class StrokeStyle</h2>
+<h2 id="class-strokestyle">class StrokeStyle</h2>
 
 笔划风格
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class StrokeStyle <: SfcSubObjBase
 ```
-<h3 id="func-getDashCap">func getDashCap()</h3>
+<h3 id="func-getdashcap">func getDashCap()</h3>
 
 获取虚线条帽样式
 - 返回
@@ -23,7 +23,7 @@ public open class StrokeStyle <: SfcSubObjBase
 ```cj
 public func getDashCap(): CapStyle
 ```
-<h3 id="func-getDashOffset">func getDashOffset()</h3>
+<h3 id="func-getdashoffset">func getDashOffset()</h3>
 
 获取虚线偏移量
 - 返回
@@ -36,7 +36,7 @@ public func getDashCap(): CapStyle
 ```cj
 public func getDashOffset(): Float32
 ```
-<h3 id="func-getDashStyle">func getDashStyle()</h3>
+<h3 id="func-getdashstyle">func getDashStyle()</h3>
 
 获取虚线样式
 - 返回
@@ -49,7 +49,7 @@ public func getDashOffset(): Float32
 ```cj
 public func getDashStyle(): DashStyle
 ```
-<h3 id="func-getDashes">func getDashes()</h3>
+<h3 id="func-getdashes">func getDashes()</h3>
 
 获取虚线段定义数组
 - 返回
@@ -62,7 +62,7 @@ public func getDashStyle(): DashStyle
 ```cj
 public func getDashes(): Array < Float32 >
 ```
-<h3 id="func-getDashesCount">func getDashesCount()</h3>
+<h3 id="func-getdashescount">func getDashesCount()</h3>
 
 获取虚线段段数
 - 返回
@@ -75,7 +75,7 @@ public func getDashes(): Array < Float32 >
 ```cj
 public func getDashesCount(): Int64
 ```
-<h3 id="func-getEndCap">func getEndCap()</h3>
+<h3 id="func-getendcap">func getEndCap()</h3>
 
 获取结束线条帽样式
 - 返回
@@ -88,7 +88,7 @@ public func getDashesCount(): Int64
 ```cj
 public func getEndCap(): CapStyle
 ```
-<h3 id="func-getLineJoin">func getLineJoin()</h3>
+<h3 id="func-getlinejoin">func getLineJoin()</h3>
 
 获取线条联接样式
 - 返回
@@ -101,7 +101,7 @@ public func getEndCap(): CapStyle
 ```cj
 public func getLineJoin(): LineJoin
 ```
-<h3 id="func-getMiterLimit">func getMiterLimit()</h3>
+<h3 id="func-getmiterlimit">func getMiterLimit()</h3>
 
 获取斜接长度
 - 返回
@@ -114,7 +114,7 @@ public func getLineJoin(): LineJoin
 ```cj
 public func getMiterLimit(): Float32
 ```
-<h3 id="func-getStartCap">func getStartCap()</h3>
+<h3 id="func-getstartcap">func getStartCap()</h3>
 
 获取开始线条帽样式
 - 返回

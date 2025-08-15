@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmSizeEdge">enum EmSizeEdge</h2>
+<h2 id="enum-emsizeedge">enum EmSizeEdge</h2>
 
 尺寸变更边缘类型
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmSizeEdge
 ```
-<h3 id="func-=EmSizeEdge">func !=(EmSizeEdge)</h3>
+<h3 id="func-=emsizeedge">func !=(EmSizeEdge)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmSizeEdge
 ```cj
 public operator func !=(right: EmSizeEdge): Bool
 ```
-<h3 id="func-==EmSizeEdge">func ==(EmSizeEdge)</h3>
+<h3 id="func-==emsizeedge">func ==(EmSizeEdge)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmSizeEdge): Bool
 ```cj
 public operator func ==(right: EmSizeEdge): Bool
 ```
-<h3 id="func-e2NumEmSizeEdge">func e2Num(EmSizeEdge)</h3>
+<h3 id="func-e2numemsizeedge">func e2Num(EmSizeEdge)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmSizeEdge): Bool
 ```cj
 public const static func e2Num(tk: EmSizeEdge): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmSizeEdge): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmSizeEdge
 ```
-<h3 id="Bottom">Bottom</h3>
+<h3 id="bottom">Bottom</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmSizeEdge
 ```cj
 Bottom
 ```
-<h3 id="BottomLeft">BottomLeft</h3>
+<h3 id="bottomleft">BottomLeft</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Bottom
 ```cj
 BottomLeft
 ```
-<h3 id="BottomRight">BottomRight</h3>
+<h3 id="bottomright">BottomRight</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ BottomLeft
 ```cj
 BottomRight
 ```
-<h3 id="Left">Left</h3>
+<h3 id="left">Left</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ BottomRight
 ```cj
 Left
 ```
-<h3 id="Right">Right</h3>
+<h3 id="right">Right</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ Left
 ```cj
 Right
 ```
-<h3 id="Top">Top</h3>
+<h3 id="top">Top</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ Right
 ```cj
 Top
 ```
-<h3 id="TopLeft">TopLeft</h3>
+<h3 id="topleft">TopLeft</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ Top
 ```cj
 TopLeft
 ```
-<h3 id="TopRight">TopRight</h3>
+<h3 id="topright">TopRight</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ TopLeft
 ```cj
 TopRight
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码

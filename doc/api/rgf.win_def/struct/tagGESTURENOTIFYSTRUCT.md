@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagGESTURENOTIFYSTRUCT">struct tagGESTURENOTIFYSTRUCT</h2>
+<h2 id="struct-taggesturenotifystruct">struct tagGESTURENOTIFYSTRUCT</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagGESTURENOTIFYSTRUCT
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagGESTURENOTIFYSTRUCT
 ```cj
 public var cbSize: UINT = 0
 ```
-<h3 id="var-dwFlags">var dwFlags</h3>
+<h3 id="var-dwflags">var dwFlags</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cbSize: UINT = 0
 ```cj
 public var dwFlags: DWORD = 0
 ```
-<h3 id="var-dwInstanceID">var dwInstanceID</h3>
+<h3 id="var-dwinstanceid">var dwInstanceID</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var dwFlags: DWORD = 0
 ```cj
 public var dwInstanceID: DWORD = 0
 ```
-<h3 id="var-hwndTarget">var hwndTarget</h3>
+<h3 id="var-hwndtarget">var hwndTarget</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var dwInstanceID: DWORD = 0
 ```cj
 public var hwndTarget: HWND = HWND()
 ```
-<h3 id="var-ptsLocation">var ptsLocation</h3>
+<h3 id="var-ptslocation">var ptsLocation</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-FontWeight">enum FontWeight</h2>
+<h2 id="enum-fontweight">enum FontWeight</h2>
 
 字体权重
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum FontWeight
 ```
-<h3 id="Black">Black</h3>
+<h3 id="black">Black</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum FontWeight
 ```cj
 Black
 ```
-<h3 id="Bold">Bold</h3>
+<h3 id="bold">Bold</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ Black
 ```cj
 Bold
 ```
-<h3 id="DemiBold">DemiBold</h3>
+<h3 id="demibold">DemiBold</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ Bold
 ```cj
 DemiBold
 ```
-<h3 id="ExtraBlack">ExtraBlack</h3>
+<h3 id="extrablack">ExtraBlack</h3>
 
 
 - 代码
@@ -40,7 +40,7 @@ DemiBold
 ```cj
 ExtraBlack
 ```
-<h3 id="ExtraBold">ExtraBold</h3>
+<h3 id="extrabold">ExtraBold</h3>
 
 
 - 代码
@@ -48,7 +48,7 @@ ExtraBlack
 ```cj
 ExtraBold
 ```
-<h3 id="ExtraLight">ExtraLight</h3>
+<h3 id="extralight">ExtraLight</h3>
 
 
 - 代码
@@ -56,7 +56,7 @@ ExtraBold
 ```cj
 ExtraLight
 ```
-<h3 id="Light">Light</h3>
+<h3 id="light">Light</h3>
 
 
 - 代码
@@ -64,7 +64,7 @@ ExtraLight
 ```cj
 Light
 ```
-<h3 id="Medium">Medium</h3>
+<h3 id="medium">Medium</h3>
 
 
 - 代码
@@ -72,7 +72,7 @@ Light
 ```cj
 Medium
 ```
-<h3 id="Normal">Normal</h3>
+<h3 id="normal">Normal</h3>
 
 
 - 代码
@@ -80,7 +80,7 @@ Medium
 ```cj
 Normal
 ```
-<h3 id="SemiLight">SemiLight</h3>
+<h3 id="semilight">SemiLight</h3>
 
 
 - 代码
@@ -88,7 +88,7 @@ Normal
 ```cj
 SemiLight
 ```
-<h3 id="Thin">Thin</h3>
+<h3 id="thin">Thin</h3>
 
 
 - 代码

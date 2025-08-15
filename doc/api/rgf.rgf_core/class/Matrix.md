@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Matrix">class Matrix</h2>
+<h2 id="class-matrix">class Matrix</h2>
 
 矩阵
 > 设备无关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class Matrix <: SfcSubObjBase
 ```
-<h3 id="func-getMatrix">func getMatrix()</h3>
+<h3 id="func-getmatrix">func getMatrix()</h3>
 
 获取当前矩阵值
 - 返回
@@ -31,7 +31,7 @@ public func getMatrix(): Matrix3X3
 ```cj
 public func identity(): Unit
 ```
-<h3 id="func-initFloat32Float32Float32Float32Float32Float32">func init(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-initfloat32float32float32float32float32float32">func init(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
 
 创建变换矩阵
 - 参数
@@ -62,7 +62,7 @@ public init(m11!: Float32 = 1.0, m12!: Float32 = 0.0, m21!: Float32 = 0.0, m22!:
 ```cj
 public func invert(): Bool
 ```
-<h3 id="func-isIdentity">func isIdentity()</h3>
+<h3 id="func-isidentity">func isIdentity()</h3>
 
 判断是否为单位矩阵
 - 返回
@@ -75,7 +75,7 @@ public func invert(): Bool
 ```cj
 public func isIdentity(): Bool
 ```
-<h3 id="func-isInvertible">func isInvertible()</h3>
+<h3 id="func-isinvertible">func isInvertible()</h3>
 
 判断是否为逆转矩阵
 - 返回
@@ -88,7 +88,7 @@ public func isIdentity(): Bool
 ```cj
 public func isInvertible(): Bool
 ```
-<h3 id="func-rotationFloat32Float32Float32MatrixOrder">func rotation(Float32,Float32,Float32,MatrixOrder)</h3>
+<h3 id="func-rotationfloat32float32float32matrixorder">func rotation(Float32,Float32,Float32,MatrixOrder)</h3>
 
 旋转
 - 参数
@@ -104,7 +104,7 @@ public func isInvertible(): Bool
 ```cj
 public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
-<h3 id="func-scaleFloat32Float32MatrixOrder">func scale(Float32,Float32,MatrixOrder)</h3>
+<h3 id="func-scalefloat32float32matrixorder">func scale(Float32,Float32,MatrixOrder)</h3>
 
 缩放
 - 参数
@@ -119,7 +119,7 @@ public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: M
 ```cj
 public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
-<h3 id="func-setProductMatrixMatrixOrder">func setProduct(Matrix,MatrixOrder)</h3>
+<h3 id="func-setproductmatrixmatrixorder">func setProduct(Matrix,MatrixOrder)</h3>
 
 将两个矩阵相乘，并将结果存储在此矩阵中
 - 参数
@@ -133,7 +133,7 @@ public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOr
 ```cj
 public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
-<h3 id="func-shearFloat32Float32MatrixOrder">func shear(Float32,Float32,MatrixOrder)</h3>
+<h3 id="func-shearfloat32float32matrixorder">func shear(Float32,Float32,MatrixOrder)</h3>
 
 斜切
 - 参数
@@ -148,7 +148,7 @@ public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): 
 ```cj
 public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
-<h3 id="func-transformPointFloat32Float32">func transformPoint(Float32,Float32)</h3>
+<h3 id="func-transformpointfloat32float32">func transformPoint(Float32,Float32)</h3>
 
 使用此矩阵转换指定的点并返回结果
 - 参数
@@ -167,7 +167,7 @@ public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOr
 ```cj
 public func transformPoint(x: Float32, y: Float32): FPoint
 ```
-<h3 id="func-translationFloat32Float32MatrixOrder">func translation(Float32,Float32,MatrixOrder)</h3>
+<h3 id="func-translationfloat32float32matrixorder">func translation(Float32,Float32,MatrixOrder)</h3>
 
 平移
 - 参数

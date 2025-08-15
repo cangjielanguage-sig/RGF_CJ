@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-TrimmingGranularity">enum TrimmingGranularity</h2>
+<h2 id="enum-trimminggranularity">enum TrimmingGranularity</h2>
 
 溢出裁剪模式
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum TrimmingGranularity
 ```
-<h3 id="Character">Character</h3>
+<h3 id="character">Character</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum TrimmingGranularity
 ```cj
 Character
 ```
-<h3 id="None">None</h3>
+<h3 id="none">None</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ Character
 ```cj
 None
 ```
-<h3 id="Word">Word</h3>
+<h3 id="word">Word</h3>
 
 
 - 代码

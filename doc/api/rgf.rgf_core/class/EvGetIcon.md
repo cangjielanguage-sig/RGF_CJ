@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvGetIcon">class EvGetIcon</h2>
+<h2 id="class-evgeticon">class EvGetIcon</h2>
 
 获取图标 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvGetIcon <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public let dpi: UInt32
 ```
-<h3 id="let-iconType">let iconType</h3>
+<h3 id="let-icontype">let iconType</h3>
 
 请求的icon类型
 - 代码

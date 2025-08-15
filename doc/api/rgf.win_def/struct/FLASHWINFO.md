@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-FLASHWINFO">struct FLASHWINFO</h2>
+<h2 id="struct-flashwinfo">struct FLASHWINFO</h2>
 
 
 - 代码

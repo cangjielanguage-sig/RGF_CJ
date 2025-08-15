@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvDisplayChange">class EvDisplayChange</h2>
+<h2 id="class-evdisplaychange">class EvDisplayChange</h2>
 
 显示器变更 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvDisplayChange <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvDisplayChange <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="let-pxBit">let pxBit</h3>
+<h3 id="let-pxbit">let pxBit</h3>
 
 显示的新图像深度，以每像素位数为单位
 - 代码

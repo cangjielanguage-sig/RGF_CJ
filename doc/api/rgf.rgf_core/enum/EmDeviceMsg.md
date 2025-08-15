@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmDeviceMsg">enum EmDeviceMsg</h2>
+<h2 id="enum-emdevicemsg">enum EmDeviceMsg</h2>
 
 设备消息
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmDeviceMsg
 ```
-<h3 id="func-=EmDeviceMsg">func !=(EmDeviceMsg)</h3>
+<h3 id="func-=emdevicemsg">func !=(EmDeviceMsg)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmDeviceMsg
 ```cj
 public operator func !=(right: EmDeviceMsg): Bool
 ```
-<h3 id="func-==EmDeviceMsg">func ==(EmDeviceMsg)</h3>
+<h3 id="func-==emdevicemsg">func ==(EmDeviceMsg)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmDeviceMsg): Bool
 ```cj
 public operator func ==(right: EmDeviceMsg): Bool
 ```
-<h3 id="func-e2NumEmDeviceMsg">func e2Num(EmDeviceMsg)</h3>
+<h3 id="func-e2numemdevicemsg">func e2Num(EmDeviceMsg)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmDeviceMsg): Bool
 ```cj
 public const static func e2Num(tk: EmDeviceMsg): UInt16
 ```
-<h3 id="func-num2eUInt16">func num2e(UInt16)</h3>
+<h3 id="func-num2euint16">func num2e(UInt16)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmDeviceMsg): UInt16
 ```cj
 public const static func num2e(num: UInt16): EmDeviceMsg
 ```
-<h3 id="AppyBegin">AppyBegin</h3>
+<h3 id="appybegin">AppyBegin</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt16): EmDeviceMsg
 ```cj
 AppyBegin
 ```
-<h3 id="AppyEnd">AppyEnd</h3>
+<h3 id="appyend">AppyEnd</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ AppyBegin
 ```cj
 AppyEnd
 ```
-<h3 id="ConfigChangeCanceled">ConfigChangeCanceled</h3>
+<h3 id="configchangecanceled">ConfigChangeCanceled</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ AppyEnd
 ```cj
 ConfigChangeCanceled
 ```
-<h3 id="ConfigChanged">ConfigChanged</h3>
+<h3 id="configchanged">ConfigChanged</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ ConfigChangeCanceled
 ```cj
 ConfigChanged
 ```
-<h3 id="ConfigMgApi32">ConfigMgApi32</h3>
+<h3 id="configmgapi32">ConfigMgApi32</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ ConfigChanged
 ```cj
 ConfigMgApi32
 ```
-<h3 id="ConfigMgPrivate">ConfigMgPrivate</h3>
+<h3 id="configmgprivate">ConfigMgPrivate</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ ConfigMgApi32
 ```cj
 ConfigMgPrivate
 ```
-<h3 id="CustomEvent">CustomEvent</h3>
+<h3 id="customevent">CustomEvent</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ ConfigMgPrivate
 ```cj
 CustomEvent
 ```
-<h3 id="DeviceArrival">DeviceArrival</h3>
+<h3 id="devicearrival">DeviceArrival</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ CustomEvent
 ```cj
 DeviceArrival
 ```
-<h3 id="DeviceQueryRemove">DeviceQueryRemove</h3>
+<h3 id="devicequeryremove">DeviceQueryRemove</h3>
 
 
 - 代码
@@ -132,7 +132,7 @@ DeviceArrival
 ```cj
 DeviceQueryRemove
 ```
-<h3 id="DeviceQueryRemoveFailed">DeviceQueryRemoveFailed</h3>
+<h3 id="devicequeryremovefailed">DeviceQueryRemoveFailed</h3>
 
 
 - 代码
@@ -140,7 +140,7 @@ DeviceQueryRemove
 ```cj
 DeviceQueryRemoveFailed
 ```
-<h3 id="DeviceRemoveComplete">DeviceRemoveComplete</h3>
+<h3 id="deviceremovecomplete">DeviceRemoveComplete</h3>
 
 
 - 代码
@@ -148,7 +148,7 @@ DeviceQueryRemoveFailed
 ```cj
 DeviceRemoveComplete
 ```
-<h3 id="DeviceRemovePending">DeviceRemovePending</h3>
+<h3 id="deviceremovepending">DeviceRemovePending</h3>
 
 
 - 代码
@@ -156,7 +156,7 @@ DeviceRemoveComplete
 ```cj
 DeviceRemovePending
 ```
-<h3 id="DeviceTypeSpecific">DeviceTypeSpecific</h3>
+<h3 id="devicetypespecific">DeviceTypeSpecific</h3>
 
 
 - 代码
@@ -164,7 +164,7 @@ DeviceRemovePending
 ```cj
 DeviceTypeSpecific
 ```
-<h3 id="DevnodesChanged">DevnodesChanged</h3>
+<h3 id="devnodeschanged">DevnodesChanged</h3>
 
 
 - 代码
@@ -172,7 +172,7 @@ DeviceTypeSpecific
 ```cj
 DevnodesChanged
 ```
-<h3 id="LowDiskSpace">LowDiskSpace</h3>
+<h3 id="lowdiskspace">LowDiskSpace</h3>
 
 
 - 代码
@@ -180,7 +180,7 @@ DevnodesChanged
 ```cj
 LowDiskSpace
 ```
-<h3 id="MonitorChange">MonitorChange</h3>
+<h3 id="monitorchange">MonitorChange</h3>
 
 
 - 代码
@@ -188,7 +188,7 @@ LowDiskSpace
 ```cj
 MonitorChange
 ```
-<h3 id="NoDiskSpace">NoDiskSpace</h3>
+<h3 id="nodiskspace">NoDiskSpace</h3>
 
 
 - 代码
@@ -196,7 +196,7 @@ MonitorChange
 ```cj
 NoDiskSpace
 ```
-<h3 id="QueryChangeConfig">QueryChangeConfig</h3>
+<h3 id="querychangeconfig">QueryChangeConfig</h3>
 
 
 - 代码
@@ -204,7 +204,7 @@ NoDiskSpace
 ```cj
 QueryChangeConfig
 ```
-<h3 id="ShellLoggedOn">ShellLoggedOn</h3>
+<h3 id="shellloggedon">ShellLoggedOn</h3>
 
 
 - 代码
@@ -212,7 +212,7 @@ QueryChangeConfig
 ```cj
 ShellLoggedOn
 ```
-<h3 id="UserDefined">UserDefined</h3>
+<h3 id="userdefined">UserDefined</h3>
 
 
 - 代码
@@ -220,7 +220,7 @@ ShellLoggedOn
 ```cj
 UserDefined
 ```
-<h3 id="VPowerDapi">VPowerDapi</h3>
+<h3 id="vpowerdapi">VPowerDapi</h3>
 
 
 - 代码
@@ -228,7 +228,7 @@ UserDefined
 ```cj
 VPowerDapi
 ```
-<h3 id="VolLockLockFailed">VolLockLockFailed</h3>
+<h3 id="vollocklockfailed">VolLockLockFailed</h3>
 
 
 - 代码
@@ -236,7 +236,7 @@ VPowerDapi
 ```cj
 VolLockLockFailed
 ```
-<h3 id="VolLockLockReleased">VolLockLockReleased</h3>
+<h3 id="vollocklockreleased">VolLockLockReleased</h3>
 
 
 - 代码
@@ -244,7 +244,7 @@ VolLockLockFailed
 ```cj
 VolLockLockReleased
 ```
-<h3 id="VolLockLockTaken">VolLockLockTaken</h3>
+<h3 id="vollocklocktaken">VolLockLockTaken</h3>
 
 
 - 代码
@@ -252,7 +252,7 @@ VolLockLockReleased
 ```cj
 VolLockLockTaken
 ```
-<h3 id="VolLockQueryLock">VolLockQueryLock</h3>
+<h3 id="vollockquerylock">VolLockQueryLock</h3>
 
 
 - 代码
@@ -260,7 +260,7 @@ VolLockLockTaken
 ```cj
 VolLockQueryLock
 ```
-<h3 id="VolLockQueryUnlock">VolLockQueryUnlock</h3>
+<h3 id="vollockqueryunlock">VolLockQueryUnlock</h3>
 
 
 - 代码
@@ -268,7 +268,7 @@ VolLockQueryLock
 ```cj
 VolLockQueryUnlock
 ```
-<h3 id="VolLockUnlockFailed">VolLockUnlockFailed</h3>
+<h3 id="vollockunlockfailed">VolLockUnlockFailed</h3>
 
 
 - 代码
@@ -276,7 +276,7 @@ VolLockQueryUnlock
 ```cj
 VolLockUnlockFailed
 ```
-<h3 id="VxdInitComplete">VxdInitComplete</h3>
+<h3 id="vxdinitcomplete">VxdInitComplete</h3>
 
 
 - 代码

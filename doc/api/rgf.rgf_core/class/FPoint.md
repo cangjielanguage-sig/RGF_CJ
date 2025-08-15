@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-FPoint">class FPoint</h2>
+<h2 id="class-fpoint">class FPoint</h2>
 
 浮点位置值
 - 代码
@@ -16,7 +16,7 @@ public class FPoint <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initFloat32Float32">func init(Float32,Float32)</h3>
+<h3 id="func-initfloat32float32">func init(Float32,Float32)</h3>
 
 
 - 参数
@@ -30,7 +30,7 @@ public init()
 ```cj
 public init(x: Float32, y: Float32)
 ```
-<h3 id="func-initPoint">func init(Point)</h3>
+<h3 id="func-initpoint">func init(Point)</h3>
 
 
 - 参数
@@ -43,7 +43,7 @@ public init(x: Float32, y: Float32)
 ```cj
 public init(point: Point)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

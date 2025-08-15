@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-pvalueA">struct pvalueA</h2>
+<h2 id="struct-pvaluea">struct pvalueA</h2>
 
 
 - 代码

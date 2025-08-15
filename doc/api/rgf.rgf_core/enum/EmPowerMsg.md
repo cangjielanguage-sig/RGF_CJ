@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmPowerMsg">enum EmPowerMsg</h2>
+<h2 id="enum-empowermsg">enum EmPowerMsg</h2>
 
 电量消息类型
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmPowerMsg
 ```
-<h3 id="func-=EmPowerMsg">func !=(EmPowerMsg)</h3>
+<h3 id="func-=empowermsg">func !=(EmPowerMsg)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmPowerMsg
 ```cj
 public operator func !=(right: EmPowerMsg): Bool
 ```
-<h3 id="func-==EmPowerMsg">func ==(EmPowerMsg)</h3>
+<h3 id="func-==empowermsg">func ==(EmPowerMsg)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmPowerMsg): Bool
 ```cj
 public operator func ==(right: EmPowerMsg): Bool
 ```
-<h3 id="func-e2NumEmPowerMsg">func e2Num(EmPowerMsg)</h3>
+<h3 id="func-e2numempowermsg">func e2Num(EmPowerMsg)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmPowerMsg): Bool
 ```cj
 public const static func e2Num(tk: EmPowerMsg): UInt16
 ```
-<h3 id="func-num2eUInt16">func num2e(UInt16)</h3>
+<h3 id="func-num2euint16">func num2e(UInt16)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmPowerMsg): UInt16
 ```cj
 public const static func num2e(num: UInt16): EmPowerMsg
 ```
-<h3 id="ApmBatteryLow">ApmBatteryLow</h3>
+<h3 id="apmbatterylow">ApmBatteryLow</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt16): EmPowerMsg
 ```cj
 ApmBatteryLow
 ```
-<h3 id="ApmOemEvent">ApmOemEvent</h3>
+<h3 id="apmoemevent">ApmOemEvent</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ ApmBatteryLow
 ```cj
 ApmOemEvent
 ```
-<h3 id="ApmPowerStatusChange">ApmPowerStatusChange</h3>
+<h3 id="apmpowerstatuschange">ApmPowerStatusChange</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ ApmOemEvent
 ```cj
 ApmPowerStatusChange
 ```
-<h3 id="ApmQueryStandby">ApmQueryStandby</h3>
+<h3 id="apmquerystandby">ApmQueryStandby</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ ApmPowerStatusChange
 ```cj
 ApmQueryStandby
 ```
-<h3 id="ApmQueryStandbyFailed">ApmQueryStandbyFailed</h3>
+<h3 id="apmquerystandbyfailed">ApmQueryStandbyFailed</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ ApmQueryStandby
 ```cj
 ApmQueryStandbyFailed
 ```
-<h3 id="ApmQuerySuspend">ApmQuerySuspend</h3>
+<h3 id="apmquerysuspend">ApmQuerySuspend</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ ApmQueryStandbyFailed
 ```cj
 ApmQuerySuspend
 ```
-<h3 id="ApmQuerySuspendFailed">ApmQuerySuspendFailed</h3>
+<h3 id="apmquerysuspendfailed">ApmQuerySuspendFailed</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ ApmQuerySuspend
 ```cj
 ApmQuerySuspendFailed
 ```
-<h3 id="ApmResumeAutomatic">ApmResumeAutomatic</h3>
+<h3 id="apmresumeautomatic">ApmResumeAutomatic</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ ApmQuerySuspendFailed
 ```cj
 ApmResumeAutomatic
 ```
-<h3 id="ApmResumeCritical">ApmResumeCritical</h3>
+<h3 id="apmresumecritical">ApmResumeCritical</h3>
 
 
 - 代码
@@ -132,7 +132,7 @@ ApmResumeAutomatic
 ```cj
 ApmResumeCritical
 ```
-<h3 id="ApmResumeStandby">ApmResumeStandby</h3>
+<h3 id="apmresumestandby">ApmResumeStandby</h3>
 
 
 - 代码
@@ -140,7 +140,7 @@ ApmResumeCritical
 ```cj
 ApmResumeStandby
 ```
-<h3 id="ApmResumeSuspend">ApmResumeSuspend</h3>
+<h3 id="apmresumesuspend">ApmResumeSuspend</h3>
 
 
 - 代码
@@ -148,7 +148,7 @@ ApmResumeStandby
 ```cj
 ApmResumeSuspend
 ```
-<h3 id="ApmStandby">ApmStandby</h3>
+<h3 id="apmstandby">ApmStandby</h3>
 
 
 - 代码
@@ -156,7 +156,7 @@ ApmResumeSuspend
 ```cj
 ApmStandby
 ```
-<h3 id="ApmSuspend">ApmSuspend</h3>
+<h3 id="apmsuspend">ApmSuspend</h3>
 
 
 - 代码
@@ -164,7 +164,7 @@ ApmStandby
 ```cj
 ApmSuspend
 ```
-<h3 id="PowerSettingChange">PowerSettingChange</h3>
+<h3 id="powersettingchange">PowerSettingChange</h3>
 
 
 - 代码

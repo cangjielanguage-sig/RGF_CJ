@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagIMEMENUITEMINFOA">struct tagIMEMENUITEMINFOA</h2>
+<h2 id="struct-tagimemenuiteminfoa">struct tagIMEMENUITEMINFOA</h2>
 
 
 - 代码

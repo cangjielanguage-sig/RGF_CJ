@@ -1,6 +1,6 @@
 # 接口
 
-<h2 id="interface-IObjLink">interface IObjLink</h2>
+<h2 id="interface-iobjlink">interface IObjLink</h2>
 
 对象接口
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public interface IObjLink
 ```
-<h3 id="func-getInt32">func get(Int32)</h3>
+<h3 id="func-getint32">func get(Int32)</h3>
 
 底层内部对象获取接口
 - 参数
@@ -26,7 +26,7 @@ public interface IObjLink
 ```cj
 func get(vType: Int32): Option < Any >
 ```
-<h3 id="func-isValid">func isValid()</h3>
+<h3 id="func-isvalid">func isValid()</h3>
 
 有效性验证
 - 返回
@@ -52,7 +52,7 @@ func isValid(): Bool
 ```cj
 func release(): Bool
 ```
-<h3 id="func-setAnyInt32">func set(Any,Int32)</h3>
+<h3 id="func-setanyint32">func set(Any,Int32)</h3>
 
 底层内部对象设置接口
 - 参数

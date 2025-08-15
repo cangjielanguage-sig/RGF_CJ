@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-LinearGradientBrush">class LinearGradientBrush</h2>
+<h2 id="class-lineargradientbrush">class LinearGradientBrush</h2>
 
 线性渐变画刷
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class LinearGradientBrush <: Brush
 ```
-<h3 id="func-getGammaCorrection">func getGammaCorrection()</h3>
+<h3 id="func-getgammacorrection">func getGammaCorrection()</h3>
 
 是否启用伽马校正
 - 返回
@@ -23,7 +23,7 @@ public open class LinearGradientBrush <: Brush
 ```cj
 public func getGammaCorrection(): Bool
 ```
-<h3 id="func-getRectangle">func getRectangle()</h3>
+<h3 id="func-getrectangle">func getRectangle()</h3>
 
 获取矩形
 - 返回
@@ -44,7 +44,7 @@ public func getRectangle(): FRect
 ```cj
 public init()
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 转文本
 - 返回

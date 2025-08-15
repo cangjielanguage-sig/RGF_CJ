@@ -1,6 +1,6 @@
 # 类型别名
 
-<h2 id="type-RgfMenu">type RgfMenu</h2>
+<h2 id="type-rgfmenu">type RgfMenu</h2>
 
 菜单句柄
 - 代码

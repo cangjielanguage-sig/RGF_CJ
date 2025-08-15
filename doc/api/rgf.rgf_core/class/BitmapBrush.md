@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-BitmapBrush">class BitmapBrush</h2>
+<h2 id="class-bitmapbrush">class BitmapBrush</h2>
 
 位图画刷
 > 设备相关资源
@@ -18,7 +18,7 @@ public open class BitmapBrush <: Brush
 ```cj
 public init()
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 转文本
 - 返回

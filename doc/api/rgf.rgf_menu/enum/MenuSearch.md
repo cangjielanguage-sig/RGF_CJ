@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-MenuSearch">enum MenuSearch</h2>
+<h2 id="enum-menusearch">enum MenuSearch</h2>
 
 菜单检索
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum MenuSearch
 ```
-<h3 id="GoIntoPopups">GoIntoPopups</h3>
+<h3 id="gointopopups">GoIntoPopups</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum MenuSearch
 ```cj
 GoIntoPopups
 ```
-<h3 id="None">None</h3>
+<h3 id="none">None</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ GoIntoPopups
 ```cj
 None
 ```
-<h3 id="UseDisabled">UseDisabled</h3>
+<h3 id="usedisabled">UseDisabled</h3>
 
 
 - 代码

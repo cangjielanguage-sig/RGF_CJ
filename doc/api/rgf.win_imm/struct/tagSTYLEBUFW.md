@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagSTYLEBUFW">struct tagSTYLEBUFW</h2>
+<h2 id="struct-tagstylebufw">struct tagSTYLEBUFW</h2>
 
 
 - 代码

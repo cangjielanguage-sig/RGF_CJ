@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvGestureNotify">class EvGestureNotify</h2>
+<h2 id="class-evgesturenotify">class EvGestureNotify</h2>
 
 手势触控通知 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvGestureNotify <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvGestureNotify <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcess">func postProcess()</h3>
+<h3 id="func-postprocess">func postProcess()</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ public init(wParam: UInt64, lParam: Int64)
 @OverflowWrapping
 public func postProcess()
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -40,7 +40,7 @@ public func postProcess()
 ```cj
 public var cbSize: UInt32
 ```
-<h3 id="var-dwFlags">var dwFlags</h3>
+<h3 id="var-dwflags">var dwFlags</h3>
 
 
 - 代码
@@ -48,7 +48,7 @@ public var cbSize: UInt32
 ```cj
 public var dwFlags: UInt32
 ```
-<h3 id="var-dwInstanceID">var dwInstanceID</h3>
+<h3 id="var-dwinstanceid">var dwInstanceID</h3>
 
 
 - 代码
@@ -56,7 +56,7 @@ public var dwFlags: UInt32
 ```cj
 public var dwInstanceID: UInt32
 ```
-<h3 id="var-hwndTarget">var hwndTarget</h3>
+<h3 id="var-hwndtarget">var hwndTarget</h3>
 
 
 - 代码
@@ -64,7 +64,7 @@ public var dwInstanceID: UInt32
 ```cj
 public var hwndTarget: RgfHwnd
 ```
-<h3 id="var-ptsLocation">var ptsLocation</h3>
+<h3 id="var-ptslocation">var ptsLocation</h3>
 
 
 - 代码

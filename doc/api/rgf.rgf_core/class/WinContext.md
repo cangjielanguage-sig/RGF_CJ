@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-WinContext">class WinContext</h2>
+<h2 id="class-wincontext">class WinContext</h2>
 
 窗口上下文
 - 代码
@@ -16,7 +16,7 @@ public class WinContext
 ```cj
 public init()
 ```
-<h3 id="prop-className-String">prop className: String</h3>
+<h3 id="prop-classname-string">prop className: String</h3>
 
 
 - 代码

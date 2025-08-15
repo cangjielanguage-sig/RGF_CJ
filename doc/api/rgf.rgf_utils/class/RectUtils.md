@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RectUtils">class RectUtils</h2>
+<h2 id="class-rectutils">class RectUtils</h2>
 
 矩形运算工具类
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RectUtils
 ```
-<h3 id="func-abreastFRectFRect">func abreast(FRect,FRect)</h3>
+<h3 id="func-abreastfrectfrect">func abreast(FRect,FRect)</h3>
 
 检查两个矩形是否并肩，即横向时顶底一致，纵向时左右一致
 - 参数
@@ -27,7 +27,7 @@ public class RectUtils
 ```cj
 public static func abreast(rect1: FRect, rect2: FRect): Int8
 ```
-<h3 id="func-abreastRectRect">func abreast(Rect,Rect)</h3>
+<h3 id="func-abreastrectrect">func abreast(Rect,Rect)</h3>
 
 检查两个矩形是否并肩，即横向时顶底一致，纵向时左右一致
 - 参数
@@ -46,7 +46,7 @@ public static func abreast(rect1: FRect, rect2: FRect): Int8
 ```cj
 public static func abreast(rect1: Rect, rect2: Rect): Int8
 ```
-<h3 id="func-additionFRectFRectOptionInt8">func addition(FRect,FRect,Option<Int8>)</h3>
+<h3 id="func-additionfrectfrectoptionint8">func addition(FRect,FRect,Option<Int8>)</h3>
 
 计算两个RECT相加的结果
 - 参数
@@ -66,7 +66,7 @@ public static func abreast(rect1: Rect, rect2: Rect): Int8
 ```cj
 public static func addition(rect1: FRect, rect2: FRect, haveAbreast!: Option < Int8 >= Option < Int8 >.None): Option < FRect >
 ```
-<h3 id="func-additionRectRectOptionInt8">func addition(Rect,Rect,Option<Int8>)</h3>
+<h3 id="func-additionrectrectoptionint8">func addition(Rect,Rect,Option<Int8>)</h3>
 
 计算两个RECT相加的结果
 - 参数
@@ -86,7 +86,7 @@ public static func addition(rect1: FRect, rect2: FRect, haveAbreast!: Option < I
 ```cj
 public static func addition(rect1: Rect, rect2: Rect, haveAbreast!: Option < Int8 >= Option < Int8 >.None): Option < Rect >
 ```
-<h3 id="func-boundingArrayFRect">func bounding(Array<FRect>)</h3>
+<h3 id="func-boundingarrayfrect">func bounding(Array<FRect>)</h3>
 
 计算所有矩形的外接矩形
 - 参数
@@ -104,7 +104,7 @@ public static func addition(rect1: Rect, rect2: Rect, haveAbreast!: Option < Int
 ```cj
 public static func bounding(arr: Array < FRect >): Option < FRect >
 ```
-<h3 id="func-boundingArrayRect">func bounding(Array<Rect>)</h3>
+<h3 id="func-boundingarrayrect">func bounding(Array<Rect>)</h3>
 
 计算所有矩形的外接矩形
 - 参数
@@ -122,7 +122,7 @@ public static func bounding(arr: Array < FRect >): Option < FRect >
 ```cj
 public static func bounding(arr: Array < Rect >): Option < Rect >
 ```
-<h3 id="func-intersectFRectFRect">func intersect(FRect,FRect)</h3>
+<h3 id="func-intersectfrectfrect">func intersect(FRect,FRect)</h3>
 
 检查两个矩形是否相交
 - 参数
@@ -141,7 +141,7 @@ public static func bounding(arr: Array < Rect >): Option < Rect >
 ```cj
 public static func intersect(rect1: FRect, rect2: FRect): Option < FRect >
 ```
-<h3 id="func-intersectRectRect">func intersect(Rect,Rect)</h3>
+<h3 id="func-intersectrectrect">func intersect(Rect,Rect)</h3>
 
 检查两个矩形是否相交
 - 参数
@@ -160,7 +160,7 @@ public static func intersect(rect1: FRect, rect2: FRect): Option < FRect >
 ```cj
 public static func intersect(rect1: Rect, rect2: Rect): Option < Rect >
 ```
-<h3 id="func-posInRectFRectFPoint">func posInRect(FRect,FPoint)</h3>
+<h3 id="func-posinrectfrectfpoint">func posInRect(FRect,FPoint)</h3>
 
 判断一个点是否在矩形内（包括边界情况）
 - 参数
@@ -179,7 +179,7 @@ public static func intersect(rect1: Rect, rect2: Rect): Option < Rect >
 ```cj
 public static func posInRect(rect: FRect, pos: FPoint): Bool
 ```
-<h3 id="func-posInRectRectPoint">func posInRect(Rect,Point)</h3>
+<h3 id="func-posinrectrectpoint">func posInRect(Rect,Point)</h3>
 
 判断一个点是否在矩形内（包括边界情况）
 - 参数
@@ -198,7 +198,7 @@ public static func posInRect(rect: FRect, pos: FPoint): Bool
 ```cj
 public static func posInRect(rect: Rect, pos: Point): Bool
 ```
-<h3 id="func-subtractFRectFRectOptionFRect">func subtract(FRect,FRect,Option<FRect>)</h3>
+<h3 id="func-subtractfrectfrectoptionfrect">func subtract(FRect,FRect,Option<FRect>)</h3>
 
 计算两个RECT相减后的剩余区域矩形集合
 - 参数
@@ -218,7 +218,7 @@ public static func posInRect(rect: Rect, pos: Point): Bool
 ```cj
 public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option < FRect >= Option < FRect >.None): Array < FRect >
 ```
-<h3 id="func-subtractRectRectOptionRect">func subtract(Rect,Rect,Option<Rect>)</h3>
+<h3 id="func-subtractrectrectoptionrect">func subtract(Rect,Rect,Option<Rect>)</h3>
 
 计算两个RECT相减后的剩余区域矩形集合
 - 参数

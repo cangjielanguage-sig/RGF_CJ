@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-value_entW">struct value_entW</h2>
+<h2 id="struct-value_entw">struct value_entW</h2>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-TextAlignment">enum TextAlignment</h2>
+<h2 id="enum-textalignment">enum TextAlignment</h2>
 
 文本对齐
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum TextAlignment
 ```
-<h3 id="Center">Center</h3>
+<h3 id="center">Center</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum TextAlignment
 ```cj
 Center
 ```
-<h3 id="Justified">Justified</h3>
+<h3 id="justified">Justified</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ Center
 ```cj
 Justified
 ```
-<h3 id="Leading">Leading</h3>
+<h3 id="leading">Leading</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ Justified
 ```cj
 Leading
 ```
-<h3 id="Trailing">Trailing</h3>
+<h3 id="trailing">Trailing</h3>
 
 
 - 代码

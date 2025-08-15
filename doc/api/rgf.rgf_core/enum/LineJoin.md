@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-LineJoin">enum LineJoin</h2>
+<h2 id="enum-linejoin">enum LineJoin</h2>
 
 线条接合点样式
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum LineJoin
 ```
-<h3 id="Bevel">Bevel</h3>
+<h3 id="bevel">Bevel</h3>
 
 斜角
 - 代码
@@ -16,7 +16,7 @@ public enum LineJoin
 ```cj
 Bevel
 ```
-<h3 id="Miter">Miter</h3>
+<h3 id="miter">Miter</h3>
 
 常规角
 - 代码
@@ -24,7 +24,7 @@ Bevel
 ```cj
 Miter
 ```
-<h3 id="MiterOrBevel">MiterOrBevel</h3>
+<h3 id="miterorbevel">MiterOrBevel</h3>
 
 斜角和常规角
 - 代码
@@ -32,7 +32,7 @@ Miter
 ```cj
 MiterOrBevel
 ```
-<h3 id="Round">Round</h3>
+<h3 id="round">Round</h3>
 
 圆角
 - 代码

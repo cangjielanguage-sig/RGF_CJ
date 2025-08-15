@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Point">class Point</h2>
+<h2 id="class-point">class Point</h2>
 
 位置值
 - 代码
@@ -16,7 +16,7 @@ public class Point <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initLONGLONG">func init(LONG,LONG)</h3>
+<h3 id="func-initlonglong">func init(LONG,LONG)</h3>
 
 
 - 参数
@@ -30,7 +30,7 @@ public init()
 ```cj
 public init(x: LONG, y: LONG)
 ```
-<h3 id="func-initFPoint">func init(FPoint)</h3>
+<h3 id="func-initfpoint">func init(FPoint)</h3>
 
 
 - 参数
@@ -43,7 +43,7 @@ public init(x: LONG, y: LONG)
 ```cj
 public init(point: FPoint)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

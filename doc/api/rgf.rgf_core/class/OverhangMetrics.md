@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-OverhangMetrics">class OverhangMetrics</h2>
+<h2 id="class-overhangmetrics">class OverhangMetrics</h2>
 
 悬垂度量结果
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class OverhangMetrics
 ```
-<h3 id="func-initFloat32Float32Float32Float32">func init(Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-initfloat32float32float32float32">func init(Float32,Float32,Float32,Float32)</h3>
 
 
 - 参数

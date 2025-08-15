@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-TextRange">class TextRange</h2>
+<h2 id="class-textrange">class TextRange</h2>
 
 文本范围
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class TextRange
 ```
-<h3 id="func-initUInt32UInt32">func init(UInt32,UInt32)</h3>
+<h3 id="func-inituint32uint32">func init(UInt32,UInt32)</h3>
 
 
 - 参数
@@ -30,7 +30,7 @@ public init(startPosition!: UInt32 = 0, length!: UInt32 = 0)
 ```cj
 public let length: UInt32
 ```
-<h3 id="let-startPosition">let startPosition</h3>
+<h3 id="let-startposition">let startPosition</h3>
 
 
 - 代码

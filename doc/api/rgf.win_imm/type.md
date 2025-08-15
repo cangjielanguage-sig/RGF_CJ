@@ -1,6 +1,6 @@
 # 类型别名
 
-<h2 id="type-CANDIDATEFORM">type CANDIDATEFORM</h2>
+<h2 id="type-candidateform">type CANDIDATEFORM</h2>
 
 
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public type CANDIDATEFORM = tagCANDIDATEFORM
 ```
-<h2 id="type-CANDIDATELIST">type CANDIDATELIST</h2>
+<h2 id="type-candidatelist">type CANDIDATELIST</h2>
 
 
 - 代码
@@ -16,7 +16,7 @@ public type CANDIDATEFORM = tagCANDIDATEFORM
 ```cj
 public type CANDIDATELIST = tagCANDIDATELIST
 ```
-<h2 id="type-COMPOSITIONFORM">type COMPOSITIONFORM</h2>
+<h2 id="type-compositionform">type COMPOSITIONFORM</h2>
 
 
 - 代码
@@ -24,7 +24,7 @@ public type CANDIDATELIST = tagCANDIDATELIST
 ```cj
 public type COMPOSITIONFORM = tagCOMPOSITIONFORM
 ```
-<h2 id="type-HIMC">type HIMC</h2>
+<h2 id="type-himc">type HIMC</h2>
 
 
 - 代码
@@ -32,7 +32,7 @@ public type COMPOSITIONFORM = tagCOMPOSITIONFORM
 ```cj
 public type HIMC = HANDLE
 ```
-<h2 id="type-HIMCC">type HIMCC</h2>
+<h2 id="type-himcc">type HIMCC</h2>
 
 
 - 代码
@@ -40,7 +40,7 @@ public type HIMC = HANDLE
 ```cj
 public type HIMCC = HANDLE
 ```
-<h2 id="type-IMCENUMPROC">type IMCENUMPROC</h2>
+<h2 id="type-imcenumproc">type IMCENUMPROC</h2>
 
 
 - 代码
@@ -48,7 +48,7 @@ public type HIMCC = HANDLE
 ```cj
 public type IMCENUMPROC = CFunc <(HIMC, LPARAM) -> WINBOOL >
 ```
-<h2 id="type-IMECHARPOSITION">type IMECHARPOSITION</h2>
+<h2 id="type-imecharposition">type IMECHARPOSITION</h2>
 
 
 - 代码
@@ -56,7 +56,7 @@ public type IMCENUMPROC = CFunc <(HIMC, LPARAM) -> WINBOOL >
 ```cj
 public type IMECHARPOSITION = tagIMECHARPOSITION
 ```
-<h2 id="type-IMEMENUITEMINFOA">type IMEMENUITEMINFOA</h2>
+<h2 id="type-imemenuiteminfoa">type IMEMENUITEMINFOA</h2>
 
 
 - 代码
@@ -64,7 +64,7 @@ public type IMECHARPOSITION = tagIMECHARPOSITION
 ```cj
 public type IMEMENUITEMINFOA = tagIMEMENUITEMINFOA
 ```
-<h2 id="type-IMEMENUITEMINFOW">type IMEMENUITEMINFOW</h2>
+<h2 id="type-imemenuiteminfow">type IMEMENUITEMINFOW</h2>
 
 
 - 代码
@@ -72,7 +72,7 @@ public type IMEMENUITEMINFOA = tagIMEMENUITEMINFOA
 ```cj
 public type IMEMENUITEMINFOW = tagIMEMENUITEMINFOW
 ```
-<h2 id="type-LOGFONTA">type LOGFONTA</h2>
+<h2 id="type-logfonta">type LOGFONTA</h2>
 
 
 - 代码
@@ -80,7 +80,7 @@ public type IMEMENUITEMINFOW = tagIMEMENUITEMINFOW
 ```cj
 public type LOGFONTA = tagLOGFONTA
 ```
-<h2 id="type-LOGFONTW">type LOGFONTW</h2>
+<h2 id="type-logfontw">type LOGFONTW</h2>
 
 
 - 代码
@@ -88,7 +88,7 @@ public type LOGFONTA = tagLOGFONTA
 ```cj
 public type LOGFONTW = tagLOGFONTW
 ```
-<h2 id="type-LPCANDIDATEFORM">type LPCANDIDATEFORM</h2>
+<h2 id="type-lpcandidateform">type LPCANDIDATEFORM</h2>
 
 
 - 代码
@@ -96,7 +96,7 @@ public type LOGFONTW = tagLOGFONTW
 ```cj
 public type LPCANDIDATEFORM = CPointer < tagCANDIDATEFORM >
 ```
-<h2 id="type-LPCANDIDATELIST">type LPCANDIDATELIST</h2>
+<h2 id="type-lpcandidatelist">type LPCANDIDATELIST</h2>
 
 
 - 代码
@@ -104,7 +104,7 @@ public type LPCANDIDATEFORM = CPointer < tagCANDIDATEFORM >
 ```cj
 public type LPCANDIDATELIST = CPointer < tagCANDIDATELIST >
 ```
-<h2 id="type-LPCOMPOSITIONFORM">type LPCOMPOSITIONFORM</h2>
+<h2 id="type-lpcompositionform">type LPCOMPOSITIONFORM</h2>
 
 
 - 代码
@@ -112,7 +112,7 @@ public type LPCANDIDATELIST = CPointer < tagCANDIDATELIST >
 ```cj
 public type LPCOMPOSITIONFORM = CPointer < tagCOMPOSITIONFORM >
 ```
-<h2 id="type-LPHKL">type LPHKL</h2>
+<h2 id="type-lphkl">type LPHKL</h2>
 
 
 - 代码
@@ -120,7 +120,7 @@ public type LPCOMPOSITIONFORM = CPointer < tagCOMPOSITIONFORM >
 ```cj
 public type LPHKL = CPointer < HKL >
 ```
-<h2 id="type-LPIMECHARPOSITION">type LPIMECHARPOSITION</h2>
+<h2 id="type-lpimecharposition">type LPIMECHARPOSITION</h2>
 
 
 - 代码
@@ -128,7 +128,7 @@ public type LPHKL = CPointer < HKL >
 ```cj
 public type LPIMECHARPOSITION = CPointer < tagIMECHARPOSITION >
 ```
-<h2 id="type-LPIMEMENUITEMINFOA">type LPIMEMENUITEMINFOA</h2>
+<h2 id="type-lpimemenuiteminfoa">type LPIMEMENUITEMINFOA</h2>
 
 
 - 代码
@@ -136,7 +136,7 @@ public type LPIMECHARPOSITION = CPointer < tagIMECHARPOSITION >
 ```cj
 public type LPIMEMENUITEMINFOA = CPointer < tagIMEMENUITEMINFOA >
 ```
-<h2 id="type-LPIMEMENUITEMINFOW">type LPIMEMENUITEMINFOW</h2>
+<h2 id="type-lpimemenuiteminfow">type LPIMEMENUITEMINFOW</h2>
 
 
 - 代码
@@ -144,7 +144,7 @@ public type LPIMEMENUITEMINFOA = CPointer < tagIMEMENUITEMINFOA >
 ```cj
 public type LPIMEMENUITEMINFOW = CPointer < tagIMEMENUITEMINFOW >
 ```
-<h2 id="type-LPLOGFONTA">type LPLOGFONTA</h2>
+<h2 id="type-lplogfonta">type LPLOGFONTA</h2>
 
 
 - 代码
@@ -152,7 +152,7 @@ public type LPIMEMENUITEMINFOW = CPointer < tagIMEMENUITEMINFOW >
 ```cj
 public type LPLOGFONTA = CPointer < tagLOGFONTA >
 ```
-<h2 id="type-LPLOGFONTW">type LPLOGFONTW</h2>
+<h2 id="type-lplogfontw">type LPLOGFONTW</h2>
 
 
 - 代码
@@ -160,7 +160,7 @@ public type LPLOGFONTA = CPointer < tagLOGFONTA >
 ```cj
 public type LPLOGFONTW = CPointer < tagLOGFONTW >
 ```
-<h2 id="type-LPRECONVERTSTRING">type LPRECONVERTSTRING</h2>
+<h2 id="type-lpreconvertstring">type LPRECONVERTSTRING</h2>
 
 
 - 代码
@@ -168,7 +168,7 @@ public type LPLOGFONTW = CPointer < tagLOGFONTW >
 ```cj
 public type LPRECONVERTSTRING = CPointer < tagRECONVERTSTRING >
 ```
-<h2 id="type-LPREGISTERWORDA">type LPREGISTERWORDA</h2>
+<h2 id="type-lpregisterworda">type LPREGISTERWORDA</h2>
 
 
 - 代码
@@ -176,7 +176,7 @@ public type LPRECONVERTSTRING = CPointer < tagRECONVERTSTRING >
 ```cj
 public type LPREGISTERWORDA = CPointer < tagREGISTERWORDA >
 ```
-<h2 id="type-LPREGISTERWORDW">type LPREGISTERWORDW</h2>
+<h2 id="type-lpregisterwordw">type LPREGISTERWORDW</h2>
 
 
 - 代码
@@ -184,7 +184,7 @@ public type LPREGISTERWORDA = CPointer < tagREGISTERWORDA >
 ```cj
 public type LPREGISTERWORDW = CPointer < tagREGISTERWORDW >
 ```
-<h2 id="type-LPSTYLEBUFA">type LPSTYLEBUFA</h2>
+<h2 id="type-lpstylebufa">type LPSTYLEBUFA</h2>
 
 
 - 代码
@@ -192,7 +192,7 @@ public type LPREGISTERWORDW = CPointer < tagREGISTERWORDW >
 ```cj
 public type LPSTYLEBUFA = CPointer < tagSTYLEBUFA >
 ```
-<h2 id="type-LPSTYLEBUFW">type LPSTYLEBUFW</h2>
+<h2 id="type-lpstylebufw">type LPSTYLEBUFW</h2>
 
 
 - 代码
@@ -200,7 +200,7 @@ public type LPSTYLEBUFA = CPointer < tagSTYLEBUFA >
 ```cj
 public type LPSTYLEBUFW = CPointer < tagSTYLEBUFW >
 ```
-<h2 id="type-NPCANDIDATEFORM">type NPCANDIDATEFORM</h2>
+<h2 id="type-npcandidateform">type NPCANDIDATEFORM</h2>
 
 
 - 代码
@@ -208,7 +208,7 @@ public type LPSTYLEBUFW = CPointer < tagSTYLEBUFW >
 ```cj
 public type NPCANDIDATEFORM = CPointer < tagCANDIDATEFORM >
 ```
-<h2 id="type-NPCANDIDATELIST">type NPCANDIDATELIST</h2>
+<h2 id="type-npcandidatelist">type NPCANDIDATELIST</h2>
 
 
 - 代码
@@ -216,7 +216,7 @@ public type NPCANDIDATEFORM = CPointer < tagCANDIDATEFORM >
 ```cj
 public type NPCANDIDATELIST = CPointer < tagCANDIDATELIST >
 ```
-<h2 id="type-NPCOMPOSITIONFORM">type NPCOMPOSITIONFORM</h2>
+<h2 id="type-npcompositionform">type NPCOMPOSITIONFORM</h2>
 
 
 - 代码
@@ -224,7 +224,7 @@ public type NPCANDIDATELIST = CPointer < tagCANDIDATELIST >
 ```cj
 public type NPCOMPOSITIONFORM = CPointer < tagCOMPOSITIONFORM >
 ```
-<h2 id="type-NPIMECHARPOSITION">type NPIMECHARPOSITION</h2>
+<h2 id="type-npimecharposition">type NPIMECHARPOSITION</h2>
 
 
 - 代码
@@ -232,7 +232,7 @@ public type NPCOMPOSITIONFORM = CPointer < tagCOMPOSITIONFORM >
 ```cj
 public type NPIMECHARPOSITION = CPointer < tagIMECHARPOSITION >
 ```
-<h2 id="type-NPIMEMENUITEMINFOA">type NPIMEMENUITEMINFOA</h2>
+<h2 id="type-npimemenuiteminfoa">type NPIMEMENUITEMINFOA</h2>
 
 
 - 代码
@@ -240,7 +240,7 @@ public type NPIMECHARPOSITION = CPointer < tagIMECHARPOSITION >
 ```cj
 public type NPIMEMENUITEMINFOA = CPointer < tagIMEMENUITEMINFOA >
 ```
-<h2 id="type-NPIMEMENUITEMINFOW">type NPIMEMENUITEMINFOW</h2>
+<h2 id="type-npimemenuiteminfow">type NPIMEMENUITEMINFOW</h2>
 
 
 - 代码
@@ -248,7 +248,7 @@ public type NPIMEMENUITEMINFOA = CPointer < tagIMEMENUITEMINFOA >
 ```cj
 public type NPIMEMENUITEMINFOW = CPointer < tagIMEMENUITEMINFOW >
 ```
-<h2 id="type-NPLOGFONTA">type NPLOGFONTA</h2>
+<h2 id="type-nplogfonta">type NPLOGFONTA</h2>
 
 
 - 代码
@@ -256,7 +256,7 @@ public type NPIMEMENUITEMINFOW = CPointer < tagIMEMENUITEMINFOW >
 ```cj
 public type NPLOGFONTA = CPointer < tagLOGFONTA >
 ```
-<h2 id="type-NPLOGFONTW">type NPLOGFONTW</h2>
+<h2 id="type-nplogfontw">type NPLOGFONTW</h2>
 
 
 - 代码
@@ -264,7 +264,7 @@ public type NPLOGFONTA = CPointer < tagLOGFONTA >
 ```cj
 public type NPLOGFONTW = CPointer < tagLOGFONTW >
 ```
-<h2 id="type-NPRECONVERTSTRING">type NPRECONVERTSTRING</h2>
+<h2 id="type-npreconvertstring">type NPRECONVERTSTRING</h2>
 
 
 - 代码
@@ -272,7 +272,7 @@ public type NPLOGFONTW = CPointer < tagLOGFONTW >
 ```cj
 public type NPRECONVERTSTRING = CPointer < tagRECONVERTSTRING >
 ```
-<h2 id="type-NPREGISTERWORDA">type NPREGISTERWORDA</h2>
+<h2 id="type-npregisterworda">type NPREGISTERWORDA</h2>
 
 
 - 代码
@@ -280,7 +280,7 @@ public type NPRECONVERTSTRING = CPointer < tagRECONVERTSTRING >
 ```cj
 public type NPREGISTERWORDA = CPointer < tagREGISTERWORDA >
 ```
-<h2 id="type-NPREGISTERWORDW">type NPREGISTERWORDW</h2>
+<h2 id="type-npregisterwordw">type NPREGISTERWORDW</h2>
 
 
 - 代码
@@ -288,7 +288,7 @@ public type NPREGISTERWORDA = CPointer < tagREGISTERWORDA >
 ```cj
 public type NPREGISTERWORDW = CPointer < tagREGISTERWORDW >
 ```
-<h2 id="type-NPSTYLEBUFA">type NPSTYLEBUFA</h2>
+<h2 id="type-npstylebufa">type NPSTYLEBUFA</h2>
 
 
 - 代码
@@ -296,7 +296,7 @@ public type NPREGISTERWORDW = CPointer < tagREGISTERWORDW >
 ```cj
 public type NPSTYLEBUFA = CPointer < tagSTYLEBUFA >
 ```
-<h2 id="type-NPSTYLEBUFW">type NPSTYLEBUFW</h2>
+<h2 id="type-npstylebufw">type NPSTYLEBUFW</h2>
 
 
 - 代码
@@ -304,7 +304,7 @@ public type NPSTYLEBUFA = CPointer < tagSTYLEBUFA >
 ```cj
 public type NPSTYLEBUFW = CPointer < tagSTYLEBUFW >
 ```
-<h2 id="type-PCANDIDATEFORM">type PCANDIDATEFORM</h2>
+<h2 id="type-pcandidateform">type PCANDIDATEFORM</h2>
 
 
 - 代码
@@ -312,7 +312,7 @@ public type NPSTYLEBUFW = CPointer < tagSTYLEBUFW >
 ```cj
 public type PCANDIDATEFORM = CPointer < tagCANDIDATEFORM >
 ```
-<h2 id="type-PCANDIDATELIST">type PCANDIDATELIST</h2>
+<h2 id="type-pcandidatelist">type PCANDIDATELIST</h2>
 
 
 - 代码
@@ -320,7 +320,7 @@ public type PCANDIDATEFORM = CPointer < tagCANDIDATEFORM >
 ```cj
 public type PCANDIDATELIST = CPointer < tagCANDIDATELIST >
 ```
-<h2 id="type-PCOMPOSITIONFORM">type PCOMPOSITIONFORM</h2>
+<h2 id="type-pcompositionform">type PCOMPOSITIONFORM</h2>
 
 
 - 代码
@@ -328,7 +328,7 @@ public type PCANDIDATELIST = CPointer < tagCANDIDATELIST >
 ```cj
 public type PCOMPOSITIONFORM = CPointer < tagCOMPOSITIONFORM >
 ```
-<h2 id="type-PIMECHARPOSITION">type PIMECHARPOSITION</h2>
+<h2 id="type-pimecharposition">type PIMECHARPOSITION</h2>
 
 
 - 代码
@@ -336,7 +336,7 @@ public type PCOMPOSITIONFORM = CPointer < tagCOMPOSITIONFORM >
 ```cj
 public type PIMECHARPOSITION = CPointer < tagIMECHARPOSITION >
 ```
-<h2 id="type-PIMEMENUITEMINFOA">type PIMEMENUITEMINFOA</h2>
+<h2 id="type-pimemenuiteminfoa">type PIMEMENUITEMINFOA</h2>
 
 
 - 代码
@@ -344,7 +344,7 @@ public type PIMECHARPOSITION = CPointer < tagIMECHARPOSITION >
 ```cj
 public type PIMEMENUITEMINFOA = CPointer < tagIMEMENUITEMINFOA >
 ```
-<h2 id="type-PIMEMENUITEMINFOW">type PIMEMENUITEMINFOW</h2>
+<h2 id="type-pimemenuiteminfow">type PIMEMENUITEMINFOW</h2>
 
 
 - 代码
@@ -352,7 +352,7 @@ public type PIMEMENUITEMINFOA = CPointer < tagIMEMENUITEMINFOA >
 ```cj
 public type PIMEMENUITEMINFOW = CPointer < tagIMEMENUITEMINFOW >
 ```
-<h2 id="type-PLOGFONTA">type PLOGFONTA</h2>
+<h2 id="type-plogfonta">type PLOGFONTA</h2>
 
 
 - 代码
@@ -360,7 +360,7 @@ public type PIMEMENUITEMINFOW = CPointer < tagIMEMENUITEMINFOW >
 ```cj
 public type PLOGFONTA = CPointer < tagLOGFONTA >
 ```
-<h2 id="type-PLOGFONTW">type PLOGFONTW</h2>
+<h2 id="type-plogfontw">type PLOGFONTW</h2>
 
 
 - 代码
@@ -368,7 +368,7 @@ public type PLOGFONTA = CPointer < tagLOGFONTA >
 ```cj
 public type PLOGFONTW = CPointer < tagLOGFONTW >
 ```
-<h2 id="type-PRECONVERTSTRING">type PRECONVERTSTRING</h2>
+<h2 id="type-preconvertstring">type PRECONVERTSTRING</h2>
 
 
 - 代码
@@ -376,7 +376,7 @@ public type PLOGFONTW = CPointer < tagLOGFONTW >
 ```cj
 public type PRECONVERTSTRING = CPointer < tagRECONVERTSTRING >
 ```
-<h2 id="type-PREGISTERWORDA">type PREGISTERWORDA</h2>
+<h2 id="type-pregisterworda">type PREGISTERWORDA</h2>
 
 
 - 代码
@@ -384,7 +384,7 @@ public type PRECONVERTSTRING = CPointer < tagRECONVERTSTRING >
 ```cj
 public type PREGISTERWORDA = CPointer < tagREGISTERWORDA >
 ```
-<h2 id="type-PREGISTERWORDW">type PREGISTERWORDW</h2>
+<h2 id="type-pregisterwordw">type PREGISTERWORDW</h2>
 
 
 - 代码
@@ -392,7 +392,7 @@ public type PREGISTERWORDA = CPointer < tagREGISTERWORDA >
 ```cj
 public type PREGISTERWORDW = CPointer < tagREGISTERWORDW >
 ```
-<h2 id="type-PSTYLEBUFA">type PSTYLEBUFA</h2>
+<h2 id="type-pstylebufa">type PSTYLEBUFA</h2>
 
 
 - 代码
@@ -400,7 +400,7 @@ public type PREGISTERWORDW = CPointer < tagREGISTERWORDW >
 ```cj
 public type PSTYLEBUFA = CPointer < tagSTYLEBUFA >
 ```
-<h2 id="type-PSTYLEBUFW">type PSTYLEBUFW</h2>
+<h2 id="type-pstylebufw">type PSTYLEBUFW</h2>
 
 
 - 代码
@@ -408,7 +408,7 @@ public type PSTYLEBUFA = CPointer < tagSTYLEBUFA >
 ```cj
 public type PSTYLEBUFW = CPointer < tagSTYLEBUFW >
 ```
-<h2 id="type-RECONVERTSTRING">type RECONVERTSTRING</h2>
+<h2 id="type-reconvertstring">type RECONVERTSTRING</h2>
 
 
 - 代码
@@ -416,7 +416,7 @@ public type PSTYLEBUFW = CPointer < tagSTYLEBUFW >
 ```cj
 public type RECONVERTSTRING = tagRECONVERTSTRING
 ```
-<h2 id="type-REGISTERWORDA">type REGISTERWORDA</h2>
+<h2 id="type-registerworda">type REGISTERWORDA</h2>
 
 
 - 代码
@@ -424,7 +424,7 @@ public type RECONVERTSTRING = tagRECONVERTSTRING
 ```cj
 public type REGISTERWORDA = tagREGISTERWORDA
 ```
-<h2 id="type-REGISTERWORDENUMPROCA">type REGISTERWORDENUMPROCA</h2>
+<h2 id="type-registerwordenumproca">type REGISTERWORDENUMPROCA</h2>
 
 
 - 代码
@@ -432,7 +432,7 @@ public type REGISTERWORDA = tagREGISTERWORDA
 ```cj
 public type REGISTERWORDENUMPROCA = CFunc <(LPCSTR, DWORD, LPCSTR, LPVOID) -> INT >
 ```
-<h2 id="type-REGISTERWORDENUMPROCW">type REGISTERWORDENUMPROCW</h2>
+<h2 id="type-registerwordenumprocw">type REGISTERWORDENUMPROCW</h2>
 
 
 - 代码
@@ -440,7 +440,7 @@ public type REGISTERWORDENUMPROCA = CFunc <(LPCSTR, DWORD, LPCSTR, LPVOID) -> IN
 ```cj
 public type REGISTERWORDENUMPROCW = CFunc <(LPCWSTR, DWORD, LPCWSTR, LPVOID) -> INT >
 ```
-<h2 id="type-REGISTERWORDW">type REGISTERWORDW</h2>
+<h2 id="type-registerwordw">type REGISTERWORDW</h2>
 
 
 - 代码
@@ -448,7 +448,7 @@ public type REGISTERWORDENUMPROCW = CFunc <(LPCWSTR, DWORD, LPCWSTR, LPVOID) -> 
 ```cj
 public type REGISTERWORDW = tagREGISTERWORDW
 ```
-<h2 id="type-STYLEBUFA">type STYLEBUFA</h2>
+<h2 id="type-stylebufa">type STYLEBUFA</h2>
 
 
 - 代码
@@ -456,7 +456,7 @@ public type REGISTERWORDW = tagREGISTERWORDW
 ```cj
 public type STYLEBUFA = tagSTYLEBUFA
 ```
-<h2 id="type-STYLEBUFW">type STYLEBUFW</h2>
+<h2 id="type-stylebufw">type STYLEBUFW</h2>
 
 
 - 代码

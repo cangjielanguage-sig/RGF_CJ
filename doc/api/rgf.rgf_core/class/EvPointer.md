@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvPointer">class EvPointer</h2>
+<h2 id="class-evpointer">class EvPointer</h2>
 
 窗口点位 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvPointer <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -39,7 +39,7 @@ public let flags: UInt32
 ```cj
 public let point: Point
 ```
-<h3 id="let-pointerId">let pointerId</h3>
+<h3 id="let-pointerid">let pointerId</h3>
 
 指针标识符
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RTimer">class RTimer</h2>
+<h2 id="class-rtimer">class RTimer</h2>
 
 RGF定时器
 - 代码
@@ -8,7 +8,7 @@ RGF定时器
 ```cj
 public class RTimer <: Hashable & Equatable < RTimer >
 ```
-<h3 id="func-=RTimer">func !=(RTimer)</h3>
+<h3 id="func-=rtimer">func !=(RTimer)</h3>
 
 检查两个RTimer实例是否实际上不同。
 - 参数
@@ -21,7 +21,7 @@ public class RTimer <: Hashable & Equatable < RTimer >
 ```cj
 public operator func !=(rhs: RTimer): Bool
 ```
-<h3 id="func-==RTimer">func ==(RTimer)</h3>
+<h3 id="func-==rtimer">func ==(RTimer)</h3>
 
 检查两个RTimer实例是否实际上是同一个。
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(rhs: RTimer): Bool
 ```cj
 public operator func ==(rhs: RTimer): Bool
 ```
-<h3 id="func-afterDuration-OptionDuration">func after(Duration,()->Option<Duration>)</h3>
+<h3 id="func-afterduration-optionduration">func after(Duration,()->Option<Duration>)</h3>
 
 
 
@@ -72,7 +72,7 @@ public static func after(delay: Duration, task:() -> Option < Duration >): RTime
 ```cj
 public func cancel(): Unit
 ```
-<h3 id="func-hashCode">func hashCode()</h3>
+<h3 id="func-hashcode">func hashCode()</h3>
 
 获取定时器 hash 码
 - 代码
@@ -80,7 +80,7 @@ public func cancel(): Unit
 ```cj
 public func hashCode(): Int64
 ```
-<h3 id="func-onceDuration-Unit">func once(Duration,()->Unit)</h3>
+<h3 id="func-onceduration-unit">func once(Duration,()->Unit)</h3>
 
 
 
@@ -97,7 +97,7 @@ public func hashCode(): Int64
 ```cj
 public static func once(delay: Duration, task:() -> Unit): RTimer
 ```
-<h3 id="func-repeatDurationDuration-UnitCatchupStyle-Unit">func repeat(Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
+<h3 id="func-repeatdurationduration-unitcatchupstyle-unit">func repeat(Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
 
 
 
@@ -119,7 +119,7 @@ public static func once(delay: Duration, task:() -> Unit): RTimer
 ```cj
 public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
-<h3 id="func-repeatDuringDurationDurationDuration-UnitCatchupStyle-Unit">func repeatDuring(Duration,Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
+<h3 id="func-repeatduringdurationdurationduration-unitcatchupstyle-unit">func repeatDuring(Duration,Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
 
 
 
@@ -142,7 +142,7 @@ public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, 
 ```cj
 public static func repeatDuring(period: Duration, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
-<h3 id="func-repeatTimesInt64DurationDuration-UnitCatchupStyle-Unit">func repeatTimes(Int64,Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
+<h3 id="func-repeattimesint64durationduration-unitcatchupstyle-unit">func repeatTimes(Int64,Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
 
 
 

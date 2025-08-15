@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Matrix3X3">class Matrix3X3</h2>
+<h2 id="class-matrix3x3">class Matrix3X3</h2>
 
 矩阵值
 - 代码
@@ -16,7 +16,7 @@ public class Matrix3X3 <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initFloat32Float32Float32Float32Float32Float32">func init(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-initfloat32float32float32float32float32float32">func init(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public init()
 ```cj
 public init(m11: Float32, m12: Float32, m21: Float32, m22: Float32, m31: Float32, m32: Float32)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

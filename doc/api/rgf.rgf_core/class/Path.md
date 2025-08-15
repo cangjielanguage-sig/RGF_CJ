@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Path">class Path</h2>
+<h2 id="class-path">class Path</h2>
 
 路径
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class Path <: SfcSubObjBase
 ```
-<h3 id="func-addBezierFloat32Float32Float32Float32Float32Float32">func addBezier(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-addbezierfloat32float32float32float32float32float32">func addBezier(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
 
 添加贝塞尔曲线
 - 参数
@@ -33,7 +33,7 @@ public open class Path <: SfcSubObjBase
 ```cj
 public func addBezier(cx1: Float32, cy1: Float32, cx2: Float32, cy2: Float32, ex: Float32, ey: Float32): Bool
 ```
-<h3 id="func-addLineFloat32Float32">func addLine(Float32,Float32)</h3>
+<h3 id="func-addlinefloat32float32">func addLine(Float32,Float32)</h3>
 
 添加直线
 - 参数
@@ -52,7 +52,7 @@ public func addBezier(cx1: Float32, cy1: Float32, cx2: Float32, cy2: Float32, ex
 ```cj
 public func addLine(ex: Float32, ey: Float32): Bool
 ```
-<h3 id="func-beginFigureFloat32Float32">func beginFigure(Float32,Float32)</h3>
+<h3 id="func-beginfigurefloat32float32">func beginFigure(Float32,Float32)</h3>
 
 开始描绘
 > beginFigure 和 endFigure 之间的绘制被视为一个路径主体
@@ -73,7 +73,7 @@ public func addLine(ex: Float32, ey: Float32): Bool
 ```cj
 public func beginFigure(sx: Float32, sy: Float32): Bool
 ```
-<h3 id="func-bezierPointArrayFPointFloat64">func bezierPoint(Array<FPoint>,Float64)</h3>
+<h3 id="func-bezierpointarrayfpointfloat64">func bezierPoint(Array<FPoint>,Float64)</h3>
 
 计算贝塞尔位置
 - 参数
@@ -105,7 +105,7 @@ public static func bezierPoint(controlPoints: Array < FPoint >, t: Float64): FPo
 ```cj
 public func close(): Bool
 ```
-<h3 id="func-endFigureFigureEnd">func endFigure(FigureEnd)</h3>
+<h3 id="func-endfigurefigureend">func endFigure(FigureEnd)</h3>
 
 结束描绘
 - 参数
@@ -131,7 +131,7 @@ public func endFigure(figureEnd: FigureEnd): Bool
 ```cj
 public init()
 ```
-<h3 id="func-setFillModeFillMode">func setFillMode(FillMode)</h3>
+<h3 id="func-setfillmodefillmode">func setFillMode(FillMode)</h3>
 
 设置填充模式
 - 参数

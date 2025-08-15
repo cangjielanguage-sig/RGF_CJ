@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvKey">class EvKey</h2>
+<h2 id="class-evkey">class EvKey</h2>
 
 触发键 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvKey <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -40,7 +40,7 @@ public let flags: UInt32
 ```cj
 public let key: EmKey
 ```
-<h3 id="let-repeatCount">let repeatCount</h3>
+<h3 id="let-repeatcount">let repeatCount</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-WinStyleEx">enum WinStyleEx</h2>
+<h2 id="enum-winstyleex">enum WinStyleEx</h2>
 
 扩展窗口风格
 > 与Win32扩展窗口风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/extended-window-styles]
@@ -10,7 +10,7 @@
 ```cj
 public enum WinStyleEx
 ```
-<h3 id="func-WinStyleEx">func &(WinStyleEx)</h3>
+<h3 id="func-winstyleex">func &(WinStyleEx)</h3>
 
 与运算
 - 参数
@@ -28,7 +28,7 @@ public enum WinStyleEx
 ```cj
 public operator func &(right: WinStyleEx): UInt32
 ```
-<h3 id="func-UInt32">func &(UInt32)</h3>
+<h3 id="func-uint32">func &(UInt32)</h3>
 
 与运算
 - 参数
@@ -46,7 +46,7 @@ public operator func &(right: WinStyleEx): UInt32
 ```cj
 public operator func &(right: UInt32): UInt32
 ```
-<h3 id="func-e2nWinStyleEx">func e2n(WinStyleEx)</h3>
+<h3 id="func-e2nwinstyleex">func e2n(WinStyleEx)</h3>
 
 枚举类型转数值
 - 参数
@@ -64,7 +64,7 @@ public operator func &(right: UInt32): UInt32
 ```cj
 public const static func e2n(tk: WinStyleEx): UInt32
 ```
-<h3 id="func-n2eUInt32">func n2e(UInt32)</h3>
+<h3 id="func-n2euint32">func n2e(UInt32)</h3>
 
 数值转枚举类型
 - 参数
@@ -82,7 +82,7 @@ public const static func e2n(tk: WinStyleEx): UInt32
 ```cj
 public const static func n2e(num: UInt32): WinStyleEx
 ```
-<h3 id="func-WinStyleEx">func |(WinStyleEx)</h3>
+<h3 id="func-winstyleex">func |(WinStyleEx)</h3>
 
 或运算
 - 参数
@@ -100,7 +100,7 @@ public const static func n2e(num: UInt32): WinStyleEx
 ```cj
 public operator func |(right: WinStyleEx): UInt32
 ```
-<h3 id="func-UInt32">func |(UInt32)</h3>
+<h3 id="func-uint32">func |(UInt32)</h3>
 
 或运算
 - 参数
@@ -118,7 +118,7 @@ public operator func |(right: WinStyleEx): UInt32
 ```cj
 public operator func |(right: UInt32): UInt32
 ```
-<h3 id="AcceptFiles">AcceptFiles</h3>
+<h3 id="acceptfiles">AcceptFiles</h3>
 
 
 - 代码
@@ -126,7 +126,7 @@ public operator func |(right: UInt32): UInt32
 ```cj
 AcceptFiles
 ```
-<h3 id="AppWindow">AppWindow</h3>
+<h3 id="appwindow">AppWindow</h3>
 
 
 - 代码
@@ -134,7 +134,7 @@ AcceptFiles
 ```cj
 AppWindow
 ```
-<h3 id="ClientEdge">ClientEdge</h3>
+<h3 id="clientedge">ClientEdge</h3>
 
 
 - 代码
@@ -142,7 +142,7 @@ AppWindow
 ```cj
 ClientEdge
 ```
-<h3 id="Composited">Composited</h3>
+<h3 id="composited">Composited</h3>
 
 
 - 代码
@@ -150,7 +150,7 @@ ClientEdge
 ```cj
 Composited
 ```
-<h3 id="ContextHelp">ContextHelp</h3>
+<h3 id="contexthelp">ContextHelp</h3>
 
 
 - 代码
@@ -158,7 +158,7 @@ Composited
 ```cj
 ContextHelp
 ```
-<h3 id="ControlParent">ControlParent</h3>
+<h3 id="controlparent">ControlParent</h3>
 
 
 - 代码
@@ -166,7 +166,7 @@ ContextHelp
 ```cj
 ControlParent
 ```
-<h3 id="Default">Default</h3>
+<h3 id="default">Default</h3>
 
 
 - 代码
@@ -174,7 +174,7 @@ ControlParent
 ```cj
 Default
 ```
-<h3 id="DlgModalFrame">DlgModalFrame</h3>
+<h3 id="dlgmodalframe">DlgModalFrame</h3>
 
 
 - 代码
@@ -182,7 +182,7 @@ Default
 ```cj
 DlgModalFrame
 ```
-<h3 id="Layered">Layered</h3>
+<h3 id="layered">Layered</h3>
 
 
 - 代码
@@ -190,7 +190,7 @@ DlgModalFrame
 ```cj
 Layered
 ```
-<h3 id="LayoutRtl">LayoutRtl</h3>
+<h3 id="layoutrtl">LayoutRtl</h3>
 
 
 - 代码
@@ -198,7 +198,7 @@ Layered
 ```cj
 LayoutRtl
 ```
-<h3 id="LeftScrollBar">LeftScrollBar</h3>
+<h3 id="leftscrollbar">LeftScrollBar</h3>
 
 
 - 代码
@@ -206,7 +206,7 @@ LayoutRtl
 ```cj
 LeftScrollBar
 ```
-<h3 id="MdiChild">MdiChild</h3>
+<h3 id="mdichild">MdiChild</h3>
 
 
 - 代码
@@ -214,7 +214,7 @@ LeftScrollBar
 ```cj
 MdiChild
 ```
-<h3 id="NoActivate">NoActivate</h3>
+<h3 id="noactivate">NoActivate</h3>
 
 
 - 代码
@@ -222,7 +222,7 @@ MdiChild
 ```cj
 NoActivate
 ```
-<h3 id="NoInheritLayout">NoInheritLayout</h3>
+<h3 id="noinheritlayout">NoInheritLayout</h3>
 
 
 - 代码
@@ -230,7 +230,7 @@ NoActivate
 ```cj
 NoInheritLayout
 ```
-<h3 id="NoParentNotify">NoParentNotify</h3>
+<h3 id="noparentnotify">NoParentNotify</h3>
 
 
 - 代码
@@ -238,7 +238,7 @@ NoInheritLayout
 ```cj
 NoParentNotify
 ```
-<h3 id="NoRedirectionBitmap">NoRedirectionBitmap</h3>
+<h3 id="noredirectionbitmap">NoRedirectionBitmap</h3>
 
 
 - 代码
@@ -246,7 +246,7 @@ NoParentNotify
 ```cj
 NoRedirectionBitmap
 ```
-<h3 id="OverlappedWindow">OverlappedWindow</h3>
+<h3 id="overlappedwindow">OverlappedWindow</h3>
 
 
 - 代码
@@ -254,7 +254,7 @@ NoRedirectionBitmap
 ```cj
 OverlappedWindow
 ```
-<h3 id="PaletteWindow">PaletteWindow</h3>
+<h3 id="palettewindow">PaletteWindow</h3>
 
 
 - 代码
@@ -262,7 +262,7 @@ OverlappedWindow
 ```cj
 PaletteWindow
 ```
-<h3 id="Right">Right</h3>
+<h3 id="right">Right</h3>
 
 
 - 代码
@@ -270,7 +270,7 @@ PaletteWindow
 ```cj
 Right
 ```
-<h3 id="RtlReading">RtlReading</h3>
+<h3 id="rtlreading">RtlReading</h3>
 
 
 - 代码
@@ -278,7 +278,7 @@ Right
 ```cj
 RtlReading
 ```
-<h3 id="StaticEdge">StaticEdge</h3>
+<h3 id="staticedge">StaticEdge</h3>
 
 
 - 代码
@@ -286,7 +286,7 @@ RtlReading
 ```cj
 StaticEdge
 ```
-<h3 id="ToolWindow">ToolWindow</h3>
+<h3 id="toolwindow">ToolWindow</h3>
 
 
 - 代码
@@ -294,7 +294,7 @@ StaticEdge
 ```cj
 ToolWindow
 ```
-<h3 id="TopMost">TopMost</h3>
+<h3 id="topmost">TopMost</h3>
 
 
 - 代码
@@ -302,7 +302,7 @@ ToolWindow
 ```cj
 TopMost
 ```
-<h3 id="Transparent">Transparent</h3>
+<h3 id="transparent">Transparent</h3>
 
 
 - 代码
@@ -310,7 +310,7 @@ TopMost
 ```cj
 Transparent
 ```
-<h3 id="WindowEdge">WindowEdge</h3>
+<h3 id="windowedge">WindowEdge</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmWinTerminalServerState">enum EmWinTerminalServerState</h2>
+<h2 id="enum-emwinterminalserverstate">enum EmWinTerminalServerState</h2>
 
 窗口终端服务状态
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmWinTerminalServerState
 ```
-<h3 id="func-=EmWinTerminalServerState">func !=(EmWinTerminalServerState)</h3>
+<h3 id="func-=emwinterminalserverstate">func !=(EmWinTerminalServerState)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmWinTerminalServerState
 ```cj
 public operator func !=(right: EmWinTerminalServerState): Bool
 ```
-<h3 id="func-==EmWinTerminalServerState">func ==(EmWinTerminalServerState)</h3>
+<h3 id="func-==emwinterminalserverstate">func ==(EmWinTerminalServerState)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmWinTerminalServerState): Bool
 ```cj
 public operator func ==(right: EmWinTerminalServerState): Bool
 ```
-<h3 id="func-e2NumEmWinTerminalServerState">func e2Num(EmWinTerminalServerState)</h3>
+<h3 id="func-e2numemwinterminalserverstate">func e2Num(EmWinTerminalServerState)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmWinTerminalServerState): Bool
 ```cj
 public const static func e2Num(tk: EmWinTerminalServerState): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmWinTerminalServerState): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmWinTerminalServerState
 ```
-<h3 id="ConsoleConnect">ConsoleConnect</h3>
+<h3 id="consoleconnect">ConsoleConnect</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmWinTerminalServerState
 ```cj
 ConsoleConnect
 ```
-<h3 id="ConsoleDisconnect">ConsoleDisconnect</h3>
+<h3 id="consoledisconnect">ConsoleDisconnect</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ ConsoleConnect
 ```cj
 ConsoleDisconnect
 ```
-<h3 id="RemoteConnect">RemoteConnect</h3>
+<h3 id="remoteconnect">RemoteConnect</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ ConsoleDisconnect
 ```cj
 RemoteConnect
 ```
-<h3 id="RemoteDisconnect">RemoteDisconnect</h3>
+<h3 id="remotedisconnect">RemoteDisconnect</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ RemoteConnect
 ```cj
 RemoteDisconnect
 ```
-<h3 id="SessionCreate">SessionCreate</h3>
+<h3 id="sessioncreate">SessionCreate</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ RemoteDisconnect
 ```cj
 SessionCreate
 ```
-<h3 id="SessionLock">SessionLock</h3>
+<h3 id="sessionlock">SessionLock</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ SessionCreate
 ```cj
 SessionLock
 ```
-<h3 id="SessionLogoff">SessionLogoff</h3>
+<h3 id="sessionlogoff">SessionLogoff</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ SessionLock
 ```cj
 SessionLogoff
 ```
-<h3 id="SessionLogon">SessionLogon</h3>
+<h3 id="sessionlogon">SessionLogon</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ SessionLogoff
 ```cj
 SessionLogon
 ```
-<h3 id="SessionRemoteControl">SessionRemoteControl</h3>
+<h3 id="sessionremotecontrol">SessionRemoteControl</h3>
 
 
 - 代码
@@ -132,7 +132,7 @@ SessionLogon
 ```cj
 SessionRemoteControl
 ```
-<h3 id="SessionTerminate">SessionTerminate</h3>
+<h3 id="sessionterminate">SessionTerminate</h3>
 
 
 - 代码
@@ -140,7 +140,7 @@ SessionRemoteControl
 ```cj
 SessionTerminate
 ```
-<h3 id="SessionUnlock">SessionUnlock</h3>
+<h3 id="sessionunlock">SessionUnlock</h3>
 
 
 - 代码
@@ -148,7 +148,7 @@ SessionTerminate
 ```cj
 SessionUnlock
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码

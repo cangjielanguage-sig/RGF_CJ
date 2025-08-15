@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-IUnknown">struct IUnknown</h2>
+<h2 id="struct-iunknown">struct IUnknown</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct IUnknown
 ```
-<h3 id="var-lpVtbl">var lpVtbl</h3>
+<h3 id="var-lpvtbl">var lpVtbl</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-WinCore">class WinCore</h2>
+<h2 id="class-wincore">class WinCore</h2>
 
 RGF窗口核心
 - 代码
@@ -8,7 +8,7 @@ RGF窗口核心
 ```cj
 public open class WinCore <: ToString & Hashable & Equatable < WinCore >
 ```
-<h3 id="func-=WinCore">func !=(WinCore)</h3>
+<h3 id="func-=wincore">func !=(WinCore)</h3>
 
 窗口类不相等判断
 - 参数
@@ -26,7 +26,7 @@ public open class WinCore <: ToString & Hashable & Equatable < WinCore >
 ```cj
 public operator func !=(rhs: WinCore): Bool
 ```
-<h3 id="func-==WinCore">func ==(WinCore)</h3>
+<h3 id="func-==wincore">func ==(WinCore)</h3>
 
 窗口类相等判断
 - 参数
@@ -44,7 +44,7 @@ public operator func !=(rhs: WinCore): Bool
 ```cj
 public operator func ==(rhs: WinCore): Bool
 ```
-<h3 id="func-beforeCreate">func beforeCreate()</h3>
+<h3 id="func-beforecreate">func beforeCreate()</h3>
 
 事件 - 创建之前
 > 当调用 createWin 后，本事件最先触发，但此时渲染表面尚未创建
@@ -54,7 +54,7 @@ public operator func ==(rhs: WinCore): Bool
 ```cj
 public open func beforeCreate(): Unit
 ```
-<h3 id="func-beforeDestroy">func beforeDestroy()</h3>
+<h3 id="func-beforedestroy">func beforeDestroy()</h3>
 
 事件 - 窗口销毁前
 > 本事件触发在窗口即将销毁之前，此时渲染表面已经释放
@@ -64,7 +64,7 @@ public open func beforeCreate(): Unit
 ```cj
 public open func beforeDestroy(): Unit
 ```
-<h3 id="func-createDeviceResources">func createDeviceResources()</h3>
+<h3 id="func-createdeviceresources">func createDeviceResources()</h3>
 
 事件 - 创建设备相关/渲染相关资源
 > 本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应确保此处创建的资源被正确释放
@@ -74,7 +74,7 @@ public open func beforeDestroy(): Unit
 ```cj
 public open func createDeviceResources(): Bool
 ```
-<h3 id="func-createWinWinContextStringInt32Int32Int32Int32RgfHwndUInt32UInt32SubstrateBoolBackGroundModUInt32">func createWin(WinContext,String,Int32,Int32,Int32,Int32,RgfHwnd,UInt32,UInt32,Substrate,Bool,BackGroundMod,UInt32)</h3>
+<h3 id="func-createwinwincontextstringint32int32int32int32rgfhwnduint32uint32substrateboolbackgroundmoduint32">func createWin(WinContext,String,Int32,Int32,Int32,Int32,RgfHwnd,UInt32,UInt32,Substrate,Bool,BackGroundMod,UInt32)</h3>
 
 创建窗口
 - 参数
@@ -104,7 +104,7 @@ public open func createDeviceResources(): Bool
 ```cj
 public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32, hWndParent: RgfHwnd, dwStyle: UInt32, dwExStyle!: UInt32 = WinStyleEx.e2n(WinStyleEx.Default), substrate!: Substrate = Substrate.Direct2D, layered!: Bool = false, bgMod!: BackGroundMod = BackGroundMod.CoverNotDraw, drawInterval!: UInt32 = 0): RgfHwnd
 ```
-<h3 id="func-createdRgfHwndInt32Int32Int32Int32">func created(RgfHwnd,Int32,Int32,Int32,Int32)</h3>
+<h3 id="func-createdrgfhwndint32int32int32int32">func created(RgfHwnd,Int32,Int32,Int32,Int32)</h3>
 
 事件 - 窗口已创建
 > 当窗口创建完成后，会触发本事件
@@ -123,7 +123,7 @@ public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: In
 ```cj
 public open func created(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Unit
 ```
-<h3 id="func-destroyDeviceResources">func destroyDeviceResources()</h3>
+<h3 id="func-destroydeviceresources">func destroyDeviceResources()</h3>
 
 事件 - 销毁设备相关/渲染相关资源
 > 本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源
@@ -133,7 +133,7 @@ public open func created(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeig
 ```cj
 public open func destroyDeviceResources(): Bool
 ```
-<h3 id="func-destroyWin">func destroyWin()</h3>
+<h3 id="func-destroywin">func destroyWin()</h3>
 
 销毁窗口
 > 本方法用于程序主动触发销毁，当用户关闭窗口或是父窗口被销毁时，当前窗口都会自动销毁并且释放相关资源
@@ -153,7 +153,7 @@ public open func destroyWin()
 ```cj
 public open func destroyed(): Unit
 ```
-<h3 id="func-drawOptionRect">func draw(Option<Rect>)</h3>
+<h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
 
 调用渲染
 > 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
@@ -174,7 +174,7 @@ public open func destroyed(): Unit
 @When[debug]
 public func draw(wRect!: Option < Rect >= Option.None): Bool
 ```
-<h3 id="func-drawOptionRect">func draw(Option<Rect>)</h3>
+<h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
 
 调用渲染
 > 调用成功并不代表渲染次数加一，为了确保渲染线程安全，当并发渲染请求过多时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染
@@ -195,7 +195,7 @@ public func draw(wRect!: Option < Rect >= Option.None): Bool
 @When[! debug]
 public func draw(wRect!: Option < Rect >= Option.None): Bool
 ```
-<h3 id="func-hashCode">func hashCode()</h3>
+<h3 id="func-hashcode">func hashCode()</h3>
 
 窗口类哈希值
 - 返回
@@ -216,7 +216,7 @@ public func hashCode(): Int64
 ```cj
 public init()
 ```
-<h3 id="func-isCreated">func isCreated()</h3>
+<h3 id="func-iscreated">func isCreated()</h3>
 
 窗口是否已经创建
 - 返回
@@ -229,7 +229,7 @@ public init()
 ```cj
 public func isCreated(): Bool
 ```
-<h3 id="func-isRenderingAllowed">func isRenderingAllowed()</h3>
+<h3 id="func-isrenderingallowed">func isRenderingAllowed()</h3>
 
 当前窗口是否允许渲染
 - 返回
@@ -242,7 +242,7 @@ public func isCreated(): Bool
 ```cj
 public func isRenderingAllowed(): Bool
 ```
-<h3 id="func-onPaintRect">func onPaint(Rect)</h3>
+<h3 id="func-onpaintrect">func onPaint(Rect)</h3>
 
 事件 - 绘制
 > 当窗口需要重新绘制时，会通过本事件传递需要重绘的部分
@@ -257,7 +257,7 @@ public func isRenderingAllowed(): Bool
 ```cj
 public open func onPaint(wRect: Rect): Unit
 ```
-<h3 id="func-rendererCreatedSurface">func rendererCreated(Surface)</h3>
+<h3 id="func-renderercreatedsurface">func rendererCreated(Surface)</h3>
 
 事件 - 渲染表面已创建
 > 本事件触发在渲染表面创建后，但此时设备相关资源尚未创建
@@ -272,7 +272,7 @@ public open func onPaint(wRect: Rect): Unit
 ```cj
 public open func rendererCreated(cSfc: Surface): Unit
 ```
-<h3 id="func-rendererDestroyed">func rendererDestroyed()</h3>
+<h3 id="func-rendererdestroyed">func rendererDestroyed()</h3>
 
 事件 - 窗口渲染表面将释放
 > 本事件触发在渲染表面即将创建前，此时设备相关资源已经释放
@@ -282,7 +282,7 @@ public open func rendererCreated(cSfc: Surface): Unit
 ```cj
 public open func rendererDestroyed(): Unit
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 转文本
 - 返回
@@ -295,7 +295,7 @@ public open func rendererDestroyed(): Unit
 ```cj
 public override open func toString(): String
 ```
-<h3 id="func-wndProcRgfHwndUInt32UInt64Int64">func wndProc(RgfHwnd,UInt32,UInt64,Int64)</h3>
+<h3 id="func-wndprocrgfhwnduint32uint64int64">func wndProc(RgfHwnd,UInt32,UInt64,Int64)</h3>
 
 事件 - 窗口主过程函数
 > 当窗口开始创建的那一刻，所有窗口相关消息都会触发本事件
@@ -313,7 +313,7 @@ public override open func toString(): String
 ```cj
 public open func wndProc(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64): Int64
 ```
-<h3 id="prop-bindBeforeCreate-Option----Unit-">prop bindBeforeCreate: Option <() -> Unit ></h3>
+<h3 id="prop-bindbeforecreate-option---unit-">prop bindBeforeCreate: Option <() -> Unit ></h3>
 
 绑定式事件 - 创建之前
 - 代码
@@ -321,7 +321,7 @@ public open func wndProc(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: In
 ```cj
 public mut prop bindBeforeCreate: Option <() -> Unit >
 ```
-<h3 id="prop-bindBeforeDestroy-Option----Unit-">prop bindBeforeDestroy: Option <() -> Unit ></h3>
+<h3 id="prop-bindbeforedestroy-option---unit-">prop bindBeforeDestroy: Option <() -> Unit ></h3>
 
 绑定式事件 - 窗口销毁前
 - 代码
@@ -329,7 +329,7 @@ public mut prop bindBeforeCreate: Option <() -> Unit >
 ```cj
 public mut prop bindBeforeDestroy: Option <() -> Unit >
 ```
-<h3 id="prop-bindCreateDeviceResources-Option----Bool-">prop bindCreateDeviceResources: Option <() -> Bool ></h3>
+<h3 id="prop-bindcreatedeviceresources-option---bool-">prop bindCreateDeviceResources: Option <() -> Bool ></h3>
 
 绑定式事件 - 创建设备相关/渲染相关资源
 - 代码
@@ -337,7 +337,7 @@ public mut prop bindBeforeDestroy: Option <() -> Unit >
 ```cj
 public mut prop bindCreateDeviceResources: Option <() -> Bool >
 ```
-<h3 id="prop-bindCreated-Option-hwnd-RgfHwnd-x-Int32-y-Int32-nWidth-Int32-nHeight-Int32---Unit-">prop bindCreated: Option <(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32) -> Unit ></h3>
+<h3 id="prop-bindcreated-option-hwnd-rgfhwnd-x-int32-y-int32-nwidth-int32-nheight-int32---unit-">prop bindCreated: Option <(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32) -> Unit ></h3>
 
 绑定式事件 - 窗口已创建
 - 代码
@@ -345,7 +345,7 @@ public mut prop bindCreateDeviceResources: Option <() -> Bool >
 ```cj
 public mut prop bindCreated: Option <(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32) -> Unit >
 ```
-<h3 id="prop-bindDestroyDeviceResources-Option----Bool-">prop bindDestroyDeviceResources: Option <() -> Bool ></h3>
+<h3 id="prop-binddestroydeviceresources-option---bool-">prop bindDestroyDeviceResources: Option <() -> Bool ></h3>
 
 绑定式事件 - 销毁设备相关/渲染相关资源
 - 代码
@@ -353,7 +353,7 @@ public mut prop bindCreated: Option <(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth:
 ```cj
 public mut prop bindDestroyDeviceResources: Option <() -> Bool >
 ```
-<h3 id="prop-bindDestroyed-Option----Unit-">prop bindDestroyed: Option <() -> Unit ></h3>
+<h3 id="prop-binddestroyed-option---unit-">prop bindDestroyed: Option <() -> Unit ></h3>
 
 绑定式事件 - 窗口已销毁
 - 代码
@@ -361,7 +361,7 @@ public mut prop bindDestroyDeviceResources: Option <() -> Bool >
 ```cj
 public mut prop bindDestroyed: Option <() -> Unit >
 ```
-<h3 id="prop-bindOnPaint-Option-wRect-Rect---Unit-">prop bindOnPaint: Option <(wRect: Rect) -> Unit ></h3>
+<h3 id="prop-bindonpaint-option-wrect-rect---unit-">prop bindOnPaint: Option <(wRect: Rect) -> Unit ></h3>
 
 绑定式事件 - 绘制
 - 代码
@@ -369,7 +369,7 @@ public mut prop bindDestroyed: Option <() -> Unit >
 ```cj
 public mut prop bindOnPaint: Option <(wRect: Rect) -> Unit >
 ```
-<h3 id="prop-bindRendererCreated-Option-cSfc-Surface---Unit-">prop bindRendererCreated: Option <(cSfc: Surface) -> Unit ></h3>
+<h3 id="prop-bindrenderercreated-option-csfc-surface---unit-">prop bindRendererCreated: Option <(cSfc: Surface) -> Unit ></h3>
 
 绑定式事件 - 渲染表面已创建
 - 代码
@@ -377,7 +377,7 @@ public mut prop bindOnPaint: Option <(wRect: Rect) -> Unit >
 ```cj
 public mut prop bindRendererCreated: Option <(cSfc: Surface) -> Unit >
 ```
-<h3 id="prop-bindRendererDestroyed-Option----Unit-">prop bindRendererDestroyed: Option <() -> Unit ></h3>
+<h3 id="prop-bindrendererdestroyed-option---unit-">prop bindRendererDestroyed: Option <() -> Unit ></h3>
 
 绑定式事件 - 窗口渲染表面将释放
 - 代码
@@ -385,7 +385,7 @@ public mut prop bindRendererCreated: Option <(cSfc: Surface) -> Unit >
 ```cj
 public mut prop bindRendererDestroyed: Option <() -> Unit >
 ```
-<h3 id="prop-bindWndProc-Option-hwnd-RgfHwnd-uMsg-UInt32-wParam-UInt64-lParam-Int64---Int64-">prop bindWndProc: Option <(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64) -> Int64 ></h3>
+<h3 id="prop-bindwndproc-option-hwnd-rgfhwnd-umsg-uint32-wparam-uint64-lparam-int64---int64-">prop bindWndProc: Option <(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64) -> Int64 ></h3>
 
 绑定式事件 - 窗口主过程函数
 - 代码
@@ -393,7 +393,7 @@ public mut prop bindRendererDestroyed: Option <() -> Unit >
 ```cj
 public mut prop bindWndProc: Option <(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64) -> Int64 >
 ```
-<h3 id="prop-hWnd-RgfHwnd">prop hWnd: RgfHwnd</h3>
+<h3 id="prop-hwnd-rgfhwnd">prop hWnd: RgfHwnd</h3>
 
 窗口句柄
 - 代码

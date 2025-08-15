@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-RangeFontWeight">class RangeFontWeight</h2>
+<h2 id="class-rangefontweight">class RangeFontWeight</h2>
 
 局部字体权重
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class RangeFontWeight
 ```
-<h3 id="func-initFontWeightTextRange">func init(FontWeight,TextRange)</h3>
+<h3 id="func-initfontweighttextrange">func init(FontWeight,TextRange)</h3>
 
 
 - 参数

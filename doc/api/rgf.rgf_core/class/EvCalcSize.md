@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvCalcSize">class EvCalcSize</h2>
+<h2 id="class-evcalcsize">class EvCalcSize</h2>
 
 计算窗口矩形 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvCalcSize <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -23,7 +23,7 @@ public open class EvCalcSize <: EvCore
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcess">func postProcess()</h3>
+<h3 id="func-postprocess">func postProcess()</h3>
 
 
 - 代码
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public func postProcess()
 ```
-<h3 id="let-calcValidRects">let calcValidRects</h3>
+<h3 id="let-calcvalidrects">let calcValidRects</h3>
 
 指定应用程序是否应指定工作区的哪个部分包含有效信息
 - 代码
@@ -71,7 +71,7 @@ public var flags: UInt32
 ```cj
 public let hwnd: RgfHwnd
 ```
-<h3 id="let-hwndInsertAfter">let hwndInsertAfter</h3>
+<h3 id="let-hwndinsertafter">let hwndInsertAfter</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-SolidColorBrush">class SolidColorBrush</h2>
+<h2 id="class-solidcolorbrush">class SolidColorBrush</h2>
 
 纯色画刷
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public open class SolidColorBrush <: Brush
 ```
-<h3 id="func-getColor">func getColor()</h3>
+<h3 id="func-getcolor">func getColor()</h3>
 
 获取画刷颜色
 - 返回
@@ -31,7 +31,7 @@ public func getColor(): Color
 ```cj
 public init()
 ```
-<h3 id="func-setColorFloat32Float32Float32Float32">func setColor(Float32,Float32,Float32,Float32)</h3>
+<h3 id="func-setcolorfloat32float32float32float32">func setColor(Float32,Float32,Float32,Float32)</h3>
 
 设置画刷颜色
 - 参数
@@ -52,7 +52,7 @@ public init()
 ```cj
 public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 ```
-<h3 id="func-setColorColor">func setColor(Color)</h3>
+<h3 id="func-setcolorcolor">func setColor(Color)</h3>
 
 设置画刷颜色
 - 参数
@@ -70,7 +70,7 @@ public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 ```cj
 public func setColor(color: Color): Bool
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 转文本
 - 返回

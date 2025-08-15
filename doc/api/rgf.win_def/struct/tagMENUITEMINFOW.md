@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMENUITEMINFOW">struct tagMENUITEMINFOW</h2>
+<h2 id="struct-tagmenuiteminfow">struct tagMENUITEMINFOW</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagMENUITEMINFOW
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cbSize: UINT = 0
 ```cj
 public var cch: UINT = 0
 ```
-<h3 id="var-dwItemData">var dwItemData</h3>
+<h3 id="var-dwitemdata">var dwItemData</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var cch: UINT = 0
 ```cj
 public var dwItemData: ULONG_PTR = 0
 ```
-<h3 id="var-dwTypeData">var dwTypeData</h3>
+<h3 id="var-dwtypedata">var dwTypeData</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var dwItemData: ULONG_PTR = 0
 ```cj
 public var dwTypeData: LPWSTR = LPWSTR()
 ```
-<h3 id="var-fMask">var fMask</h3>
+<h3 id="var-fmask">var fMask</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var dwTypeData: LPWSTR = LPWSTR()
 ```cj
 public var fMask: UINT = 0
 ```
-<h3 id="var-fState">var fState</h3>
+<h3 id="var-fstate">var fState</h3>
 
 
 - 代码
@@ -57,7 +57,7 @@ public var fMask: UINT = 0
 ```cj
 public var fState: UINT = 0
 ```
-<h3 id="var-fType">var fType</h3>
+<h3 id="var-ftype">var fType</h3>
 
 
 - 代码
@@ -65,7 +65,7 @@ public var fState: UINT = 0
 ```cj
 public var fType: UINT = 0
 ```
-<h3 id="var-hSubMenu">var hSubMenu</h3>
+<h3 id="var-hsubmenu">var hSubMenu</h3>
 
 
 - 代码
@@ -73,7 +73,7 @@ public var fType: UINT = 0
 ```cj
 public var hSubMenu: HMENU = HMENU()
 ```
-<h3 id="var-hbmpChecked">var hbmpChecked</h3>
+<h3 id="var-hbmpchecked">var hbmpChecked</h3>
 
 
 - 代码
@@ -81,7 +81,7 @@ public var hSubMenu: HMENU = HMENU()
 ```cj
 public var hbmpChecked: HBITMAP = HBITMAP()
 ```
-<h3 id="var-hbmpItem">var hbmpItem</h3>
+<h3 id="var-hbmpitem">var hbmpItem</h3>
 
 
 - 代码
@@ -89,7 +89,7 @@ public var hbmpChecked: HBITMAP = HBITMAP()
 ```cj
 public var hbmpItem: HBITMAP = HBITMAP()
 ```
-<h3 id="var-hbmpUnchecked">var hbmpUnchecked</h3>
+<h3 id="var-hbmpunchecked">var hbmpUnchecked</h3>
 
 
 - 代码
@@ -97,7 +97,7 @@ public var hbmpItem: HBITMAP = HBITMAP()
 ```cj
 public var hbmpUnchecked: HBITMAP = HBITMAP()
 ```
-<h3 id="var-wID">var wID</h3>
+<h3 id="var-wid">var wID</h3>
 
 
 - 代码

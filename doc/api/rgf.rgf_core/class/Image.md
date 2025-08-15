@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Image">class Image</h2>
+<h2 id="class-image">class Image</h2>
 
 图像父类
 > 设备相关资源
@@ -10,7 +10,7 @@
 ```cj
 public abstract class Image <: SfcSubObjBase
 ```
-<h3 id="func-getDpiX">func getDpiX()</h3>
+<h3 id="func-getdpix">func getDpiX()</h3>
 
 获取图像横向DPI
 - 返回
@@ -23,7 +23,7 @@ public abstract class Image <: SfcSubObjBase
 ```cj
 public open func getDpiX(): Float32
 ```
-<h3 id="func-getDpiY">func getDpiY()</h3>
+<h3 id="func-getdpiy">func getDpiY()</h3>
 
 获取图像纵向DPI
 - 返回
@@ -36,7 +36,7 @@ public open func getDpiX(): Float32
 ```cj
 public open func getDpiY(): Float32
 ```
-<h3 id="func-getHeight">func getHeight()</h3>
+<h3 id="func-getheight">func getHeight()</h3>
 
 获取图像高度
 - 返回
@@ -49,7 +49,7 @@ public open func getDpiY(): Float32
 ```cj
 public open func getHeight(): Float32
 ```
-<h3 id="func-getRect">func getRect()</h3>
+<h3 id="func-getrect">func getRect()</h3>
 
 获取图像矩形
 - 返回
@@ -62,7 +62,7 @@ public open func getHeight(): Float32
 ```cj
 public func getRect(): Rect
 ```
-<h3 id="func-getWidth">func getWidth()</h3>
+<h3 id="func-getwidth">func getWidth()</h3>
 
 获取图像宽度
 - 返回

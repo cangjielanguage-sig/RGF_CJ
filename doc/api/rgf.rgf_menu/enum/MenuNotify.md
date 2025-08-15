@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-MenuNotify">enum MenuNotify</h2>
+<h2 id="enum-menunotify">enum MenuNotify</h2>
 
 菜单通知
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum MenuNotify
 ```
-<h3 id="NoNotify">NoNotify</h3>
+<h3 id="nonotify">NoNotify</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum MenuNotify
 ```cj
 NoNotify
 ```
-<h3 id="None">None</h3>
+<h3 id="none">None</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ NoNotify
 ```cj
 None
 ```
-<h3 id="ReturnCmd">ReturnCmd</h3>
+<h3 id="returncmd">ReturnCmd</h3>
 
 
 - 代码

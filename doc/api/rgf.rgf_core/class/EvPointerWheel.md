@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvPointerWheel">class EvPointerWheel</h2>
+<h2 id="class-evpointerwheel">class EvPointerWheel</h2>
 
 旋转滚轮 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvPointerWheel <: EvCore
 ```
-<h3 id="func-initUInt32UInt64Int64">func init(UInt32,UInt64,Int64)</h3>
+<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
 
 - 参数
@@ -40,7 +40,7 @@ public let delta: Int16
 ```cj
 public let point: Point
 ```
-<h3 id="let-pointerId">let pointerId</h3>
+<h3 id="let-pointerid">let pointerId</h3>
 
 指针标识符
 - 代码

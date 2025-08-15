@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvMDICreate">class EvMDICreate</h2>
+<h2 id="class-evmdicreate">class EvMDICreate</h2>
 
 多文档窗口创建 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvMDICreate <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -46,7 +46,7 @@ public var cy: Int32
 ```cj
 public var owner: CPointer < Unit >
 ```
-<h3 id="var-paramL">var paramL</h3>
+<h3 id="var-paraml">var paramL</h3>
 
 
 - 代码
@@ -62,7 +62,7 @@ public var paramL: Int64
 ```cj
 public var style: UInt32
 ```
-<h3 id="var-szClass">var szClass</h3>
+<h3 id="var-szclass">var szClass</h3>
 
 
 - 代码
@@ -70,7 +70,7 @@ public var style: UInt32
 ```cj
 public var szClass: String
 ```
-<h3 id="var-szTitle">var szTitle</h3>
+<h3 id="var-sztitle">var szTitle</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvSetIcon">class EvSetIcon</h2>
+<h2 id="class-evseticon">class EvSetIcon</h2>
 
 设置图标 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvSetIcon <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -31,7 +31,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public let handle: CPointer < Unit >
 ```
-<h3 id="let-iconType">let iconType</h3>
+<h3 id="let-icontype">let iconType</h3>
 
 请求的icon类型(值只会为 Big 或 Small)
 - 代码

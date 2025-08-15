@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMENUINFO">struct tagMENUINFO</h2>
+<h2 id="struct-tagmenuinfo">struct tagMENUINFO</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagMENUINFO
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagMENUINFO
 ```cj
 public var cbSize: DWORD = 0
 ```
-<h3 id="var-cyMax">var cyMax</h3>
+<h3 id="var-cymax">var cyMax</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cbSize: DWORD = 0
 ```cj
 public var cyMax: UINT = 0
 ```
-<h3 id="var-dwContextHelpID">var dwContextHelpID</h3>
+<h3 id="var-dwcontexthelpid">var dwContextHelpID</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var cyMax: UINT = 0
 ```cj
 public var dwContextHelpID: DWORD = 0
 ```
-<h3 id="var-dwMenuData">var dwMenuData</h3>
+<h3 id="var-dwmenudata">var dwMenuData</h3>
 
 
 - 代码
@@ -41,7 +41,7 @@ public var dwContextHelpID: DWORD = 0
 ```cj
 public var dwMenuData: ULONG_PTR = 0
 ```
-<h3 id="var-dwStyle">var dwStyle</h3>
+<h3 id="var-dwstyle">var dwStyle</h3>
 
 
 - 代码
@@ -49,7 +49,7 @@ public var dwMenuData: ULONG_PTR = 0
 ```cj
 public var dwStyle: DWORD = 0
 ```
-<h3 id="var-fMask">var fMask</h3>
+<h3 id="var-fmask">var fMask</h3>
 
 
 - 代码
@@ -57,7 +57,7 @@ public var dwStyle: DWORD = 0
 ```cj
 public var fMask: DWORD = 0
 ```
-<h3 id="var-hbrBack">var hbrBack</h3>
+<h3 id="var-hbrback">var hbrBack</h3>
 
 
 - 代码

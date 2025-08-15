@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmPointerActivate">enum EmPointerActivate</h2>
+<h2 id="enum-empointeractivate">enum EmPointerActivate</h2>
 
 点位激活状态
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmPointerActivate
 ```
-<h3 id="func-=EmPointerActivate">func !=(EmPointerActivate)</h3>
+<h3 id="func-=empointeractivate">func !=(EmPointerActivate)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmPointerActivate
 ```cj
 public operator func !=(right: EmPointerActivate): Bool
 ```
-<h3 id="func-==EmPointerActivate">func ==(EmPointerActivate)</h3>
+<h3 id="func-==empointeractivate">func ==(EmPointerActivate)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmPointerActivate): Bool
 ```cj
 public operator func ==(right: EmPointerActivate): Bool
 ```
-<h3 id="func-e2NumEmPointerActivate">func e2Num(EmPointerActivate)</h3>
+<h3 id="func-e2numempointeractivate">func e2Num(EmPointerActivate)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmPointerActivate): Bool
 ```cj
 public const static func e2Num(tk: EmPointerActivate): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmPointerActivate): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmPointerActivate
 ```
-<h3 id="Activate">Activate</h3>
+<h3 id="activate">Activate</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmPointerActivate
 ```cj
 Activate
 ```
-<h3 id="NoActivate">NoActivate</h3>
+<h3 id="noactivate">NoActivate</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Activate
 ```cj
 NoActivate
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码

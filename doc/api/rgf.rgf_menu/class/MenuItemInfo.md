@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-MenuItemInfo">class MenuItemInfo</h2>
+<h2 id="class-menuiteminfo">class MenuItemInfo</h2>
 
 菜单项信息类
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class MenuItemInfo <: ToString
 ```
-<h3 id="func-initUINTUINTUINTUINTHMENUHBITMAPHBITMAPULONG_PTRStringUINTHBITMAP">func init(UINT,UINT,UINT,UINT,HMENU,HBITMAP,HBITMAP,ULONG_PTR,String,UINT,HBITMAP)</h3>
+<h3 id="func-inituintuintuintuinthmenuhbitmaphbitmapulong_ptrstringuinthbitmap">func init(UINT,UINT,UINT,UINT,HMENU,HBITMAP,HBITMAP,ULONG_PTR,String,UINT,HBITMAP)</h3>
 
 
 - 参数
@@ -31,7 +31,7 @@ public class MenuItemInfo <: ToString
 ```cj
 public init(fMask: UINT, fType: UINT, fState: UINT, wID: UINT, hSubMenu: HMENU, hbmpChecked: HBITMAP, hbmpUnchecked: HBITMAP, dwItemData: ULONG_PTR, dwTypeData: String, cch: UINT, hbmpItem: HBITMAP)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码
@@ -47,7 +47,7 @@ public override func toString(): String
 ```cj
 public let cch: UINT
 ```
-<h3 id="let-dwItemData">let dwItemData</h3>
+<h3 id="let-dwitemdata">let dwItemData</h3>
 
 
 - 代码
@@ -55,7 +55,7 @@ public let cch: UINT
 ```cj
 public let dwItemData: ULONG_PTR
 ```
-<h3 id="let-dwTypeData">let dwTypeData</h3>
+<h3 id="let-dwtypedata">let dwTypeData</h3>
 
 
 - 代码
@@ -63,7 +63,7 @@ public let dwItemData: ULONG_PTR
 ```cj
 public let dwTypeData: String
 ```
-<h3 id="let-fMask">let fMask</h3>
+<h3 id="let-fmask">let fMask</h3>
 
 
 - 代码
@@ -71,7 +71,7 @@ public let dwTypeData: String
 ```cj
 public let fMask: UINT
 ```
-<h3 id="let-fState">let fState</h3>
+<h3 id="let-fstate">let fState</h3>
 
 
 - 代码
@@ -79,7 +79,7 @@ public let fMask: UINT
 ```cj
 public let fState: UINT
 ```
-<h3 id="let-fType">let fType</h3>
+<h3 id="let-ftype">let fType</h3>
 
 
 - 代码
@@ -87,7 +87,7 @@ public let fState: UINT
 ```cj
 public let fType: UINT
 ```
-<h3 id="let-hSubMenu">let hSubMenu</h3>
+<h3 id="let-hsubmenu">let hSubMenu</h3>
 
 
 - 代码
@@ -95,7 +95,7 @@ public let fType: UINT
 ```cj
 public let hSubMenu: HMENU
 ```
-<h3 id="let-hbmpChecked">let hbmpChecked</h3>
+<h3 id="let-hbmpchecked">let hbmpChecked</h3>
 
 
 - 代码
@@ -103,7 +103,7 @@ public let hSubMenu: HMENU
 ```cj
 public let hbmpChecked: HBITMAP
 ```
-<h3 id="let-hbmpItem">let hbmpItem</h3>
+<h3 id="let-hbmpitem">let hbmpItem</h3>
 
 
 - 代码
@@ -111,7 +111,7 @@ public let hbmpChecked: HBITMAP
 ```cj
 public let hbmpItem: HBITMAP
 ```
-<h3 id="let-hbmpUnchecked">let hbmpUnchecked</h3>
+<h3 id="let-hbmpunchecked">let hbmpUnchecked</h3>
 
 
 - 代码
@@ -119,7 +119,7 @@ public let hbmpItem: HBITMAP
 ```cj
 public let hbmpUnchecked: HBITMAP
 ```
-<h3 id="let-wID">let wID</h3>
+<h3 id="let-wid">let wID</h3>
 
 
 - 代码

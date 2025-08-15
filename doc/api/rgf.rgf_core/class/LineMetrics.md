@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-LineMetrics">class LineMetrics</h2>
+<h2 id="class-linemetrics">class LineMetrics</h2>
 
 行度量结果
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public class LineMetrics
 ```
-<h3 id="func-initUInt32UInt32UInt32Float32Float32Int32">func init(UInt32,UInt32,UInt32,Float32,Float32,Int32)</h3>
+<h3 id="func-inituint32uint32uint32float32float32int32">func init(UInt32,UInt32,UInt32,Float32,Float32,Int32)</h3>
 
 
 - 参数
@@ -42,7 +42,7 @@ public let baseline: Float32
 ```cj
 public let height: Float32
 ```
-<h3 id="let-isTrimmed">let isTrimmed</h3>
+<h3 id="let-istrimmed">let isTrimmed</h3>
 
 
 - 代码
@@ -58,7 +58,7 @@ public let isTrimmed: Int32
 ```cj
 public let length: UInt32
 ```
-<h3 id="let-newlineLength">let newlineLength</h3>
+<h3 id="let-newlinelength">let newlineLength</h3>
 
 
 - 代码
@@ -66,7 +66,7 @@ public let length: UInt32
 ```cj
 public let newlineLength: UInt32
 ```
-<h3 id="let-trailingWhitespaceLength">let trailingWhitespaceLength</h3>
+<h3 id="let-trailingwhitespacelength">let trailingWhitespaceLength</h3>
 
 
 - 代码

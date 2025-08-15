@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Rect">class Rect</h2>
+<h2 id="class-rect">class Rect</h2>
 
 矩形值
 - 代码
@@ -16,7 +16,7 @@ public class Rect <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initLONGLONGLONGLONG">func init(LONG,LONG,LONG,LONG)</h3>
+<h3 id="func-initlonglonglonglong">func init(LONG,LONG,LONG,LONG)</h3>
 
 
 - 参数
@@ -32,7 +32,7 @@ public init()
 ```cj
 public init(l: LONG, t: LONG, r: LONG, b: LONG)
 ```
-<h3 id="func-initFRect">func init(FRect)</h3>
+<h3 id="func-initfrect">func init(FRect)</h3>
 
 
 - 参数
@@ -45,7 +45,7 @@ public init(l: LONG, t: LONG, r: LONG, b: LONG)
 ```cj
 public init(rect: FRect)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

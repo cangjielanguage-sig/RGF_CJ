@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-EvGetMinMaxInfo">class EvGetMinMaxInfo</h2>
+<h2 id="class-evgetminmaxinfo">class EvGetMinMaxInfo</h2>
 
 窗口的大小或位置即将更改 - 事件参数
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public open class EvGetMinMaxInfo <: EvCore
 ```
-<h3 id="func-initUInt64Int64">func init(UInt64,Int64)</h3>
+<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
 
 - 参数
@@ -22,7 +22,7 @@ public open class EvGetMinMaxInfo <: EvCore
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
-<h3 id="func-postProcess">func postProcess()</h3>
+<h3 id="func-postprocess">func postProcess()</h3>
 
 
 - 代码
@@ -30,7 +30,7 @@ public init(wParam: UInt64, lParam: Int64)
 ```cj
 public func postProcess()
 ```
-<h3 id="var-ptMaxPosition">var ptMaxPosition</h3>
+<h3 id="var-ptmaxposition">var ptMaxPosition</h3>
 
 
 - 代码
@@ -38,7 +38,7 @@ public func postProcess()
 ```cj
 public var ptMaxPosition: Point
 ```
-<h3 id="var-ptMaxSize">var ptMaxSize</h3>
+<h3 id="var-ptmaxsize">var ptMaxSize</h3>
 
 
 - 代码
@@ -46,7 +46,7 @@ public var ptMaxPosition: Point
 ```cj
 public var ptMaxSize: Point
 ```
-<h3 id="var-ptMaxTrackSize">var ptMaxTrackSize</h3>
+<h3 id="var-ptmaxtracksize">var ptMaxTrackSize</h3>
 
 
 - 代码
@@ -54,7 +54,7 @@ public var ptMaxSize: Point
 ```cj
 public var ptMaxTrackSize: Point
 ```
-<h3 id="var-ptMinTrackSize">var ptMinTrackSize</h3>
+<h3 id="var-ptmintracksize">var ptMinTrackSize</h3>
 
 
 - 代码
@@ -62,7 +62,7 @@ public var ptMaxTrackSize: Point
 ```cj
 public var ptMinTrackSize: Point
 ```
-<h3 id="var-ptReserved">var ptReserved</h3>
+<h3 id="var-ptreserved">var ptReserved</h3>
 
 
 - 代码

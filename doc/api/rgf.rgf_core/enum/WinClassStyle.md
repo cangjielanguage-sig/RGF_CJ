@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-WinClassStyle">enum WinClassStyle</h2>
+<h2 id="enum-winclassstyle">enum WinClassStyle</h2>
 
 窗口类风格
 > 与Win32窗口类风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-class-styles]
@@ -10,7 +10,7 @@
 ```cj
 public enum WinClassStyle
 ```
-<h3 id="func-WinClassStyle">func &(WinClassStyle)</h3>
+<h3 id="func-winclassstyle">func &(WinClassStyle)</h3>
 
 与运算
 - 参数
@@ -28,7 +28,7 @@ public enum WinClassStyle
 ```cj
 public operator func &(right: WinClassStyle): UInt32
 ```
-<h3 id="func-UInt32">func &(UInt32)</h3>
+<h3 id="func-uint32">func &(UInt32)</h3>
 
 与运算
 - 参数
@@ -46,7 +46,7 @@ public operator func &(right: WinClassStyle): UInt32
 ```cj
 public operator func &(right: UInt32): UInt32
 ```
-<h3 id="func-e2nWinClassStyle">func e2n(WinClassStyle)</h3>
+<h3 id="func-e2nwinclassstyle">func e2n(WinClassStyle)</h3>
 
 枚举类型转数值
 - 参数
@@ -64,7 +64,7 @@ public operator func &(right: UInt32): UInt32
 ```cj
 public const static func e2n(tk: WinClassStyle): UInt32
 ```
-<h3 id="func-n2eUInt32">func n2e(UInt32)</h3>
+<h3 id="func-n2euint32">func n2e(UInt32)</h3>
 
 数值转枚举类型
 - 参数
@@ -82,7 +82,7 @@ public const static func e2n(tk: WinClassStyle): UInt32
 ```cj
 public const static func n2e(num: UInt32): WinClassStyle
 ```
-<h3 id="func-WinClassStyle">func |(WinClassStyle)</h3>
+<h3 id="func-winclassstyle">func |(WinClassStyle)</h3>
 
 或运算
 - 参数
@@ -100,7 +100,7 @@ public const static func n2e(num: UInt32): WinClassStyle
 ```cj
 public operator func |(right: WinClassStyle): UInt32
 ```
-<h3 id="func-UInt32">func |(UInt32)</h3>
+<h3 id="func-uint32">func |(UInt32)</h3>
 
 或运算
 - 参数
@@ -118,7 +118,7 @@ public operator func |(right: WinClassStyle): UInt32
 ```cj
 public operator func |(right: UInt32): UInt32
 ```
-<h3 id="ByteAlignClient">ByteAlignClient</h3>
+<h3 id="bytealignclient">ByteAlignClient</h3>
 
 
 - 代码
@@ -126,7 +126,7 @@ public operator func |(right: UInt32): UInt32
 ```cj
 ByteAlignClient
 ```
-<h3 id="ByteAlignWindow">ByteAlignWindow</h3>
+<h3 id="bytealignwindow">ByteAlignWindow</h3>
 
 
 - 代码
@@ -134,7 +134,7 @@ ByteAlignClient
 ```cj
 ByteAlignWindow
 ```
-<h3 id="ClassDC">ClassDC</h3>
+<h3 id="classdc">ClassDC</h3>
 
 
 - 代码
@@ -142,7 +142,7 @@ ByteAlignWindow
 ```cj
 ClassDC
 ```
-<h3 id="DblClks">DblClks</h3>
+<h3 id="dblclks">DblClks</h3>
 
 
 - 代码
@@ -150,7 +150,7 @@ ClassDC
 ```cj
 DblClks
 ```
-<h3 id="Default">Default</h3>
+<h3 id="default">Default</h3>
 
 
 - 代码
@@ -158,7 +158,7 @@ DblClks
 ```cj
 Default
 ```
-<h3 id="DropShadow">DropShadow</h3>
+<h3 id="dropshadow">DropShadow</h3>
 
 
 - 代码
@@ -166,7 +166,7 @@ Default
 ```cj
 DropShadow
 ```
-<h3 id="GlobalClass">GlobalClass</h3>
+<h3 id="globalclass">GlobalClass</h3>
 
 
 - 代码
@@ -174,7 +174,7 @@ DropShadow
 ```cj
 GlobalClass
 ```
-<h3 id="HRedraw">HRedraw</h3>
+<h3 id="hredraw">HRedraw</h3>
 
 
 - 代码
@@ -182,7 +182,7 @@ GlobalClass
 ```cj
 HRedraw
 ```
-<h3 id="Ime">Ime</h3>
+<h3 id="ime">Ime</h3>
 
 
 - 代码
@@ -190,7 +190,7 @@ HRedraw
 ```cj
 Ime
 ```
-<h3 id="NoClose">NoClose</h3>
+<h3 id="noclose">NoClose</h3>
 
 
 - 代码
@@ -198,7 +198,7 @@ Ime
 ```cj
 NoClose
 ```
-<h3 id="OwnDC">OwnDC</h3>
+<h3 id="owndc">OwnDC</h3>
 
 
 - 代码
@@ -206,7 +206,7 @@ NoClose
 ```cj
 OwnDC
 ```
-<h3 id="ParentDC">ParentDC</h3>
+<h3 id="parentdc">ParentDC</h3>
 
 
 - 代码
@@ -214,7 +214,7 @@ OwnDC
 ```cj
 ParentDC
 ```
-<h3 id="SaveBits">SaveBits</h3>
+<h3 id="savebits">SaveBits</h3>
 
 
 - 代码
@@ -222,7 +222,7 @@ ParentDC
 ```cj
 SaveBits
 ```
-<h3 id="VRedraw">VRedraw</h3>
+<h3 id="vredraw">VRedraw</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 类
 
-<h2 id="class-Size">class Size</h2>
+<h2 id="class-size">class Size</h2>
 
 尺寸值
 - 代码
@@ -16,7 +16,7 @@ public class Size <: ToString
 ```cj
 public init()
 ```
-<h3 id="func-initLONGLONG">func init(LONG,LONG)</h3>
+<h3 id="func-initlonglong">func init(LONG,LONG)</h3>
 
 
 - 参数
@@ -30,7 +30,7 @@ public init()
 ```cj
 public init(w: LONG, h: LONG)
 ```
-<h3 id="func-initRect">func init(Rect)</h3>
+<h3 id="func-initrect">func init(Rect)</h3>
 
 
 - 参数
@@ -43,7 +43,7 @@ public init(w: LONG, h: LONG)
 ```cj
 public init(rect: Rect)
 ```
-<h3 id="func-initFRect">func init(FRect)</h3>
+<h3 id="func-initfrect">func init(FRect)</h3>
 
 
 - 参数
@@ -56,7 +56,7 @@ public init(rect: Rect)
 ```cj
 public init(rect: FRect)
 ```
-<h3 id="func-toString">func toString()</h3>
+<h3 id="func-tostring">func toString()</h3>
 
 
 - 代码

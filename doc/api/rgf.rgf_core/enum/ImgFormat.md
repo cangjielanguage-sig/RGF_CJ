@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-ImgFormat">enum ImgFormat</h2>
+<h2 id="enum-imgformat">enum ImgFormat</h2>
 
 图像格式
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum ImgFormat
 ```
-<h3 id="Bmp">Bmp</h3>
+<h3 id="bmp">Bmp</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum ImgFormat
 ```cj
 Bmp
 ```
-<h3 id="Gif">Gif</h3>
+<h3 id="gif">Gif</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ Bmp
 ```cj
 Gif
 ```
-<h3 id="Jpeg">Jpeg</h3>
+<h3 id="jpeg">Jpeg</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ Gif
 ```cj
 Jpeg
 ```
-<h3 id="Png">Png</h3>
+<h3 id="png">Png</h3>
 
 
 - 代码

@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-EmActionId">enum EmActionId</h2>
+<h2 id="enum-emactionid">enum EmActionId</h2>
 
 动作类型
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum EmActionId
 ```
-<h3 id="func-=EmActionId">func !=(EmActionId)</h3>
+<h3 id="func-=emactionid">func !=(EmActionId)</h3>
 
 
 - 参数
@@ -21,7 +21,7 @@ public enum EmActionId
 ```cj
 public operator func !=(right: EmActionId): Bool
 ```
-<h3 id="func-==EmActionId">func ==(EmActionId)</h3>
+<h3 id="func-==emactionid">func ==(EmActionId)</h3>
 
 
 - 参数
@@ -34,7 +34,7 @@ public operator func !=(right: EmActionId): Bool
 ```cj
 public operator func ==(right: EmActionId): Bool
 ```
-<h3 id="func-e2NumEmActionId">func e2Num(EmActionId)</h3>
+<h3 id="func-e2numemactionid">func e2Num(EmActionId)</h3>
 
 
 - 参数
@@ -47,7 +47,7 @@ public operator func ==(right: EmActionId): Bool
 ```cj
 public const static func e2Num(tk: EmActionId): UInt8
 ```
-<h3 id="func-num2eUInt8">func num2e(UInt8)</h3>
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
 - 参数
@@ -60,7 +60,7 @@ public const static func e2Num(tk: EmActionId): UInt8
 ```cj
 public const static func num2e(num: UInt8): EmActionId
 ```
-<h3 id="Abort">Abort</h3>
+<h3 id="abort">Abort</h3>
 
 
 - 代码
@@ -68,7 +68,7 @@ public const static func num2e(num: UInt8): EmActionId
 ```cj
 Abort
 ```
-<h3 id="Cancel">Cancel</h3>
+<h3 id="cancel">Cancel</h3>
 
 
 - 代码
@@ -76,7 +76,7 @@ Abort
 ```cj
 Cancel
 ```
-<h3 id="Close">Close</h3>
+<h3 id="close">Close</h3>
 
 
 - 代码
@@ -84,7 +84,7 @@ Cancel
 ```cj
 Close
 ```
-<h3 id="Continue">Continue</h3>
+<h3 id="continue">Continue</h3>
 
 
 - 代码
@@ -92,7 +92,7 @@ Close
 ```cj
 Continue
 ```
-<h3 id="Help">Help</h3>
+<h3 id="help">Help</h3>
 
 
 - 代码
@@ -100,7 +100,7 @@ Continue
 ```cj
 Help
 ```
-<h3 id="Ignore">Ignore</h3>
+<h3 id="ignore">Ignore</h3>
 
 
 - 代码
@@ -108,7 +108,7 @@ Help
 ```cj
 Ignore
 ```
-<h3 id="No">No</h3>
+<h3 id="no">No</h3>
 
 
 - 代码
@@ -116,7 +116,7 @@ Ignore
 ```cj
 No
 ```
-<h3 id="Ok">Ok</h3>
+<h3 id="ok">Ok</h3>
 
 
 - 代码
@@ -124,7 +124,7 @@ No
 ```cj
 Ok
 ```
-<h3 id="Retry">Retry</h3>
+<h3 id="retry">Retry</h3>
 
 
 - 代码
@@ -132,7 +132,7 @@ Ok
 ```cj
 Retry
 ```
-<h3 id="TryAgain">TryAgain</h3>
+<h3 id="tryagain">TryAgain</h3>
 
 
 - 代码
@@ -140,7 +140,7 @@ Retry
 ```cj
 TryAgain
 ```
-<h3 id="Unknow">Unknow</h3>
+<h3 id="unknow">Unknow</h3>
 
 
 - 代码
@@ -148,7 +148,7 @@ TryAgain
 ```cj
 Unknow
 ```
-<h3 id="Yes">Yes</h3>
+<h3 id="yes">Yes</h3>
 
 
 - 代码

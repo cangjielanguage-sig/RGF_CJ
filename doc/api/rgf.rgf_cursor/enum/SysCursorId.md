@@ -1,6 +1,6 @@
 # 枚举
 
-<h2 id="enum-SysCursorId">enum SysCursorId</h2>
+<h2 id="enum-syscursorid">enum SysCursorId</h2>
 
 系统内置光标
 - 代码
@@ -8,7 +8,7 @@
 ```cj
 public enum SysCursorId
 ```
-<h3 id="AppStarting">AppStarting</h3>
+<h3 id="appstarting">AppStarting</h3>
 
 
 - 代码
@@ -16,7 +16,7 @@ public enum SysCursorId
 ```cj
 AppStarting
 ```
-<h3 id="Cross">Cross</h3>
+<h3 id="cross">Cross</h3>
 
 
 - 代码
@@ -24,7 +24,7 @@ AppStarting
 ```cj
 Cross
 ```
-<h3 id="Hand">Hand</h3>
+<h3 id="hand">Hand</h3>
 
 
 - 代码
@@ -32,7 +32,7 @@ Cross
 ```cj
 Hand
 ```
-<h3 id="IBeam">IBeam</h3>
+<h3 id="ibeam">IBeam</h3>
 
 
 - 代码
@@ -40,7 +40,7 @@ Hand
 ```cj
 IBeam
 ```
-<h3 id="Icon">Icon</h3>
+<h3 id="icon">Icon</h3>
 
 
 - 代码
@@ -48,7 +48,7 @@ IBeam
 ```cj
 Icon
 ```
-<h3 id="IconCur">IconCur</h3>
+<h3 id="iconcur">IconCur</h3>
 
 
 - 代码
@@ -56,7 +56,7 @@ Icon
 ```cj
 IconCur
 ```
-<h3 id="No">No</h3>
+<h3 id="no">No</h3>
 
 
 - 代码
@@ -64,7 +64,7 @@ IconCur
 ```cj
 No
 ```
-<h3 id="Normal">Normal</h3>
+<h3 id="normal">Normal</h3>
 
 
 - 代码
@@ -72,7 +72,7 @@ No
 ```cj
 Normal
 ```
-<h3 id="Size">Size</h3>
+<h3 id="size">Size</h3>
 
 
 - 代码
@@ -80,7 +80,7 @@ Normal
 ```cj
 Size
 ```
-<h3 id="SizeAll">SizeAll</h3>
+<h3 id="sizeall">SizeAll</h3>
 
 
 - 代码
@@ -88,7 +88,7 @@ Size
 ```cj
 SizeAll
 ```
-<h3 id="SizeNESW">SizeNESW</h3>
+<h3 id="sizenesw">SizeNESW</h3>
 
 
 - 代码
@@ -96,7 +96,7 @@ SizeAll
 ```cj
 SizeNESW
 ```
-<h3 id="SizeNS">SizeNS</h3>
+<h3 id="sizens">SizeNS</h3>
 
 
 - 代码
@@ -104,7 +104,7 @@ SizeNESW
 ```cj
 SizeNS
 ```
-<h3 id="SizeNWSE">SizeNWSE</h3>
+<h3 id="sizenwse">SizeNWSE</h3>
 
 
 - 代码
@@ -112,7 +112,7 @@ SizeNS
 ```cj
 SizeNWSE
 ```
-<h3 id="SizeWE">SizeWE</h3>
+<h3 id="sizewe">SizeWE</h3>
 
 
 - 代码
@@ -120,7 +120,7 @@ SizeNWSE
 ```cj
 SizeWE
 ```
-<h3 id="Up">Up</h3>
+<h3 id="up">Up</h3>
 
 
 - 代码
@@ -128,7 +128,7 @@ SizeWE
 ```cj
 Up
 ```
-<h3 id="Wait">Wait</h3>
+<h3 id="wait">Wait</h3>
 
 
 - 代码

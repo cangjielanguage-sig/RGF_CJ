@@ -1,6 +1,6 @@
 # 结构体
 
-<h2 id="struct-tagMONITORINFO">struct tagMONITORINFO</h2>
+<h2 id="struct-tagmonitorinfo">struct tagMONITORINFO</h2>
 
 
 - 代码
@@ -9,7 +9,7 @@
 @C
 public struct tagMONITORINFO
 ```
-<h3 id="var-cbSize">var cbSize</h3>
+<h3 id="var-cbsize">var cbSize</h3>
 
 
 - 代码
@@ -17,7 +17,7 @@ public struct tagMONITORINFO
 ```cj
 public var cbSize: DWORD = 0
 ```
-<h3 id="var-dwFlags">var dwFlags</h3>
+<h3 id="var-dwflags">var dwFlags</h3>
 
 
 - 代码
@@ -25,7 +25,7 @@ public var cbSize: DWORD = 0
 ```cj
 public var dwFlags: DWORD = 0
 ```
-<h3 id="var-rcMonitor">var rcMonitor</h3>
+<h3 id="var-rcmonitor">var rcMonitor</h3>
 
 
 - 代码
@@ -33,7 +33,7 @@ public var dwFlags: DWORD = 0
 ```cj
 public var rcMonitor: RECT = RECT()
 ```
-<h3 id="var-rcWork">var rcWork</h3>
+<h3 id="var-rcwork">var rcWork</h3>
 
 
 - 代码
