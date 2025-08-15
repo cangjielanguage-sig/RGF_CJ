@@ -75,13 +75,13 @@ func hashCode(): Int64
 ```cj
 func recycleCode(): Unit
 ```
-<h3 id="prop-hashcodemgrint64-arraylist-int64-">prop hashCodeMgr:(Int64, ArrayList < Int64 ></h3>
+<h3 id="prop-hashcodemgrint64-arraylist-int64-">prop hashCodeMgr:(Int64, ArrayList < Int64 >)</h3>
 
 全局静态依赖
 - 代码
 
 ```cj
-static mut prop hashCodeMgr:(Int64, ArrayList < Int64 >
+static mut prop hashCodeMgr:(Int64, ArrayList < Int64 >)
 ```
 <h3 id="prop-hashcodeval-int64">prop hashCodeVal: Int64</h3>
 
