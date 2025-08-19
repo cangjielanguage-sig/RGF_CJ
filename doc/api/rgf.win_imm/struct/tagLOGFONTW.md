@@ -2,10 +2,8 @@
 
 <h2 id="struct-taglogfontw">struct tagLOGFONTW</h2>
 
-
-- 代码
-
 ```cj
 @C
 public struct tagLOGFONTW
 ```
+

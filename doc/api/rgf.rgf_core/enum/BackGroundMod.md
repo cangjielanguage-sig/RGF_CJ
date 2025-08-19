@@ -2,25 +2,19 @@
 
 <h2 id="enum-backgroundmod">enum BackGroundMod</h2>
 
-背景绘制模式
-- 代码
-
 ```cj
 public enum BackGroundMod
 ```
+背景绘制模式
 <h3 id="coverautodraw">CoverAutoDraw</h3>
-
-自动绘制背景（出现背景擦除事件时，也调用onPaint）
-- 代码
 
 ```cj
 CoverAutoDraw
 ```
+自动绘制背景（出现背景擦除事件时，也调用onPaint）
 <h3 id="covernotdraw">CoverNotDraw</h3>
-
-不自动绘制背景（默认）
-- 代码
 
 ```cj
 CoverNotDraw
 ```
+不自动绘制背景（默认）

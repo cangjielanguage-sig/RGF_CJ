@@ -2,57 +2,43 @@
 
 <h2 id="enum-dashstyle">enum DashStyle</h2>
 
-线条线段样式
-- 代码
-
 ```cj
 public enum DashStyle
 ```
+线条线段样式
 <h3 id="custom">Custom</h3>
-
-自定义
-- 代码
 
 ```cj
 Custom
 ```
+自定义
 <h3 id="dash">Dash</h3>
-
-划线
-- 代码
 
 ```cj
 Dash
 ```
+划线
 <h3 id="dashdot">DashDot</h3>
-
-点划线
-- 代码
 
 ```cj
 DashDot
 ```
+点划线
 <h3 id="dashdotdot">DashDotDot</h3>
-
-双点划线
-- 代码
 
 ```cj
 DashDotDot
 ```
+双点划线
 <h3 id="dot">Dot</h3>
-
-点
-- 代码
 
 ```cj
 Dot
 ```
+点
 <h3 id="solid">Solid</h3>
-
-实线
-- 代码
 
 ```cj
 Solid
 ```
+实线

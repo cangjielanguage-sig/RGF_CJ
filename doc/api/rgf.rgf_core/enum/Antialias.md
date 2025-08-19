@@ -2,25 +2,19 @@
 
 <h2 id="enum-antialias">enum Antialias</h2>
 
-抗锯齿模式
-- 代码
-
 ```cj
 public enum Antialias
 ```
+抗锯齿模式
 <h3 id="highquality">HighQuality</h3>
-
-高质量
-- 代码
 
 ```cj
 HighQuality
 ```
+高质量
 <h3 id="unused">Unused</h3>
-
-未使用
-- 代码
 
 ```cj
 Unused
 ```
+未使用

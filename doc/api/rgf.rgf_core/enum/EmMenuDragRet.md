@@ -2,77 +2,71 @@
 
 <h2 id="enum-emmenudragret">enum EmMenuDragRet</h2>
 
-菜单拖动返回值
-- 代码
-
 ```cj
 public enum EmMenuDragRet
 ```
+菜单拖动返回值
 <h3 id="func-=emmenudragret">func !=(EmMenuDragRet)</h3>
-
-
-- 参数
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmMenuDragRet||
-- 代码
 
 ```cj
 public operator func !=(right: EmMenuDragRet): Bool
 ```
-<h3 id="func-==emmenudragret">func ==(EmMenuDragRet)</h3>
 
 
-- 参数
+参数: 
 
 |名称|类型|描述|
 |---|---|---|
 |right|EmMenuDragRet||
-- 代码
+
+<h3 id="func-==emmenudragret">func ==(EmMenuDragRet)</h3>
 
 ```cj
 public operator func ==(right: EmMenuDragRet): Bool
 ```
-<h3 id="func-e2numemmenudragret">func e2Num(EmMenuDragRet)</h3>
 
 
-- 参数
+参数: 
 
 |名称|类型|描述|
 |---|---|---|
-|tk|EmMenuDragRet||
-- 代码
+|right|EmMenuDragRet||
+
+<h3 id="func-e2numemmenudragret">func e2Num(EmMenuDragRet)</h3>
 
 ```cj
 public const static func e2Num(tk: EmMenuDragRet): UInt8
 ```
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 
-- 参数
+参数: 
 
 |名称|类型|描述|
 |---|---|---|
-|num|UInt8||
-- 代码
+|tk|EmMenuDragRet||
+
+<h3 id="func-num2euint8">func num2e(UInt8)</h3>
 
 ```cj
 public const static func num2e(num: UInt8): EmMenuDragRet
 ```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|num|UInt8||
+
 <h3 id="continue">Continue</h3>
-
-
-- 代码
 
 ```cj
 Continue
 ```
+
 <h3 id="end">End</h3>
-
-
-- 代码
 
 ```cj
 End
 ```
+

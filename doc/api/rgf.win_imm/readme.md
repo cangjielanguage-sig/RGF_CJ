@@ -5,19 +5,6 @@
 ## 函数
 |  名称   | 描述  |
 |  ----  | ----  |
-|[tagCANDIDATEFORM(DWORD,DWORD,POINT,RECT)](./func.md#func-tagcandidateformdworddwordpointrect)||
-|[tagCANDIDATELIST(DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,CPointer<DWORD>)](./func.md#func-tagcandidatelistdworddworddworddworddworddwordcpointerdword)||
-|[tagCOMPOSITIONFORM(DWORD,POINT,RECT)](./func.md#func-tagcompositionformdwordpointrect)||
-|[tagIMECHARPOSITION(DWORD,DWORD,POINT,UINT,RECT)](./func.md#func-tagimecharpositiondworddwordpointuintrect)||
-|[tagIMEMENUITEMINFOA(UINT,UINT,UINT,UINT,HBITMAP,HBITMAP,DWORD,VArray<CHAR,$80>,HBITMAP)](./func.md#func-tagimemenuiteminfoauintuintuintuinthbitmaphbitmapdwordvarraychar80hbitmap)||
-|[tagIMEMENUITEMINFOW(UINT,UINT,UINT,UINT,HBITMAP,HBITMAP,DWORD,VArray<CHAR,$80>,HBITMAP)](./func.md#func-tagimemenuiteminfowuintuintuintuinthbitmaphbitmapdwordvarraychar80hbitmap)||
-|[tagLOGFONTA(LONG,LONG,LONG,LONG,LONG,BYTE,BYTE,BYTE,BYTE,BYTE,BYTE,BYTE,BYTE,VArray<CHAR,$32>)](./func.md#func-taglogfontalonglonglonglonglongbytebytebytebytebytebytebytebytevarraychar32)||
-|[tagLOGFONTW(LONG,LONG,LONG,LONG,LONG,BYTE,BYTE,BYTE,BYTE,BYTE,BYTE,BYTE,BYTE,VArray<WCHAR,$32>)](./func.md#func-taglogfontwlonglonglonglonglongbytebytebytebytebytebytebytebytevarraywchar32)||
-|[tagRECONVERTSTRING(DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD,DWORD)](./func.md#func-tagreconvertstringdworddworddworddworddworddworddworddword)||
-|[tagREGISTERWORDA(LPSTR,LPSTR)](./func.md#func-tagregisterwordalpstrlpstr)||
-|[tagREGISTERWORDW(LPWSTR,LPWSTR)](./func.md#func-tagregisterwordwlpwstrlpwstr)||
-|[tagSTYLEBUFA(DWORD,VArray<CHAR,$32>)](./func.md#func-tagstylebufadwordvarraychar32)||
-|[tagSTYLEBUFW(DWORD,VArray<WCHAR,$32>)](./func.md#func-tagstylebufwdwordvarraywchar32)||
 |[wImmAssociateContext(HWND,HIMC)](./func.md#func-wimmassociatecontexthwndhimc)||
 |[wImmAssociateContextEx(HWND,HIMC,DWORD)](./func.md#func-wimmassociatecontextexhwndhimcdword)||
 |[wImmConfigureIMEA(HKL,HWND,DWORD,LPVOID)](./func.md#func-wimmconfigureimeahklhwnddwordlpvoid)||

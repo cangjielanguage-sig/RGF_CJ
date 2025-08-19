@@ -5,24 +5,12 @@
 ## 函数
 |  名称   | 描述  |
 |  ----  | ----  |
-|[FLASHWINFO(UINT,HWND,DWORD,UINT,DWORD)](./func.md#func-flashwinfouinthwnddworduintdword)||
 |[HIBYTE(UInt32)](./func.md#func-hibyteuint32)||
 |[HIWORD(UInt64)](./func.md#func-hiworduint64)||
 |[LOBYTE(UInt32)](./func.md#func-lobyteuint32)||
 |[LOWORD(UInt64)](./func.md#func-loworduint64)||
 |[MAKELONG(UInt32,UInt32)](./func.md#func-makelonguint32uint32)||
 |[MAKEWORD(UInt32,UInt32)](./func.md#func-makeworduint32uint32)||
-|[_ACL(BYTE,BYTE,WORD,WORD,WORD)](./func.md#func-_aclbytebytewordwordword)||
-|[_FILETIME(DWORD,DWORD)](./func.md#func-_filetimedworddword)||
-|[_NOTIFYICONDATAW(DWORD,HWND,UINT,UINT,UINT,HICON,VArray<WCHAR,$128>,DWORD,DWORD,VArray<WCHAR,$256>,UINT,VArray<WCHAR,$64>,DWORD,GUID,HICON)](./func.md#func-_notifyicondatawdwordhwnduintuintuinthiconvarraywchar128dworddwordvarraywchar256uintvarraywchar64dwordguidhicon)||
-|[_SECURITY_DESCRIPTOR(BYTE,BYTE,SECURITY_DESCRIPTOR_CONTROL,PSID,PSID,PACL,PACL)](./func.md#func-_security_descriptorbytebytesecurity_descriptor_controlpsidpsidpaclpacl)||
-|[provider_info(PQUERYHANDLER,PQUERYHANDLER,PQUERYHANDLER,PQUERYHANDLER,DWORD,LPVOID)](./func.md#func-provider_infopqueryhandlerpqueryhandlerpqueryhandlerpqueryhandlerdwordlpvoid)||
-|[pvalueA(LPSTR,INT,LPVOID,DWORD)](./func.md#func-pvaluealpstrintlpvoiddword)||
-|[pvalueW(LPWSTR,INT,LPVOID,DWORD)](./func.md#func-pvaluewlpwstrintlpvoiddword)||
-|[tagACCEL(BYTE,WORD,WORD)](./func.md#func-tagaccelbytewordword)||
-|[val_context(INT,LPVOID,LPVOID)](./func.md#func-val_contextintlpvoidlpvoid)||
-|[value_entA(LPSTR,DWORD,DWORD_PTR,DWORD)](./func.md#func-value_entalpstrdworddword_ptrdword)||
-|[value_entW(LPWSTR,DWORD,DWORD_PTR,DWORD)](./func.md#func-value_entwlpwstrdworddword_ptrdword)||
 |[wAbortSystemShutdownA(LPSTR)](./func.md#func-wabortsystemshutdownalpstr)||
 |[wAbortSystemShutdownW(LPWSTR)](./func.md#func-wabortsystemshutdownwlpwstr)||
 |[wActivateKeyboardLayout(HKL,UINT)](./func.md#func-wactivatekeyboardlayouthkluint)||

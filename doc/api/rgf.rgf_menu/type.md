@@ -2,9 +2,7 @@
 
 <h2 id="type-rgfmenu">type RgfMenu</h2>
 
-菜单句柄
-- 代码
-
 ```cj
 public type RgfMenu = UIntNative
 ```
+菜单句柄

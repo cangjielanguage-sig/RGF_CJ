@@ -2,48 +2,40 @@
 
 <h2 id="class-hittestmetricspospck">class HitTestMetricsPosPck</h2>
 
-命中测试度量结果位置包装
-- 代码
-
 ```cj
 public class HitTestMetricsPosPck
 ```
+命中测试度量结果位置包装
 <h3 id="func-inithittestmetricsboolbool">func init(HitTestMetrics,Bool,Bool)</h3>
 
+```cj
+public init(hitInfo!: HitTestMetrics = HitTestMetrics(), isTrailingHit!: Bool = false, isInside!: Bool = false)
+```
 
-- 参数
+
+参数: 
 
 |名称|类型|描述|
 |---|---|---|
 |hitInfo|HitTestMetrics||
 |isTrailingHit|Bool||
 |isInside|Bool||
-- 代码
 
-```cj
-public init(hitInfo!: HitTestMetrics = HitTestMetrics(), isTrailingHit!: Bool = false, isInside!: Bool = false)
-```
 <h3 id="let-hitinfo">let hitInfo</h3>
-
-
-- 代码
 
 ```cj
 public let hitInfo: HitTestMetrics
 ```
+
 <h3 id="let-isinside">let isInside</h3>
-
-
-- 代码
 
 ```cj
 public let isInside: Bool
 ```
+
 <h3 id="let-istrailinghit">let isTrailingHit</h3>
-
-
-- 代码
 
 ```cj
 public let isTrailingHit: Bool
 ```
+
