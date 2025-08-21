@@ -18,21 +18,17 @@
 |[rsMain(()->Unit,()->Unit)](./func.md#func-rsmain-unit-unit)|RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)|
 |[rsMain(()->Unit)](./func.md#func-rsmain-unit)|RGF库主入口函数(Debug：直接基于仓颉主线程)|
 |[rsMain(()->Unit,()->Unit)](./func.md#func-rsmain-unit-unit)|RGF库主入口函数(Debug：直接基于仓颉主线程)|
-|[rsModRefToCurrDir()](./func.md#func-rsmodreftocurrdir)|模块当前路径配置
-本函数将当前程序的存储路径作为相对路径的起始点|
+|[rsModRefToCurrDir()](./func.md#func-rsmodreftocurrdir)|模块当前路径配置 本函数将当前程序的存储路径作为相对路径的起始点|
 |[ruFinished()](./func.md#func-rufinished)|判断RGF库是否执行完成|
-|[ruFree(CPointer<Unit>)](./func.md#func-rufreecpointerunit)|释放宽字符串
-本函数用于释放 ruStrToWStr 函数申请的内存空间|
-|[ruLlToPtr(IntNative)](./func.md#func-rulltoptrintnative)|将有符号数值转换为C侧指针
-本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）|
+|[ruFree(CPointer<Unit>)](./func.md#func-rufreecpointerunit)|释放宽字符串 本函数用于释放 ruStrToWStr 函数申请的内存空间|
+|[ruLlToPtr(IntNative)](./func.md#func-rulltoptrintnative)|将有符号数值转换为C侧指针 本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）|
 |[ruRedefBit(T1)where T1 <: LittleEndianOrder < T1 > & CTypeT2 <: LittleEndianOrder < T2 > & CType](./func.md#func-ruredefbitt1where-t1-littleendianorder-t1-ctypet2-littleendianorder-t2-ctype)|从内存比特层面重解释数据值(类似C++的联合体类型)|
 |[ruSafeCStruct(Int64,(CPointer<T>)->RT)where T <: CType](./func.md#func-rusafecstructint64cpointert-rtwhere-t-ctype)|自动创建CType内存，并且自动释放|
 |[ruStrToCStr(String,(LPWSTR)->T)](./func.md#func-rustrtocstrstringlpwstr-t)|字符串编码转换与自动释放|
 |[ruStrToWStr(String)](./func.md#func-rustrtowstrstring)|将Cangjie字符串转换为C宽字符串(含编码转换)|
 |[ruToHdc(RgfHdc)](./func.md#func-rutohdcrgfhdc)|RgfHdc 转 Win HDC|
 |[ruToHwnd(RgfHwnd)](./func.md#func-rutohwndrgfhwnd)|RgfHwnd 转 Win Hwnd|
-|[ruUllToPtr(UIntNative)](./func.md#func-ruulltoptruintnative)|将无符号数值转换为C侧指针
-本函数用于明确指针地址值时，将地址恢复为指针|
+|[ruUllToPtr(UIntNative)](./func.md#func-ruulltoptruintnative)|将无符号数值转换为C侧指针 本函数用于明确指针地址值时，将地址恢复为指针|
 |[ruWStrToStr(LPWSTR)](./func.md#func-ruwstrtostrlpwstr)|将C宽字符串转换为Cangjie字符串(含编码转换)|
 |[ruWStrlen(LPWSTR)](./func.md#func-ruwstrlenlpwstr)|获取C宽字符串长度|
 |[rwBatchMove(Array<(RgfHwnd,Int32,Int32,Int32,Int32)>)](./func.md#func-rwbatchmovearrayrgfhwndint32int32int32int32)|批量移动窗口|
