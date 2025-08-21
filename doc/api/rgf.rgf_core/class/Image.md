@@ -18,6 +18,7 @@ public open func getDpiX(): Float32
 返回: 
 
 - DPI
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -32,6 +33,7 @@ public open func getDpiY(): Float32
 返回: 
 
 - DPI
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -46,6 +48,7 @@ public open func getHeight(): Float32
 返回: 
 
 - 高度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -60,6 +63,7 @@ public func getRect(): Rect
 返回: 
 
 - 矩形
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -74,6 +78,7 @@ public open func getWidth(): Float32
 返回: 
 
 - 宽度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

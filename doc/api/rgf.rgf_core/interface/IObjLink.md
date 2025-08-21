@@ -24,6 +24,7 @@ func get(vType: Int32): Option < Any >
 返回: 
 
 - 返回底层内部对象
+
 <h3 id="func-isvalid">func isValid()</h3>
 
 ```cj
@@ -34,6 +35,7 @@ func isValid(): Bool
 返回: 
 
 - 是否有效
+
 <h3 id="func-release">func release()</h3>
 
 ```cj
@@ -44,6 +46,7 @@ func release(): Bool
 返回: 
 
 - 是否释放成功
+
 <h3 id="func-setanyint32">func set(Any,Int32)</h3>
 
 ```cj
@@ -63,3 +66,4 @@ func set(vAny: Any, vType: Int32): Bool
 返回: 
 
 - 是否设置成功
+

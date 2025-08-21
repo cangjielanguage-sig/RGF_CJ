@@ -18,6 +18,7 @@ public func getLineWidth(): Float32
 返回: 
 
 - 线宽
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -45,6 +46,7 @@ public func setLineWidth(width: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

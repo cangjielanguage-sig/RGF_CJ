@@ -18,6 +18,7 @@ public func getDashCap(): CapStyle
 返回: 
 
 - 线条帽样式
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -32,6 +33,7 @@ public func getDashOffset(): Float32
 返回: 
 
 - 偏移量
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -46,6 +48,7 @@ public func getDashStyle(): DashStyle
 返回: 
 
 - 线条帽样式
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -60,6 +63,7 @@ public func getDashes(): Array < Float32 >
 返回: 
 
 - 数组
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -74,6 +78,7 @@ public func getDashesCount(): Int64
 返回: 
 
 - 虚线段数组长度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -88,6 +93,7 @@ public func getEndCap(): CapStyle
 返回: 
 
 - 线条帽样式
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -102,6 +108,7 @@ public func getLineJoin(): LineJoin
 返回: 
 
 - 联接样式
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -116,6 +123,7 @@ public func getMiterLimit(): Float32
 返回: 
 
 - 长度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -130,6 +138,7 @@ public func getStartCap(): CapStyle
 返回: 
 
 - 线条帽样式
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

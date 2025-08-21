@@ -18,6 +18,7 @@ public func getGammaCorrection(): Bool
 返回: 
 
 - 是否启用
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -32,6 +33,7 @@ public func getRectangle(): FRect
 返回: 
 
 - 矩形
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -53,3 +55,4 @@ public override open func toString(): String
 返回: 
 
 - 格式化文本对象本方法将内部内容转换为格式化字符串
+

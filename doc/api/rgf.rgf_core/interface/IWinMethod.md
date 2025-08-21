@@ -23,6 +23,7 @@ func clientToScreen(point: Point): Point
 返回: 
 
 - 转换后点
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
@@ -54,6 +55,7 @@ func getActiveWindow(): RgfHwnd
 返回: 
 
 - 窗口句柄
+
 <h3 id="func-getclientrect">func getClientRect()</h3>
 
 ```cj
@@ -64,6 +66,7 @@ func getClientRect(): Rect
 返回: 
 
 - Rect
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
@@ -78,6 +81,7 @@ func getFocus(): RgfHwnd
 返回: 
 
 - 窗口句柄
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -98,6 +102,7 @@ func getNextFocus(previous: Bool): Option < RgfHwnd >
 返回: 
 
 - 窗口句柄
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -112,6 +117,7 @@ func getParent(): RgfHwnd
 返回: 
 
 - 父窗口句柄
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -126,6 +132,7 @@ func getWindowRect(): Rect
 返回: 
 
 - Rect
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
@@ -142,6 +149,7 @@ func hdcAcquire(): RgfHdc
 返回: 
 
 - 窗口DC
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -179,6 +187,7 @@ func isChild(parent: WinCore): Bool
 返回: 
 
 - 是否为子窗口
+
 异常: 
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
@@ -199,6 +208,7 @@ func isChild(parent: IWinMethod): Bool
 返回: 
 
 - 是否为子窗口
+
 异常: 
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
@@ -219,6 +229,7 @@ func isChild(parent: RgfHwnd): Bool
 返回: 
 
 - 是否为子窗口
+
 异常: 
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
@@ -233,6 +244,7 @@ func isEnable(): Bool
 返回: 
 
 - 是否可用
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -247,6 +259,7 @@ func isShow(): Bool
 返回: 
 
 - 是否显示
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -278,6 +291,7 @@ func mouseCapture(): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -299,6 +313,7 @@ func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -320,6 +335,7 @@ func mouseLeave(use: Bool, noNClient: Bool): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -334,6 +350,7 @@ func mouseRelease(): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -357,6 +374,7 @@ func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -377,6 +395,7 @@ func move(rect: Rect): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -397,6 +416,7 @@ func move(rect: FRect): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -418,6 +438,7 @@ func screenToClient(point: Point): Point
 返回: 
 
 - 转换后点
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
@@ -432,6 +453,7 @@ func setActiveWindow(): RgfHwnd
 返回: 
 
 - 原激活窗口句柄
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -446,6 +468,7 @@ func setFocus(): RgfHwnd
 返回: 
 
 - 原持有焦点的窗口句柄
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -466,6 +489,7 @@ func setParent(parent: WinCore): RgfHwnd
 返回: 
 
 - 原父窗口句柄，失败则为 0
+
 异常: 
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
@@ -486,6 +510,7 @@ func setParent(parent: IWinMethod): RgfHwnd
 返回: 
 
 - 原父窗口句柄，失败则为 0
+
 异常: 
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
@@ -506,6 +531,7 @@ func setParent(parent: RgfHwnd): RgfHwnd
 返回: 
 
 - 原父窗口句柄，失败则为 0
+
 异常: 
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
@@ -545,6 +571,7 @@ func setWindowTop(top: Bool): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 

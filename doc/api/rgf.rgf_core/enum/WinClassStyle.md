@@ -24,6 +24,7 @@ public operator func &(right: WinClassStyle): UInt32
 返回: 
 
 - 结果
+
 <h3 id="func-uint32">func &(UInt32)</h3>
 
 ```cj
@@ -40,6 +41,7 @@ public operator func &(right: UInt32): UInt32
 返回: 
 
 - 结果
+
 <h3 id="func-e2nwinclassstyle">func e2n(WinClassStyle)</h3>
 
 ```cj
@@ -56,6 +58,7 @@ public const static func e2n(tk: WinClassStyle): UInt32
 返回: 
 
 - 数值
+
 <h3 id="func-n2euint32">func n2e(UInt32)</h3>
 
 ```cj
@@ -72,6 +75,7 @@ public const static func n2e(num: UInt32): WinClassStyle
 返回: 
 
 - 枚举值
+
 <h3 id="func-winclassstyle">func |(WinClassStyle)</h3>
 
 ```cj
@@ -88,6 +92,7 @@ public operator func |(right: WinClassStyle): UInt32
 返回: 
 
 - 结果
+
 <h3 id="func-uint32">func |(UInt32)</h3>
 
 ```cj
@@ -104,6 +109,7 @@ public operator func |(right: UInt32): UInt32
 返回: 
 
 - 结果
+
 <h3 id="bytealignclient">ByteAlignClient</h3>
 
 ```cj

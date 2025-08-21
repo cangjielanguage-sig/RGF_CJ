@@ -23,6 +23,7 @@ public static func abreast(rect1: FRect, rect2: FRect): Int8
 返回: 
 
 - 0 无; 1;横向并列 2;纵向并列
+
 <h3 id="func-abreastrectrect">func abreast(Rect,Rect)</h3>
 
 ```cj
@@ -40,6 +41,7 @@ public static func abreast(rect1: Rect, rect2: Rect): Int8
 返回: 
 
 - 0 无; 1;横向并列 2;纵向并列
+
 <h3 id="func-additionfrectfrectoptionint8">func addition(FRect,FRect,Option<Int8>)</h3>
 
 ```cj
@@ -58,6 +60,7 @@ public static func addition(rect1: FRect, rect2: FRect, haveAbreast!: Option < I
 返回: 
 
 - 成功则返回相加后的矩形
+
 <h3 id="func-additionrectrectoptionint8">func addition(Rect,Rect,Option<Int8>)</h3>
 
 ```cj
@@ -76,6 +79,7 @@ public static func addition(rect1: Rect, rect2: Rect, haveAbreast!: Option < Int
 返回: 
 
 - 成功则返回相加后的矩形
+
 <h3 id="func-boundingarrayfrect">func bounding(Array<FRect>)</h3>
 
 ```cj
@@ -92,6 +96,7 @@ public static func bounding(arr: Array < FRect >): Option < FRect >
 返回: 
 
 - 成功则返回相加后的矩形
+
 <h3 id="func-boundingarrayrect">func bounding(Array<Rect>)</h3>
 
 ```cj
@@ -108,6 +113,7 @@ public static func bounding(arr: Array < Rect >): Option < Rect >
 返回: 
 
 - 成功则返回相加后的矩形
+
 <h3 id="func-intersectfrectfrect">func intersect(FRect,FRect)</h3>
 
 ```cj
@@ -125,6 +131,7 @@ public static func intersect(rect1: FRect, rect2: FRect): Option < FRect >
 返回: 
 
 - 返回相交部分
+
 <h3 id="func-intersectrectrect">func intersect(Rect,Rect)</h3>
 
 ```cj
@@ -142,6 +149,7 @@ public static func intersect(rect1: Rect, rect2: Rect): Option < Rect >
 返回: 
 
 - 返回相交部分
+
 <h3 id="func-posinrectfrectfpoint">func posInRect(FRect,FPoint)</h3>
 
 ```cj
@@ -159,6 +167,7 @@ public static func posInRect(rect: FRect, pos: FPoint): Bool
 返回: 
 
 - 是否存在
+
 <h3 id="func-posinrectrectpoint">func posInRect(Rect,Point)</h3>
 
 ```cj
@@ -176,6 +185,7 @@ public static func posInRect(rect: Rect, pos: Point): Bool
 返回: 
 
 - 是否存在
+
 <h3 id="func-subtractfrectfrectoptionfrect">func subtract(FRect,FRect,Option<FRect>)</h3>
 
 ```cj
@@ -194,6 +204,7 @@ public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option <
 返回: 
 
 - 返回减去后的矩形数组
+
 <h3 id="func-subtractrectrectoptionrect">func subtract(Rect,Rect,Option<Rect>)</h3>
 
 ```cj
@@ -212,3 +223,4 @@ public static func subtract(rect1: Rect, rect2: Rect, haveIntersect!: Option < R
 返回: 
 
 - 返回减去后的矩形数组
+

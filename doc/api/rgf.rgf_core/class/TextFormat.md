@@ -18,6 +18,7 @@ public func getFlowDirection(): FlowDirection
 返回: 
 
 - 文字流方向
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -32,6 +33,7 @@ public func getFontFamilyName(): String
 返回: 
 
 - 文字流方向
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -46,6 +48,7 @@ public func getFontSize(): Float32
 返回: 
 
 - 字体尺寸
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -60,6 +63,7 @@ public func getFontStretch(): FontStretch
 返回: 
 
 - 字体延展
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -74,6 +78,7 @@ public func getFontStyle(): FontStyle
 返回: 
 
 - 字体风格
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -88,6 +93,7 @@ public func getFontWeight(): FontWeight
 返回: 
 
 - 字体权重
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -102,6 +108,7 @@ public func getIncrementalTabStop(): Float32
 返回: 
 
 - 增量制表位值
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -116,6 +123,7 @@ public func getLineSpacing(): Option < LineSpacing >
 返回: 
 
 - 行间距
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -130,6 +138,7 @@ public func getLocaleName(): String
 返回: 
 
 - 区域设置名
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -144,6 +153,7 @@ public func getParagraphAlignment(): ParagraphAlignment
 返回: 
 
 - 段落对齐选项
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -158,6 +168,7 @@ public func getReadingDirection(): ReadingDirection
 返回: 
 
 - 阅读方向
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -172,6 +183,7 @@ public func getTextAlignment(): TextAlignment
 返回: 
 
 - 文本对齐
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -186,6 +198,7 @@ public func getTrimming(): Option < TrimmingPck >
 返回: 
 
 - 行裁剪
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -200,6 +213,7 @@ public func getWordWrapping(): WordWrapping
 返回: 
 
 - 换行选项
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -244,6 +258,7 @@ public func setIncrementalTabStop(incrementalTabStop: Float32): Bool
 返回: 
 
 - 增量制表位值
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -266,6 +281,7 @@ public func setLineSpacing(lineSpacingMethod: LineSpacingMethod, lineSpacing: Fl
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -286,6 +302,7 @@ public func setLineSpacing(lineSpacin: LineSpacing): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

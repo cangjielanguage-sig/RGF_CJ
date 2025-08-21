@@ -62,6 +62,7 @@ public func draw(callback:() -> Unit): Bool
 返回: 
 
 - 是否成功
+
 <h3 id="func-drawbitmapfloat32float32float32float32bitmapfloat32float32float32float32float32">func drawBitmap(Float32,Float32,Float32,Float32,Bitmap,Float32,Float32,Float32,Float32,Float32)</h3>
 
 ```cj
@@ -954,3 +955,4 @@ public override open func toString(): String
 返回: 
 
 - 格式化文本对象本方法将内部内容转换为格式化字符串
+

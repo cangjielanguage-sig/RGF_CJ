@@ -22,6 +22,7 @@ public operator func !=(rhs: WinCore): Bool
 返回: 
 
 - 是否不同
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -42,6 +43,7 @@ public operator func ==(rhs: WinCore): Bool
 返回: 
 
 - 是否相同
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -101,6 +103,7 @@ public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: In
 返回: 
 
 - 窗口句柄
+
 <h3 id="func-createdrgfhwndint32int32int32int32">func created(RgfHwnd,Int32,Int32,Int32,Int32)</h3>
 
 ```cj
@@ -166,6 +169,7 @@ public func draw(wRect!: Option < Rect >= Option.None): Bool
 返回: 
 
 - 是否成功调用
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -189,6 +193,7 @@ public func draw(wRect!: Option < Rect >= Option.None): Bool
 返回: 
 
 - 是否成功调用
+
 <h3 id="func-hashcode">func hashCode()</h3>
 
 ```cj
@@ -199,6 +204,7 @@ public func hashCode(): Int64
 返回: 
 
 - 唯一值
+
 <h3 id="func-init">func init()</h3>
 
 ```cj
@@ -216,6 +222,7 @@ public func isCreated(): Bool
 返回: 
 
 - 是否创建
+
 <h3 id="func-isrenderingallowed">func isRenderingAllowed()</h3>
 
 ```cj
@@ -226,6 +233,7 @@ public func isRenderingAllowed(): Bool
 返回: 
 
 - 是否允许渲染
+
 <h3 id="func-onpaintrect">func onPaint(Rect)</h3>
 
 ```cj
@@ -275,6 +283,7 @@ public override open func toString(): String
 返回: 
 
 - 格式化文本对象本方法将内部内容转换为格式化字符串
+
 <h3 id="func-wndprocrgfhwnduint32uint64int64">func wndProc(RgfHwnd,UInt32,UInt64,Int64)</h3>
 
 ```cj

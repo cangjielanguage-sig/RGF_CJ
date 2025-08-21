@@ -18,6 +18,7 @@ public func getMatrix(): Matrix3X3
 返回: 
 
 - 3X3矩阵
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -61,6 +62,7 @@ public func invert(): Bool
 返回: 
 
 - 是否成功逆转矩阵
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -75,6 +77,7 @@ public func isIdentity(): Bool
 返回: 
 
 - 是否为单位矩阵
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -89,6 +92,7 @@ public func isInvertible(): Bool
 返回: 
 
 - 是否为逆转矩阵
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -186,6 +190,7 @@ public func transformPoint(x: Float32, y: Float32): FPoint
 返回: 
 
 - 浮点坐标值
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

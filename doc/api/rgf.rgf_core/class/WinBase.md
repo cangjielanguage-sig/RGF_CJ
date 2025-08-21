@@ -16,6 +16,7 @@ public func getNextFocus(): Option < RgfHwnd >
 返回: 
 
 - 窗口句柄
+
 <h3 id="func-mousehoveruint32">func mouseHover(UInt32)</h3>
 
 ```cj
@@ -32,6 +33,7 @@ public func mouseHover(hoverTime: UInt32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 
@@ -52,6 +54,7 @@ public func mouseLeave(use: Bool): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时窗口未创建，则抛出异常 

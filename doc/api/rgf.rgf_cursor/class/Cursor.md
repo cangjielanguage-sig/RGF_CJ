@@ -22,6 +22,7 @@ public static func setCursor(h: Icon): Option < Icon >
 返回: 
 
 - 旧光标句柄
+
 <h3 id="func-setsystemcursoriconsyscursorid">func setSystemCursor(Icon,SysCursorId)</h3>
 
 ```cj
@@ -39,6 +40,7 @@ public static func setSystemCursor(h: Icon, id: SysCursorId): Unit
 返回: 
 
 - 是否成功
+
 <h3 id="func-showbool">func show(Bool)</h3>
 
 ```cj
@@ -55,6 +57,7 @@ public static func show(show: Bool): Int32
 返回: 
 
 - 显示计数
+
 <h3 id="prop-clip-rect">prop clip: Rect</h3>
 
 ```cj

@@ -90,8 +90,7 @@ public const rgfNegativeReinter:String = "\n We are currently conducting a numer
 public const rgfNegativeReinter:String = "\n 当前正在进行负值相关的数值重解释！"
 
 /**
- *  @brief Win异常类
- *  本异常为系统相关异常
+ *  @brief Win异常类（本异常为系统相关异常）
  */
 public open class WinException <: Exception {
     private let errorCode:UInt32

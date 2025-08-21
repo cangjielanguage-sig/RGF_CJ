@@ -55,6 +55,7 @@ public static func after(delay: Duration, task:() -> Option < Duration >): RTime
 返回: 
 
 - 一个 RTimer 实例。
+
 <h3 id="func-cancel">func cancel()</h3>
 
 ```cj

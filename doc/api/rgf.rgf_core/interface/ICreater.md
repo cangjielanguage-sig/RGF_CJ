@@ -23,6 +23,7 @@ func createBitmap(width: Int32, height: Int32): Bitmap
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -43,6 +44,7 @@ func createBitmap(size: Size): Bitmap
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -104,6 +106,7 @@ func createBitmapBrush(img: Image): BitmapBrush
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -144,6 +147,7 @@ func createBitmapFromFile(uri: String): Bitmap
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -184,6 +188,7 @@ func createBitmapFromMemory(pMemBmp: MemBitmap): Bitmap
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -225,6 +230,7 @@ func createLayer(width: Int32, height: Int32): Layer
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -245,6 +251,7 @@ func createLayer(size: Size): Layer
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -311,6 +318,7 @@ func createLinearGradientBrush(startColor: Color, endColor: Color, startPoint: F
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -350,6 +358,7 @@ func createPath(): Path
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -393,6 +402,7 @@ func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -414,6 +424,7 @@ func createSolidColorBrush(color: Color, width: Float32): SolidColorBrush
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -486,6 +497,7 @@ func createStrokeStyle(startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyl
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -536,6 +548,7 @@ func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -584,6 +597,7 @@ func createTextFormat(size: Float32, familyName!: String, locale!: String, weigh
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -633,6 +647,7 @@ func createTextInlineObject(x: Float32, y: Float32, width: Float32, height: Floa
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -654,6 +669,7 @@ func createTextInlineObject(rect: FRect, img: Image): TextInlineObj
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -675,6 +691,7 @@ func createTextInlineObject(rect: Rect, img: Image): TextInlineObj
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -764,6 +781,7 @@ func createTextLayout(string: String, format: TextFormat, maxWidth: Float32, max
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -786,6 +804,7 @@ func createTextLayout(string: String, format: TextFormat, maxSize: Size): TextLa
 返回: 
 
 - 返回对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -854,6 +873,7 @@ func resetLayerSize(layer: Layer, width: Int32, height: Int32, copyBitmap!: Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -876,6 +896,7 @@ func resetLayerSize(layer: Layer, size: Size, copyBitmap!: Bool): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

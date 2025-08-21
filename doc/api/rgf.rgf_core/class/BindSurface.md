@@ -28,6 +28,7 @@ public open func bind(token: Context, hdc: RgfHdc, width: Int32, height: Int32, 
 返回: 
 
 - 是否成功
+
 <h3 id="func-bindcontextrgfhdcsizesubstratefloat32float32">func bind(Context,RgfHdc,Size,Substrate,Float32,Float32)</h3>
 
 ```cj
@@ -49,6 +50,7 @@ public open func bind(token: Context, hdc: RgfHdc, size: Size, substrate!: Subst
 返回: 
 
 - 是否成功
+
 <h3 id="func-blendint32int32int32int32int32int32int32int32float32">func blend(Int32,Int32,Int32,Int32,Int32,Int32,Int32,Int32,Float32)</h3>
 
 ```cj
@@ -74,6 +76,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -103,6 +106,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 返回: 
 
 - 是否成功
+
 <h3 id="func-blendrectrectfloat32">func blend(Rect,Rect,Float32)</h3>
 
 ```cj
@@ -123,6 +127,7 @@ public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -147,6 +152,7 @@ public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -184,6 +190,7 @@ public open func draw(wRect: Option < Rect >): Bool
 返回: 
 
 - 是否成功调用
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -207,6 +214,7 @@ public open func draw(wRect: Option < Rect >): Bool
 返回: 
 
 - 是否成功调用
+
 <h3 id="func-init">func init()</h3>
 
 ```cj
@@ -276,6 +284,7 @@ public override open func release(): Bool
 返回: 
 
 - 是否成功
+
 <h3 id="func-resetint32int32">func reset(Int32,Int32)</h3>
 
 ```cj
@@ -293,6 +302,7 @@ public open func reset(width: Int32, height: Int32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -313,6 +323,7 @@ public open func reset(size: Size): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

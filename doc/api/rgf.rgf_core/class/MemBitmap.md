@@ -44,6 +44,7 @@ public func loadFromFile(uri: String): Bool
 返回: 
 
 - 是否加载成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -58,6 +59,7 @@ public func loadFromScreen(): Bool
 返回: 
 
 - 是否加载成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -79,6 +81,7 @@ public func saveToFile(uri: String, format: ImgFormat): Bool
 返回: 
 
 - 是否加载成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -104,6 +107,7 @@ public func traversePixels(x: UInt32, y: UInt32, width: UInt32, height: UInt32, 
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -126,6 +130,7 @@ public func traversePixels(rect: Rect, lockMod: ImgLock, callback:(color: Box < 
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -148,6 +153,7 @@ public func traversePixels(rect: FRect, lockMod: ImgLock, callback:(color: Box <
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

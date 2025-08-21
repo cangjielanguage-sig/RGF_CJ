@@ -38,6 +38,7 @@ func callEvent(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64):?Int6
 返回: 
 
 - Int64 返回值 , Bool 是否被自定义事件方法处理
+
 <h3 id="func-onactivateevactivate">func onActivate(EvActivate)</h3>
 
 ```cj

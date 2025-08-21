@@ -18,6 +18,7 @@ public func determineMinWidth(): Option < Float32 >
 返回: 
 
 - 最小宽度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -32,6 +33,7 @@ public func getClusterMetrics(): Option < Array < ClusterMetrics >>
 返回: 
 
 - 字符测量数据
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -52,6 +54,7 @@ public func getFontFamilyName(currentPosition: UInt32): Option < RangeName >
 返回: 
 
 - 字体族名
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -72,6 +75,7 @@ public func getFontSize(currentPosition: UInt32): Option < RangeTextSize >
 返回: 
 
 - 字号
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -92,6 +96,7 @@ public func getFontStretch(currentPosition: UInt32): Option < RangeFontStretch >
 返回: 
 
 - 字体延展
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -112,6 +117,7 @@ public func getFontStyle(currentPosition: UInt32): Option < RangeFontStyle >
 返回: 
 
 - 字体风格
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -132,6 +138,7 @@ public func getFontWeight(currentPosition: UInt32): Option < RangeFontWeight >
 返回: 
 
 - 字体权重
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -152,6 +159,7 @@ public func getInlineObject(currentPosition: UInt32): Option < RangeInlineObj >
 返回: 
 
 - 行内对象
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -166,6 +174,7 @@ public func getLineMetrics(): Option < Array < LineMetrics >>
 返回: 
 
 - 行测量数据
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -186,6 +195,7 @@ public func getLocaleName(currentPosition: UInt32): Option < RangeName >
 返回: 
 
 - 区域名
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -200,6 +210,7 @@ public func getMaxHeight(): Float32
 返回: 
 
 - 最大高度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -214,6 +225,7 @@ public func getMaxWidth(): Float32
 返回: 
 
 - 最大宽度
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -228,6 +240,7 @@ public func getMetrics(): Option < TextMetrics >
 返回: 
 
 - 文本测量数据
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -245,6 +258,7 @@ public func getOverhangMetrics(): Option < OverhangMetrics >
 返回: 
 
 - 悬垂
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -265,6 +279,7 @@ public func getStrikethrough(currentPosition: UInt32): Option < TextRange >
 返回: 
 
 - 删除线
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -285,6 +300,7 @@ public func getUnderline(currentPosition: UInt32): Option < TextRange >
 返回: 
 
 - 下划线
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -307,6 +323,7 @@ public func hitTestPoint(pointX: Float32, pointY: Float32): Option < HitTestMetr
 返回: 
 
 - 测试结果
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -329,6 +346,7 @@ public func hitTestTextPosition(textPosition: UInt32, isTrailingHit: Bool): Opti
 返回: 
 
 - 测试结果
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -353,6 +371,7 @@ public func hitTestTextRange(textPosition: UInt32, textLength: UInt32, originX: 
 返回: 
 
 - 测试结果
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -381,6 +400,7 @@ public func setFontFamilyName(fontFamilyName: String, textRange: TextRange): Boo
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -402,6 +422,7 @@ public func setFontSize(fontSize: Float32, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -423,6 +444,7 @@ public func setFontStretch(fontStretch: FontStretch, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -444,6 +466,7 @@ public func setFontStyle(fontStyle: FontStyle, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -465,6 +488,7 @@ public func setFontWeight(fontWeight: FontWeight, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -487,6 +511,7 @@ public func setInlineObject(object: TextInlineObj, startPosition: UInt32, length
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -508,6 +533,7 @@ public func setInlineObject(object: TextInlineObj, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -529,6 +555,7 @@ public func setLocaleName(localeName: String, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -549,6 +576,7 @@ public func setMaxHeight(maxHeight: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -569,6 +597,7 @@ public func setMaxWidth(maxWidth: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -590,6 +619,7 @@ public func setStrikethrough(hasStrikethrough: Bool, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -612,6 +642,7 @@ public func setStrikethrough(hasStrikethrough: Bool, startPosition: UInt32, leng
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -633,6 +664,7 @@ public func setUnderline(hasUnderline: Bool, textRange: TextRange): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -655,6 +687,7 @@ public func setUnderline(hasUnderline: Bool, startPosition: UInt32, length: UInt
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 

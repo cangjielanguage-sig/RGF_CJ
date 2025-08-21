@@ -21,6 +21,7 @@ public func rsCreateSysTimer(callback: CFunc <(CPointer < Unit >, UInt8) -> Unit
 返回: 
 
 - 成功返回定时器句柄
+
 <h2 id="func-rsdestroycontextptr">func rsDestroy(ContextPtr)</h2>
 
 ```cj
@@ -37,6 +38,7 @@ RGF绘制库全局释放
 返回: 
 
 - 是否成功释放
+
 <h2 id="func-rsdestroysystimerrgftimer">func rsDestroySysTimer(RgfTimer)</h2>
 
 ```cj
@@ -60,6 +62,7 @@ public func rsGetContext(): Option < Context >
 返回: 
 
 - Context
+
 <h2 id="func-rsgetmonitorfrompointint32int32">func rsGetMonitorFromPoint(Int32,Int32)</h2>
 
 ```cj
@@ -77,6 +80,7 @@ public func rsGetMonitorFromPoint(x: Int32, y: Int32): Rect
 返回: 
 
 - Rect
+
 <h2 id="func-rsgetmonitorfrompointpoint">func rsGetMonitorFromPoint(Point)</h2>
 
 ```cj
@@ -93,6 +97,7 @@ public func rsGetMonitorFromPoint(pos: Point): Rect
 返回: 
 
 - Rect
+
 <h2 id="func-rsgetmonitorfrompointfpoint">func rsGetMonitorFromPoint(FPoint)</h2>
 
 ```cj
@@ -109,6 +114,7 @@ public func rsGetMonitorFromPoint(pos: FPoint): Rect
 返回: 
 
 - Rect
+
 <h2 id="func-rsinitialize">func rsInitialize()</h2>
 
 ```cj
@@ -119,6 +125,7 @@ RGF绘制库全局初始化
 返回: 
 
 - Token RGF全局上下文本函数创建的上下文环境需要使用 rsDestroy() 方法释放
+
 <h2 id="func-rsmain-unit-unitrunmode">func rsMain(()->Unit,()->Unit,RunMode)</h2>
 
 ```cj
@@ -222,6 +229,7 @@ public func ruFinished(): Bool
 返回: 
 
 - true 正在执行;false 执行完成
+
 <h2 id="func-rufreecpointerunit">func ruFree(CPointer<Unit>)</h2>
 
 ```cj
@@ -253,6 +261,7 @@ public func ruLlToPtr(ptrVal: IntNative): CPointer < Unit >
 返回: 
 
 - 指针
+
 <h2 id="func-ruredefbitt1where-t1-littleendianorder-t1-ctypet2-littleendianorder-t2-ctype">func ruRedefBit(T1)where T1 <: LittleEndianOrder < T1 > & CTypeT2 <: LittleEndianOrder < T2 > & CType</h2>
 
 ```cj
@@ -269,6 +278,7 @@ public func ruRedefBit < T1, T2 >(v: T1): T2 where T1 <: LittleEndianOrder < T1 
 返回: 
 
 - T2 重新解释后的值
+
 <h2 id="func-rusafecstructint64cpointert-rtwhere-t-ctype">func ruSafeCStruct(Int64,(CPointer<T>)->RT)where T <: CType</h2>
 
 ```cj
@@ -315,6 +325,7 @@ public func ruStrToWStr(str: String): LPWSTR
 返回: 
 
 - 宽字符串指针
+
 <h2 id="func-rutohdcrgfhdc">func ruToHdc(RgfHdc)</h2>
 
 ```cj
@@ -331,6 +342,7 @@ RgfHdc 转 Win HDC
 返回: 
 
 - windows HDC设备上下文
+
 <h2 id="func-rutohwndrgfhwnd">func ruToHwnd(RgfHwnd)</h2>
 
 ```cj
@@ -347,6 +359,7 @@ RgfHwnd 转 Win Hwnd
 返回: 
 
 - windows Hwnd窗口句柄
+
 <h2 id="func-ruulltoptruintnative">func ruUllToPtr(UIntNative)</h2>
 
 ```cj
@@ -364,6 +377,7 @@ public func ruUllToPtr(ptrVal: UIntNative): CPointer < Unit >
 返回: 
 
 - 指针
+
 <h2 id="func-ruwstrtostrlpwstr">func ruWStrToStr(LPWSTR)</h2>
 
 ```cj
@@ -380,6 +394,7 @@ public func ruWStrToStr(str: LPWSTR): String
 返回: 
 
 - 仓颉字符串
+
 <h2 id="func-ruwstrlenlpwstr">func ruWStrlen(LPWSTR)</h2>
 
 ```cj
@@ -396,6 +411,7 @@ public func ruWStrlen(wcharPtr: LPWSTR): UInt32
 返回: 
 
 - 字符串长度（宽字符数）
+
 <h2 id="func-rwbatchmovearrayrgfhwndint32int32int32int32">func rwBatchMove(Array<(RgfHwnd,Int32,Int32,Int32,Int32)>)</h2>
 
 ```cj
@@ -412,6 +428,7 @@ public func rwBatchMove(batch: Array <(RgfHwnd, Int32, Int32, Int32, Int32) >): 
 返回: 
 
 - 返回是否成功
+
 <h2 id="func-rwbatchmovearraywincoreint32int32int32int32">func rwBatchMove(Array<(WinCore,Int32,Int32,Int32,Int32)>)</h2>
 
 ```cj
@@ -428,6 +445,7 @@ public func rwBatchMove(batch: Array <(WinCore, Int32, Int32, Int32, Int32) >): 
 返回: 
 
 - 返回是否成功
+
 <h2 id="func-rwbatchmovearrayiwinmethodint32int32int32int32">func rwBatchMove(Array<(IWinMethod,Int32,Int32,Int32,Int32)>)</h2>
 
 ```cj
@@ -444,6 +462,7 @@ public func rwBatchMove(batch: Array <(IWinMethod, Int32, Int32, Int32, Int32) >
 返回: 
 
 - 返回是否成功
+
 <h2 id="func-rwdefwindowprocrgfhwnduint32uint64int64">func rwDefWindowProc(RgfHwnd,UInt32,UInt64,Int64)</h2>
 
 ```cj
@@ -476,6 +495,7 @@ public func rwGetRgfClass(rgfHwnd: RgfHwnd): Option < WinCore >
 返回: 
 
 - 对应句柄的窗口类
+
 <h2 id="func-rwismainwinwincore">func rwIsMainWin(WinCore)</h2>
 
 ```cj
@@ -492,6 +512,7 @@ public func rwIsMainWin(rw: WinCore): Bool
 返回: 
 
 - 是否为主窗口
+
 <h2 id="func-rwismainwinrgfhwnd">func rwIsMainWin(RgfHwnd)</h2>
 
 ```cj
@@ -508,6 +529,7 @@ public func rwIsMainWin(hWnd: RgfHwnd): Bool
 返回: 
 
 - 是否为主窗口
+
 <h2 id="func-rwismainwiniwinmethod">func rwIsMainWin(IWinMethod)</h2>
 
 ```cj
@@ -524,6 +546,7 @@ public func rwIsMainWin(rw: IWinMethod): Bool
 返回: 
 
 - 是否为主窗口
+
 <h2 id="func-rwregisterwincontextstringuint32int32">func rwRegister(WinContext,String,UInt32,Int32)</h2>
 
 ```cj

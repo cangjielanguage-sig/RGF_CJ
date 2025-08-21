@@ -18,6 +18,7 @@ public func getColor(): Color
 返回: 
 
 - 颜色
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -48,6 +49,7 @@ public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -68,6 +70,7 @@ public func setColor(color: Color): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -82,3 +85,4 @@ public override open func toString(): String
 返回: 
 
 - 格式化文本对象本方法将内部内容转换为格式化字符串
+

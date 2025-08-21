@@ -24,6 +24,7 @@ public func get(vType: Int32): Option < Any >
 返回: 
 
 - 返回底层内部对象
+
 <h3 id="func-inithandleicontype">func init(HANDLE,IconType)</h3>
 
 ```cj
@@ -69,6 +70,7 @@ public func isValid(): Bool
 返回: 
 
 - 是否有效
+
 <h3 id="func-loadstringicontype">func load(String,IconType)</h3>
 
 ```cj
@@ -86,6 +88,7 @@ public func load(iconPath: String, tp: IconType): Bool
 返回: 
 
 - 是否成功
+
 <h3 id="func-release">func release()</h3>
 
 ```cj
@@ -96,6 +99,7 @@ public func release(): Bool
 返回: 
 
 - 是否释放成功
+
 <h3 id="func-setanyint32">func set(Any,Int32)</h3>
 
 ```cj
@@ -115,6 +119,7 @@ public func set(vAny: Any, vType: Int32): Bool
 返回: 
 
 - 是否设置成功
+
 <h3 id="func-setcursor">func setCursor()</h3>
 
 ```cj
@@ -125,6 +130,7 @@ public func setCursor(): Option < Icon >
 返回: 
 
 - 旧光标句柄
+
 <h3 id="func-setwiniconrgfhwnd">func setWinIcon(RgfHwnd)</h3>
 
 ```cj
@@ -141,6 +147,7 @@ public func setWinIcon(hWnd: RgfHwnd): Bool
 返回: 
 
 - 是否成功
+
 <h3 id="func-setwiniconwincore">func setWinIcon(WinCore)</h3>
 
 ```cj
@@ -157,6 +164,7 @@ public func setWinIcon(win: WinCore): Bool
 返回: 
 
 - 是否成功
+
 <h3 id="func-setwiniconiwinmethod">func setWinIcon(IWinMethod)</h3>
 
 ```cj
@@ -173,3 +181,4 @@ public func setWinIcon(win: IWinMethod): Bool
 返回: 
 
 - 是否成功
+

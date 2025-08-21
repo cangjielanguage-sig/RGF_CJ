@@ -209,8 +209,6 @@
 |[WinBase](./class/WinBase.md#class-winbase)|基础窗口类|
 |[WinContext](./class/WinContext.md#class-wincontext)|窗口上下文|
 |[WinCore](./class/WinCore.md#class-wincore)|RGF窗口核心|
-|[WinException](./class/WinException.md#class-winexception)|Win异常类
-本异常为系统相关异常|
 
 ## 接口
 |  名称   | 描述  |
@@ -314,4 +312,9 @@
 |[rgfWarnValidRdObj](./var.md#const-rgfwarnvalidrdobj)|异步调用渲染时，请对类实例进行有效性验证！|
 |[rgfWarningNote](./var.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
 |[rgfWarningNote](./var.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
+
+## 异常
+|  名称   | 描述  |
+|  ----  | ----  |
+|[WinException](./exception/WinException.md#class-winexception)|Win异常类（本异常为系统相关异常）|
 

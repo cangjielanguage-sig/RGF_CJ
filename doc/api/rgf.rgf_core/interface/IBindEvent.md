@@ -37,6 +37,7 @@ func callBind(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64):?Int64
 返回: 
 
 - Int64 返回值 , Bool 是否被自定义事件方法处理
+
 <h3 id="prop-bindactivate-option-evactivate---unit-">prop bindActivate: Option <(EvActivate) -> Unit ></h3>
 
 ```cj

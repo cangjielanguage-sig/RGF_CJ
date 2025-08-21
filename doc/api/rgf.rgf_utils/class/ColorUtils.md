@@ -24,3 +24,4 @@ public static func lerp(color1: Color, color2: Color, t: Float32): Color
 返回: 
 
 - 插值后的浮点色彩值
+

@@ -29,6 +29,7 @@ public func addBezier(cx1: Float32, cy1: Float32, cx2: Float32, cy2: Float32, ex
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -50,6 +51,7 @@ public func addLine(ex: Float32, ey: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -73,6 +75,7 @@ public func beginFigure(sx: Float32, sy: Float32): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -94,6 +97,7 @@ public static func bezierPoint(controlPoints: Array < FPoint >, t: Float64): FPo
 返回: 
 
 - 结果点位置
+
 异常: 
 
 - 若传入的数组长度超出 Int32.Max则抛出溢出异常
@@ -110,6 +114,7 @@ public func close(): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -130,6 +135,7 @@ public func endFigure(figureEnd: FigureEnd): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
@@ -157,6 +163,7 @@ public func setFillMode(mode: FillMode): Bool
 返回: 
 
 - 是否成功
+
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
