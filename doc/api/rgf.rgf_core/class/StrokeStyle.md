@@ -6,7 +6,7 @@
 public open class StrokeStyle <: SfcSubObjBase
 ```
 笔划风格
-> 设备相关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
 <h3 id="func-getdashcap">func getDashCap()</h3>
 
@@ -20,7 +20,7 @@ public func getDashCap(): CapStyle
 - 线条帽样式
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getdashoffset">func getDashOffset()</h3>
 
@@ -34,7 +34,7 @@ public func getDashOffset(): Float32
 - 偏移量
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getdashstyle">func getDashStyle()</h3>
 
@@ -48,7 +48,7 @@ public func getDashStyle(): DashStyle
 - 线条帽样式
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getdashes">func getDashes()</h3>
 
@@ -62,7 +62,7 @@ public func getDashes(): Array < Float32 >
 - 数组
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getdashescount">func getDashesCount()</h3>
 
@@ -76,7 +76,7 @@ public func getDashesCount(): Int64
 - 虚线段数组长度
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getendcap">func getEndCap()</h3>
 
@@ -90,7 +90,7 @@ public func getEndCap(): CapStyle
 - 线条帽样式
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getlinejoin">func getLineJoin()</h3>
 
@@ -104,7 +104,7 @@ public func getLineJoin(): LineJoin
 - 联接样式
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getmiterlimit">func getMiterLimit()</h3>
 
@@ -118,7 +118,7 @@ public func getMiterLimit(): Float32
 - 长度
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getstartcap">func getStartCap()</h3>
 
@@ -132,7 +132,7 @@ public func getStartCap(): CapStyle
 - 线条帽样式
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-init">func init()</h3>
 

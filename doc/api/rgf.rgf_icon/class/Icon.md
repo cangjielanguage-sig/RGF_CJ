@@ -13,7 +13,8 @@ public func get(vType: Int32): Option < Any >
 ```
 底层内部对象获取接口
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>在不了解内部构造的前请勿轻易使用</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>在不了解内部构造的前请勿轻易使用</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -102,7 +103,8 @@ public func set(vAny: Any, vType: Int32): Bool
 ```
 底层内部对象设置接口
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>在不了解内部构造的前请勿轻易使用</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>在不了解内部构造的前请勿轻易使用</p>
+
 参数: 
 
 |名称|类型|描述|

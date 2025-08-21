@@ -6,7 +6,7 @@
 public interface IAutoEqFast < T > <: Hashable & Equatable < T > where T <: Hashable
 ```
 自动化相等判断接口（速度优先，理论层面不绝对安全）
-> 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()</p>
 
 <h3 id="func-=t">func !=(T)</h3>
 
@@ -26,7 +26,7 @@ operator func !=(rhs: T): Bool
 - 是否不同
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-==t">func ==(T)</h3>
 
@@ -46,7 +46,7 @@ operator func ==(rhs: T): Bool
 - 是否相同
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-allocatecode">func allocateCode()</h3>
 
@@ -67,7 +67,7 @@ func hashCode(): Int64
 - 唯一值
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="prop-globalcode-int64">prop globalCode: Int64</h3>
 

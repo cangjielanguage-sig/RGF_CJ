@@ -101,7 +101,8 @@ public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, 
 创建一个周期性的定时器，与其关联的任务将被调度以重复执行。
 如果 @p delay 持续时间小于 `Duration.Zero`，则关联任务将被立即调度执行。
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>对于UI动画而言，建议使用 CatchupStyle.Burst 模式</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>对于UI动画而言，建议使用 CatchupStyle.Burst 模式</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -126,7 +127,8 @@ public static func repeatDuring(period: Duration, delay: Duration, interval: Dur
 创建一个周期性的定时器，与其关联的任务将被调度以重复执行。
 如果 @p delay 时间点早于当前时间，则关联任务将被立即调度执行。
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>对于UI动画而言，建议使用 CatchupStyle.Burst 模式</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>对于UI动画而言，建议使用 CatchupStyle.Burst 模式</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -140,7 +142,8 @@ public static func repeatDuring(period: Duration, delay: Duration, interval: Dur
 
 异常: 
 
-- IllegalArgumentException 当@pperiod小于或等于`Duration.Zero`，或者@pinterval小于或等于`Duration.Zero`时抛出。
+- IllegalArgumentException 当@pperiod小于或等于`Duration.Zero`，
+或者@pinterval小于或等于`Duration.Zero`时抛出。
 
 <h3 id="func-repeattimesint64durationduration-unitcatchupstyle-unit">func repeatTimes(Int64,Duration,Duration,()->Unit,CatchupStyle,?()->Unit)</h3>
 
@@ -152,7 +155,8 @@ public static func repeatTimes(count: Int64, delay: Duration, interval: Duration
 创建一个周期性的定时器，与其关联的任务将被调度以重复执行。
 如果 @p delay 时间小于 `Duration.Zero`，则关联任务将被立即调度执行。
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>对于UI动画而言，建议使用 CatchupStyle.Burst 模式</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>对于UI动画而言，建议使用 CatchupStyle.Burst 模式</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -166,5 +170,6 @@ public static func repeatTimes(count: Int64, delay: Duration, interval: Duration
 
 异常: 
 
-- IllegalArgumentException 当@pcount小于或等于0，或者@pinterval小于或等于`Duration.Zero`时抛出。
+- IllegalArgumentException 当@pcount小于或等于0，
+或者@pinterval小于或等于`Duration.Zero`时抛出。
 

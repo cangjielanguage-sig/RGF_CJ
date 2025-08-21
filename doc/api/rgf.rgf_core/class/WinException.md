@@ -5,7 +5,8 @@
 ```cj
 public open class WinException <: Exception
 ```
-Win异常类本异常为系统相关异常
+Win异常类
+本异常为系统相关异常
 <h3 id="func-getclassname">func getClassName()</h3>
 
 ```cj

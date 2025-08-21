@@ -6,7 +6,7 @@
 public open class Matrix <: SfcSubObjBase
 ```
 矩阵
-> 设备无关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备无关资源</p>
 
 <h3 id="func-getmatrix">func getMatrix()</h3>
 
@@ -20,7 +20,7 @@ public func getMatrix(): Matrix3X3
 - 3X3矩阵
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-identity">func identity()</h3>
 
@@ -31,7 +31,7 @@ public func identity(): Unit
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-initfloat32float32float32float32float32float32">func init(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
 
@@ -63,7 +63,7 @@ public func invert(): Bool
 - 是否成功逆转矩阵
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-isidentity">func isIdentity()</h3>
 
@@ -77,7 +77,7 @@ public func isIdentity(): Bool
 - 是否为单位矩阵
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-isinvertible">func isInvertible()</h3>
 
@@ -91,7 +91,7 @@ public func isInvertible(): Bool
 - 是否为逆转矩阵
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-rotationfloat32float32float32matrixorder">func rotation(Float32,Float32,Float32,MatrixOrder)</h3>
 
@@ -111,7 +111,7 @@ public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: M
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-scalefloat32float32matrixorder">func scale(Float32,Float32,MatrixOrder)</h3>
 
@@ -130,7 +130,7 @@ public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOr
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-setproductmatrixmatrixorder">func setProduct(Matrix,MatrixOrder)</h3>
 
@@ -148,7 +148,7 @@ public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): 
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-shearfloat32float32matrixorder">func shear(Float32,Float32,MatrixOrder)</h3>
 
@@ -167,7 +167,7 @@ public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOr
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-transformpointfloat32float32">func transformPoint(Float32,Float32)</h3>
 
@@ -188,7 +188,7 @@ public func transformPoint(x: Float32, y: Float32): FPoint
 - 浮点坐标值
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-translationfloat32float32matrixorder">func translation(Float32,Float32,MatrixOrder)</h3>
 
@@ -207,5 +207,5 @@ public func translation(offsetX: Float32, offsetY: Float32, ord!: MatrixOrder = 
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 

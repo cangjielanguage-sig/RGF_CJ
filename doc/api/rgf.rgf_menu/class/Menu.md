@@ -349,7 +349,8 @@ public func remove(itemId: UInt32, useId!: Bool = true): Bool
 ```
 移除指定项
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>本函数不会释放菜单内存，从而允许菜单被反复使用</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>本函数不会释放菜单内存，从而允许菜单被反复使用</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -572,3 +573,5 @@ public func trackPopup(pos: Point, win: WinCore, horizontal!: MenuAlignH = MenuA
 public prop menu: RgfMenu
 ```
 获取菜单句柄
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>不推荐直接访问句柄，可能导致意料之外的问题</p>
+

@@ -24,7 +24,8 @@ func callEvent(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64):?Int6
 ```
 方法 - 调用窗口过程
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>凡是通过此函数传递的消息都会触发相关的方法</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>凡是通过此函数传递的消息都会触发相关的方法</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -96,7 +97,18 @@ func onCalcSize(e: EvCalcSize): Int64
 ```
 在必须计算窗口工作区的大小和位置时触发
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当 e.calcValidRects 为 true 时，需要返回以下值之一或组合WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。WVR_ALIGNRIGHT 0x0080 指定保留窗口的工作区，并与窗口新位置的右侧对齐。 例如，若要将工作区与右下角对齐，请返回 WVR_ALIGNRIGHT 和WVR_ALIGNBOTTOM值。WVR_ALIGNLEFT 0x0020 指定保留窗口的工作区，并与窗口新位置的左侧对齐。 例如，若要将工作区与左下角对齐，请返回 WVR_ALIGNLEFT 和 WVR_ALIGNBOTTOM 值。WVR_ALIGNBOTTOM 0x0040 指定保留窗口的工作区，并与窗口新位置的底部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。WVR_HREDRAW 0x0100 与除 WVR_VALIDRECTS以外的任何其他值结合使用，如果客户端矩形水平更改大小，则窗口将完全重新绘制。 此值类似于 CS_HREDRAW 类样式WVR_VREDRAW 0x0200 如果客户端矩形垂直更改大小，则与其他任何值（ WVR_VALIDRECTS除外）结合使用会导致完全重绘窗口。 此值类似于 CS_VREDRAW 类样式WVR_REDRAW 0x0300 此值会导致重新绘制整个窗口。 它是 WVR_HREDRAW 和 WVR_VREDRAW 值的组合。WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
+WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
+WVR_ALIGNRIGHT 0x0080 指定保留窗口的工作区，并与窗口新位置的右侧对齐。 例如，若要将工作区与右下角对齐，请返回 WVR_ALIGNRIGHT 和WVR_ALIGNBOTTOM值。
+WVR_ALIGNLEFT 0x0020 指定保留窗口的工作区，并与窗口新位置的左侧对齐。 例如，若要将工作区与左下角对齐，请返回 WVR_ALIGNLEFT 和 WVR_ALIGNBOTTOM 值。
+WVR_ALIGNBOTTOM 0x0040 指定保留窗口的工作区，并与窗口新位置的底部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
+WVR_HREDRAW 0x0100 与除 WVR_VALIDRECTS以外的任何其他值结合使用，如果客户端矩形水平更改大小，则窗口将完全重新绘制。 此值类似于 CS_HREDRAW 类样式
+WVR_VREDRAW 0x0200 如果客户端矩形垂直更改大小，则与其他任何值（ WVR_VALIDRECTS除外）结合使用会导致完全重绘窗口。 此值类似于 CS_VREDRAW 类样式
+WVR_REDRAW 0x0300 此值会导致重新绘制整个窗口。 它是 WVR_HREDRAW 和 WVR_VREDRAW 值的组合。
+WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
+此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -422,7 +434,8 @@ func onDeadChar(e: EvChar): Unit
 ```
 死键字符输入
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -800,7 +813,19 @@ func onGetDlgCode(e: EvGetDlgCode): Int64
 ```
 针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>DLGC_BUTTON 0x2000 按钮。DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。DLGC_RADIOBUTTON 0x0040 单选按钮。DLGC_STATIC 0x0100 静态控件。DLGC_UNDEFPUSHBUTTON 0x0020 非默认的按下按钮。DLGC_WANTALLKEYS 0x0004 所有键盘输入。DLGC_WANTARROWS 0x0001 方向键。DLGC_WANTCHARS 0x0080 WM_CHAR 消息。DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。DLGC_WANTTAB 0x0002</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+DLGC_BUTTON 0x2000 按钮。
+DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。
+DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。
+DLGC_RADIOBUTTON 0x0040 单选按钮。
+DLGC_STATIC 0x0100 静态控件。
+DLGC_UNDEFPUSHBUTTON 0x0020 非默认的按下按钮。
+DLGC_WANTALLKEYS 0x0004 所有键盘输入。
+DLGC_WANTARROWS 0x0001 方向键。
+DLGC_WANTCHARS 0x0080 WM_CHAR 消息。
+DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
+DLGC_WANTTAB 0x0002</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -840,7 +865,12 @@ func onGetHotKey(e: EvCore): Int64
 ```
 发送确定与窗口关联的热键
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>返回值 -1 函数不成功;热键无效。返回值 0 函数不成功;窗口无效。返回值 1 函数成功，并且没有其他窗口具有相同的热键。返回值 2 函数成功，但另一个窗口已具有相同的热键。</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+返回值 -1 函数不成功;热键无效。
+返回值 0 函数不成功;窗口无效。
+返回值 1 函数成功，并且没有其他窗口具有相同的热键。
+返回值 2 函数成功，但另一个窗口已具有相同的热键。</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -2362,7 +2392,12 @@ func onQueryDragIcon(e: EvCore): CPointer < Unit >
 ```
 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标应用程序应返回光标或图标的句柄，系统将在用户拖动图标时显示该光标或图标。 该光标或图标必须与显示驱动程序的分辨率兼容。 如果应用程序返回 NULL，则系统将显示默认游标</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标
+应用程序应返回光标或图标的句柄，系统将在用户拖动图标时显示该光标或图标。 
+该光标或图标必须与显示驱动程序的分辨率兼容。 
+如果应用程序返回 NULL，则系统将显示默认游标</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -2415,7 +2450,12 @@ func onQueryUIState(e: EvCore): Int64
 ```
 调用以检索窗口的用户界面 (UI) 状态
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>如果焦点指示器和键盘快捷键可见，则返回值为 0UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。UISF_HIDEACCEL 0x2 键盘加速键已隐藏。UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+如果焦点指示器和键盘快捷键可见，则返回值为 0
+UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。
+UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
+UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -2546,7 +2586,12 @@ func onSetHotKey(e: EvSetHotKey): Int64
 ```
 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>返回值 -1 函数不成功;热键无效。返回值 0 函数不成功;窗口无效。返回值 1 函数成功，并且没有其他窗口具有相同的热键。返回值 2 函数成功，但另一个窗口已具有相同的热键。</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+返回值 -1 函数不成功;热键无效。
+返回值 0 函数不成功;窗口无效。
+返回值 1 函数成功，并且没有其他窗口具有相同的热键。
+返回值 2 函数成功，但另一个窗口已具有相同的热键。</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -2911,7 +2956,11 @@ func onVKeyToItem(e: EvVKeyToItem): Int64
 ```
 列表框发送给其所有者，以响应 KeyDown 事件
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。返回值 -1 表示列表框应执行默认操作来响应击键。不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
+返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。
+返回值 -1 表示列表框应执行默认操作来响应击键。
+不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作</p>
+
 参数: 
 
 |名称|类型|描述|

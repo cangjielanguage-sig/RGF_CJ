@@ -6,7 +6,7 @@
 public open class Path <: SfcSubObjBase
 ```
 路径
-> 设备相关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
 <h3 id="func-addbezierfloat32float32float32float32float32float32">func addBezier(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
 
@@ -31,7 +31,7 @@ public func addBezier(cx1: Float32, cy1: Float32, cx2: Float32, cy2: Float32, ex
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-addlinefloat32float32">func addLine(Float32,Float32)</h3>
 
@@ -52,7 +52,7 @@ public func addLine(ex: Float32, ey: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-beginfigurefloat32float32">func beginFigure(Float32,Float32)</h3>
 
@@ -61,7 +61,8 @@ public func beginFigure(sx: Float32, sy: Float32): Bool
 ```
 开始描绘
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>beginFigure 和 endFigure 之间的绘制被视为一个路径主体</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>beginFigure 和 endFigure 之间的绘制被视为一个路径主体</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -74,7 +75,7 @@ public func beginFigure(sx: Float32, sy: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-bezierpointarrayfpointfloat64">func bezierPoint(Array<FPoint>,Float64)</h3>
 
@@ -104,13 +105,14 @@ public func close(): Bool
 ```
 关闭
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>当所有路径主体都绘制完成后应该调用close关闭路径描绘</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>当所有路径主体都绘制完成后应该调用close关闭路径描绘</p>
+
 返回: 
 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-endfigurefigureend">func endFigure(FigureEnd)</h3>
 
@@ -130,7 +132,7 @@ public func endFigure(figureEnd: FigureEnd): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-init">func init()</h3>
 
@@ -157,5 +159,5 @@ public func setFillMode(mode: FillMode): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 

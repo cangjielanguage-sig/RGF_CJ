@@ -34,7 +34,7 @@ public func mouseHover(hoverTime: UInt32): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-mouseleavebool">func mouseLeave(Bool)</h3>
 
@@ -54,7 +54,7 @@ public func mouseLeave(use: Bool): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-showbool">func show(Bool)</h3>
 
@@ -71,5 +71,5 @@ public func show(show: Bool): Unit
 
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 

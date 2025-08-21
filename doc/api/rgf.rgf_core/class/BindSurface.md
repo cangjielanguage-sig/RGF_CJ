@@ -76,7 +76,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-blendint32int32int32int32int32int32int32int32float32">func blend(Int32,Int32,Int32,Int32,Int32,Int32,Int32,Int32,Float32)</h3>
 
@@ -110,7 +110,8 @@ public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 ```
 混合渲染
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数仅在调试模式下输出异常</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数仅在调试模式下输出异常</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -124,7 +125,7 @@ public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-blendfrectfrectfloat32">func blend(FRect,FRect,Float32)</h3>
 
@@ -133,7 +134,8 @@ public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 ```
 混合渲染
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数仅在调试模式下输出异常</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数仅在调试模式下输出异常</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -147,7 +149,7 @@ public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createdeviceresources">func createDeviceResources()</h3>
 
@@ -171,7 +173,8 @@ public open func draw(wRect: Option < Rect >): Bool
 ```
 调用渲染
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -183,7 +186,7 @@ public open func draw(wRect: Option < Rect >): Bool
 - 是否成功调用
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
 
@@ -193,7 +196,8 @@ public open func draw(wRect: Option < Rect >): Bool
 ```
 调用渲染
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -291,7 +295,7 @@ public open func reset(width: Int32, height: Int32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-resetsize">func reset(Size)</h3>
 
@@ -311,7 +315,7 @@ public open func reset(size: Size): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="prop-surface-surfacecore">prop surface: SurfaceCore</h3>
 

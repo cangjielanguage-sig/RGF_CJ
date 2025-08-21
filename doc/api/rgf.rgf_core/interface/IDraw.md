@@ -13,13 +13,14 @@ func beginDraw(): Bool
 ```
 开始绘制
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>所有绘制行为都应该在 beginDraw() 和 endDraw() 中进行</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>所有绘制行为都应该在 beginDraw() 和 endDraw() 中进行</p>
+
 返回: 
 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-clearfloat32float32float32float32">func clear(Float32,Float32,Float32,Float32)</h3>
 
@@ -42,7 +43,7 @@ func clear(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-clearcolor">func clear(Color)</h3>
 
@@ -62,7 +63,7 @@ func clear(rgba: Color): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-draw-unit">func draw(()->Unit)</h3>
 
@@ -71,7 +72,8 @@ func draw(callback:() -> Unit): Bool
 ```
 绘制内容
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>本方法内包含 beginDraw() 和 endDraw() 方法，直接在内部进行绘制操作即可</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>本方法内包含 beginDraw() 和 endDraw() 方法，直接在内部进行绘制操作即可</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -83,7 +85,7 @@ func draw(callback:() -> Unit): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawbitmapfrectbitmapfrectfloat32">func drawBitmap(FRect,Bitmap,FRect,Float32)</h3>
 
@@ -106,7 +108,7 @@ func drawBitmap(destRect: FRect, bitmap: Bitmap, srcRect: FRect, alpha!: Float32
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawbitmaprectbitmaprectfloat32">func drawBitmap(Rect,Bitmap,Rect,Float32)</h3>
 
@@ -129,7 +131,7 @@ func drawBitmap(destRect: Rect, bitmap: Bitmap, srcRect: Rect, alpha!: Float32):
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawbitmapfloat32float32float32float32bitmapfloat32float32float32float32float32">func drawBitmap(Float32,Float32,Float32,Float32,Bitmap,Float32,Float32,Float32,Float32,Float32)</h3>
 
@@ -158,7 +160,7 @@ func drawBitmap(destX: Float32, destY: Float32, destWidth: Float32, destHeight: 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawbitmapfrectbitmapfloat32">func drawBitmap(FRect,Bitmap,Float32)</h3>
 
@@ -180,7 +182,7 @@ func drawBitmap(rectDestSrc: FRect, bitmap: Bitmap, alpha!: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawbitmaprectbitmapfloat32">func drawBitmap(Rect,Bitmap,Float32)</h3>
 
@@ -202,7 +204,7 @@ func drawBitmap(rectDestSrc: Rect, bitmap: Bitmap, alpha!: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawbitmapfloat32float32float32float32bitmapfloat32">func drawBitmap(Float32,Float32,Float32,Float32,Bitmap,Float32)</h3>
 
@@ -227,7 +229,7 @@ func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, Hei
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawellipsefrectbrushoptionstrokestyle">func drawEllipse(FRect,Brush,Option<StrokeStyle>)</h3>
 
@@ -249,7 +251,7 @@ func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawellipserectbrushoptionstrokestyle">func drawEllipse(Rect,Brush,Option<StrokeStyle>)</h3>
 
@@ -271,7 +273,7 @@ func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawellipsefloat32float32float32float32brushoptionstrokestyle">func drawEllipse(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -296,7 +298,7 @@ func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawellipseradiusfloat32float32float32float32brushoptionstrokestyle">func drawEllipseRadius(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -321,7 +323,7 @@ func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawellipseradiusfpointfloat32float32brushoptionstrokestyle">func drawEllipseRadius(FPoint,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -345,7 +347,7 @@ func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawellipseradiuspointfloat32float32brushoptionstrokestyle">func drawEllipseRadius(Point,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -369,7 +371,7 @@ func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawlinefloat32float32float32float32brushoptionstrokestyle">func drawLine(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -394,7 +396,7 @@ func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush,
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawlinefpointfpointbrushoptionstrokestyle">func drawLine(FPoint,FPoint,Brush,Option<StrokeStyle>)</h3>
 
@@ -417,7 +419,7 @@ func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option <
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawlinepointpointbrushoptionstrokestyle">func drawLine(Point,Point,Brush,Option<StrokeStyle>)</h3>
 
@@ -440,7 +442,7 @@ func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < S
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawpathpathbrushoptionstrokestyle">func drawPath(Path,Brush,Option<StrokeStyle>)</h3>
 
@@ -462,7 +464,7 @@ func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >):
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawrectanglefrectbrushoptionstrokestyle">func drawRectangle(FRect,Brush,Option<StrokeStyle>)</h3>
 
@@ -484,7 +486,7 @@ func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeSty
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawrectanglerectbrushoptionstrokestyle">func drawRectangle(Rect,Brush,Option<StrokeStyle>)</h3>
 
@@ -506,7 +508,7 @@ func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyl
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawrectanglefloat32float32float32float32brushoptionstrokestyle">func drawRectangle(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -531,7 +533,7 @@ func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawroundedrectanglefrectfloat32float32brushoptionstrokestyle">func drawRoundedRectangle(FRect,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -555,7 +557,7 @@ func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawroundedrectanglerectfloat32float32brushoptionstrokestyle">func drawRoundedRectangle(Rect,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -579,7 +581,7 @@ func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawroundedrectanglefloat32float32float32float32float32float32brushoptionstrokestyle">func drawRoundedRectangle(Float32,Float32,Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>)</h3>
 
@@ -606,7 +608,7 @@ func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float3
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawtextstextcorebrushtextlayoutfloat32float32">func drawTexts(TextCore,Brush,TextLayout,Float32,Float32)</h3>
 
@@ -630,7 +632,7 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-enddraw">func endDraw()</h3>
 
@@ -639,13 +641,14 @@ func endDraw(): Bool
 ```
 结束绘制
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>所有绘制行为都应该在 beginDraw() 和 endDraw() 中进行</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>所有绘制行为都应该在 beginDraw() 和 endDraw() 中进行</p>
+
 返回: 
 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillellipsefrectbrush">func fillEllipse(FRect,Brush)</h3>
 
@@ -666,7 +669,7 @@ func fillEllipse(rect: FRect, pBrush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillellipserectbrush">func fillEllipse(Rect,Brush)</h3>
 
@@ -687,7 +690,7 @@ func fillEllipse(rect: Rect, pBrush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillellipsefloat32float32float32float32brush">func fillEllipse(Float32,Float32,Float32,Float32,Brush)</h3>
 
@@ -711,7 +714,7 @@ func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillellipseradiusfloat32float32float32float32brush">func fillEllipseRadius(Float32,Float32,Float32,Float32,Brush)</h3>
 
@@ -735,7 +738,7 @@ func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillellipseradiusfpointfloat32float32brush">func fillEllipseRadius(FPoint,Float32,Float32,Brush)</h3>
 
@@ -758,7 +761,7 @@ func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillellipseradiuspointfloat32float32brush">func fillEllipseRadius(Point,Float32,Float32,Brush)</h3>
 
@@ -781,7 +784,7 @@ func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillopacitymaskfrectimagebrushfrect">func fillOpacityMask(FRect,Image,Brush,FRect)</h3>
 
@@ -804,7 +807,7 @@ func fillOpacityMask(destRect: FRect, mask: Image, brush: Brush, srcRect: FRect)
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillopacitymaskrectimagebrushrect">func fillOpacityMask(Rect,Image,Brush,Rect)</h3>
 
@@ -827,7 +830,7 @@ func fillOpacityMask(destRect: Rect, mask: Image, brush: Brush, srcRect: Rect): 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillopacitymaskfloat32float32float32float32imagebrushfloat32float32float32float32">func fillOpacityMask(Float32,Float32,Float32,Float32,Image,Brush,Float32,Float32,Float32,Float32)</h3>
 
@@ -856,7 +859,7 @@ func fillOpacityMask(destX: Float32, destY: Float32, destWidth: Float32, destHei
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillopacitymaskfrectimagebrush">func fillOpacityMask(FRect,Image,Brush)</h3>
 
@@ -878,7 +881,7 @@ func fillOpacityMask(rectDestSrc: FRect, mask: Image, brush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillopacitymaskrectimagebrush">func fillOpacityMask(Rect,Image,Brush)</h3>
 
@@ -900,7 +903,7 @@ func fillOpacityMask(rectDestSrc: Rect, mask: Image, brush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillopacitymaskfloat32float32float32float32imagebrush">func fillOpacityMask(Float32,Float32,Float32,Float32,Image,Brush)</h3>
 
@@ -925,7 +928,7 @@ func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillpathpathbrush">func fillPath(Path,Brush)</h3>
 
@@ -946,7 +949,7 @@ func fillPath(path: Path, pBrush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillrectanglefrectbrush">func fillRectangle(FRect,Brush)</h3>
 
@@ -967,7 +970,7 @@ func fillRectangle(rect: FRect, pBrush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillrectanglerectbrush">func fillRectangle(Rect,Brush)</h3>
 
@@ -988,7 +991,7 @@ func fillRectangle(rect: Rect, pBrush: Brush): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillrectanglefloat32float32float32float32brush">func fillRectangle(Float32,Float32,Float32,Float32,Brush)</h3>
 
@@ -1012,7 +1015,7 @@ func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillroundedrectanglefrectfloat32float32brush">func fillRoundedRectangle(FRect,Float32,Float32,Brush)</h3>
 
@@ -1035,7 +1038,7 @@ func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillroundedrectanglerectfloat32float32brush">func fillRoundedRectangle(Rect,Float32,Float32,Brush)</h3>
 
@@ -1058,7 +1061,7 @@ func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-fillroundedrectanglefloat32float32float32float32float32float32brush">func fillRoundedRectangle(Float32,Float32,Float32,Float32,Float32,Float32,Brush)</h3>
 
@@ -1084,7 +1087,7 @@ func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float3
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getantialias">func getAntialias()</h3>
 
@@ -1098,7 +1101,7 @@ func getAntialias(): Antialias
 - 抗锯齿模式
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-gettransformmatrix">func getTransform(Matrix)</h3>
 
@@ -1115,7 +1118,7 @@ func getTransform(transform: Matrix): Unit
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-pushlayerfrectlayerfrectfloat32">func pushLayer(FRect,Layer,FRect,Float32)</h3>
 
@@ -1138,7 +1141,7 @@ func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32):
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-pushlayerrectlayerrectfloat32">func pushLayer(Rect,Layer,Rect,Float32)</h3>
 
@@ -1161,7 +1164,7 @@ func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32): B
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-pushlayerfloat32float32float32float32layerfloat32float32float32float32float32">func pushLayer(Float32,Float32,Float32,Float32,Layer,Float32,Float32,Float32,Float32,Float32)</h3>
 
@@ -1190,7 +1193,7 @@ func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: F
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-pushlayerfrectlayerfloat32">func pushLayer(FRect,Layer,Float32)</h3>
 
@@ -1212,7 +1215,7 @@ func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-pushlayerrectlayerfloat32">func pushLayer(Rect,Layer,Float32)</h3>
 
@@ -1234,7 +1237,7 @@ func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-pushlayerfloat32float32float32float32layerfloat32">func pushLayer(Float32,Float32,Float32,Float32,Layer,Float32)</h3>
 
@@ -1259,7 +1262,7 @@ func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, Heig
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-setantialiasantialias">func setAntialias(Antialias)</h3>
 
@@ -1276,7 +1279,7 @@ func setAntialias(antialias: Antialias): Unit
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-settransformmatrix">func setTransform(Matrix)</h3>
 
@@ -1293,5 +1296,5 @@ func setTransform(transform: Matrix): Unit
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 

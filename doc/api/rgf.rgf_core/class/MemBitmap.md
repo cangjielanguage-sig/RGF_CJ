@@ -6,7 +6,7 @@
 public open class MemBitmap <: SfcSubObjBase
 ```
 内存位图
-> 设备无关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备无关资源</p>
 
 <h3 id="func-init">func init()</h3>
 
@@ -46,7 +46,7 @@ public func loadFromFile(uri: String): Bool
 - 是否加载成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-loadfromscreen">func loadFromScreen()</h3>
 
@@ -60,7 +60,7 @@ public func loadFromScreen(): Bool
 - 是否加载成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-savetofilestringimgformat">func saveToFile(String,ImgFormat)</h3>
 
@@ -81,7 +81,7 @@ public func saveToFile(uri: String, format: ImgFormat): Bool
 - 是否加载成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-traversepixelsuint32uint32uint32uint32imglockboxcolor-unit">func traversePixels(UInt32,UInt32,UInt32,UInt32,ImgLock,(Box<Color>)->Unit)</h3>
 
@@ -106,7 +106,7 @@ public func traversePixels(x: UInt32, y: UInt32, width: UInt32, height: UInt32, 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-traversepixelsrectimglockboxcolor-unit">func traversePixels(Rect,ImgLock,(Box<Color>)->Unit)</h3>
 
@@ -128,7 +128,7 @@ public func traversePixels(rect: Rect, lockMod: ImgLock, callback:(color: Box < 
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-traversepixelsfrectimglockboxcolor-unit">func traversePixels(FRect,ImgLock,(Box<Color>)->Unit)</h3>
 
@@ -150,5 +150,5 @@ public func traversePixels(rect: FRect, lockMod: ImgLock, callback:(color: Box <
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 

@@ -11,7 +11,8 @@ public interface IWinMethod
 ```cj
 func clientToScreen(point: Point): Point
 ```
-客户区转屏幕将当前客户区坐标转换为屏幕坐标
+客户区转屏幕
+将当前客户区坐标转换为屏幕坐标
 
 参数: 
 
@@ -41,7 +42,7 @@ func enable(enable: Bool): Unit
 
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-getactivewindow">func getActiveWindow()</h3>
 
@@ -79,7 +80,7 @@ func getFocus(): RgfHwnd
 - 窗口句柄
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-getnextfocusbool">func getNextFocus(Bool)</h3>
 
@@ -99,7 +100,7 @@ func getNextFocus(previous: Bool): Option < RgfHwnd >
 - 窗口句柄
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-getparent">func getParent()</h3>
 
@@ -113,7 +114,7 @@ func getParent(): RgfHwnd
 - 父窗口句柄
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-getwindowrect">func getWindowRect()</h3>
 
@@ -136,13 +137,14 @@ func hdcAcquire(): RgfHdc
 ```
 获取窗口DC
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>凡是获取的窗口DC都一定要通过 hdcRelease 释放</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>凡是获取的窗口DC都一定要通过 hdcRelease 释放</p>
+
 返回: 
 
 - 窗口DC
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-hdcreleasergfhdc">func hdcRelease(RgfHdc)</h3>
 
@@ -159,7 +161,7 @@ func hdcRelease(hdc: RgfHdc): Int32
 
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-ischildwincore">func isChild(WinCore)</h3>
 
@@ -179,7 +181,7 @@ func isChild(parent: WinCore): Bool
 - 是否为子窗口
 异常: 
 
--  若请求时窗口或父窗口未创建，则抛出异常 
+- 若请求时窗口或父窗口未创建，则抛出异常 
 
 <h3 id="func-ischildiwinmethod">func isChild(IWinMethod)</h3>
 
@@ -199,7 +201,7 @@ func isChild(parent: IWinMethod): Bool
 - 是否为子窗口
 异常: 
 
--  若请求时窗口或父窗口未创建，则抛出异常 
+- 若请求时窗口或父窗口未创建，则抛出异常 
 
 <h3 id="func-ischildrgfhwnd">func isChild(RgfHwnd)</h3>
 
@@ -219,7 +221,7 @@ func isChild(parent: RgfHwnd): Bool
 - 是否为子窗口
 异常: 
 
--  若请求时窗口或父窗口未创建，则抛出异常 
+- 若请求时窗口或父窗口未创建，则抛出异常 
 
 <h3 id="func-isenable">func isEnable()</h3>
 
@@ -233,7 +235,7 @@ func isEnable(): Bool
 - 是否可用
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-isshow">func isShow()</h3>
 
@@ -247,7 +249,7 @@ func isShow(): Bool
 - 是否显示
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-killtimeruint64">func killTimer(UInt64)</h3>
 
@@ -264,7 +266,7 @@ func killTimer(id: UInt64): Bool
 
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-mousecapture">func mouseCapture()</h3>
 
@@ -278,7 +280,7 @@ func mouseCapture(): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-mousehoveruint32bool">func mouseHover(UInt32,Bool)</h3>
 
@@ -299,7 +301,7 @@ func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-mouseleaveboolbool">func mouseLeave(Bool,Bool)</h3>
 
@@ -320,7 +322,7 @@ func mouseLeave(use: Bool, noNClient: Bool): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-mouserelease">func mouseRelease()</h3>
 
@@ -334,7 +336,7 @@ func mouseRelease(): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-moveint32int32int32int32">func move(Int32,Int32,Int32,Int32)</h3>
 
@@ -357,7 +359,7 @@ func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-moverect">func move(Rect)</h3>
 
@@ -377,7 +379,7 @@ func move(rect: Rect): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-movefrect">func move(FRect)</h3>
 
@@ -397,14 +399,15 @@ func move(rect: FRect): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-screentoclientpoint">func screenToClient(Point)</h3>
 
 ```cj
 func screenToClient(point: Point): Point
 ```
-屏幕转客户区将当前屏幕坐标转换为客户区坐标
+屏幕转客户区
+将当前屏幕坐标转换为客户区坐标
 
 参数: 
 
@@ -431,7 +434,7 @@ func setActiveWindow(): RgfHwnd
 - 原激活窗口句柄
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-setfocus">func setFocus()</h3>
 
@@ -445,7 +448,7 @@ func setFocus(): RgfHwnd
 - 原持有焦点的窗口句柄
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-setparentwincore">func setParent(WinCore)</h3>
 
@@ -465,7 +468,7 @@ func setParent(parent: WinCore): RgfHwnd
 - 原父窗口句柄，失败则为 0
 异常: 
 
--  若请求时窗口或父窗口未创建，则抛出异常 
+- 若请求时窗口或父窗口未创建，则抛出异常 
 
 <h3 id="func-setparentiwinmethod">func setParent(IWinMethod)</h3>
 
@@ -485,7 +488,7 @@ func setParent(parent: IWinMethod): RgfHwnd
 - 原父窗口句柄，失败则为 0
 异常: 
 
--  若请求时窗口或父窗口未创建，则抛出异常 
+- 若请求时窗口或父窗口未创建，则抛出异常 
 
 <h3 id="func-setparentrgfhwnd">func setParent(RgfHwnd)</h3>
 
@@ -505,7 +508,7 @@ func setParent(parent: RgfHwnd): RgfHwnd
 - 原父窗口句柄，失败则为 0
 异常: 
 
--  若请求时窗口或父窗口未创建，则抛出异常 
+- 若请求时窗口或父窗口未创建，则抛出异常 
 
 <h3 id="func-settimeruint64uint32optioncfunchwnduintuint_ptrdword-unit">func setTimer(UInt64,UInt32,Option<CFunc<(HWND,UINT,UINT_PTR,DWORD)->Unit>>)</h3>
 
@@ -524,7 +527,7 @@ func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UI
 
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-setwindowtopbool">func setWindowTop(Bool)</h3>
 
@@ -544,7 +547,7 @@ func setWindowTop(top: Bool): Bool
 - 是否成功
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-showuint32">func show(UInt32)</h3>
 
@@ -561,7 +564,7 @@ func show(cmd: UInt32): Unit
 
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="prop-hwnd-rgfhwnd">prop hWnd: RgfHwnd</h3>
 

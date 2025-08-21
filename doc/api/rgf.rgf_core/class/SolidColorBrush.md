@@ -6,7 +6,7 @@
 public open class SolidColorBrush <: Brush
 ```
 纯色画刷
-> 设备相关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
 <h3 id="func-getcolor">func getColor()</h3>
 
@@ -20,7 +20,7 @@ public func getColor(): Color
 - 颜色
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-init">func init()</h3>
 
@@ -50,7 +50,7 @@ public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-setcolorcolor">func setColor(Color)</h3>
 
@@ -70,7 +70,7 @@ public func setColor(color: Color): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-tostring">func toString()</h3>
 

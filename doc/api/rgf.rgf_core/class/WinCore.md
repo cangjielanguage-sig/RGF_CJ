@@ -24,7 +24,7 @@ public operator func !=(rhs: WinCore): Bool
 - 是否不同
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-==wincore">func ==(WinCore)</h3>
 
@@ -44,7 +44,7 @@ public operator func ==(rhs: WinCore): Bool
 - 是否相同
 异常: 
 
--  若请求时窗口未创建，则抛出异常 
+- 若请求时窗口未创建，则抛出异常 
 
 <h3 id="func-beforecreate">func beforeCreate()</h3>
 
@@ -53,7 +53,8 @@ public open func beforeCreate(): Unit
 ```
 事件 - 创建之前
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当调用 createWin 后，本事件最先触发，但此时渲染表面尚未创建</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当调用 createWin 后，本事件最先触发，但此时渲染表面尚未创建</p>
+
 <h3 id="func-beforedestroy">func beforeDestroy()</h3>
 
 ```cj
@@ -61,7 +62,8 @@ public open func beforeDestroy(): Unit
 ```
 事件 - 窗口销毁前
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在窗口即将销毁之前，此时渲染表面已经释放</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在窗口即将销毁之前，此时渲染表面已经释放</p>
+
 <h3 id="func-createdeviceresources">func createDeviceResources()</h3>
 
 ```cj
@@ -69,7 +71,8 @@ public open func createDeviceResources(): Bool
 ```
 事件 - 创建设备相关/渲染相关资源
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应确保此处创建的资源被正确释放</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应确保此处创建的资源被正确释放</p>
+
 <h3 id="func-createwinwincontextstringint32int32int32int32rgfhwnduint32uint32substrateboolbackgroundmoduint32">func createWin(WinContext,String,Int32,Int32,Int32,Int32,RgfHwnd,UInt32,UInt32,Substrate,Bool,BackGroundMod,UInt32)</h3>
 
 ```cj
@@ -105,7 +108,8 @@ public open func created(hwnd: RgfHwnd, x: Int32, y: Int32, nWidth: Int32, nHeig
 ```
 事件 - 窗口已创建
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当窗口创建完成后，会触发本事件</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当窗口创建完成后，会触发本事件</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -123,7 +127,8 @@ public open func destroyDeviceResources(): Bool
 ```
 事件 - 销毁设备相关/渲染相关资源
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源</p>
+
 <h3 id="func-destroywin">func destroyWin()</h3>
 
 ```cj
@@ -131,7 +136,8 @@ public open func destroyWin()
 ```
 销毁窗口
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本方法用于程序主动触发销毁，当用户关闭窗口或是父窗口被销毁时，当前窗口都会自动销毁并且释放相关资源</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本方法用于程序主动触发销毁，当用户关闭窗口或是父窗口被销毁时，当前窗口都会自动销毁并且释放相关资源</p>
+
 <h3 id="func-destroyed">func destroyed()</h3>
 
 ```cj
@@ -139,7 +145,8 @@ public open func destroyed(): Unit
 ```
 事件 - 窗口已销毁
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为窗口生命周期的终结，此时窗口已被释放</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为窗口生命周期的终结，此时窗口已被释放</p>
+
 <h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
 
 ```cj
@@ -148,7 +155,8 @@ public func draw(wRect!: Option < Rect >= Option.None): Bool
 ```
 调用渲染
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当高并发渲染和窗口尺寸调整时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -160,7 +168,7 @@ public func draw(wRect!: Option < Rect >= Option.None): Bool
 - 是否成功调用
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
 
@@ -170,7 +178,8 @@ public func draw(wRect!: Option < Rect >= Option.None): Bool
 ```
 调用渲染
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当并发渲染请求过多时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>调用成功并不代表渲染次数加一，为了确保渲染线程安全，当并发渲染请求过多时，会抛弃跳过冲突的部分渲染，仅保留最近一次渲染请求等待渲染</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -224,7 +233,8 @@ public open func onPaint(wRect: Rect): Unit
 ```
 事件 - 绘制
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当窗口需要重新绘制时，会通过本事件传递需要重绘的部分</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当窗口需要重新绘制时，会通过本事件传递需要重绘的部分</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -238,7 +248,8 @@ public open func rendererCreated(cSfc: Surface): Unit
 ```
 事件 - 渲染表面已创建
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在渲染表面创建后，但此时设备相关资源尚未创建</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在渲染表面创建后，但此时设备相关资源尚未创建</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -252,7 +263,8 @@ public open func rendererDestroyed(): Unit
 ```
 事件 - 窗口渲染表面将释放
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在渲染表面即将创建前，此时设备相关资源已经释放</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在渲染表面即将创建前，此时设备相关资源已经释放</p>
+
 <h3 id="func-tostring">func toString()</h3>
 
 ```cj
@@ -270,7 +282,8 @@ public open func wndProc(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: In
 ```
 事件 - 窗口主过程函数
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当窗口开始创建的那一刻，所有窗口相关消息都会触发本事件</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当窗口开始创建的那一刻，所有窗口相关消息都会触发本事件</p>
+
 参数: 
 
 |名称|类型|描述|

@@ -6,7 +6,7 @@
 public abstract class Image <: SfcSubObjBase
 ```
 图像父类
-> 设备相关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
 <h3 id="func-getdpix">func getDpiX()</h3>
 
@@ -20,7 +20,7 @@ public open func getDpiX(): Float32
 - DPI
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getdpiy">func getDpiY()</h3>
 
@@ -34,7 +34,7 @@ public open func getDpiY(): Float32
 - DPI
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getheight">func getHeight()</h3>
 
@@ -48,7 +48,7 @@ public open func getHeight(): Float32
 - 高度
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getrect">func getRect()</h3>
 
@@ -62,7 +62,7 @@ public func getRect(): Rect
 - 矩形
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getwidth">func getWidth()</h3>
 
@@ -76,5 +76,5 @@ public open func getWidth(): Float32
 - 宽度
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 

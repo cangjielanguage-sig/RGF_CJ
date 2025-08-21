@@ -7,7 +7,8 @@ public func rsCreateSysTimer(callback: CFunc <(CPointer < Unit >, UInt8) -> Unit
 ```
 设置一个定时器
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>凡是本函数创建的定时器，都需要销毁</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>凡是本函数创建的定时器，都需要销毁</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -125,7 +126,8 @@ public func rsMain(create:() -> Unit, destroy:() -> Unit, mode!: RunMode): Unit
 ```
 RGF库主入口函数
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -142,7 +144,8 @@ public func rsMain(create:() -> Unit): Unit
 ```
 RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -157,7 +160,8 @@ public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
 ```
 RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -173,7 +177,8 @@ public func rsMain(create:() -> Unit): Unit
 ```
 RGF库主入口函数(Debug：直接基于仓颉主线程)
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -188,7 +193,8 @@ public func rsMain(create:() -> Unit, destroy:() -> Unit): Unit
 ```
 RGF库主入口函数(Debug：直接基于仓颉主线程)
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -201,7 +207,8 @@ RGF库主入口函数(Debug：直接基于仓颉主线程)
 ```cj
 public func rsModRefToCurrDir(): Unit
 ```
-模块当前路径配置本函数将当前程序的存储路径作为相对路径的起始点
+模块当前路径配置
+本函数将当前程序的存储路径作为相对路径的起始点
 
 <h2 id="func-rufinished">func ruFinished()</h2>
 
@@ -210,7 +217,8 @@ public func ruFinished(): Bool
 ```
 判断RGF库是否执行完成
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数一般用于 rsMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数一般用于 rsMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程</p>
+
 返回: 
 
 - true 正在执行;false 执行完成
@@ -219,7 +227,8 @@ public func ruFinished(): Bool
 ```cj
 public func ruFree(cPtr: CPointer < Unit >): Unit
 ```
-释放宽字符串本函数用于释放 ruStrToWStr 函数申请的内存空间
+释放宽字符串
+本函数用于释放 ruStrToWStr 函数申请的内存空间
 
 参数: 
 
@@ -232,7 +241,8 @@ public func ruFree(cPtr: CPointer < Unit >): Unit
 ```cj
 public func ruLlToPtr(ptrVal: IntNative): CPointer < Unit >
 ```
-将有符号数值转换为C侧指针本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
+将有符号数值转换为C侧指针
+本函数用于明确指针地址值时，将地址恢复为指针（极少数情况下使用）
 
 参数: 
 
@@ -294,7 +304,8 @@ public func ruStrToWStr(str: String): LPWSTR
 ```
 将Cangjie字符串转换为C宽字符串(含编码转换)
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数创建的字符串需要使用  rgfReleaseWcharStr() 方法释放</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数创建的字符串需要使用  rgfReleaseWcharStr() 方法释放</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -341,7 +352,8 @@ RgfHwnd 转 Win Hwnd
 ```cj
 public func ruUllToPtr(ptrVal: UIntNative): CPointer < Unit >
 ```
-将无符号数值转换为C侧指针本函数用于明确指针地址值时，将地址恢复为指针
+将无符号数值转换为C侧指针
+本函数用于明确指针地址值时，将地址恢复为指针
 
 参数: 
 
@@ -519,7 +531,8 @@ public func rwRegister(ctxt: WinContext, className: String, style: UInt32, hbrBa
 ```
 RGF绘制库封装的窗口类注册方法
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>非本类注册的窗口类需要手动注入窗口过程函数，否则RGF窗口类无法捕获系统事件</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -536,7 +549,8 @@ public func rwUnregister(ctxt: WinContext): Bool
 ```
 RGF绘制库封装的窗口类注销方法
 
-<div style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>凡注册的窗口类都应该由本方法注销</div>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>凡注册的窗口类都应该由本方法注销</p>
+
 参数: 
 
 |名称|类型|描述|

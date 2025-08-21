@@ -6,7 +6,7 @@
 public open class Brush <: SfcSubObjBase
 ```
 画刷父类
-> 设备相关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
 <h3 id="func-getlinewidth">func getLineWidth()</h3>
 
@@ -20,7 +20,7 @@ public func getLineWidth(): Float32
 - 线宽
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-init">func init()</h3>
 
@@ -47,5 +47,5 @@ public func setLineWidth(width: Float32): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 

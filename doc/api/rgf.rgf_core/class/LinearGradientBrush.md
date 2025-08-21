@@ -6,7 +6,7 @@
 public open class LinearGradientBrush <: Brush
 ```
 线性渐变画刷
-> 设备相关资源
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
 <h3 id="func-getgammacorrection">func getGammaCorrection()</h3>
 
@@ -20,7 +20,7 @@ public func getGammaCorrection(): Bool
 - 是否启用
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-getrectangle">func getRectangle()</h3>
 
@@ -34,7 +34,7 @@ public func getRectangle(): FRect
 - 矩形
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-init">func init()</h3>
 

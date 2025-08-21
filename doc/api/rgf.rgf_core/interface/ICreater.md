@@ -25,7 +25,7 @@ func createBitmap(width: Int32, height: Int32): Bitmap
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapsize">func createBitmap(Size)</h3>
 
@@ -45,7 +45,7 @@ func createBitmap(size: Size): Bitmap
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapbitmapint32int32">func createBitmap(Bitmap,Int32,Int32)</h3>
 
@@ -54,7 +54,8 @@ func createBitmap(ref: Bitmap, width: Int32, height: Int32): ICreater
 ```
 创建位图
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -65,7 +66,7 @@ func createBitmap(ref: Bitmap, width: Int32, height: Int32): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapbitmapsize">func createBitmap(Bitmap,Size)</h3>
 
@@ -74,7 +75,8 @@ func createBitmap(ref: Bitmap, size: Size): ICreater
 ```
 创建位图
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -84,7 +86,7 @@ func createBitmap(ref: Bitmap, size: Size): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapbrushimage">func createBitmapBrush(Image)</h3>
 
@@ -104,7 +106,7 @@ func createBitmapBrush(img: Image): BitmapBrush
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapbrushbitmapbrushimage">func createBitmapBrush(BitmapBrush,Image)</h3>
 
@@ -113,7 +115,8 @@ func createBitmapBrush(ref: BitmapBrush, img: Image): ICreater
 ```
 创建位图画刷
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -123,7 +126,7 @@ func createBitmapBrush(ref: BitmapBrush, img: Image): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapfromfilestring">func createBitmapFromFile(String)</h3>
 
@@ -143,7 +146,7 @@ func createBitmapFromFile(uri: String): Bitmap
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapfromfilebitmapstring">func createBitmapFromFile(Bitmap,String)</h3>
 
@@ -152,7 +155,8 @@ func createBitmapFromFile(ref: Bitmap, uri: String): ICreater
 ```
 创建位图(从文件)
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -162,7 +166,7 @@ func createBitmapFromFile(ref: Bitmap, uri: String): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapfrommemorymembitmap">func createBitmapFromMemory(MemBitmap)</h3>
 
@@ -182,7 +186,7 @@ func createBitmapFromMemory(pMemBmp: MemBitmap): Bitmap
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createbitmapfrommemorybitmapmembitmap">func createBitmapFromMemory(Bitmap,MemBitmap)</h3>
 
@@ -191,7 +195,8 @@ func createBitmapFromMemory(ref: Bitmap, pMemBmp: MemBitmap): ICreater
 ```
 创建位图(从内存位图)
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -201,7 +206,7 @@ func createBitmapFromMemory(ref: Bitmap, pMemBmp: MemBitmap): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createlayerint32int32">func createLayer(Int32,Int32)</h3>
 
@@ -222,7 +227,7 @@ func createLayer(width: Int32, height: Int32): Layer
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createlayersize">func createLayer(Size)</h3>
 
@@ -242,7 +247,7 @@ func createLayer(size: Size): Layer
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createlayerlayerint32int32">func createLayer(Layer,Int32,Int32)</h3>
 
@@ -251,7 +256,8 @@ func createLayer(ref: Layer, width: Int32, height: Int32): ICreater
 ```
 创建图层
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -262,7 +268,7 @@ func createLayer(ref: Layer, width: Int32, height: Int32): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createlayerlayersize">func createLayer(Layer,Size)</h3>
 
@@ -271,7 +277,8 @@ func createLayer(ref: Layer, size: Size): ICreater
 ```
 创建图层
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -281,7 +288,7 @@ func createLayer(ref: Layer, size: Size): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createlineargradientbrushcolorcolorfpointfpointarraycolorpctbool">func createLinearGradientBrush(Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
 
@@ -306,7 +313,7 @@ func createLinearGradientBrush(startColor: Color, endColor: Color, startPoint: F
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createlineargradientbrushlineargradientbrushcolorcolorfpointfpointarraycolorpctbool">func createLinearGradientBrush(LinearGradientBrush,Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
 
@@ -315,7 +322,8 @@ func createLinearGradientBrush(ref: LinearGradientBrush, startColor: Color, endC
 ```
 创建线性渐变画刷
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -330,7 +338,7 @@ func createLinearGradientBrush(ref: LinearGradientBrush, startColor: Color, endC
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createpath">func createPath()</h3>
 
@@ -344,7 +352,7 @@ func createPath(): Path
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createpathpath">func createPath(Path)</h3>
 
@@ -353,7 +361,8 @@ func createPath(ref: Path): ICreater
 ```
 创建路径
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -362,7 +371,7 @@ func createPath(ref: Path): ICreater
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createsolidcolorbrushfloat32float32float32float32float32">func createSolidColorBrush(Float32,Float32,Float32,Float32,Float32)</h3>
 
@@ -386,7 +395,7 @@ func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createsolidcolorbrushcolorfloat32">func createSolidColorBrush(Color,Float32)</h3>
 
@@ -407,7 +416,7 @@ func createSolidColorBrush(color: Color, width: Float32): SolidColorBrush
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createsolidcolorbrushsolidcolorbrushfloat32float32float32float32float32">func createSolidColorBrush(SolidColorBrush,Float32,Float32,Float32,Float32,Float32)</h3>
 
@@ -416,7 +425,8 @@ func createSolidColorBrush(ref: SolidColorBrush, r: Float32, g: Float32, b: Floa
 ```
 创建纯色画刷
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -430,7 +440,7 @@ func createSolidColorBrush(ref: SolidColorBrush, r: Float32, g: Float32, b: Floa
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createsolidcolorbrushsolidcolorbrushcolorfloat32">func createSolidColorBrush(SolidColorBrush,Color,Float32)</h3>
 
@@ -439,7 +449,8 @@ func createSolidColorBrush(ref: SolidColorBrush, color: Color, width: Float32): 
 ```
 创建纯色画刷
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -450,7 +461,7 @@ func createSolidColorBrush(ref: SolidColorBrush, color: Color, width: Float32): 
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createstrokestylecapstylecapstylecapstylelinejoinfloat32dashstylefloat32arrayfloat32">func createStrokeStyle(CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
 
@@ -477,7 +488,7 @@ func createStrokeStyle(startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyl
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createstrokestylestrokestylecapstylecapstylecapstylelinejoinfloat32dashstylefloat32arrayfloat32">func createStrokeStyle(StrokeStyle,CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
 
@@ -486,7 +497,8 @@ func createStrokeStyle(ref: StrokeStyle, startCap!: CapStyle, endCap!: CapStyle,
 ```
 创建线段风格
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -503,7 +515,7 @@ func createStrokeStyle(ref: StrokeStyle, startCap!: CapStyle, endCap!: CapStyle,
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextcorefloat32float32float32renderingmode">func createTextCore(Float32,Float32,Float32,RenderingMode)</h3>
 
@@ -526,7 +538,7 @@ func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextcoretextcorefloat32float32float32renderingmode">func createTextCore(TextCore,Float32,Float32,Float32,RenderingMode)</h3>
 
@@ -535,7 +547,8 @@ func createTextCore(ref: TextCore, gamma!: Float32, enhancedContrast!: Float32, 
 ```
 创建文本核心
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -548,7 +561,7 @@ func createTextCore(ref: TextCore, gamma!: Float32, enhancedContrast!: Float32, 
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextformatfloat32stringstringfontweightfontstylefontstretch">func createTextFormat(Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
 
@@ -573,7 +586,7 @@ func createTextFormat(size: Float32, familyName!: String, locale!: String, weigh
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextformattextformatfloat32stringstringfontweightfontstylefontstretch">func createTextFormat(TextFormat,Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
 
@@ -582,7 +595,8 @@ func createTextFormat(ref: TextFormat, size: Float32, familyName!: String, local
 ```
 创建文本格式
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -597,7 +611,7 @@ func createTextFormat(ref: TextFormat, size: Float32, familyName!: String, local
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextinlineobjectfloat32float32float32float32image">func createTextInlineObject(Float32,Float32,Float32,Float32,Image)</h3>
 
@@ -621,7 +635,7 @@ func createTextInlineObject(x: Float32, y: Float32, width: Float32, height: Floa
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextinlineobjectfrectimage">func createTextInlineObject(FRect,Image)</h3>
 
@@ -642,7 +656,7 @@ func createTextInlineObject(rect: FRect, img: Image): TextInlineObj
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextinlineobjectrectimage">func createTextInlineObject(Rect,Image)</h3>
 
@@ -663,7 +677,7 @@ func createTextInlineObject(rect: Rect, img: Image): TextInlineObj
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextinlineobjecttextinlineobjfloat32float32float32float32image">func createTextInlineObject(TextInlineObj,Float32,Float32,Float32,Float32,Image)</h3>
 
@@ -672,7 +686,8 @@ func createTextInlineObject(ref: TextInlineObj, x: Float32, y: Float32, width: F
 ```
 创建文本行内对象
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -686,7 +701,7 @@ func createTextInlineObject(ref: TextInlineObj, x: Float32, y: Float32, width: F
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextinlineobjecttextinlineobjfrectimage">func createTextInlineObject(TextInlineObj,FRect,Image)</h3>
 
@@ -695,7 +710,8 @@ func createTextInlineObject(ref: TextInlineObj, rect: FRect, img: Image): ICreat
 ```
 创建文本行内对象
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -706,7 +722,7 @@ func createTextInlineObject(ref: TextInlineObj, rect: FRect, img: Image): ICreat
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextinlineobjecttextinlineobjrectimage">func createTextInlineObject(TextInlineObj,Rect,Image)</h3>
 
@@ -715,7 +731,8 @@ func createTextInlineObject(ref: TextInlineObj, rect: Rect, img: Image): ICreate
 ```
 创建文本行内对象
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -726,7 +743,7 @@ func createTextInlineObject(ref: TextInlineObj, rect: Rect, img: Image): ICreate
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextlayoutstringtextformatfloat32float32">func createTextLayout(String,TextFormat,Float32,Float32)</h3>
 
@@ -749,7 +766,7 @@ func createTextLayout(string: String, format: TextFormat, maxWidth: Float32, max
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextlayoutstringtextformatsize">func createTextLayout(String,TextFormat,Size)</h3>
 
@@ -771,7 +788,7 @@ func createTextLayout(string: String, format: TextFormat, maxSize: Size): TextLa
 - 返回对象
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextlayouttextlayoutstringtextformatfloat32float32">func createTextLayout(TextLayout,String,TextFormat,Float32,Float32)</h3>
 
@@ -780,7 +797,8 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxWi
 ```
 创建文本布局
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -793,7 +811,7 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxWi
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-createtextlayouttextlayoutstringtextformatsize">func createTextLayout(TextLayout,String,TextFormat,Size)</h3>
 
@@ -802,7 +820,8 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSi
 ```
 创建文本布局
 
-<div style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</div>
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
 参数: 
 
 |名称|类型|描述|
@@ -814,7 +833,7 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSi
 
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-resetlayersizelayerint32int32bool">func resetLayerSize(Layer,Int32,Int32,Bool)</h3>
 
@@ -837,7 +856,7 @@ func resetLayerSize(layer: Layer, width: Int32, height: Int32, copyBitmap!: Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
 <h3 id="func-resetlayersizelayersizebool">func resetLayerSize(Layer,Size,Bool)</h3>
 
@@ -859,5 +878,5 @@ func resetLayerSize(layer: Layer, size: Size, copyBitmap!: Bool): Bool
 - 是否成功
 异常: 
 
--  若请求时底层对象未创建，则抛出异常 
+- 若请求时底层对象未创建，则抛出异常 
 
