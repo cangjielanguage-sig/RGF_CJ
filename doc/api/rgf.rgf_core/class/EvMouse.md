@@ -27,7 +27,6 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```cj
 public let keyFlags: UInt32
 ```
-
 MK_CONTROL 0x0008 Ctrl 键已按下。
 MK_LBUTTON 0x0001 鼠标左键已按下。
 MK_MBUTTON 0x0010 鼠标中间按钮已按下。

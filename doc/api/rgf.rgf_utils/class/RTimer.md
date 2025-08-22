@@ -37,8 +37,6 @@ public operator func ==(rhs: RTimer): Bool
 ```cj
 public static func after(delay: Duration, task:() -> Option < Duration >): RTimer
 ```
-
-
 创建一个定时器，与其关联的任务被调度执行的次数取决于其返回值。
 如果 @p delay 持续时间小于 `Duration.Zero`，则关联任务将被立即调度执行。
 如果 @p task 返回 `Option.None`，定时器将停止调度任务运行；
@@ -61,8 +59,6 @@ public static func after(delay: Duration, task:() -> Option < Duration >): RTime
 ```cj
 public func cancel(): Unit
 ```
-
-
 取消 RTimer，与其关联的任务将不再被调度执行。
 如果在调用 `cancel` 时关联的任务正在运行，则取消操作不会中断当前正在运行的任务。
 该方法不会阻塞当前线程。
@@ -80,8 +76,6 @@ public func hashCode(): Int64
 ```cj
 public static func once(delay: Duration, task:() -> Unit): RTimer
 ```
-
-
 创建一个一次性定时器，与其关联的任务只会被调度执行一次。
 如果 @p delay 持续时间小于 `Duration.Zero`，则关联任务将被立即调度执行。
 
@@ -97,8 +91,6 @@ public static func once(delay: Duration, task:() -> Unit): RTimer
 ```cj
 public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
-
-
 创建一个周期性的定时器，与其关联的任务将被调度以重复执行。
 如果 @p delay 持续时间小于 `Duration.Zero`，则关联任务将被立即调度执行。
 
@@ -123,8 +115,6 @@ public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, 
 ```cj
 public static func repeatDuring(period: Duration, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
-
-
 创建一个周期性的定时器，与其关联的任务将被调度以重复执行。
 如果 @p delay 时间点早于当前时间，则关联任务将被立即调度执行。
 
@@ -151,8 +141,6 @@ public static func repeatDuring(period: Duration, delay: Duration, interval: Dur
 ```cj
 public static func repeatTimes(count: Int64, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
-
-
 创建一个周期性的定时器，与其关联的任务将被调度以重复执行。
 如果 @p delay 时间小于 `Duration.Zero`，则关联任务将被立即调度执行。
 

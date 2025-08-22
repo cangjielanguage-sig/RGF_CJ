@@ -5,8 +5,6 @@
 ```cj
 public interface IBindEvent
 ```
-
-
 接口分发函数调用示例：
 ```cj
 public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
@@ -68,8 +66,7 @@ mut prop bindAskCbFormatName: Option <(EvAskCbFormatName) -> Unit >
 mut prop bindCalcSize: Option <(EvCalcSize) -> Int64 >
 ```
 在必须计算窗口工作区的大小和位置时触发
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>当 e.calcValidRects 为 true 时，需要返回以下值之一或组合
 WVR_ALIGNTOP 0x0010 指定保留窗口的工作区，并与窗口新位置的顶部对齐。 例如，若要将工作区与左上角对齐，请返回WVR_ALIGNTOP和 WVR_ALIGNLEFT 值。
 WVR_ALIGNRIGHT 0x0080 指定保留窗口的工作区，并与窗口新位置的右侧对齐。 例如，若要将工作区与右下角对齐，请返回 WVR_ALIGNRIGHT 和WVR_ALIGNBOTTOM值。
 WVR_ALIGNLEFT 0x0020 指定保留窗口的工作区，并与窗口新位置的左侧对齐。 例如，若要将工作区与左下角对齐，请返回 WVR_ALIGNLEFT 和 WVR_ALIGNBOTTOM 值。
@@ -406,8 +403,7 @@ mut prop bindGestureNotify: Option <(EvGestureNotify) -> Unit >
 mut prop bindGetDlgCode: Option <(EvGetDlgCode) -> Int64 >
 ```
 针对控件进行调用，以便控件可以自己处理箭头键和 TAB 键输入
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-DLGC_BUTTON 0x2000 按钮。
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>DLGC_BUTTON 0x2000 按钮。
 DLGC_DEFPUSHBUTTON 0x0010 默认按下按钮。
 DLGC_HASSETSEL 0x0008 EM_SETSEL 消息。
 DLGC_RADIOBUTTON 0x0040 单选按钮。
@@ -437,8 +433,7 @@ mut prop bindGetFont: Option <(EvCore) -> CPointer < Unit >>
 mut prop bindGetHotKey: Option <(EvCore) -> Int64 >
 ```
 发送确定与窗口关联的热键
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-返回值 -1 函数不成功;热键无效。
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>返回值 -1 函数不成功;热键无效。
 返回值 0 函数不成功;窗口无效。
 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
 返回值 2 函数成功，但另一个窗口已具有相同的热键。</p>
@@ -1145,8 +1140,7 @@ mut prop bindPrintClient: Option <(EvPrint) -> Unit >
 mut prop bindQueryDragIcon: Option <(EvCore) -> CPointer < Unit >>
 ```
 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>应用程序可以将句柄返回到图标或光标。 当用户拖动图标时，系统将显示此光标或图标
 应用程序应返回光标或图标的句柄，系统将在用户拖动图标时显示该光标或图标。 
 该光标或图标必须与显示驱动程序的分辨率兼容。 
 如果应用程序返回 NULL，则系统将显示默认游标</p>
@@ -1175,8 +1169,7 @@ mut prop bindQueryOpen: Option <(EvCore) -> Bool >
 mut prop bindQueryUIState: Option <(EvCore) -> Int64 >
 ```
 调用以检索窗口的用户界面 (UI) 状态
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-如果焦点指示器和键盘快捷键可见，则返回值为 0
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>如果焦点指示器和键盘快捷键可见，则返回值为 0
 UISF_ACTIVE 0x4 应以用于活动控件的样式绘制控件。
 UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
 UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。</p>
@@ -1241,8 +1234,7 @@ mut prop bindSetFont: Option <(EvSetFont) -> Unit >
 mut prop bindSetHotKey: Option <(EvSetHotKey) -> Int64 >
 ```
 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-返回值 -1 函数不成功;热键无效。
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>返回值 -1 函数不成功;热键无效。
 返回值 0 函数不成功;窗口无效。
 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
 返回值 2 函数成功，但另一个窗口已具有相同的热键。</p>
@@ -1415,8 +1407,7 @@ mut prop bindUpdateUIState: Option <(EvUIState) -> Unit >
 mut prop bindVKeyToItem: Option <(EvVKeyToItem) -> Int64 >
 ```
 列表框发送给其所有者，以响应 KeyDown 事件
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>
-返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>返回值 -2 表示应用程序处理了选择项的所有方面并且不需要列表框的进一步操作。
 返回值 -1 表示列表框应执行默认操作来响应击键。
 不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作</p>
 

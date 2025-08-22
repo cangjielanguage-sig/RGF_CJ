@@ -295,7 +295,6 @@ public func insertItem(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true):
 ```cj
 public func isValid(): Bool
 ```
-
 TODO 待增加的相关于 位图 的菜单操作方法
 SetMenuItemBitmaps
 
