@@ -210,10 +210,12 @@
 |  名称   | 描述  |
 |  ----  | ----  |
 |[IBindEvent](./interface/IBindEvent.md#interface-ibindevent)|事件绑定式分发接口|
+|[IBindRenderEvent](./interface/IBindRenderEvent.md#interface-ibindrenderevent)|绑定式窗口渲染事件|
 |[ICreater](./interface/ICreater.md#interface-icreater)|设备相关资源创建者接口|
 |[IDraw](./interface/IDraw.md#interface-idraw)|绘制方法接口|
 |[IEvent](./interface/IEvent.md#interface-ievent)|事件分发接口|
 |[IObjLink](./interface/IObjLink.md#interface-iobjlink)|对象接口|
+|[IRenderEvent](./interface/IRenderEvent.md#interface-irenderevent)|窗口渲染事件|
 |[IWinMethod](./interface/IWinMethod.md#interface-iwinmethod)|窗口常用方法接口|
 
 ## 结构体

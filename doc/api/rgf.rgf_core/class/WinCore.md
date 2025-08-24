@@ -3,7 +3,7 @@
 <h2 id="class-wincore">class WinCore</h2>
 
 ```cj
-public open class WinCore <: ToString & Hashable & Equatable < WinCore >
+public open class WinCore <: ToString & Hashable & Equatable < WinCore > & IRenderEvent & IBindRenderEvent
 ```
 RGF窗口核心
 <h3 id="func-=wincore">func !=(WinCore)</h3>

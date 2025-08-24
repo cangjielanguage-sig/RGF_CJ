@@ -61,10 +61,12 @@
 |  名称   | 描述  |
 |  ----  | ----  |
 |[IBindEvent](./api/rgf.rgf_core/interface/IBindEvent.md#interface-ibindevent)|事件绑定式分发接口|
+|[IBindRenderEvent](./api/rgf.rgf_core/interface/IBindRenderEvent.md#interface-ibindrenderevent)|绑定式窗口渲染事件|
 |[ICreater](./api/rgf.rgf_core/interface/ICreater.md#interface-icreater)|设备相关资源创建者接口|
 |[IDraw](./api/rgf.rgf_core/interface/IDraw.md#interface-idraw)|绘制方法接口|
 |[IEvent](./api/rgf.rgf_core/interface/IEvent.md#interface-ievent)|事件分发接口|
 |[IObjLink](./api/rgf.rgf_core/interface/IObjLink.md#interface-iobjlink)|对象接口|
+|[IRenderEvent](./api/rgf.rgf_core/interface/IRenderEvent.md#interface-irenderevent)|窗口渲染事件|
 |[IWinMethod](./api/rgf.rgf_core/interface/IWinMethod.md#interface-iwinmethod)|窗口常用方法接口|
 
 ### 工具

@@ -1,3 +1,10 @@
+# [2.3.10]
+
+## Feature
+
++ 新增IRenderEvent接口
++ 新增IBindRenderEvent接口
+
 # [2.3.9]
 
 ## Feature
