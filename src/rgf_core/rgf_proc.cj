@@ -7006,6 +7006,7 @@ public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)
         return super.wndProc(hwnd,uMsg,wParam,lParam)
     }
 }
+```
 */
 public interface IBindEvent {
     /**
