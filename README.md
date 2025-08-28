@@ -18,6 +18,8 @@
 
 ### 教程与案例
 
+RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
+
 本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
 
 GUI控件可见仓库：[链接 RGF_UI](https://gitcode.com/raozj/RGF_UI)
