@@ -1,3 +1,9 @@
+# [2.4.1]
+
+## Feature
+
++ 优化 @LifeCycle 宏，减少异常的影响
+
 # [2.4.0]
 
 ## Feature

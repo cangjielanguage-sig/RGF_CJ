@@ -55,15 +55,17 @@ func isDeviceResources(declType:String):Bool{
 }
 // 从类型声明中获取类型名
 func getTypeNameFromVarDecl(varDecl:VarDecl):String{
-    if(let Some(refTp) <- (varDecl.declType as RefType)){
-        // 为自定义类型
-        return refTp.identifier.value
-    }else if(let Some(callFunc) <- (varDecl.expr as CallExpr)){
-        if(let Some(refExpr) <- (callFunc.callFunc as RefExpr)){
-            // 函数初始化携带的类型名
-            return refExpr.identifier.value
+    try{
+        if(let Some(refTp) <- (varDecl.declType as RefType)){
+            // 为自定义类型
+            return refTp.identifier.value
+        }else if(let Some(callFunc) <- (varDecl.expr as CallExpr)){
+            if(let Some(refExpr) <- (callFunc.callFunc as RefExpr)){
+                // 函数初始化携带的类型名
+                return refExpr.identifier.value
+            }
         }
-    }
+    }finally{ }
     return ""
 }
 // 遍历所有声明节点，并且回调对应的内容
