@@ -220,7 +220,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createBitmapFromFile(uri:String):Bitmap
+    func createBitmap(uri:String):Bitmap
     /**
     *  @brief 创建位图(从文件)
     *  @param ref   对象引用
@@ -228,7 +228,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapFromFile(ref:Bitmap,uri:String):ICreater
+    func createBitmap(ref:Bitmap,uri:String):ICreater
     
     
     
@@ -238,7 +238,7 @@ public interface ICreater{
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createBitmapFromMemory (pMemBmp:MemBitmap):Bitmap
+    func createBitmap (pMemBmp:MemBitmap):Bitmap
     /**
     *  @brief 创建位图(从内存位图)
     *  @param ref       对象引用
@@ -246,7 +246,7 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):ICreater
+    func createBitmap (ref:Bitmap,pMemBmp:MemBitmap):ICreater
     
     
     

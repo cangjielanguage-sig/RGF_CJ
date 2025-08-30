@@ -1,3 +1,9 @@
+# [2.4.0]
+
+## Feature
+
++ 调整 ICreater、Surface 中位图创建方法的命名方式
+
 # [2.3.11]
 
 ## Feature

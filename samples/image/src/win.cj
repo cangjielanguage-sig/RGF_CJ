@@ -25,7 +25,7 @@ public open class rwTest <: WinBase{
     // 创建设备/渲染相关资源
     public override open func createDeviceResources():Bool{
         // 从文件创建位图对象
-        surface.createBitmapFromFile(bmp,"./res/test.png")
+        surface.createBitmap(bmp,"./res/test.png")
         return true;
     }
     // 绘制窗口

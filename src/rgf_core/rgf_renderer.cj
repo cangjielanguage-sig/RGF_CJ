@@ -981,7 +981,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         return createBitmap(ref,size.width,size.height)
     }
     // 创建位图(从文件)
-    public func createBitmapFromFile(uri:String):Bitmap{
+    public func createBitmap(uri:String):Bitmap{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let uriPtr:LPWSTR = unsafe{ ruStrToWStr(uri) }
         let tmp:Bitmap = Bitmap(unsafe{ rApiDctClassCreateBitmapFromFile(objPtr,uriPtr) })
@@ -990,7 +990,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }
         return tmp;
     }
-    public func createBitmapFromFile(ref:Bitmap,uri:String):SurfaceCore{
+    public func createBitmap(ref:Bitmap,uri:String):SurfaceCore{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         let uriPtr:LPWSTR = unsafe{ ruStrToWStr(uri) }
@@ -1000,12 +1000,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         }
         return this
     }
-    public func createBitmapFromMemory (pMemBmp:MemBitmap):Bitmap{
+    public func createBitmap (pMemBmp:MemBitmap):Bitmap{
         if(!isValid() || !pMemBmp.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         let tmp:Bitmap = Bitmap(unsafe{ rApiDctClassCreateBitmapFromMemory(objPtr,pMemBmp.objPtr) })
         return tmp;
     }
-    public func createBitmapFromMemory (ref:Bitmap,pMemBmp:MemBitmap):SurfaceCore{
+    public func createBitmap (ref:Bitmap,pMemBmp:MemBitmap):SurfaceCore{
         if(!isValid() || !pMemBmp.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         ref.release()
         ref.objPtr = unsafe{ rApiDctClassCreateBitmapFromMemory(objPtr,pMemBmp.objPtr) }

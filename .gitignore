@@ -35,3 +35,6 @@ output/
 *.gcda
 ### 仓颉宏相关 ###
 *.macrocall
+
+### 仓颉LSP ###
+log.txt
