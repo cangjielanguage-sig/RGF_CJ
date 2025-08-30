@@ -65,7 +65,7 @@ func getTypeNameFromVarDecl(varDecl:VarDecl):String{
                 return refExpr.identifier.value
             }
         }
-    }finally{ }
+    }catch(e:Exception){ }
     return ""
 }
 // 遍历所有声明节点，并且回调对应的内容
