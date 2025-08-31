@@ -119,7 +119,7 @@ public open class rwTest <: WinBase{
         path.close()
 
         layer = surface.createLayer(210, 210);
-        let img:Bitmap = surface.createBitmapFromFile("./res/test.png");
+        let img:Bitmap = surface.createBitmap("./res/test.png");
 
         imgBrush = surface.createBitmapBrush(img);
         // 可以使用尾随lambda绘制
