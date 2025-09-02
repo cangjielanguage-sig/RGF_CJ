@@ -1,68 +1,67 @@
 # 枚举
-
-<h2 id="enum-fontstretch">enum FontStretch</h2>
-
+## enum FontStretch
 ```cj
 public enum FontStretch
 ```
 文本拉伸
-<h3 id="condensed">Condensed</h3>
 
+### Condensed
 ```cj
 Condensed
 ```
 
-<h3 id="expanded">Expanded</h3>
 
+### Expanded
 ```cj
 Expanded
 ```
 
-<h3 id="extracondensed">ExtraCondensed</h3>
 
+### ExtraCondensed
 ```cj
 ExtraCondensed
 ```
 
-<h3 id="extraexpanded">ExtraExpanded</h3>
 
+### ExtraExpanded
 ```cj
 ExtraExpanded
 ```
 
-<h3 id="normal">Normal</h3>
 
+### Normal
 ```cj
 Normal
 ```
 
-<h3 id="semicondensed">SemiCondensed</h3>
 
+### SemiCondensed
 ```cj
 SemiCondensed
 ```
 
-<h3 id="semiexpanded">SemiExpanded</h3>
 
+### SemiExpanded
 ```cj
 SemiExpanded
 ```
 
-<h3 id="ultracondensed">UltraCondensed</h3>
 
+### UltraCondensed
 ```cj
 UltraCondensed
 ```
 
-<h3 id="ultraexpanded">UltraExpanded</h3>
 
+### UltraExpanded
 ```cj
 UltraExpanded
 ```
 
-<h3 id="undefined">Undefined</h3>
 
+### Undefined
 ```cj
 Undefined
 ```
+
 

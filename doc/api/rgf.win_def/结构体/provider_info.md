@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-provider_info">struct provider_info</h2>
-
+## struct provider\_info
 ```cj
 @C
 public struct provider_info
 ```
+
 

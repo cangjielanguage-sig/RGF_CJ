@@ -1,21 +1,20 @@
 # 结构体
-
-<h2 id="struct-tagtpmparams">struct tagTPMPARAMS</h2>
-
+## struct tagTPMPARAMS
 ```cj
 @C
 public struct tagTPMPARAMS
 ```
 
-<h3 id="var-cbsize">var cbSize</h3>
 
+### var cbSize
 ```cj
 public var cbSize: UINT = 0
 ```
 
-<h3 id="var-rcexclude">var rcExclude</h3>
 
+### var rcExclude
 ```cj
 public var rcExclude: RECT = RECT()
 ```
+
 

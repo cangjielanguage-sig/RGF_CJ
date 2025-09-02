@@ -1,39 +1,38 @@
 # 结构体
-
-<h2 id="struct-tagdeleteitemstruct">struct tagDELETEITEMSTRUCT</h2>
-
+## struct tagDELETEITEMSTRUCT
 ```cj
 @C
 public struct tagDELETEITEMSTRUCT
 ```
 
-<h3 id="var-ctlid">var CtlID</h3>
 
+### var CtlID
 ```cj
 public var CtlID: UINT = 0
 ```
 
-<h3 id="var-ctltype">var CtlType</h3>
 
+### var CtlType
 ```cj
 public var CtlType: UINT = 0
 ```
 
-<h3 id="var-hwnditem">var hwndItem</h3>
 
+### var hwndItem
 ```cj
 public var hwndItem: HWND = HWND()
 ```
 
-<h3 id="var-itemdata">var itemData</h3>
 
+### var itemData
 ```cj
 public var itemData: ULONG_PTR = 0
 ```
 
-<h3 id="var-itemid">var itemID</h3>
 
+### var itemID
 ```cj
 public var itemID: UINT = 0
 ```
+
 

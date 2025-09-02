@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-menuinfo">class MenuInfo</h2>
-
+## class MenuInfo
 ```cj
 public class MenuInfo <: ToString
 ```
 菜单信息类
-<h3 id="func-inithbrushuint32uint32uint32uint32uint64">func init(HBRUSH,UInt32,UInt32,UInt32,UInt32,UInt64)</h3>
 
+### func init\(HBRUSH\,UInt32\,UInt32\,UInt32\,UInt32\,UInt64\)
 ```cj
 public init(hbrBack: HBRUSH, fMask: UInt32, dwStyle: UInt32, cyMax: UInt32, dwContextHelpID: UInt32, dwMenuData: UInt64)
 ```
@@ -24,46 +22,45 @@ public init(hbrBack: HBRUSH, fMask: UInt32, dwStyle: UInt32, cyMax: UInt32, dwCo
 |dwContextHelpID|UInt32||
 |dwMenuData|UInt64||
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override func toString(): String
 ```
 
 
-<h3 id="let-cymax">let cyMax</h3>
-
+### let cyMax
 ```cj
 public let cyMax: UInt32
 ```
 
-<h3 id="let-dwcontexthelpid">let dwContextHelpID</h3>
 
+### let dwContextHelpID
 ```cj
 public let dwContextHelpID: UInt32
 ```
 
-<h3 id="let-dwmenudata">let dwMenuData</h3>
 
+### let dwMenuData
 ```cj
 public let dwMenuData: UInt64
 ```
 
-<h3 id="let-dwstyle">let dwStyle</h3>
 
+### let dwStyle
 ```cj
 public let dwStyle: UInt32
 ```
 
-<h3 id="let-fmask">let fMask</h3>
 
+### let fMask
 ```cj
 public let fMask: UInt32
 ```
 
-<h3 id="let-hbrback">let hbrBack</h3>
 
+### let hbrBack
 ```cj
 public let hbrBack: HBRUSH
 ```
+
 

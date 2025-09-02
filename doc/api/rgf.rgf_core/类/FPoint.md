@@ -1,20 +1,17 @@
 # 类
-
-<h2 id="class-fpoint">class FPoint</h2>
-
+## class FPoint
 ```cj
 public class FPoint <: ToString
 ```
 浮点位置值
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initfloat32float32">func init(Float32,Float32)</h3>
-
+### func init\(Float32\,Float32\)
 ```cj
 public init(x: Float32, y: Float32)
 ```
@@ -27,8 +24,7 @@ public init(x: Float32, y: Float32)
 |x|Float32||
 |y|Float32||
 
-<h3 id="func-initpoint">func init(Point)</h3>
-
+### func init\(Point\)
 ```cj
 public init(point: Point)
 ```
@@ -40,22 +36,21 @@ public init(point: Point)
 |---|---|---|
 |point|Point||
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override func toString(): String
 ```
 
 
-<h3 id="let-x">let x</h3>
-
+### let x
 ```cj
 public let x: Float32
 ```
 
-<h3 id="let-y">let y</h3>
 
+### let y
 ```cj
 public let y: Float32
 ```
+
 

@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emmenudragret">enum EmMenuDragRet</h2>
-
+## enum EmMenuDragRet
 ```cj
 public enum EmMenuDragRet
 ```
 菜单拖动返回值
-<h3 id="func-=emmenudragret">func !=(EmMenuDragRet)</h3>
 
+### func \!\=\(EmMenuDragRet\)
 ```cj
 public operator func !=(right: EmMenuDragRet): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmMenuDragRet): Bool
 |---|---|---|
 |right|EmMenuDragRet||
 
-<h3 id="func-==emmenudragret">func ==(EmMenuDragRet)</h3>
-
+### func \=\=\(EmMenuDragRet\)
 ```cj
 public operator func ==(right: EmMenuDragRet): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmMenuDragRet): Bool
 |---|---|---|
 |right|EmMenuDragRet||
 
-<h3 id="func-e2numemmenudragret">func e2Num(EmMenuDragRet)</h3>
-
+### func e2Num\(EmMenuDragRet\)
 ```cj
 public const static func e2Num(tk: EmMenuDragRet): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmMenuDragRet): UInt8
 |---|---|---|
 |tk|EmMenuDragRet||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmMenuDragRet
 ```
@@ -58,15 +53,15 @@ public const static func num2e(num: UInt8): EmMenuDragRet
 |---|---|---|
 |num|UInt8||
 
-<h3 id="continue">Continue</h3>
-
+### Continue
 ```cj
 Continue
 ```
 
-<h3 id="end">End</h3>
 
+### End
 ```cj
 End
 ```
+
 

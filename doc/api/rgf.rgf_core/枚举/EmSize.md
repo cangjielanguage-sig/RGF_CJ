@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emsize">enum EmSize</h2>
-
+## enum EmSize
 ```cj
 public enum EmSize
 ```
 尺寸变更类型
-<h3 id="func-=emsize">func !=(EmSize)</h3>
 
+### func \!\=\(EmSize\)
 ```cj
 public operator func !=(right: EmSize): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmSize): Bool
 |---|---|---|
 |right|EmSize||
 
-<h3 id="func-==emsize">func ==(EmSize)</h3>
-
+### func \=\=\(EmSize\)
 ```cj
 public operator func ==(right: EmSize): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmSize): Bool
 |---|---|---|
 |right|EmSize||
 
-<h3 id="func-e2numemsize">func e2Num(EmSize)</h3>
-
+### func e2Num\(EmSize\)
 ```cj
 public const static func e2Num(tk: EmSize): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmSize): UInt8
 |---|---|---|
 |tk|EmSize||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmSize
 ```
@@ -58,33 +53,33 @@ public const static func num2e(num: UInt8): EmSize
 |---|---|---|
 |num|UInt8||
 
-<h3 id="maxhide">MaxHide</h3>
-
+### MaxHide
 ```cj
 MaxHide
 ```
 当其他一些窗口最大化时，消息将发送到所有弹出窗口。
-<h3 id="maxshow">MaxShow</h3>
 
+### MaxShow
 ```cj
 MaxShow
 ```
 当其他一些窗口还原到其之前的大小时，消息将发送到所有弹出窗口。
-<h3 id="maximized">Maximized</h3>
 
+### Maximized
 ```cj
 Maximized
 ```
 窗口已最大化。
-<h3 id="minimized">Minimized</h3>
 
+### Minimized
 ```cj
 Minimized
 ```
 窗口已最小化。
-<h3 id="restored">Restored</h3>
 
+### Restored
 ```cj
 Restored
 ```
 窗口已调整大小，但 Minimized 和 Maximized 值都不适用。
+

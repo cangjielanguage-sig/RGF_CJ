@@ -1,13 +1,11 @@
 # 接口
-
-<h2 id="interface-iobjlink">interface IObjLink</h2>
-
+## interface IObjLink
 ```cj
 public interface IObjLink
 ```
 对象接口
-<h3 id="func-getint32">func get(Int32)</h3>
 
+### func get\(Int32\)
 ```cj
 func get(vType: Int32): Option < Any >
 ```
@@ -25,8 +23,7 @@ func get(vType: Int32): Option < Any >
 
 - 返回底层内部对象
 
-<h3 id="func-isvalid">func isValid()</h3>
-
+### func isValid\(\)
 ```cj
 func isValid(): Bool
 ```
@@ -36,8 +33,7 @@ func isValid(): Bool
 
 - 是否有效
 
-<h3 id="func-release">func release()</h3>
-
+### func release\(\)
 ```cj
 func release(): Bool
 ```
@@ -47,8 +43,7 @@ func release(): Bool
 
 - 是否释放成功
 
-<h3 id="func-setanyint32">func set(Any,Int32)</h3>
-
+### func set\(Any\,Int32\)
 ```cj
 func set(vAny: Any, vType: Int32): Bool
 ```

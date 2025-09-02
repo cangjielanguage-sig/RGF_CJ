@@ -1,20 +1,17 @@
 # 类
-
-<h2 id="class-point">class Point</h2>
-
+## class Point
 ```cj
 public class Point <: ToString
 ```
 位置值
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initlonglong">func init(LONG,LONG)</h3>
-
+### func init\(LONG\,LONG\)
 ```cj
 public init(x: LONG, y: LONG)
 ```
@@ -27,8 +24,7 @@ public init(x: LONG, y: LONG)
 |x|LONG||
 |y|LONG||
 
-<h3 id="func-initfpoint">func init(FPoint)</h3>
-
+### func init\(FPoint\)
 ```cj
 public init(point: FPoint)
 ```
@@ -40,22 +36,21 @@ public init(point: FPoint)
 |---|---|---|
 |point|FPoint||
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override func toString(): String
 ```
 
 
-<h3 id="let-x">let x</h3>
-
+### let x
 ```cj
 public let x: LONG
 ```
 
-<h3 id="let-y">let y</h3>
 
+### let y
 ```cj
 public let y: LONG
 ```
+
 

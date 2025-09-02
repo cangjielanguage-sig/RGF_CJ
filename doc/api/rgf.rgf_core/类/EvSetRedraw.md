@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evsetredraw">class EvSetRedraw</h2>
-
+## class EvSetRedraw
 ```cj
 public open class EvSetRedraw <: EvCore
 ```
 设置是否可以重绘 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,9 +19,9 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-redraw">let redraw</h3>
-
+### let redraw
 ```cj
 public let redraw: Bool
 ```
 对象是否可以重画
+

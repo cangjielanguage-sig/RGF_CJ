@@ -1,13 +1,11 @@
 # 接口
-
-<h2 id="interface-irenderevent">interface IRenderEvent</h2>
-
+## interface IRenderEvent
 ```cj
 public interface IRenderEvent
 ```
 窗口渲染事件
-<h3 id="func-createdeviceresources">func createDeviceResources()</h3>
 
+### func createDeviceResources\(\)
 ```cj
 func createDeviceResources(): Bool
 ```
@@ -15,8 +13,7 @@ func createDeviceResources(): Bool
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应确保此处创建的资源被正确释放</p>
 
-<h3 id="func-destroydeviceresources">func destroyDeviceResources()</h3>
-
+### func destroyDeviceResources\(\)
 ```cj
 func destroyDeviceResources(): Bool
 ```
@@ -24,8 +21,7 @@ func destroyDeviceResources(): Bool
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源</p>
 
-<h3 id="func-onpaintrect">func onPaint(Rect)</h3>
-
+### func onPaint\(Rect\)
 ```cj
 func onPaint(wRect: Rect): Unit
 ```
@@ -39,8 +35,7 @@ func onPaint(wRect: Rect): Unit
 |---|---|---|
 |wRect|Rect|需要重绘的矩形|
 
-<h3 id="func-renderercreatedsurface">func rendererCreated(Surface)</h3>
-
+### func rendererCreated\(Surface\)
 ```cj
 func rendererCreated(cSfc: Surface): Unit
 ```
@@ -52,10 +47,9 @@ func rendererCreated(cSfc: Surface): Unit
 
 |名称|类型|描述|
 |---|---|---|
-|cSfc|Surface|渲染表面对象(在后续事件中通过surface成员变量访问)|
+|cSfc|Surface|渲染表面对象 (在后续事件中通过 surface 成员变量访问)|
 
-<h3 id="func-rendererdestroyed">func rendererDestroyed()</h3>
-
+### func rendererDestroyed\(\)
 ```cj
 func rendererDestroyed(): Unit
 ```

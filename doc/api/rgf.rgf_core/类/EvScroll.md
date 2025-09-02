@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evscroll">class EvScroll</h2>
-
+## class EvScroll
 ```cj
 public open class EvScroll <: EvCore
 ```
 滚动条滚动 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,21 +20,21 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-hwnd">let hwnd</h3>
-
+### let hwnd
 ```cj
 public let hwnd:?RgfHwnd
 ```
 发送源控件句柄，可能为空
-<h3 id="let-pos">let pos</h3>
 
+### let pos
 ```cj
 public let pos:?UInt32
 ```
 滚动条值
-<h3 id="let-sbcode">let sbCode</h3>
 
+### let sbCode
 ```cj
 public let sbCode: EmScrollCode
 ```
 滚动条代码
+

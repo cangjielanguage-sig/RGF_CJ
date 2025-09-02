@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evmenuselect">class EvMenuSelect</h2>
-
+## class EvMenuSelect
 ```cj
 public open class EvMenuSelect <: EvCore
 ```
 菜单选中 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,8 +19,7 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-flags">let flags</h3>
-
+### let flags
 ```cj
 public let flags: UInt32
 ```
@@ -36,15 +33,16 @@ MF_MOUSESELECT 0x00008000 已使用鼠标选择项。
 MF_OWNERDRAW 0x00000100 项是所有者绘制的项。
 MF_POPUP 0x00000010 项打开了下拉菜单或子菜单。
 MF_SYSMENU 0x00002000 项包含在窗口菜单中。 lParam 参数包含与消息关联的菜单的句柄。
-<h3 id="let-handle">let handle</h3>
 
+### let handle
 ```cj
 public let handle: CPointer < Unit >
 ```
 菜单句柄
-<h3 id="let-itemid">let itemID</h3>
 
+### let itemID
 ```cj
 public let itemID: UInt32
 ```
 菜单索引
+

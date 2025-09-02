@@ -2,7 +2,7 @@
 
 ## API列表
 
-## 函数
+### 函数
 |  名称   | 描述  |
 |  ----  | ----  |
 |[HIBYTE(UInt32)](./函数.md#func-hibyteuint32)||
@@ -299,7 +299,7 @@
 |[wWaitForSingleObject(HANDLE,DWORD)](./函数.md#func-wwaitforsingleobjecthandledword)||
 |[wWindowFromPoint(POINT)](./函数.md#func-wwindowfrompointpoint)||
 
-## 结构体
+### 结构体
 |  名称   | 描述  |
 |  ----  | ----  |
 |[FLASHWINFO](./结构体/FLASHWINFO.md#struct-flashwinfo)||
@@ -350,7 +350,7 @@
 |[value_entA](./结构体/value_entA.md#struct-value_enta)||
 |[value_entW](./结构体/value_entW.md#struct-value_entw)||
 
-## 类型别名
+### 类型别名
 |  名称   | 描述  |
 |  ----  | ----  |
 |[ACCEL](./类型别名.md#type-accel)||
@@ -571,7 +571,7 @@
 |[WORD](./类型别名.md#type-word)||
 |[WPARAM](./类型别名.md#type-wparam)||
 
-## 变量与常量
+### 变量与常量
 |  名称   | 描述  |
 |  ----  | ----  |
 |[CF_BITMAP](./变量与常量.md#const-cf_bitmap)||

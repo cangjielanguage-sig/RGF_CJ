@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-tagstylebufw">struct tagSTYLEBUFW</h2>
-
+## struct tagSTYLEBUFW
 ```cj
 @C
 public struct tagSTYLEBUFW
 ```
+
 

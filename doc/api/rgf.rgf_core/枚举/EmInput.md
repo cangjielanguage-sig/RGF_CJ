@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-eminput">enum EmInput</h2>
-
+## enum EmInput
 ```cj
 public enum EmInput
 ```
 输入类型
-<h3 id="func-=eminput">func !=(EmInput)</h3>
 
+### func \!\=\(EmInput\)
 ```cj
 public operator func !=(right: EmInput): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmInput): Bool
 |---|---|---|
 |right|EmInput||
 
-<h3 id="func-==eminput">func ==(EmInput)</h3>
-
+### func \=\=\(EmInput\)
 ```cj
 public operator func ==(right: EmInput): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmInput): Bool
 |---|---|---|
 |right|EmInput||
 
-<h3 id="func-e2numeminput">func e2Num(EmInput)</h3>
-
+### func e2Num\(EmInput\)
 ```cj
 public const static func e2Num(tk: EmInput): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmInput): UInt8
 |---|---|---|
 |tk|EmInput||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmInput
 ```
@@ -58,15 +53,15 @@ public const static func num2e(num: UInt8): EmInput
 |---|---|---|
 |num|UInt8||
 
-<h3 id="inputsink">InputSink</h3>
-
+### InputSink
 ```cj
 InputSink
 ```
 
-<h3 id="input">Input</h3>
 
+### Input
 ```cj
 Input
 ```
+
 

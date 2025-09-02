@@ -1,21 +1,18 @@
 # 结构体
-
-<h2 id="struct-tagrect">struct tagRECT</h2>
-
+## struct tagRECT
 ```cj
 @C
 public struct tagRECT
 ```
 
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initlonglonglonglong">func init(LONG,LONG,LONG,LONG)</h3>
-
+### func init\(LONG\,LONG\,LONG\,LONG\)
 ```cj
 public init(l: LONG, t: LONG, r: LONG, b: LONG)
 ```
@@ -30,27 +27,27 @@ public init(l: LONG, t: LONG, r: LONG, b: LONG)
 |r|LONG||
 |b|LONG||
 
-<h3 id="var-bottom">var bottom</h3>
-
+### var bottom
 ```cj
 public var bottom: LONG
 ```
 
-<h3 id="var-left">var left</h3>
 
+### var left
 ```cj
 public var left: LONG
 ```
 
-<h3 id="var-right">var right</h3>
 
+### var right
 ```cj
 public var right: LONG
 ```
 
-<h3 id="var-top">var top</h3>
 
+### var top
 ```cj
 public var top: LONG
 ```
+
 

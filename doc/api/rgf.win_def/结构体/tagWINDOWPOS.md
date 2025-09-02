@@ -1,51 +1,50 @@
 # 结构体
-
-<h2 id="struct-tagwindowpos">struct tagWINDOWPOS</h2>
-
+## struct tagWINDOWPOS
 ```cj
 @C
 public struct tagWINDOWPOS
 ```
 
-<h3 id="var-cx">var cx</h3>
 
+### var cx
 ```cj
 public var cx: INT = 0
 ```
 
-<h3 id="var-cy">var cy</h3>
 
+### var cy
 ```cj
 public var cy: INT = 0
 ```
 
-<h3 id="var-flags">var flags</h3>
 
+### var flags
 ```cj
 public var flags: UINT = 0
 ```
 
-<h3 id="var-hwndinsertafter">var hwndInsertAfter</h3>
 
+### var hwndInsertAfter
 ```cj
 public var hwndInsertAfter: HWND = HWND()
 ```
 
-<h3 id="var-hwnd">var hwnd</h3>
 
+### var hwnd
 ```cj
 public var hwnd: HWND = HWND()
 ```
 
-<h3 id="var-x">var x</h3>
 
+### var x
 ```cj
 public var x: INT = 0
 ```
 
-<h3 id="var-y">var y</h3>
 
+### var y
 ```cj
 public var y: INT = 0
 ```
+
 

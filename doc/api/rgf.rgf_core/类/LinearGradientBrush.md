@@ -1,15 +1,13 @@
 # 类
-
-<h2 id="class-lineargradientbrush">class LinearGradientBrush</h2>
-
+## class LinearGradientBrush
 ```cj
 public open class LinearGradientBrush <: Brush
 ```
 线性渐变画刷
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
-<h3 id="func-getgammacorrection">func getGammaCorrection()</h3>
-
+### func getGammaCorrection\(\)
 ```cj
 public func getGammaCorrection(): Bool
 ```
@@ -23,8 +21,7 @@ public func getGammaCorrection(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getrectangle">func getRectangle()</h3>
-
+### func getRectangle\(\)
 ```cj
 public func getRectangle(): FRect
 ```
@@ -38,15 +35,13 @@ public func getRectangle(): FRect
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 创建空线性渐变实例
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override open func toString(): String
 ```

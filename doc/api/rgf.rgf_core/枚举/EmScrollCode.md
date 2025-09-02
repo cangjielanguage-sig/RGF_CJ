@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emscrollcode">enum EmScrollCode</h2>
-
+## enum EmScrollCode
 ```cj
 public enum EmScrollCode
 ```
 滚动条代码
-<h3 id="func-=emscrollcode">func !=(EmScrollCode)</h3>
 
+### func \!\=\(EmScrollCode\)
 ```cj
 public operator func !=(right: EmScrollCode): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmScrollCode): Bool
 |---|---|---|
 |right|EmScrollCode||
 
-<h3 id="func-==emscrollcode">func ==(EmScrollCode)</h3>
-
+### func \=\=\(EmScrollCode\)
 ```cj
 public operator func ==(right: EmScrollCode): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmScrollCode): Bool
 |---|---|---|
 |right|EmScrollCode||
 
-<h3 id="func-e2numemscrollcode">func e2Num(EmScrollCode)</h3>
-
+### func e2Num\(EmScrollCode\)
 ```cj
 public const static func e2Num(tk: EmScrollCode): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmScrollCode): UInt8
 |---|---|---|
 |tk|EmScrollCode||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmScrollCode
 ```
@@ -58,57 +53,57 @@ public const static func num2e(num: UInt8): EmScrollCode
 |---|---|---|
 |num|UInt8||
 
-<h3 id="bottomorright">BottomOrRight</h3>
-
+### BottomOrRight
 ```cj
 BottomOrRight
 ```
 
-<h3 id="endscroll">EndScroll</h3>
 
+### EndScroll
 ```cj
 EndScroll
 ```
 
-<h3 id="linedownorlineright">LineDownOrLineRight</h3>
 
+### LineDownOrLineRight
 ```cj
 LineDownOrLineRight
 ```
 
-<h3 id="lineuporlineleft">LineUpOrLineLeft</h3>
 
+### LineUpOrLineLeft
 ```cj
 LineUpOrLineLeft
 ```
 
-<h3 id="pagedownorpageright">PageDownOrPageRight</h3>
 
+### PageDownOrPageRight
 ```cj
 PageDownOrPageRight
 ```
 
-<h3 id="pageuporpageleft">PageUpOrPageLeft</h3>
 
+### PageUpOrPageLeft
 ```cj
 PageUpOrPageLeft
 ```
 
-<h3 id="thumbposition">ThumbPosition</h3>
 
+### ThumbPosition
 ```cj
 ThumbPosition
 ```
 
-<h3 id="thumbtrack">ThumbTrack</h3>
 
+### ThumbTrack
 ```cj
 ThumbTrack
 ```
 
-<h3 id="toporleft">TopOrLeft</h3>
 
+### TopOrLeft
 ```cj
 TopOrLeft
 ```
+
 

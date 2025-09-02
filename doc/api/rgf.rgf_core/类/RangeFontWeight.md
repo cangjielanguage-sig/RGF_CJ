@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rangefontweight">class RangeFontWeight</h2>
-
+## class RangeFontWeight
 ```cj
 public class RangeFontWeight
 ```
 局部字体权重
-<h3 id="func-initfontweighttextrange">func init(FontWeight,TextRange)</h3>
 
+### func init\(FontWeight\,TextRange\)
 ```cj
 public init(weight!: FontWeight = FontWeight.Normal, range!: TextRange = TextRange())
 ```
@@ -20,15 +18,15 @@ public init(weight!: FontWeight = FontWeight.Normal, range!: TextRange = TextRan
 |weight|FontWeight||
 |range|TextRange||
 
-<h3 id="var-range">var range</h3>
-
+### var range
 ```cj
 public var range: TextRange
 ```
 
-<h3 id="var-weight">var weight</h3>
 
+### var weight
 ```cj
 public var weight: FontWeight
 ```
+
 

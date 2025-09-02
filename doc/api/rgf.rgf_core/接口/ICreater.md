@@ -1,13 +1,11 @@
 # 接口
-
-<h2 id="interface-icreater">interface ICreater</h2>
-
+## interface ICreater
 ```cj
 public interface ICreater
 ```
 设备相关资源创建者接口
-<h3 id="func-createbitmapbrushimage">func createBitmapBrush(Image)</h3>
 
+### func createBitmapBrush\(Image\)
 ```cj
 func createBitmapBrush(img: Image): BitmapBrush
 ```
@@ -27,8 +25,7 @@ func createBitmapBrush(img: Image): BitmapBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createbitmapbrushbitmapbrushimage">func createBitmapBrush(BitmapBrush,Image)</h3>
-
+### func createBitmapBrush\(BitmapBrush\,Image\)
 ```cj
 func createBitmapBrush(ref: BitmapBrush, img: Image): ICreater
 ```
@@ -47,90 +44,7 @@ func createBitmapBrush(ref: BitmapBrush, img: Image): ICreater
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createbitmapfromfilestring">func createBitmapFromFile(String)</h3>
-
-```cj
-func createBitmapFromFile(uri: String): Bitmap
-```
-创建位图(从文件)
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|uri|String|路径字符串|
-
-返回: 
-
-- 返回对象
-
-异常: 
-
-- 若请求时底层对象未创建，则抛出异常 
-
-<h3 id="func-createbitmapfromfilebitmapstring">func createBitmapFromFile(Bitmap,String)</h3>
-
-```cj
-func createBitmapFromFile(ref: Bitmap, uri: String): ICreater
-```
-创建位图(从文件)
-
-<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|ref|Bitmap|对象引用|
-|uri|String|路径字符串|
-
-异常: 
-
-- 若请求时底层对象未创建，则抛出异常 
-
-<h3 id="func-createbitmapfrommemorymembitmap">func createBitmapFromMemory(MemBitmap)</h3>
-
-```cj
-func createBitmapFromMemory(pMemBmp: MemBitmap): Bitmap
-```
-创建位图(从内存位图)
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|pMemBmp|MemBitmap|内存位图|
-
-返回: 
-
-- 返回对象
-
-异常: 
-
-- 若请求时底层对象未创建，则抛出异常 
-
-<h3 id="func-createbitmapfrommemorybitmapmembitmap">func createBitmapFromMemory(Bitmap,MemBitmap)</h3>
-
-```cj
-func createBitmapFromMemory(ref: Bitmap, pMemBmp: MemBitmap): ICreater
-```
-创建位图(从内存位图)
-
-<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|ref|Bitmap|对象引用|
-|pMemBmp|MemBitmap|内存位图|
-
-异常: 
-
-- 若请求时底层对象未创建，则抛出异常 
-
-<h3 id="func-createbitmapint32int32">func createBitmap(Int32,Int32)</h3>
-
+### func createBitmap\(Int32\,Int32\)
 ```cj
 func createBitmap(width: Int32, height: Int32): Bitmap
 ```
@@ -151,8 +65,7 @@ func createBitmap(width: Int32, height: Int32): Bitmap
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createbitmapsize">func createBitmap(Size)</h3>
-
+### func createBitmap\(Size\)
 ```cj
 func createBitmap(size: Size): Bitmap
 ```
@@ -172,8 +85,7 @@ func createBitmap(size: Size): Bitmap
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createbitmapbitmapint32int32">func createBitmap(Bitmap,Int32,Int32)</h3>
-
+### func createBitmap\(Bitmap\,Int32\,Int32\)
 ```cj
 func createBitmap(ref: Bitmap, width: Int32, height: Int32): ICreater
 ```
@@ -193,8 +105,7 @@ func createBitmap(ref: Bitmap, width: Int32, height: Int32): ICreater
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createbitmapbitmapsize">func createBitmap(Bitmap,Size)</h3>
-
+### func createBitmap\(Bitmap\,Size\)
 ```cj
 func createBitmap(ref: Bitmap, size: Size): ICreater
 ```
@@ -213,8 +124,85 @@ func createBitmap(ref: Bitmap, size: Size): ICreater
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createlayerint32int32">func createLayer(Int32,Int32)</h3>
+### func createBitmap\(String\)
+```cj
+func createBitmap(uri: String): Bitmap
+```
+创建位图(从文件)
 
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|uri|String|路径字符串|
+
+返回: 
+
+- 返回对象
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func createBitmap\(Bitmap\,String\)
+```cj
+func createBitmap(ref: Bitmap, uri: String): ICreater
+```
+创建位图(从文件)
+
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|ref|Bitmap|对象引用|
+|uri|String|路径字符串|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func createBitmap\(MemBitmap\)
+```cj
+func createBitmap(pMemBmp: MemBitmap): Bitmap
+```
+创建位图(从内存位图)
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pMemBmp|MemBitmap|内存位图|
+
+返回: 
+
+- 返回对象
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func createBitmap\(Bitmap\,MemBitmap\)
+```cj
+func createBitmap(ref: Bitmap, pMemBmp: MemBitmap): ICreater
+```
+创建位图(从内存位图)
+
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|ref|Bitmap|对象引用|
+|pMemBmp|MemBitmap|内存位图|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func createLayer\(Int32\,Int32\)
 ```cj
 func createLayer(width: Int32, height: Int32): Layer
 ```
@@ -235,8 +223,7 @@ func createLayer(width: Int32, height: Int32): Layer
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createlayersize">func createLayer(Size)</h3>
-
+### func createLayer\(Size\)
 ```cj
 func createLayer(size: Size): Layer
 ```
@@ -256,8 +243,7 @@ func createLayer(size: Size): Layer
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createlayerlayerint32int32">func createLayer(Layer,Int32,Int32)</h3>
-
+### func createLayer\(Layer\,Int32\,Int32\)
 ```cj
 func createLayer(ref: Layer, width: Int32, height: Int32): ICreater
 ```
@@ -277,8 +263,7 @@ func createLayer(ref: Layer, width: Int32, height: Int32): ICreater
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createlayerlayersize">func createLayer(Layer,Size)</h3>
-
+### func createLayer\(Layer\,Size\)
 ```cj
 func createLayer(ref: Layer, size: Size): ICreater
 ```
@@ -297,8 +282,7 @@ func createLayer(ref: Layer, size: Size): ICreater
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createlineargradientbrushlineargradientbrushcolorcolorfpointfpointarraycolorpctbool">func createLinearGradientBrush(LinearGradientBrush,Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
-
+### func createLinearGradientBrush\(LinearGradientBrush\,Color\,Color\,FPoint\,FPoint\,Array\<ColorPct\>\,Bool\)
 ```cj
 func createLinearGradientBrush(ref: LinearGradientBrush, startColor: Color, endColor: Color, startPoint: FPoint, endPoint: FPoint, midPctColor!: Array < ColorPct >, useGammaCorrection!: Bool): ICreater
 ```
@@ -322,8 +306,7 @@ func createLinearGradientBrush(ref: LinearGradientBrush, startColor: Color, endC
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createlineargradientbrushcolorcolorfpointfpointarraycolorpctbool">func createLinearGradientBrush(Color,Color,FPoint,FPoint,Array<ColorPct>,Bool)</h3>
-
+### func createLinearGradientBrush\(Color\,Color\,FPoint\,FPoint\,Array\<ColorPct\>\,Bool\)
 ```cj
 func createLinearGradientBrush(startColor: Color, endColor: Color, startPoint: FPoint, endPoint: FPoint, midPctColor!: Array < ColorPct >, useGammaCorrection!: Bool): LinearGradientBrush
 ```
@@ -348,8 +331,7 @@ func createLinearGradientBrush(startColor: Color, endColor: Color, startPoint: F
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createpath">func createPath()</h3>
-
+### func createPath\(\)
 ```cj
 func createPath(): Path
 ```
@@ -363,8 +345,7 @@ func createPath(): Path
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createpathpath">func createPath(Path)</h3>
-
+### func createPath\(Path\)
 ```cj
 func createPath(ref: Path): ICreater
 ```
@@ -382,8 +363,7 @@ func createPath(ref: Path): ICreater
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createsolidcolorbrushfloat32float32float32float32float32">func createSolidColorBrush(Float32,Float32,Float32,Float32,Float32)</h3>
-
+### func createSolidColorBrush\(Float32\,Float32\,Float32\,Float32\,Float32\)
 ```cj
 func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width: Float32): SolidColorBrush
 ```
@@ -393,10 +373,10 @@ func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width
 
 |名称|类型|描述|
 |---|---|---|
-|r|Float32|0.0~1.0红|
-|g|Float32|0.0~1.0绿|
-|b|Float32|0.0~1.0蓝|
-|a|Float32|0.0~1.0透明度|
+|r|Float32|0.0~1.0 红|
+|g|Float32|0.0~1.0 绿|
+|b|Float32|0.0~1.0 蓝|
+|a|Float32|0.0~1.0 透明度|
 |width|Float32|线宽|
 
 返回: 
@@ -407,8 +387,7 @@ func createSolidColorBrush(r: Float32, g: Float32, b: Float32, a: Float32, width
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createsolidcolorbrushcolorfloat32">func createSolidColorBrush(Color,Float32)</h3>
-
+### func createSolidColorBrush\(Color\,Float32\)
 ```cj
 func createSolidColorBrush(color: Color, width: Float32): SolidColorBrush
 ```
@@ -429,8 +408,7 @@ func createSolidColorBrush(color: Color, width: Float32): SolidColorBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createsolidcolorbrushsolidcolorbrushfloat32float32float32float32float32">func createSolidColorBrush(SolidColorBrush,Float32,Float32,Float32,Float32,Float32)</h3>
-
+### func createSolidColorBrush\(SolidColorBrush\,Float32\,Float32\,Float32\,Float32\,Float32\)
 ```cj
 func createSolidColorBrush(ref: SolidColorBrush, r: Float32, g: Float32, b: Float32, a: Float32, width: Float32): ICreater
 ```
@@ -443,18 +421,17 @@ func createSolidColorBrush(ref: SolidColorBrush, r: Float32, g: Float32, b: Floa
 |名称|类型|描述|
 |---|---|---|
 |ref|SolidColorBrush|对象引用|
-|r|Float32|0.0~1.0红|
-|g|Float32|0.0~1.0绿|
-|b|Float32|0.0~1.0蓝|
-|a|Float32|0.0~1.0透明度|
+|r|Float32|0.0~1.0 红|
+|g|Float32|0.0~1.0 绿|
+|b|Float32|0.0~1.0 蓝|
+|a|Float32|0.0~1.0 透明度|
 |width|Float32|线宽|
 
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createsolidcolorbrushsolidcolorbrushcolorfloat32">func createSolidColorBrush(SolidColorBrush,Color,Float32)</h3>
-
+### func createSolidColorBrush\(SolidColorBrush\,Color\,Float32\)
 ```cj
 func createSolidColorBrush(ref: SolidColorBrush, color: Color, width: Float32): ICreater
 ```
@@ -474,8 +451,7 @@ func createSolidColorBrush(ref: SolidColorBrush, color: Color, width: Float32): 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createstrokestylecapstylecapstylecapstylelinejoinfloat32dashstylefloat32arrayfloat32">func createStrokeStyle(CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
-
+### func createStrokeStyle\(CapStyle\,CapStyle\,CapStyle\,LineJoin\,Float32\,DashStyle\,Float32\,Array\<Float32\>\)
 ```cj
 func createStrokeStyle(startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyle, lineJoin!: LineJoin, miterLimit!: Float32, dashStyle!: DashStyle, dashOffset!: Float32, dashes!: Array < Float32 >): StrokeStyle
 ```
@@ -502,8 +478,7 @@ func createStrokeStyle(startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyl
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createstrokestylestrokestylecapstylecapstylecapstylelinejoinfloat32dashstylefloat32arrayfloat32">func createStrokeStyle(StrokeStyle,CapStyle,CapStyle,CapStyle,LineJoin,Float32,DashStyle,Float32,Array<Float32>)</h3>
-
+### func createStrokeStyle\(StrokeStyle\,CapStyle\,CapStyle\,CapStyle\,LineJoin\,Float32\,DashStyle\,Float32\,Array\<Float32\>\)
 ```cj
 func createStrokeStyle(ref: StrokeStyle, startCap!: CapStyle, endCap!: CapStyle, dashCap!: CapStyle, lineJoin!: LineJoin, miterLimit!: Float32, dashStyle!: DashStyle, dashOffset!: Float32, dashes!: Array < Float32 >): ICreater
 ```
@@ -529,8 +504,7 @@ func createStrokeStyle(ref: StrokeStyle, startCap!: CapStyle, endCap!: CapStyle,
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextcorefloat32float32float32renderingmode">func createTextCore(Float32,Float32,Float32,RenderingMode)</h3>
-
+### func createTextCore\(Float32\,Float32\,Float32\,RenderingMode\)
 ```cj
 func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!: Float32, renderingMode!: RenderingMode): TextCore
 ```
@@ -541,8 +515,8 @@ func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!
 |名称|类型|描述|
 |---|---|---|
 |gamma|Float32|伽马值|
-|enhancedContrast|Float32|增强对比度0.0~1.0|
-|clearTypeLevel|Float32|清晰度级别(字体平滑)0.0~1.0|
+|enhancedContrast|Float32|增强对比度 0.0~1.0|
+|clearTypeLevel|Float32|清晰度级别(字体平滑) 0.0~1.0|
 |renderingMode|RenderingMode|渲染模式|
 
 返回: 
@@ -553,8 +527,7 @@ func createTextCore(gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextcoretextcorefloat32float32float32renderingmode">func createTextCore(TextCore,Float32,Float32,Float32,RenderingMode)</h3>
-
+### func createTextCore\(TextCore\,Float32\,Float32\,Float32\,RenderingMode\)
 ```cj
 func createTextCore(ref: TextCore, gamma!: Float32, enhancedContrast!: Float32, clearTypeLevel!: Float32, renderingMode!: RenderingMode): ICreater
 ```
@@ -568,16 +541,15 @@ func createTextCore(ref: TextCore, gamma!: Float32, enhancedContrast!: Float32, 
 |---|---|---|
 |ref|TextCore|对象引用|
 |gamma|Float32|伽马值|
-|enhancedContrast|Float32|增强对比度0.0~1.0|
-|clearTypeLevel|Float32|清晰度级别(字体平滑)0.0~1.0|
+|enhancedContrast|Float32|增强对比度 0.0~1.0|
+|clearTypeLevel|Float32|清晰度级别(字体平滑) 0.0~1.0|
 |renderingMode|RenderingMode|渲染模式|
 
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextformatfloat32stringstringfontweightfontstylefontstretch">func createTextFormat(Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
-
+### func createTextFormat\(Float32\,String\,String\,FontWeight\,FontStyle\,FontStretch\)
 ```cj
 func createTextFormat(size: Float32, familyName!: String, locale!: String, weight!: FontWeight, style!: FontStyle, stretch!: FontStretch): TextFormat
 ```
@@ -602,8 +574,7 @@ func createTextFormat(size: Float32, familyName!: String, locale!: String, weigh
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextformattextformatfloat32stringstringfontweightfontstylefontstretch">func createTextFormat(TextFormat,Float32,String,String,FontWeight,FontStyle,FontStretch)</h3>
-
+### func createTextFormat\(TextFormat\,Float32\,String\,String\,FontWeight\,FontStyle\,FontStretch\)
 ```cj
 func createTextFormat(ref: TextFormat, size: Float32, familyName!: String, locale!: String, weight!: FontWeight, style!: FontStyle, stretch!: FontStretch): ICreater
 ```
@@ -627,8 +598,7 @@ func createTextFormat(ref: TextFormat, size: Float32, familyName!: String, local
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextinlineobjectfloat32float32float32float32image">func createTextInlineObject(Float32,Float32,Float32,Float32,Image)</h3>
-
+### func createTextInlineObject\(Float32\,Float32\,Float32\,Float32\,Image\)
 ```cj
 func createTextInlineObject(x: Float32, y: Float32, width: Float32, height: Float32, img: Image): TextInlineObj
 ```
@@ -652,8 +622,7 @@ func createTextInlineObject(x: Float32, y: Float32, width: Float32, height: Floa
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextinlineobjectfrectimage">func createTextInlineObject(FRect,Image)</h3>
-
+### func createTextInlineObject\(FRect\,Image\)
 ```cj
 func createTextInlineObject(rect: FRect, img: Image): TextInlineObj
 ```
@@ -674,8 +643,7 @@ func createTextInlineObject(rect: FRect, img: Image): TextInlineObj
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextinlineobjectrectimage">func createTextInlineObject(Rect,Image)</h3>
-
+### func createTextInlineObject\(Rect\,Image\)
 ```cj
 func createTextInlineObject(rect: Rect, img: Image): TextInlineObj
 ```
@@ -696,8 +664,7 @@ func createTextInlineObject(rect: Rect, img: Image): TextInlineObj
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextinlineobjecttextinlineobjfloat32float32float32float32image">func createTextInlineObject(TextInlineObj,Float32,Float32,Float32,Float32,Image)</h3>
-
+### func createTextInlineObject\(TextInlineObj\,Float32\,Float32\,Float32\,Float32\,Image\)
 ```cj
 func createTextInlineObject(ref: TextInlineObj, x: Float32, y: Float32, width: Float32, height: Float32, img: Image): ICreater
 ```
@@ -720,8 +687,7 @@ func createTextInlineObject(ref: TextInlineObj, x: Float32, y: Float32, width: F
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextinlineobjecttextinlineobjfrectimage">func createTextInlineObject(TextInlineObj,FRect,Image)</h3>
-
+### func createTextInlineObject\(TextInlineObj\,FRect\,Image\)
 ```cj
 func createTextInlineObject(ref: TextInlineObj, rect: FRect, img: Image): ICreater
 ```
@@ -741,8 +707,7 @@ func createTextInlineObject(ref: TextInlineObj, rect: FRect, img: Image): ICreat
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextinlineobjecttextinlineobjrectimage">func createTextInlineObject(TextInlineObj,Rect,Image)</h3>
-
+### func createTextInlineObject\(TextInlineObj\,Rect\,Image\)
 ```cj
 func createTextInlineObject(ref: TextInlineObj, rect: Rect, img: Image): ICreater
 ```
@@ -762,8 +727,7 @@ func createTextInlineObject(ref: TextInlineObj, rect: Rect, img: Image): ICreate
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextlayoutstringtextformatfloat32float32">func createTextLayout(String,TextFormat,Float32,Float32)</h3>
-
+### func createTextLayout\(String\,TextFormat\,Float32\,Float32\)
 ```cj
 func createTextLayout(string: String, format: TextFormat, maxWidth: Float32, maxHeight: Float32): TextLayout
 ```
@@ -786,8 +750,7 @@ func createTextLayout(string: String, format: TextFormat, maxWidth: Float32, max
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextlayoutstringtextformatsize">func createTextLayout(String,TextFormat,Size)</h3>
-
+### func createTextLayout\(String\,TextFormat\,Size\)
 ```cj
 func createTextLayout(string: String, format: TextFormat, maxSize: Size): TextLayout
 ```
@@ -809,8 +772,7 @@ func createTextLayout(string: String, format: TextFormat, maxSize: Size): TextLa
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextlayouttextlayoutstringtextformatfloat32float32">func createTextLayout(TextLayout,String,TextFormat,Float32,Float32)</h3>
-
+### func createTextLayout\(TextLayout\,String\,TextFormat\,Float32\,Float32\)
 ```cj
 func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxWidth: Float32, maxHeight: Float32): ICreater
 ```
@@ -832,8 +794,7 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxWi
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createtextlayouttextlayoutstringtextformatsize">func createTextLayout(TextLayout,String,TextFormat,Size)</h3>
-
+### func createTextLayout\(TextLayout\,String\,TextFormat\,Size\)
 ```cj
 func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSize: Size): ICreater
 ```
@@ -854,8 +815,7 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSi
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-resetlayersizelayerint32int32bool">func resetLayerSize(Layer,Int32,Int32,Bool)</h3>
-
+### func resetLayerSize\(Layer\,Int32\,Int32\,Bool\)
 ```cj
 func resetLayerSize(layer: Layer, width: Int32, height: Int32, copyBitmap!: Bool): Bool
 ```
@@ -878,8 +838,7 @@ func resetLayerSize(layer: Layer, width: Int32, height: Int32, copyBitmap!: Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-resetlayersizelayersizebool">func resetLayerSize(Layer,Size,Bool)</h3>
-
+### func resetLayerSize\(Layer\,Size\,Bool\)
 ```cj
 func resetLayerSize(layer: Layer, size: Size, copyBitmap!: Bool): Bool
 ```

@@ -1,26 +1,25 @@
 # 枚举
-
-<h2 id="enum-menuenable">enum MenuEnable</h2>
-
+## enum MenuEnable
 ```cj
 public enum MenuEnable
 ```
 菜单状态
-<h3 id="disabled">Disabled</h3>
 
+### Disabled
 ```cj
 Disabled
 ```
 
-<h3 id="enabled">Enabled</h3>
 
+### Enabled
 ```cj
 Enabled
 ```
 
-<h3 id="grayed">Grayed</h3>
 
+### Grayed
 ```cj
 Grayed
 ```
+
 

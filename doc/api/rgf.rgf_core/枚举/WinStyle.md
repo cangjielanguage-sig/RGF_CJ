@@ -1,15 +1,13 @@
 # 枚举
-
-<h2 id="enum-winstyle">enum WinStyle</h2>
-
+## enum WinStyle
 ```cj
 public enum WinStyle
 ```
 窗口风格
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>与Win32窗口风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-styles]</p>
 
-<h3 id="func-winstyle">func &(WinStyle)</h3>
-
+### func \&\(WinStyle\)
 ```cj
 public operator func &(right: WinStyle): UInt32
 ```
@@ -25,8 +23,7 @@ public operator func &(right: WinStyle): UInt32
 
 - 结果
 
-<h3 id="func-uint32">func &(UInt32)</h3>
-
+### func \&\(UInt32\)
 ```cj
 public operator func &(right: UInt32): UInt32
 ```
@@ -42,8 +39,7 @@ public operator func &(right: UInt32): UInt32
 
 - 结果
 
-<h3 id="func-e2nwinstyle">func e2n(WinStyle)</h3>
-
+### func e2n\(WinStyle\)
 ```cj
 public const static func e2n(tk: WinStyle): UInt32
 ```
@@ -59,8 +55,7 @@ public const static func e2n(tk: WinStyle): UInt32
 
 - 数值
 
-<h3 id="func-n2euint32">func n2e(UInt32)</h3>
-
+### func n2e\(UInt32\)
 ```cj
 public const static func n2e(num: UInt32): WinStyle
 ```
@@ -76,8 +71,7 @@ public const static func n2e(num: UInt32): WinStyle
 
 - 枚举值
 
-<h3 id="func-winstyle">func |(WinStyle)</h3>
-
+### func \|\(WinStyle\)
 ```cj
 public operator func |(right: WinStyle): UInt32
 ```
@@ -93,8 +87,7 @@ public operator func |(right: WinStyle): UInt32
 
 - 结果
 
-<h3 id="func-uint32">func |(UInt32)</h3>
-
+### func \|\(UInt32\)
 ```cj
 public operator func |(right: UInt32): UInt32
 ```
@@ -110,123 +103,123 @@ public operator func |(right: UInt32): UInt32
 
 - 结果
 
-<h3 id="border">Border</h3>
-
+### Border
 ```cj
 Border
 ```
 
-<h3 id="caption">Caption</h3>
 
+### Caption
 ```cj
 Caption
 ```
 
-<h3 id="child">Child</h3>
 
+### Child
 ```cj
 Child
 ```
 
-<h3 id="clipchildren">ClipChildren</h3>
 
+### ClipChildren
 ```cj
 ClipChildren
 ```
 
-<h3 id="clipsiblings">ClipSiblings</h3>
 
+### ClipSiblings
 ```cj
 ClipSiblings
 ```
 
-<h3 id="disabled">Disabled</h3>
 
+### Disabled
 ```cj
 Disabled
 ```
 
-<h3 id="dlgframe">DlgFrame</h3>
 
+### DlgFrame
 ```cj
 DlgFrame
 ```
 
-<h3 id="grouporminimizebox">GroupOrMinimizeBox</h3>
 
+### GroupOrMinimizeBox
 ```cj
 GroupOrMinimizeBox
 ```
 
-<h3 id="hscroll">HScroll</h3>
 
+### HScroll
 ```cj
 HScroll
 ```
 
-<h3 id="maximize">Maximize</h3>
 
+### Maximize
 ```cj
 Maximize
 ```
 
-<h3 id="minimize">Minimize</h3>
 
+### Minimize
 ```cj
 Minimize
 ```
 
-<h3 id="overlappedwindow">OverlappedWindow</h3>
 
+### OverlappedWindow
 ```cj
 OverlappedWindow
 ```
 
-<h3 id="overlapped">Overlapped</h3>
 
+### Overlapped
 ```cj
 Overlapped
 ```
 
-<h3 id="popupwindow">PopupWindow</h3>
 
+### PopupWindow
 ```cj
 PopupWindow
 ```
 
-<h3 id="popup">Popup</h3>
 
+### Popup
 ```cj
 Popup
 ```
 
-<h3 id="sysmenu">SysMenu</h3>
 
+### SysMenu
 ```cj
 SysMenu
 ```
 
-<h3 id="tabstopormaximizebox">TabStopOrMaximizeBox</h3>
 
+### TabStopOrMaximizeBox
 ```cj
 TabStopOrMaximizeBox
 ```
 
-<h3 id="thickframe">ThickFrame</h3>
 
+### ThickFrame
 ```cj
 ThickFrame
 ```
 
-<h3 id="vscroll">VScroll</h3>
 
+### VScroll
 ```cj
 VScroll
 ```
 
-<h3 id="visible">Visible</h3>
 
+### Visible
 ```cj
 Visible
 ```
+
 

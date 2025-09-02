@@ -1,27 +1,26 @@
 # 结构体
-
-<h2 id="struct-tagmdinextmenu">struct tagMDINEXTMENU</h2>
-
+## struct tagMDINEXTMENU
 ```cj
 @C
 public struct tagMDINEXTMENU
 ```
 
-<h3 id="var-hmenuin">var hmenuIn</h3>
 
+### var hmenuIn
 ```cj
 public var hmenuIn: HMENU = HMENU()
 ```
 
-<h3 id="var-hmenunext">var hmenuNext</h3>
 
+### var hmenuNext
 ```cj
 public var hmenuNext: HMENU = HMENU()
 ```
 
-<h3 id="var-hwndnext">var hwndNext</h3>
 
+### var hwndNext
 ```cj
 public var hwndNext: HWND = HWND()
 ```
+
 

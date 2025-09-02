@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-flashwinfo">struct FLASHWINFO</h2>
-
+## struct FLASHWINFO
 ```cj
 @C
 public struct FLASHWINFO
 ```
+
 

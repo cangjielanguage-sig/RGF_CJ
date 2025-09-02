@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rangename">class RangeName</h2>
-
+## class RangeName
 ```cj
 public class RangeName
 ```
 局部区域名称
-<h3 id="func-initstringtextrange">func init(String,TextRange)</h3>
 
+### func init\(String\,TextRange\)
 ```cj
 public init(name!: String = "", range!: TextRange = TextRange())
 ```
@@ -20,15 +18,15 @@ public init(name!: String = "", range!: TextRange = TextRange())
 |name|String||
 |range|TextRange||
 
-<h3 id="var-name">var name</h3>
-
+### var name
 ```cj
 public var name: String
 ```
 
-<h3 id="var-range">var range</h3>
 
+### var range
 ```cj
 public var range: TextRange
 ```
+
 

@@ -1,26 +1,25 @@
 # 枚举
-
-<h2 id="enum-imglock">enum ImgLock</h2>
-
+## enum ImgLock
 ```cj
 public enum ImgLock
 ```
 图像锁
-<h3 id="readandwrite">ReadAndWrite</h3>
 
+### ReadAndWrite
 ```cj
 ReadAndWrite
 ```
 可读可写
-<h3 id="read">Read</h3>
 
+### Read
 ```cj
 Read
 ```
 只读
-<h3 id="write">Write</h3>
 
+### Write
 ```cj
 Write
 ```
 只写
+

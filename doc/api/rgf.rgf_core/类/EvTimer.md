@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evtimer">class EvTimer</h2>
-
+## class EvTimer
 ```cj
 public open class EvTimer <: EvCore
 ```
 定时消息 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,9 +19,9 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-idevent">let idEvent</h3>
-
+### let idEvent
 ```cj
 public let idEvent: UInt32
 ```
 定时器标识
+

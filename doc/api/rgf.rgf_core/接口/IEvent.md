@@ -1,22 +1,11 @@
 # 接口
-
-<h2 id="interface-ievent">interface IEvent</h2>
-
+## interface IEvent
 ```cj
 public interface IEvent
 ```
-接口分发函数调用示例：
-```cj
-public open func wndProc(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64):Int64{
-if(let Some(retv) <- callEvent(hwnd,uMsg,wParam,lParam)){
-return retv
-}else{
-return super.wndProc(hwnd,uMsg,wParam,lParam)
-}
-}
-```
-<h3 id="func-calleventrgfhwnduint32uint64int64">func callEvent(RgfHwnd,UInt32,UInt64,Int64)</h3>
+事件分发接口
 
+### func callEvent\(RgfHwnd\,UInt32\,UInt64\,Int64\)
 ```cj
 func callEvent(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64):?Int64
 ```
@@ -37,8 +26,7 @@ func callEvent(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64):?Int6
 
 - Int64 返回值 , Bool 是否被自定义事件方法处理
 
-<h3 id="func-onactivateappevactivateapp">func onActivateApp(EvActivateApp)</h3>
-
+### func onActivateApp\(EvActivateApp\)
 ```cj
 func onActivateApp(e: EvActivateApp): Unit
 ```
@@ -50,8 +38,7 @@ func onActivateApp(e: EvActivateApp): Unit
 |---|---|---|
 |e|EvActivateApp||
 
-<h3 id="func-onactivateevactivate">func onActivate(EvActivate)</h3>
-
+### func onActivate\(EvActivate\)
 ```cj
 func onActivate(e: EvActivate): Unit
 ```
@@ -63,8 +50,7 @@ func onActivate(e: EvActivate): Unit
 |---|---|---|
 |e|EvActivate||
 
-<h3 id="func-onappcommandevappcommand">func onAppCommand(EvAppCommand)</h3>
-
+### func onAppCommand\(EvAppCommand\)
 ```cj
 func onAppCommand(e: EvAppCommand): Unit
 ```
@@ -76,8 +62,7 @@ func onAppCommand(e: EvAppCommand): Unit
 |---|---|---|
 |e|EvAppCommand||
 
-<h3 id="func-onaskcbformatnameevaskcbformatname">func onAskCbFormatName(EvAskCbFormatName)</h3>
-
+### func onAskCbFormatName\(EvAskCbFormatName\)
 ```cj
 func onAskCbFormatName(e: EvAskCbFormatName): Unit
 ```
@@ -89,8 +74,7 @@ func onAskCbFormatName(e: EvAskCbFormatName): Unit
 |---|---|---|
 |e|EvAskCbFormatName||
 
-<h3 id="func-oncalcsizeevcalcsize">func onCalcSize(EvCalcSize)</h3>
-
+### func onCalcSize\(EvCalcSize\)
 ```cj
 func onCalcSize(e: EvCalcSize): Int64
 ```
@@ -113,8 +97,7 @@ WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARA
 |---|---|---|
 |e|EvCalcSize||
 
-<h3 id="func-oncancelmodeevcore">func onCancelMode(EvCore)</h3>
-
+### func onCancelMode\(EvCore\)
 ```cj
 func onCancelMode(e: EvCore): Unit
 ```
@@ -126,8 +109,7 @@ func onCancelMode(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-oncapturechangedevcapturechanged">func onCaptureChanged(EvCaptureChanged)</h3>
-
+### func onCaptureChanged\(EvCaptureChanged\)
 ```cj
 func onCaptureChanged(e: EvCaptureChanged): Unit
 ```
@@ -139,8 +121,7 @@ func onCaptureChanged(e: EvCaptureChanged): Unit
 |---|---|---|
 |e|EvCaptureChanged||
 
-<h3 id="func-onchangecbchainevchangecbchain">func onChangeCbChain(EvChangeCbChain)</h3>
-
+### func onChangeCbChain\(EvChangeCbChain\)
 ```cj
 func onChangeCbChain(e: EvChangeCbChain): Unit
 ```
@@ -152,8 +133,7 @@ func onChangeCbChain(e: EvChangeCbChain): Unit
 |---|---|---|
 |e|EvChangeCbChain||
 
-<h3 id="func-onchangeuistateevuistate">func onChangeUIState(EvUIState)</h3>
-
+### func onChangeUIState\(EvUIState\)
 ```cj
 func onChangeUIState(e: EvUIState): Unit
 ```
@@ -165,8 +145,7 @@ func onChangeUIState(e: EvUIState): Unit
 |---|---|---|
 |e|EvUIState||
 
-<h3 id="func-oncharevchar">func onChar(EvChar)</h3>
-
+### func onChar\(EvChar\)
 ```cj
 func onChar(e: EvChar): Unit
 ```
@@ -178,8 +157,7 @@ func onChar(e: EvChar): Unit
 |---|---|---|
 |e|EvChar||
 
-<h3 id="func-onchildactivateevcore">func onChildActivate(EvCore)</h3>
-
+### func onChildActivate\(EvCore\)
 ```cj
 func onChildActivate(e: EvCore): Unit
 ```
@@ -191,8 +169,7 @@ func onChildActivate(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onclearevcore">func onClear(EvCore)</h3>
-
+### func onClear\(EvCore\)
 ```cj
 func onClear(e: EvCore): Unit
 ```
@@ -204,8 +181,7 @@ func onClear(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onclipboardupdateevcore">func onClipboardUpdate(EvCore)</h3>
-
+### func onClipboardUpdate\(EvCore\)
 ```cj
 func onClipboardUpdate(e: EvCore): Unit
 ```
@@ -217,8 +193,7 @@ func onClipboardUpdate(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onclossevcore">func onCloss(EvCore)</h3>
-
+### func onCloss\(EvCore\)
 ```cj
 func onCloss(e: EvCore): Unit
 ```
@@ -230,8 +205,7 @@ func onCloss(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-oncommandevcore">func onCommand(EvCore)</h3>
-
+### func onCommand\(EvCore\)
 ```cj
 func onCommand(e: EvCore): Int64
 ```
@@ -243,8 +217,7 @@ func onCommand(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-oncompactingevcompacting">func onCompacting(EvCompacting)</h3>
-
+### func onCompacting\(EvCompacting\)
 ```cj
 func onCompacting(e: EvCompacting): Unit
 ```
@@ -256,8 +229,7 @@ func onCompacting(e: EvCompacting): Unit
 |---|---|---|
 |e|EvCompacting||
 
-<h3 id="func-oncompareitemevcompareitem">func onCompareItem(EvCompareItem)</h3>
-
+### func onCompareItem\(EvCompareItem\)
 ```cj
 func onCompareItem(e: EvCompareItem): EmCompare
 ```
@@ -269,8 +241,7 @@ func onCompareItem(e: EvCompareItem): EmCompare
 |---|---|---|
 |e|EvCompareItem||
 
-<h3 id="func-oncontextmenuevcontextmenu">func onContextMenu(EvContextMenu)</h3>
-
+### func onContextMenu\(EvContextMenu\)
 ```cj
 func onContextMenu(e: EvContextMenu): Unit
 ```
@@ -282,8 +253,7 @@ func onContextMenu(e: EvContextMenu): Unit
 |---|---|---|
 |e|EvContextMenu||
 
-<h3 id="func-oncopydataevcopydata">func onCopyData(EvCopyData)</h3>
-
+### func onCopyData\(EvCopyData\)
 ```cj
 func onCopyData(e: EvCopyData): Bool
 ```
@@ -295,8 +265,7 @@ func onCopyData(e: EvCopyData): Bool
 |---|---|---|
 |e|EvCopyData||
 
-<h3 id="func-oncopyevcore">func onCopy(EvCore)</h3>
-
+### func onCopy\(EvCore\)
 ```cj
 func onCopy(e: EvCore): Unit
 ```
@@ -308,8 +277,7 @@ func onCopy(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-oncreateevcreate">func onCreate(EvCreate)</h3>
-
+### func onCreate\(EvCreate\)
 ```cj
 func onCreate(e: EvCreate): Bool
 ```
@@ -321,8 +289,7 @@ func onCreate(e: EvCreate): Bool
 |---|---|---|
 |e|EvCreate||
 
-<h3 id="func-onctlcolorbtnevctlcolor">func onCtlColorBtn(EvCtlColor)</h3>
-
+### func onCtlColorBtn\(EvCtlColor\)
 ```cj
 func onCtlColorBtn(e: EvCtlColor): CPointer < Unit >
 ```
@@ -334,8 +301,7 @@ func onCtlColorBtn(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-onctlcolordlgevctlcolor">func onCtlColorDlg(EvCtlColor)</h3>
-
+### func onCtlColorDlg\(EvCtlColor\)
 ```cj
 func onCtlColorDlg(e: EvCtlColor): CPointer < Unit >
 ```
@@ -347,8 +313,7 @@ func onCtlColorDlg(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-onctlcoloreditevctlcolor">func onCtlColorEdit(EvCtlColor)</h3>
-
+### func onCtlColorEdit\(EvCtlColor\)
 ```cj
 func onCtlColorEdit(e: EvCtlColor): CPointer < Unit >
 ```
@@ -360,8 +325,7 @@ func onCtlColorEdit(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-onctlcolorlistboxevctlcolor">func onCtlColorListBox(EvCtlColor)</h3>
-
+### func onCtlColorListBox\(EvCtlColor\)
 ```cj
 func onCtlColorListBox(e: EvCtlColor): CPointer < Unit >
 ```
@@ -373,8 +337,7 @@ func onCtlColorListBox(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-onctlcolormsgboxevctlcolor">func onCtlColorMsgBox(EvCtlColor)</h3>
-
+### func onCtlColorMsgBox\(EvCtlColor\)
 ```cj
 func onCtlColorMsgBox(e: EvCtlColor): CPointer < Unit >
 ```
@@ -386,8 +349,7 @@ func onCtlColorMsgBox(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-onctlcolorscrollbarevctlcolor">func onCtlColorScrollBar(EvCtlColor)</h3>
-
+### func onCtlColorScrollBar\(EvCtlColor\)
 ```cj
 func onCtlColorScrollBar(e: EvCtlColor): CPointer < Unit >
 ```
@@ -399,8 +361,7 @@ func onCtlColorScrollBar(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-onctlcolorstaticevctlcolor">func onCtlColorStatic(EvCtlColor)</h3>
-
+### func onCtlColorStatic\(EvCtlColor\)
 ```cj
 func onCtlColorStatic(e: EvCtlColor): CPointer < Unit >
 ```
@@ -412,8 +373,7 @@ func onCtlColorStatic(e: EvCtlColor): CPointer < Unit >
 |---|---|---|
 |e|EvCtlColor||
 
-<h3 id="func-oncutevcore">func onCut(EvCore)</h3>
-
+### func onCut\(EvCore\)
 ```cj
 func onCut(e: EvCore): Unit
 ```
@@ -425,8 +385,7 @@ func onCut(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondeadcharevchar">func onDeadChar(EvChar)</h3>
-
+### func onDeadChar\(EvChar\)
 ```cj
 func onDeadChar(e: EvChar): Unit
 ```
@@ -440,8 +399,7 @@ func onDeadChar(e: EvChar): Unit
 |---|---|---|
 |e|EvChar||
 
-<h3 id="func-ondeleteitemevdeleteitem">func onDeleteItem(EvDeleteItem)</h3>
-
+### func onDeleteItem\(EvDeleteItem\)
 ```cj
 func onDeleteItem(e: EvDeleteItem): Bool
 ```
@@ -453,8 +411,7 @@ func onDeleteItem(e: EvDeleteItem): Bool
 |---|---|---|
 |e|EvDeleteItem||
 
-<h3 id="func-ondestroyclipboardevcore">func onDestroyClipboard(EvCore)</h3>
-
+### func onDestroyClipboard\(EvCore\)
 ```cj
 func onDestroyClipboard(e: EvCore): Unit
 ```
@@ -466,8 +423,7 @@ func onDestroyClipboard(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondestroyevcore">func onDestroy(EvCore)</h3>
-
+### func onDestroy\(EvCore\)
 ```cj
 func onDestroy(e: EvCore): Unit
 ```
@@ -479,8 +435,7 @@ func onDestroy(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondevmodechangeevdevmodechange">func onDevModeChange(EvDevModeChange)</h3>
-
+### func onDevModeChange\(EvDevModeChange\)
 ```cj
 func onDevModeChange(e: EvDevModeChange): Unit
 ```
@@ -492,8 +447,7 @@ func onDevModeChange(e: EvDevModeChange): Unit
 |---|---|---|
 |e|EvDevModeChange||
 
-<h3 id="func-ondevicechangeevdevicechange">func onDeviceChange(EvDeviceChange)</h3>
-
+### func onDeviceChange\(EvDeviceChange\)
 ```cj
 func onDeviceChange(e: EvDeviceChange): Bool
 ```
@@ -505,8 +459,7 @@ func onDeviceChange(e: EvDeviceChange): Bool
 |---|---|---|
 |e|EvDeviceChange||
 
-<h3 id="func-ondisplaychangeevdisplaychange">func onDisplayChange(EvDisplayChange)</h3>
-
+### func onDisplayChange\(EvDisplayChange\)
 ```cj
 func onDisplayChange(e: EvDisplayChange): Unit
 ```
@@ -518,8 +471,7 @@ func onDisplayChange(e: EvDisplayChange): Unit
 |---|---|---|
 |e|EvDisplayChange||
 
-<h3 id="func-ondpichangedafterparentevcore">func onDpiChangedAfterParent(EvCore)</h3>
-
+### func onDpiChangedAfterParent\(EvCore\)
 ```cj
 func onDpiChangedAfterParent(e: EvCore): Unit
 ```
@@ -531,8 +483,7 @@ DPI 已更改后所有子组件触发
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondpichangedbeforeparentevcore">func onDpiChangedBeforeParent(EvCore)</h3>
-
+### func onDpiChangedBeforeParent\(EvCore\)
 ```cj
 func onDpiChangedBeforeParent(e: EvCore): Unit
 ```
@@ -544,8 +495,7 @@ DPI 已更改前所有子组件触发
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondpichangedevdpichanged">func onDpiChanged(EvDpiChanged)</h3>
-
+### func onDpiChanged\(EvDpiChanged\)
 ```cj
 func onDpiChanged(e: EvDpiChanged): Unit
 ```
@@ -557,8 +507,7 @@ DPI 已更改
 |---|---|---|
 |e|EvDpiChanged||
 
-<h3 id="func-ondrawclipboardevcore">func onDrawClipboard(EvCore)</h3>
-
+### func onDrawClipboard\(EvCore\)
 ```cj
 func onDrawClipboard(e: EvCore): Unit
 ```
@@ -570,8 +519,7 @@ func onDrawClipboard(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondrawitemevdrawitem">func onDrawItem(EvDrawItem)</h3>
-
+### func onDrawItem\(EvDrawItem\)
 ```cj
 func onDrawItem(e: EvDrawItem): Bool
 ```
@@ -583,8 +531,7 @@ func onDrawItem(e: EvDrawItem): Bool
 |---|---|---|
 |e|EvDrawItem||
 
-<h3 id="func-ondropfilesevdropfiles">func onDropFiles(EvDropFiles)</h3>
-
+### func onDropFiles\(EvDropFiles\)
 ```cj
 func onDropFiles(e: EvDropFiles): Unit
 ```
@@ -596,8 +543,7 @@ func onDropFiles(e: EvDropFiles): Unit
 |---|---|---|
 |e|EvDropFiles||
 
-<h3 id="func-ondwmcolorizationcolorchangedevdwmcolorizationcolorchanged">func onDwmColorizationColorChanged(EvDwmColorizationColorChanged)</h3>
-
+### func onDwmColorizationColorChanged\(EvDwmColorizationColorChanged\)
 ```cj
 func onDwmColorizationColorChanged(e: EvDwmColorizationColorChanged): Unit
 ```
@@ -609,8 +555,7 @@ func onDwmColorizationColorChanged(e: EvDwmColorizationColorChanged): Unit
 |---|---|---|
 |e|EvDwmColorizationColorChanged||
 
-<h3 id="func-ondwmcompositionchangedevcore">func onDwmCompositionChanged(EvCore)</h3>
-
+### func onDwmCompositionChanged\(EvCore\)
 ```cj
 func onDwmCompositionChanged(e: EvCore): Unit
 ```
@@ -622,8 +567,7 @@ func onDwmCompositionChanged(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondwmncrenderingchangedevdwmncrenderingchanged">func onDwmNcRenderingChanged(EvDwmNcRenderingChanged)</h3>
-
+### func onDwmNcRenderingChanged\(EvDwmNcRenderingChanged\)
 ```cj
 func onDwmNcRenderingChanged(e: EvDwmNcRenderingChanged): Unit
 ```
@@ -635,8 +579,7 @@ func onDwmNcRenderingChanged(e: EvDwmNcRenderingChanged): Unit
 |---|---|---|
 |e|EvDwmNcRenderingChanged||
 
-<h3 id="func-ondwmsendiconiclivepreviewbitmapevcore">func onDwmSendIconicLivePreviewBitmap(EvCore)</h3>
-
+### func onDwmSendIconicLivePreviewBitmap\(EvCore\)
 ```cj
 func onDwmSendIconicLivePreviewBitmap(e: EvCore): Unit
 ```
@@ -648,8 +591,7 @@ func onDwmSendIconicLivePreviewBitmap(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ondwmsendiconicthumbnailevdwmsendiconicthumbnail">func onDwmSendIconicThumbnail(EvDwmSendIconicThumbnail)</h3>
-
+### func onDwmSendIconicThumbnail\(EvDwmSendIconicThumbnail\)
 ```cj
 func onDwmSendIconicThumbnail(e: EvDwmSendIconicThumbnail): Unit
 ```
@@ -661,8 +603,7 @@ func onDwmSendIconicThumbnail(e: EvDwmSendIconicThumbnail): Unit
 |---|---|---|
 |e|EvDwmSendIconicThumbnail||
 
-<h3 id="func-ondwmwindowmaximizedchangeevdwmwindowmaximizedchange">func onDwmWindowMaximizedChange(EvDwmWindowMaximizedChange)</h3>
-
+### func onDwmWindowMaximizedChange\(EvDwmWindowMaximizedChange\)
 ```cj
 func onDwmWindowMaximizedChange(e: EvDwmWindowMaximizedChange): Unit
 ```
@@ -674,8 +615,7 @@ func onDwmWindowMaximizedChange(e: EvDwmWindowMaximizedChange): Unit
 |---|---|---|
 |e|EvDwmWindowMaximizedChange||
 
-<h3 id="func-onenableevenable">func onEnable(EvEnable)</h3>
-
+### func onEnable\(EvEnable\)
 ```cj
 func onEnable(e: EvEnable): Unit
 ```
@@ -687,8 +627,7 @@ func onEnable(e: EvEnable): Unit
 |---|---|---|
 |e|EvEnable||
 
-<h3 id="func-onendsessionevendsession">func onEndSession(EvEndSession)</h3>
-
+### func onEndSession\(EvEndSession\)
 ```cj
 func onEndSession(e: EvEndSession): Unit
 ```
@@ -700,8 +639,7 @@ func onEndSession(e: EvEndSession): Unit
 |---|---|---|
 |e|EvEndSession||
 
-<h3 id="func-onenteridleeventeridle">func onEnterIdle(EvEnterIdle)</h3>
-
+### func onEnterIdle\(EvEnterIdle\)
 ```cj
 func onEnterIdle(e: EvEnterIdle): Unit
 ```
@@ -713,8 +651,7 @@ func onEnterIdle(e: EvEnterIdle): Unit
 |---|---|---|
 |e|EvEnterIdle||
 
-<h3 id="func-onentermenuloopevmenuloop">func onEnterMenuLoop(EvMenuLoop)</h3>
-
+### func onEnterMenuLoop\(EvMenuLoop\)
 ```cj
 func onEnterMenuLoop(e: EvMenuLoop): Unit
 ```
@@ -726,8 +663,7 @@ func onEnterMenuLoop(e: EvMenuLoop): Unit
 |---|---|---|
 |e|EvMenuLoop||
 
-<h3 id="func-onentersizemoveevcore">func onEnterSizeMove(EvCore)</h3>
-
+### func onEnterSizeMove\(EvCore\)
 ```cj
 func onEnterSizeMove(e: EvCore): Unit
 ```
@@ -739,8 +675,7 @@ func onEnterSizeMove(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onexitmenuloopevmenuloop">func onExitMenuLoop(EvMenuLoop)</h3>
-
+### func onExitMenuLoop\(EvMenuLoop\)
 ```cj
 func onExitMenuLoop(e: EvMenuLoop): Unit
 ```
@@ -752,8 +687,7 @@ func onExitMenuLoop(e: EvMenuLoop): Unit
 |---|---|---|
 |e|EvMenuLoop||
 
-<h3 id="func-onexitsizemoveevcore">func onExitSizeMove(EvCore)</h3>
-
+### func onExitSizeMove\(EvCore\)
 ```cj
 func onExitSizeMove(e: EvCore): Unit
 ```
@@ -765,8 +699,7 @@ func onExitSizeMove(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onfontchangeevcore">func onFontChange(EvCore)</h3>
-
+### func onFontChange\(EvCore\)
 ```cj
 func onFontChange(e: EvCore): Unit
 ```
@@ -778,8 +711,7 @@ func onFontChange(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ongesturenotifyevgesturenotify">func onGestureNotify(EvGestureNotify)</h3>
-
+### func onGestureNotify\(EvGestureNotify\)
 ```cj
 func onGestureNotify(e: EvGestureNotify): Unit
 ```
@@ -791,8 +723,7 @@ func onGestureNotify(e: EvGestureNotify): Unit
 |---|---|---|
 |e|EvGestureNotify||
 
-<h3 id="func-ongestureevgesture">func onGesture(EvGesture)</h3>
-
+### func onGesture\(EvGesture\)
 ```cj
 func onGesture(e: EvGesture): Unit
 ```
@@ -804,8 +735,7 @@ func onGesture(e: EvGesture): Unit
 |---|---|---|
 |e|EvGesture||
 
-<h3 id="func-ongetdlgcodeevgetdlgcode">func onGetDlgCode(EvGetDlgCode)</h3>
-
+### func onGetDlgCode\(EvGetDlgCode\)
 ```cj
 func onGetDlgCode(e: EvGetDlgCode): Int64
 ```
@@ -829,8 +759,7 @@ DLGC_WANTTAB 0x0002</p>
 |---|---|---|
 |e|EvGetDlgCode||
 
-<h3 id="func-ongetdpiscaledsizeevgetdpiscaledsize">func onGetDpiScaledSize(EvGetDpiScaledSize)</h3>
-
+### func onGetDpiScaledSize\(EvGetDpiScaledSize\)
 ```cj
 func onGetDpiScaledSize(e: EvGetDpiScaledSize): Bool
 ```
@@ -842,8 +771,7 @@ func onGetDpiScaledSize(e: EvGetDpiScaledSize): Bool
 |---|---|---|
 |e|EvGetDpiScaledSize||
 
-<h3 id="func-ongetfontevcore">func onGetFont(EvCore)</h3>
-
+### func onGetFont\(EvCore\)
 ```cj
 func onGetFont(e: EvCore): CPointer < Unit >
 ```
@@ -855,8 +783,7 @@ func onGetFont(e: EvCore): CPointer < Unit >
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ongethotkeyevcore">func onGetHotKey(EvCore)</h3>
-
+### func onGetHotKey\(EvCore\)
 ```cj
 func onGetHotKey(e: EvCore): Int64
 ```
@@ -873,8 +800,7 @@ func onGetHotKey(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ongeticonevgeticon">func onGetIcon(EvGetIcon)</h3>
-
+### func onGetIcon\(EvGetIcon\)
 ```cj
 func onGetIcon(e: EvGetIcon): CPointer < Unit >
 ```
@@ -886,8 +812,7 @@ func onGetIcon(e: EvGetIcon): CPointer < Unit >
 |---|---|---|
 |e|EvGetIcon||
 
-<h3 id="func-ongetminmaxinfoevgetminmaxinfo">func onGetMinMaxInfo(EvGetMinMaxInfo)</h3>
-
+### func onGetMinMaxInfo\(EvGetMinMaxInfo\)
 ```cj
 func onGetMinMaxInfo(e: EvGetMinMaxInfo): Unit
 ```
@@ -899,8 +824,7 @@ func onGetMinMaxInfo(e: EvGetMinMaxInfo): Unit
 |---|---|---|
 |e|EvGetMinMaxInfo||
 
-<h3 id="func-ongetobjectevgetobject">func onGetObject(EvGetObject)</h3>
-
+### func onGetObject\(EvGetObject\)
 ```cj
 func onGetObject(e: EvGetObject): Int64
 ```
@@ -912,8 +836,7 @@ func onGetObject(e: EvGetObject): Int64
 |---|---|---|
 |e|EvGetObject||
 
-<h3 id="func-ongettextevgettext">func onGetText(EvGetText)</h3>
-
+### func onGetText\(EvGetText\)
 ```cj
 func onGetText(e: EvGetText): Int64
 ```
@@ -925,8 +848,7 @@ func onGetText(e: EvGetText): Int64
 |---|---|---|
 |e|EvGetText||
 
-<h3 id="func-ongettextlengthevcore">func onGetTextlength(EvCore)</h3>
-
+### func onGetTextlength\(EvCore\)
 ```cj
 func onGetTextlength(e: EvCore): Int64
 ```
@@ -938,8 +860,7 @@ func onGetTextlength(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ongettitlebarinfoexevgettitlebarinfoex">func onGetTitleBarInfoEx(EvGetTitleBarInfoEx)</h3>
-
+### func onGetTitleBarInfoEx\(EvGetTitleBarInfoEx\)
 ```cj
 func onGetTitleBarInfoEx(e: EvGetTitleBarInfoEx): Unit
 ```
@@ -951,8 +872,7 @@ func onGetTitleBarInfoEx(e: EvGetTitleBarInfoEx): Unit
 |---|---|---|
 |e|EvGetTitleBarInfoEx||
 
-<h3 id="func-onhscrollclipboardevscrollclipboard">func onHScrollClipboard(EvScrollClipboard)</h3>
-
+### func onHScrollClipboard\(EvScrollClipboard\)
 ```cj
 func onHScrollClipboard(e: EvScrollClipboard): Unit
 ```
@@ -964,8 +884,7 @@ func onHScrollClipboard(e: EvScrollClipboard): Unit
 |---|---|---|
 |e|EvScrollClipboard||
 
-<h3 id="func-onhscrollevscroll">func onHScroll(EvScroll)</h3>
-
+### func onHScroll\(EvScroll\)
 ```cj
 func onHScroll(e: EvScroll): Unit
 ```
@@ -977,8 +896,7 @@ func onHScroll(e: EvScroll): Unit
 |---|---|---|
 |e|EvScroll||
 
-<h3 id="func-onhelpevhelp">func onHelp(EvHelp)</h3>
-
+### func onHelp\(EvHelp\)
 ```cj
 func onHelp(e: EvHelp): Unit
 ```
@@ -990,8 +908,7 @@ func onHelp(e: EvHelp): Unit
 |---|---|---|
 |e|EvHelp||
 
-<h3 id="func-onhotkeyevhotkey">func onHotKey(EvHotKey)</h3>
-
+### func onHotKey\(EvHotKey\)
 ```cj
 func onHotKey(e: EvHotKey): Unit
 ```
@@ -1003,8 +920,7 @@ func onHotKey(e: EvHotKey): Unit
 |---|---|---|
 |e|EvHotKey||
 
-<h3 id="func-onimecharevchar">func onImeChar(EvChar)</h3>
-
+### func onImeChar\(EvChar\)
 ```cj
 func onImeChar(e: EvChar): Unit
 ```
@@ -1016,8 +932,7 @@ IME 字符输入
 |---|---|---|
 |e|EvChar||
 
-<h3 id="func-onimecompositionfullevcore">func onImeCompositionFull(EvCore)</h3>
-
+### func onImeCompositionFull\(EvCore\)
 ```cj
 func onImeCompositionFull(e: EvCore): Unit
 ```
@@ -1029,8 +944,7 @@ func onImeCompositionFull(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onimecompositionevimecomposition">func onImeComposition(EvImeComposition)</h3>
-
+### func onImeComposition\(EvImeComposition\)
 ```cj
 func onImeComposition(e: EvImeComposition): Unit
 ```
@@ -1042,8 +956,7 @@ func onImeComposition(e: EvImeComposition): Unit
 |---|---|---|
 |e|EvImeComposition||
 
-<h3 id="func-onimecontrolevcore">func onImeControl(EvCore)</h3>
-
+### func onImeControl\(EvCore\)
 ```cj
 func onImeControl(e: EvCore): Int64
 ```
@@ -1055,8 +968,7 @@ func onImeControl(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onimeendcompositionevcore">func onImeEndComposition(EvCore)</h3>
-
+### func onImeEndComposition\(EvCore\)
 ```cj
 func onImeEndComposition(e: EvCore): Unit
 ```
@@ -1068,8 +980,7 @@ func onImeEndComposition(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onimekeydownevkey">func onImeKeyDown(EvKey)</h3>
-
+### func onImeKeyDown\(EvKey\)
 ```cj
 func onImeKeyDown(e: EvKey): Unit
 ```
@@ -1081,8 +992,7 @@ IME 键按下
 |---|---|---|
 |e|EvKey||
 
-<h3 id="func-onimekeyupevkey">func onImeKeyUp(EvKey)</h3>
-
+### func onImeKeyUp\(EvKey\)
 ```cj
 func onImeKeyUp(e: EvKey): Unit
 ```
@@ -1094,8 +1004,7 @@ IME 键释放
 |---|---|---|
 |e|EvKey||
 
-<h3 id="func-onimenotifyevcore">func onImeNotify(EvCore)</h3>
-
+### func onImeNotify\(EvCore\)
 ```cj
 func onImeNotify(e: EvCore): Int64
 ```
@@ -1107,8 +1016,7 @@ func onImeNotify(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onimerequestevcore">func onImeRequest(EvCore)</h3>
-
+### func onImeRequest\(EvCore\)
 ```cj
 func onImeRequest(e: EvCore): Int64
 ```
@@ -1120,8 +1028,7 @@ func onImeRequest(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onimeselectevimeselect">func onImeSelect(EvImeSelect)</h3>
-
+### func onImeSelect\(EvImeSelect\)
 ```cj
 func onImeSelect(e: EvImeSelect): Unit
 ```
@@ -1133,8 +1040,7 @@ func onImeSelect(e: EvImeSelect): Unit
 |---|---|---|
 |e|EvImeSelect||
 
-<h3 id="func-onimesetcontextevimesetcontext">func onImeSetContext(EvImeSetContext)</h3>
-
+### func onImeSetContext\(EvImeSetContext\)
 ```cj
 func onImeSetContext(e: EvImeSetContext): Int64
 ```
@@ -1146,8 +1052,7 @@ func onImeSetContext(e: EvImeSetContext): Int64
 |---|---|---|
 |e|EvImeSetContext||
 
-<h3 id="func-onimestartcompositionevcore">func onImeStartComposition(EvCore)</h3>
-
+### func onImeStartComposition\(EvCore\)
 ```cj
 func onImeStartComposition(e: EvCore): Unit
 ```
@@ -1159,8 +1064,7 @@ func onImeStartComposition(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-oninitdialogevinitdialog">func onInitDialog(EvInitDialog)</h3>
-
+### func onInitDialog\(EvInitDialog\)
 ```cj
 func onInitDialog(e: EvInitDialog): Bool
 ```
@@ -1172,8 +1076,7 @@ func onInitDialog(e: EvInitDialog): Bool
 |---|---|---|
 |e|EvInitDialog||
 
-<h3 id="func-oninitmenupopupevinitmenupopup">func onInitMenuPopup(EvInitMenuPopup)</h3>
-
+### func onInitMenuPopup\(EvInitMenuPopup\)
 ```cj
 func onInitMenuPopup(e: EvInitMenuPopup): Unit
 ```
@@ -1185,8 +1088,7 @@ func onInitMenuPopup(e: EvInitMenuPopup): Unit
 |---|---|---|
 |e|EvInitMenuPopup||
 
-<h3 id="func-oninitmenuevinitmenu">func onInitMenu(EvInitMenu)</h3>
-
+### func onInitMenu\(EvInitMenu\)
 ```cj
 func onInitMenu(e: EvInitMenu): Unit
 ```
@@ -1198,8 +1100,7 @@ func onInitMenu(e: EvInitMenu): Unit
 |---|---|---|
 |e|EvInitMenu||
 
-<h3 id="func-oninputdevicechangeevinputdevicechange">func onInputDeviceChange(EvInputDeviceChange)</h3>
-
+### func onInputDeviceChange\(EvInputDeviceChange\)
 ```cj
 func onInputDeviceChange(e: EvInputDeviceChange): Unit
 ```
@@ -1211,8 +1112,7 @@ func onInputDeviceChange(e: EvInputDeviceChange): Unit
 |---|---|---|
 |e|EvInputDeviceChange||
 
-<h3 id="func-oninputlangchangerequestevinputlangchangerequest">func onInputLangChangeRequest(EvInputLangChangeRequest)</h3>
-
+### func onInputLangChangeRequest\(EvInputLangChangeRequest\)
 ```cj
 func onInputLangChangeRequest(e: EvInputLangChangeRequest): Unit
 ```
@@ -1224,8 +1124,7 @@ func onInputLangChangeRequest(e: EvInputLangChangeRequest): Unit
 |---|---|---|
 |e|EvInputLangChangeRequest||
 
-<h3 id="func-oninputlangchangeevinputlangchange">func onInputLangChange(EvInputLangChange)</h3>
-
+### func onInputLangChange\(EvInputLangChange\)
 ```cj
 func onInputLangChange(e: EvInputLangChange): Unit
 ```
@@ -1237,8 +1136,7 @@ func onInputLangChange(e: EvInputLangChange): Unit
 |---|---|---|
 |e|EvInputLangChange||
 
-<h3 id="func-oninputevinput">func onInput(EvInput)</h3>
-
+### func onInput\(EvInput\)
 ```cj
 func onInput(e: EvInput): Unit
 ```
@@ -1250,8 +1148,7 @@ func onInput(e: EvInput): Unit
 |---|---|---|
 |e|EvInput||
 
-<h3 id="func-onkeydownevkey">func onKeyDown(EvKey)</h3>
-
+### func onKeyDown\(EvKey\)
 ```cj
 func onKeyDown(e: EvKey): Unit
 ```
@@ -1263,8 +1160,7 @@ func onKeyDown(e: EvKey): Unit
 |---|---|---|
 |e|EvKey||
 
-<h3 id="func-onkeyupevkey">func onKeyUp(EvKey)</h3>
-
+### func onKeyUp\(EvKey\)
 ```cj
 func onKeyUp(e: EvKey): Unit
 ```
@@ -1276,8 +1172,7 @@ func onKeyUp(e: EvKey): Unit
 |---|---|---|
 |e|EvKey||
 
-<h3 id="func-onkillfocusevkillfocus">func onKillFocus(EvKillFocus)</h3>
-
+### func onKillFocus\(EvKillFocus\)
 ```cj
 func onKillFocus(e: EvKillFocus): Unit
 ```
@@ -1289,8 +1184,7 @@ func onKillFocus(e: EvKillFocus): Unit
 |---|---|---|
 |e|EvKillFocus||
 
-<h3 id="func-onlbuttondblclkevmouse">func onLButtonDblClk(EvMouse)</h3>
-
+### func onLButtonDblClk\(EvMouse\)
 ```cj
 func onLButtonDblClk(e: EvMouse): Unit
 ```
@@ -1302,8 +1196,7 @@ func onLButtonDblClk(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onlbuttondownevmouse">func onLButtonDown(EvMouse)</h3>
-
+### func onLButtonDown\(EvMouse\)
 ```cj
 func onLButtonDown(e: EvMouse): Unit
 ```
@@ -1315,8 +1208,7 @@ func onLButtonDown(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onlbuttonupevmouse">func onLButtonUp(EvMouse)</h3>
-
+### func onLButtonUp\(EvMouse\)
 ```cj
 func onLButtonUp(e: EvMouse): Unit
 ```
@@ -1328,8 +1220,7 @@ func onLButtonUp(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onmbuttondblclkevmouse">func onMButtonDblClk(EvMouse)</h3>
-
+### func onMButtonDblClk\(EvMouse\)
 ```cj
 func onMButtonDblClk(e: EvMouse): Unit
 ```
@@ -1341,8 +1232,7 @@ func onMButtonDblClk(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onmbuttondownevmouse">func onMButtonDown(EvMouse)</h3>
-
+### func onMButtonDown\(EvMouse\)
 ```cj
 func onMButtonDown(e: EvMouse): Unit
 ```
@@ -1354,8 +1244,7 @@ func onMButtonDown(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onmbuttonupevmouse">func onMButtonUp(EvMouse)</h3>
-
+### func onMButtonUp\(EvMouse\)
 ```cj
 func onMButtonUp(e: EvMouse): Unit
 ```
@@ -1367,8 +1256,7 @@ func onMButtonUp(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onmdiactivateevmdihwnd">func onMDIActivate(EvMDIHwnd)</h3>
-
+### func onMDIActivate\(EvMDIHwnd\)
 ```cj
 func onMDIActivate(e: EvMDIHwnd): Unit
 ```
@@ -1380,8 +1268,7 @@ MDI窗口激活
 |---|---|---|
 |e|EvMDIHwnd||
 
-<h3 id="func-onmdicascadeevmdidistributed">func onMDICascade(EvMDIDistributed)</h3>
-
+### func onMDICascade\(EvMDIDistributed\)
 ```cj
 func onMDICascade(e: EvMDIDistributed): Bool
 ```
@@ -1393,8 +1280,7 @@ MDI 子窗口层叠
 |---|---|---|
 |e|EvMDIDistributed||
 
-<h3 id="func-onmdicreateevmdicreate">func onMDICreate(EvMDICreate)</h3>
-
+### func onMDICreate\(EvMDICreate\)
 ```cj
 func onMDICreate(e: EvMDICreate): Bool
 ```
@@ -1406,8 +1292,7 @@ MDI窗口创建
 |---|---|---|
 |e|EvMDICreate||
 
-<h3 id="func-onmdidestroyevmdihwnd">func onMDIDestroy(EvMDIHwnd)</h3>
-
+### func onMDIDestroy\(EvMDIHwnd\)
 ```cj
 func onMDIDestroy(e: EvMDIHwnd): Unit
 ```
@@ -1419,8 +1304,7 @@ MDI窗口销毁
 |---|---|---|
 |e|EvMDIHwnd||
 
-<h3 id="func-onmdigetactiveevcore">func onMDIGetActive(EvCore)</h3>
-
+### func onMDIGetActive\(EvCore\)
 ```cj
 func onMDIGetActive(e: EvCore): RgfHwnd
 ```
@@ -1432,8 +1316,7 @@ func onMDIGetActive(e: EvCore): RgfHwnd
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onmdiiconarrangeevcore">func onMDIIconArrange(EvCore)</h3>
-
+### func onMDIIconArrange\(EvCore\)
 ```cj
 func onMDIIconArrange(e: EvCore): Unit
 ```
@@ -1445,8 +1328,7 @@ MDI 客户端窗口排列所有最小化的 MDI 子窗口
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onmdimaximizeevmdihwnd">func onMDIMaximize(EvMDIHwnd)</h3>
-
+### func onMDIMaximize\(EvMDIHwnd\)
 ```cj
 func onMDIMaximize(e: EvMDIHwnd): Unit
 ```
@@ -1458,8 +1340,7 @@ MDI客户端窗口最大化 MDI 子窗口
 |---|---|---|
 |e|EvMDIHwnd||
 
-<h3 id="func-onmdinextevmdinext">func onMDINext(EvMDINext)</h3>
-
+### func onMDINext\(EvMDINext\)
 ```cj
 func onMDINext(e: EvMDINext): Unit
 ```
@@ -1471,8 +1352,7 @@ MDI激活下一个或上一个子窗口
 |---|---|---|
 |e|EvMDINext||
 
-<h3 id="func-onmdirefreshmenuevcore">func onMDIRefreshMenu(EvCore)</h3>
-
+### func onMDIRefreshMenu\(EvCore\)
 ```cj
 func onMDIRefreshMenu(e: EvCore): CPointer < Unit >
 ```
@@ -1484,8 +1364,7 @@ func onMDIRefreshMenu(e: EvCore): CPointer < Unit >
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onmdirestoreevmdihwnd">func onMDIRestore(EvMDIHwnd)</h3>
-
+### func onMDIRestore\(EvMDIHwnd\)
 ```cj
 func onMDIRestore(e: EvMDIHwnd): Unit
 ```
@@ -1497,8 +1376,7 @@ MDI窗口恢复
 |---|---|---|
 |e|EvMDIHwnd||
 
-<h3 id="func-onmdisetmenuevmdisetmenu">func onMDISetMenu(EvMDISetMenu)</h3>
-
+### func onMDISetMenu\(EvMDISetMenu\)
 ```cj
 func onMDISetMenu(e: EvMDISetMenu): CPointer < Unit >
 ```
@@ -1510,8 +1388,7 @@ MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的�
 |---|---|---|
 |e|EvMDISetMenu||
 
-<h3 id="func-onmditileevmdidistributed">func onMDITile(EvMDIDistributed)</h3>
-
+### func onMDITile\(EvMDIDistributed\)
 ```cj
 func onMDITile(e: EvMDIDistributed): Bool
 ```
@@ -1523,8 +1400,7 @@ MDI 子窗口平铺
 |---|---|---|
 |e|EvMDIDistributed||
 
-<h3 id="func-onmeasureitemevmeasureitem">func onMeasureItem(EvMeasureItem)</h3>
-
+### func onMeasureItem\(EvMeasureItem\)
 ```cj
 func onMeasureItem(e: EvMeasureItem): Bool
 ```
@@ -1536,8 +1412,7 @@ func onMeasureItem(e: EvMeasureItem): Bool
 |---|---|---|
 |e|EvMeasureItem||
 
-<h3 id="func-onmenucharevmenuchar">func onMenuChar(EvMenuChar)</h3>
-
+### func onMenuChar\(EvMenuChar\)
 ```cj
 func onMenuChar(e: EvMenuChar): EmMenuCharRet
 ```
@@ -1549,8 +1424,7 @@ func onMenuChar(e: EvMenuChar): EmMenuCharRet
 |---|---|---|
 |e|EvMenuChar||
 
-<h3 id="func-onmenucommandevmenuidx">func onMenuCommand(EvMenuIdx)</h3>
-
+### func onMenuCommand\(EvMenuIdx\)
 ```cj
 func onMenuCommand(e: EvMenuIdx): Unit
 ```
@@ -1562,8 +1436,7 @@ func onMenuCommand(e: EvMenuIdx): Unit
 |---|---|---|
 |e|EvMenuIdx||
 
-<h3 id="func-onmenudragevmenuidx">func onMenuDrag(EvMenuIdx)</h3>
-
+### func onMenuDrag\(EvMenuIdx\)
 ```cj
 func onMenuDrag(e: EvMenuIdx): EmMenuDragRet
 ```
@@ -1575,8 +1448,7 @@ func onMenuDrag(e: EvMenuIdx): EmMenuDragRet
 |---|---|---|
 |e|EvMenuIdx||
 
-<h3 id="func-onmenugetobjectevmenugetobject">func onMenuGetObject(EvMenuGetObject)</h3>
-
+### func onMenuGetObject\(EvMenuGetObject\)
 ```cj
 func onMenuGetObject(e: EvMenuGetObject): EmMenuGetObjectRet
 ```
@@ -1588,8 +1460,7 @@ func onMenuGetObject(e: EvMenuGetObject): EmMenuGetObjectRet
 |---|---|---|
 |e|EvMenuGetObject||
 
-<h3 id="func-onmenurbuttonupevmenuidx">func onMenuRButtonUp(EvMenuIdx)</h3>
-
+### func onMenuRButtonUp\(EvMenuIdx\)
 ```cj
 func onMenuRButtonUp(e: EvMenuIdx): Unit
 ```
@@ -1601,8 +1472,7 @@ func onMenuRButtonUp(e: EvMenuIdx): Unit
 |---|---|---|
 |e|EvMenuIdx||
 
-<h3 id="func-onmenuselectevmenuselect">func onMenuSelect(EvMenuSelect)</h3>
-
+### func onMenuSelect\(EvMenuSelect\)
 ```cj
 func onMenuSelect(e: EvMenuSelect): Unit
 ```
@@ -1614,8 +1484,7 @@ func onMenuSelect(e: EvMenuSelect): Unit
 |---|---|---|
 |e|EvMenuSelect||
 
-<h3 id="func-onmouseactivateevmouseactivate">func onMouseActivate(EvMouseActivate)</h3>
-
+### func onMouseActivate\(EvMouseActivate\)
 ```cj
 func onMouseActivate(e: EvMouseActivate): EmMouseActivate
 ```
@@ -1627,8 +1496,7 @@ func onMouseActivate(e: EvMouseActivate): EmMouseActivate
 |---|---|---|
 |e|EvMouseActivate||
 
-<h3 id="func-onmousehwheelevmousewheel">func onMouseHWheel(EvMouseWheel)</h3>
-
+### func onMouseHWheel\(EvMouseWheel\)
 ```cj
 func onMouseHWheel(e: EvMouseWheel): Unit
 ```
@@ -1640,8 +1508,7 @@ func onMouseHWheel(e: EvMouseWheel): Unit
 |---|---|---|
 |e|EvMouseWheel||
 
-<h3 id="func-onmousehoverevmouse">func onMouseHover(EvMouse)</h3>
-
+### func onMouseHover\(EvMouse\)
 ```cj
 func onMouseHover(e: EvMouse): Unit
 ```
@@ -1653,8 +1520,7 @@ func onMouseHover(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onmouseleaveevcore">func onMouseLeave(EvCore)</h3>
-
+### func onMouseLeave\(EvCore\)
 ```cj
 func onMouseLeave(e: EvCore): Unit
 ```
@@ -1666,8 +1532,7 @@ func onMouseLeave(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onmousemoveevmouse">func onMouseMove(EvMouse)</h3>
-
+### func onMouseMove\(EvMouse\)
 ```cj
 func onMouseMove(e: EvMouse): Unit
 ```
@@ -1679,8 +1544,7 @@ func onMouseMove(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onmousewheelevmousewheel">func onMouseWheel(EvMouseWheel)</h3>
-
+### func onMouseWheel\(EvMouseWheel\)
 ```cj
 func onMouseWheel(e: EvMouseWheel): Unit
 ```
@@ -1692,8 +1556,7 @@ func onMouseWheel(e: EvMouseWheel): Unit
 |---|---|---|
 |e|EvMouseWheel||
 
-<h3 id="func-onmoveevmove">func onMove(EvMove)</h3>
-
+### func onMove\(EvMove\)
 ```cj
 func onMove(e: EvMove): Unit
 ```
@@ -1705,8 +1568,7 @@ func onMove(e: EvMove): Unit
 |---|---|---|
 |e|EvMove||
 
-<h3 id="func-onmovingevmoving">func onMoving(EvMoving)</h3>
-
+### func onMoving\(EvMoving\)
 ```cj
 func onMoving(e: EvMoving): Unit
 ```
@@ -1718,8 +1580,7 @@ func onMoving(e: EvMoving): Unit
 |---|---|---|
 |e|EvMoving||
 
-<h3 id="func-onnccreateevcreate">func onNCCreate(EvCreate)</h3>
-
+### func onNCCreate\(EvCreate\)
 ```cj
 func onNCCreate(e: EvCreate): Bool
 ```
@@ -1731,8 +1592,7 @@ func onNCCreate(e: EvCreate): Bool
 |---|---|---|
 |e|EvCreate||
 
-<h3 id="func-onncdestroyevcore">func onNCDestroy(EvCore)</h3>
-
+### func onNCDestroy\(EvCore\)
 ```cj
 func onNCDestroy(e: EvCore): Unit
 ```
@@ -1744,8 +1604,7 @@ func onNCDestroy(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onncactivateevncactivate">func onNcActivate(EvNcActivate)</h3>
-
+### func onNcActivate\(EvNcActivate\)
 ```cj
 func onNcActivate(e: EvNcActivate): Bool
 ```
@@ -1757,8 +1616,7 @@ func onNcActivate(e: EvNcActivate): Bool
 |---|---|---|
 |e|EvNcActivate||
 
-<h3 id="func-onnchittestevnchittest">func onNcHitTest(EvNcHitTest)</h3>
-
+### func onNcHitTest\(EvNcHitTest\)
 ```cj
 func onNcHitTest(e: EvNcHitTest): EmHitTest
 ```
@@ -1770,8 +1628,7 @@ func onNcHitTest(e: EvNcHitTest): EmHitTest
 |---|---|---|
 |e|EvNcHitTest||
 
-<h3 id="func-onnclbuttondblclkevncmouse">func onNcLButtonDblClk(EvNcMouse)</h3>
-
+### func onNcLButtonDblClk\(EvNcMouse\)
 ```cj
 func onNcLButtonDblClk(e: EvNcMouse): Unit
 ```
@@ -1783,8 +1640,7 @@ func onNcLButtonDblClk(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onnclbuttondownevncmouse">func onNcLButtonDown(EvNcMouse)</h3>
-
+### func onNcLButtonDown\(EvNcMouse\)
 ```cj
 func onNcLButtonDown(e: EvNcMouse): Unit
 ```
@@ -1796,8 +1652,7 @@ func onNcLButtonDown(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onnclbuttonupevncmouse">func onNcLButtonUp(EvNcMouse)</h3>
-
+### func onNcLButtonUp\(EvNcMouse\)
 ```cj
 func onNcLButtonUp(e: EvNcMouse): Unit
 ```
@@ -1809,8 +1664,7 @@ func onNcLButtonUp(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncmbuttondblclkevncmouse">func onNcMButtonDblClk(EvNcMouse)</h3>
-
+### func onNcMButtonDblClk\(EvNcMouse\)
 ```cj
 func onNcMButtonDblClk(e: EvNcMouse): Unit
 ```
@@ -1822,8 +1676,7 @@ func onNcMButtonDblClk(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncmbuttondownevncmouse">func onNcMButtonDown(EvNcMouse)</h3>
-
+### func onNcMButtonDown\(EvNcMouse\)
 ```cj
 func onNcMButtonDown(e: EvNcMouse): Unit
 ```
@@ -1835,8 +1688,7 @@ func onNcMButtonDown(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncmbuttonupevncmouse">func onNcMButtonUp(EvNcMouse)</h3>
-
+### func onNcMButtonUp\(EvNcMouse\)
 ```cj
 func onNcMButtonUp(e: EvNcMouse): Unit
 ```
@@ -1848,8 +1700,7 @@ func onNcMButtonUp(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncmousehoverevncmousehit">func onNcMouseHover(EvNcMouseHit)</h3>
-
+### func onNcMouseHover\(EvNcMouseHit\)
 ```cj
 func onNcMouseHover(e: EvNcMouseHit): Unit
 ```
@@ -1861,8 +1712,7 @@ func onNcMouseHover(e: EvNcMouseHit): Unit
 |---|---|---|
 |e|EvNcMouseHit||
 
-<h3 id="func-onncmouseleaveevcore">func onNcMouseLeave(EvCore)</h3>
-
+### func onNcMouseLeave\(EvCore\)
 ```cj
 func onNcMouseLeave(e: EvCore): Unit
 ```
@@ -1874,8 +1724,7 @@ func onNcMouseLeave(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onncmousemoveevncmouse">func onNcMouseMove(EvNcMouse)</h3>
-
+### func onNcMouseMove\(EvNcMouse\)
 ```cj
 func onNcMouseMove(e: EvNcMouse): Unit
 ```
@@ -1887,8 +1736,7 @@ func onNcMouseMove(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncpaintevncpaint">func onNcPaint(EvNcPaint)</h3>
-
+### func onNcPaint\(EvNcPaint\)
 ```cj
 func onNcPaint(e: EvNcPaint): Unit
 ```
@@ -1900,8 +1748,7 @@ func onNcPaint(e: EvNcPaint): Unit
 |---|---|---|
 |e|EvNcPaint||
 
-<h3 id="func-onncpointerdownevncpointer">func onNcPointerDown(EvNcPointer)</h3>
-
+### func onNcPointerDown\(EvNcPointer\)
 ```cj
 func onNcPointerDown(e: EvNcPointer): Unit
 ```
@@ -1913,8 +1760,7 @@ func onNcPointerDown(e: EvNcPointer): Unit
 |---|---|---|
 |e|EvNcPointer||
 
-<h3 id="func-onncpointerupevncpointer">func onNcPointerUp(EvNcPointer)</h3>
-
+### func onNcPointerUp\(EvNcPointer\)
 ```cj
 func onNcPointerUp(e: EvNcPointer): Unit
 ```
@@ -1926,8 +1772,7 @@ func onNcPointerUp(e: EvNcPointer): Unit
 |---|---|---|
 |e|EvNcPointer||
 
-<h3 id="func-onncpointerupdateevncpointer">func onNcPointerUpdate(EvNcPointer)</h3>
-
+### func onNcPointerUpdate\(EvNcPointer\)
 ```cj
 func onNcPointerUpdate(e: EvNcPointer): Unit
 ```
@@ -1939,8 +1784,7 @@ func onNcPointerUpdate(e: EvNcPointer): Unit
 |---|---|---|
 |e|EvNcPointer||
 
-<h3 id="func-onncrbuttondblclkevncmouse">func onNcRButtonDblClk(EvNcMouse)</h3>
-
+### func onNcRButtonDblClk\(EvNcMouse\)
 ```cj
 func onNcRButtonDblClk(e: EvNcMouse): Unit
 ```
@@ -1952,8 +1796,7 @@ func onNcRButtonDblClk(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncrbuttondownevncmouse">func onNcRButtonDown(EvNcMouse)</h3>
-
+### func onNcRButtonDown\(EvNcMouse\)
 ```cj
 func onNcRButtonDown(e: EvNcMouse): Unit
 ```
@@ -1965,8 +1808,7 @@ func onNcRButtonDown(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncrbuttonupevncmouse">func onNcRButtonUp(EvNcMouse)</h3>
-
+### func onNcRButtonUp\(EvNcMouse\)
 ```cj
 func onNcRButtonUp(e: EvNcMouse): Unit
 ```
@@ -1978,8 +1820,7 @@ func onNcRButtonUp(e: EvNcMouse): Unit
 |---|---|---|
 |e|EvNcMouse||
 
-<h3 id="func-onncxbuttondblclkevncxmouse">func onNcXButtonDblClk(EvNcXMouse)</h3>
-
+### func onNcXButtonDblClk\(EvNcXMouse\)
 ```cj
 func onNcXButtonDblClk(e: EvNcXMouse): Unit
 ```
@@ -1991,8 +1832,7 @@ func onNcXButtonDblClk(e: EvNcXMouse): Unit
 |---|---|---|
 |e|EvNcXMouse||
 
-<h3 id="func-onncxbuttondownevncxmouse">func onNcXButtonDown(EvNcXMouse)</h3>
-
+### func onNcXButtonDown\(EvNcXMouse\)
 ```cj
 func onNcXButtonDown(e: EvNcXMouse): Unit
 ```
@@ -2004,8 +1844,7 @@ func onNcXButtonDown(e: EvNcXMouse): Unit
 |---|---|---|
 |e|EvNcXMouse||
 
-<h3 id="func-onncxbuttonupevncxmouse">func onNcXButtonUp(EvNcXMouse)</h3>
-
+### func onNcXButtonUp\(EvNcXMouse\)
 ```cj
 func onNcXButtonUp(e: EvNcXMouse): Unit
 ```
@@ -2017,8 +1856,7 @@ func onNcXButtonUp(e: EvNcXMouse): Unit
 |---|---|---|
 |e|EvNcXMouse||
 
-<h3 id="func-onnextdlgctlevnextdlgctl">func onNextDlgCtl(EvNextDlgCtl)</h3>
-
+### func onNextDlgCtl\(EvNextDlgCtl\)
 ```cj
 func onNextDlgCtl(e: EvNextDlgCtl): Unit
 ```
@@ -2030,8 +1868,7 @@ func onNextDlgCtl(e: EvNextDlgCtl): Unit
 |---|---|---|
 |e|EvNextDlgCtl||
 
-<h3 id="func-onnextmenuevnextmenu">func onNextMenu(EvNextMenu)</h3>
-
+### func onNextMenu\(EvNextMenu\)
 ```cj
 func onNextMenu(e: EvNextMenu): Unit
 ```
@@ -2043,8 +1880,7 @@ func onNextMenu(e: EvNextMenu): Unit
 |---|---|---|
 |e|EvNextMenu||
 
-<h3 id="func-onnotifyformatevnotifyformat">func onNotifyFormat(EvNotifyFormat)</h3>
-
+### func onNotifyFormat\(EvNotifyFormat\)
 ```cj
 func onNotifyFormat(e: EvNotifyFormat): EmNotifyRtv
 ```
@@ -2056,8 +1892,7 @@ func onNotifyFormat(e: EvNotifyFormat): EmNotifyRtv
 |---|---|---|
 |e|EvNotifyFormat||
 
-<h3 id="func-onnotifyevcore">func onNotify(EvCore)</h3>
-
+### func onNotify\(EvCore\)
 ```cj
 func onNotify(e: EvCore): Int64
 ```
@@ -2069,8 +1904,7 @@ func onNotify(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpaintclipboardevpaintclipboard">func onPaintClipboard(EvPaintClipboard)</h3>
-
+### func onPaintClipboard\(EvPaintClipboard\)
 ```cj
 func onPaintClipboard(e: EvPaintClipboard): Unit
 ```
@@ -2082,8 +1916,7 @@ func onPaintClipboard(e: EvPaintClipboard): Unit
 |---|---|---|
 |e|EvPaintClipboard||
 
-<h3 id="func-onpallettechangedevpallette">func onPalletteChanged(EvPallette)</h3>
-
+### func onPalletteChanged\(EvPallette\)
 ```cj
 func onPalletteChanged(e: EvPallette): Unit
 ```
@@ -2095,8 +1928,7 @@ func onPalletteChanged(e: EvPallette): Unit
 |---|---|---|
 |e|EvPallette||
 
-<h3 id="func-onpalletteischangingevpallette">func onPalletteIsChanging(EvPallette)</h3>
-
+### func onPalletteIsChanging\(EvPallette\)
 ```cj
 func onPalletteIsChanging(e: EvPallette): Unit
 ```
@@ -2108,8 +1940,7 @@ func onPalletteIsChanging(e: EvPallette): Unit
 |---|---|---|
 |e|EvPallette||
 
-<h3 id="func-onparentnotifyevparentnotify">func onParentNotify(EvParentNotify)</h3>
-
+### func onParentNotify\(EvParentNotify\)
 ```cj
 func onParentNotify(e: EvParentNotify): Unit
 ```
@@ -2121,8 +1952,7 @@ func onParentNotify(e: EvParentNotify): Unit
 |---|---|---|
 |e|EvParentNotify||
 
-<h3 id="func-onpasteevcore">func onPaste(EvCore)</h3>
-
+### func onPaste\(EvCore\)
 ```cj
 func onPaste(e: EvCore): Unit
 ```
@@ -2134,8 +1964,7 @@ func onPaste(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointeractivateevpointeractivate">func onPointerActivate(EvPointerActivate)</h3>
-
+### func onPointerActivate\(EvPointerActivate\)
 ```cj
 func onPointerActivate(e: EvPointerActivate): EmPointerActivate
 ```
@@ -2147,8 +1976,7 @@ func onPointerActivate(e: EvPointerActivate): EmPointerActivate
 |---|---|---|
 |e|EvPointerActivate||
 
-<h3 id="func-onpointercapturechangedevpointercapturechanged">func onPointerCaptureChanged(EvPointerCaptureChanged)</h3>
-
+### func onPointerCaptureChanged\(EvPointerCaptureChanged\)
 ```cj
 func onPointerCaptureChanged(e: EvPointerCaptureChanged): Unit
 ```
@@ -2160,8 +1988,7 @@ func onPointerCaptureChanged(e: EvPointerCaptureChanged): Unit
 |---|---|---|
 |e|EvPointerCaptureChanged||
 
-<h3 id="func-onpointerdevicechangeevcore">func onPointerDeviceChange(EvCore)</h3>
-
+### func onPointerDeviceChange\(EvCore\)
 ```cj
 func onPointerDeviceChange(e: EvCore): Unit
 ```
@@ -2173,8 +2000,7 @@ func onPointerDeviceChange(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerdeviceinrangeevcore">func onPointerDeviceInRange(EvCore)</h3>
-
+### func onPointerDeviceInRange\(EvCore\)
 ```cj
 func onPointerDeviceInRange(e: EvCore): Unit
 ```
@@ -2186,8 +2012,7 @@ func onPointerDeviceInRange(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerdeviceoutofrangeevcore">func onPointerDeviceOutOfRange(EvCore)</h3>
-
+### func onPointerDeviceOutOfRange\(EvCore\)
 ```cj
 func onPointerDeviceOutOfRange(e: EvCore): Unit
 ```
@@ -2199,8 +2024,7 @@ func onPointerDeviceOutOfRange(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerdownevpointer">func onPointerDown(EvPointer)</h3>
-
+### func onPointerDown\(EvPointer\)
 ```cj
 func onPointerDown(e: EvPointer): Unit
 ```
@@ -2212,8 +2036,7 @@ func onPointerDown(e: EvPointer): Unit
 |---|---|---|
 |e|EvPointer||
 
-<h3 id="func-onpointerenterevpointer">func onPointerEnter(EvPointer)</h3>
-
+### func onPointerEnter\(EvPointer\)
 ```cj
 func onPointerEnter(e: EvPointer): Unit
 ```
@@ -2225,8 +2048,7 @@ func onPointerEnter(e: EvPointer): Unit
 |---|---|---|
 |e|EvPointer||
 
-<h3 id="func-onpointerhwheelevpointerwheel">func onPointerHWheel(EvPointerWheel)</h3>
-
+### func onPointerHWheel\(EvPointerWheel\)
 ```cj
 func onPointerHWheel(e: EvPointerWheel): Unit
 ```
@@ -2238,8 +2060,7 @@ func onPointerHWheel(e: EvPointerWheel): Unit
 |---|---|---|
 |e|EvPointerWheel||
 
-<h3 id="func-onpointerhittestevcore">func onPointerHitTest(EvCore)</h3>
-
+### func onPointerHitTest\(EvCore\)
 ```cj
 func onPointerHitTest(e: EvCore): Unit
 ```
@@ -2251,8 +2072,7 @@ func onPointerHitTest(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerleaveevpointer">func onPointerLeave(EvPointer)</h3>
-
+### func onPointerLeave\(EvPointer\)
 ```cj
 func onPointerLeave(e: EvPointer): Unit
 ```
@@ -2264,8 +2084,7 @@ func onPointerLeave(e: EvPointer): Unit
 |---|---|---|
 |e|EvPointer||
 
-<h3 id="func-onpointerroutedawayevcore">func onPointerRoutedAway(EvCore)</h3>
-
+### func onPointerRoutedAway\(EvCore\)
 ```cj
 func onPointerRoutedAway(e: EvCore): Unit
 ```
@@ -2277,8 +2096,7 @@ func onPointerRoutedAway(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerroutedreleasedevcore">func onPointerRoutedReleased(EvCore)</h3>
-
+### func onPointerRoutedReleased\(EvCore\)
 ```cj
 func onPointerRoutedReleased(e: EvCore): Unit
 ```
@@ -2290,8 +2108,7 @@ func onPointerRoutedReleased(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerroutedtoevcore">func onPointerRoutedTo(EvCore)</h3>
-
+### func onPointerRoutedTo\(EvCore\)
 ```cj
 func onPointerRoutedTo(e: EvCore): Unit
 ```
@@ -2303,8 +2120,7 @@ func onPointerRoutedTo(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onpointerupevpointer">func onPointerUp(EvPointer)</h3>
-
+### func onPointerUp\(EvPointer\)
 ```cj
 func onPointerUp(e: EvPointer): Unit
 ```
@@ -2316,8 +2132,7 @@ func onPointerUp(e: EvPointer): Unit
 |---|---|---|
 |e|EvPointer||
 
-<h3 id="func-onpointerupdateevpointer">func onPointerUpdate(EvPointer)</h3>
-
+### func onPointerUpdate\(EvPointer\)
 ```cj
 func onPointerUpdate(e: EvPointer): Unit
 ```
@@ -2329,8 +2144,7 @@ func onPointerUpdate(e: EvPointer): Unit
 |---|---|---|
 |e|EvPointer||
 
-<h3 id="func-onpointerwheelevpointerwheel">func onPointerWheel(EvPointerWheel)</h3>
-
+### func onPointerWheel\(EvPointerWheel\)
 ```cj
 func onPointerWheel(e: EvPointerWheel): Unit
 ```
@@ -2342,8 +2156,7 @@ func onPointerWheel(e: EvPointerWheel): Unit
 |---|---|---|
 |e|EvPointerWheel||
 
-<h3 id="func-onpowerbroadcastevpowerbroadcast">func onPowerBroadcast(EvPowerBroadcast)</h3>
-
+### func onPowerBroadcast\(EvPowerBroadcast\)
 ```cj
 func onPowerBroadcast(e: EvPowerBroadcast): Unit
 ```
@@ -2355,8 +2168,7 @@ func onPowerBroadcast(e: EvPowerBroadcast): Unit
 |---|---|---|
 |e|EvPowerBroadcast||
 
-<h3 id="func-onprintclientevprint">func onPrintClient(EvPrint)</h3>
-
+### func onPrintClient\(EvPrint\)
 ```cj
 func onPrintClient(e: EvPrint): Unit
 ```
@@ -2368,8 +2180,7 @@ func onPrintClient(e: EvPrint): Unit
 |---|---|---|
 |e|EvPrint||
 
-<h3 id="func-onprintevprint">func onPrint(EvPrint)</h3>
-
+### func onPrint\(EvPrint\)
 ```cj
 func onPrint(e: EvPrint): Unit
 ```
@@ -2381,8 +2192,7 @@ func onPrint(e: EvPrint): Unit
 |---|---|---|
 |e|EvPrint||
 
-<h3 id="func-onquerydragiconevcore">func onQueryDragIcon(EvCore)</h3>
-
+### func onQueryDragIcon\(EvCore\)
 ```cj
 func onQueryDragIcon(e: EvCore): CPointer < Unit >
 ```
@@ -2399,8 +2209,7 @@ func onQueryDragIcon(e: EvCore): CPointer < Unit >
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onqueryendsessionevqueryendsession">func onQueryEndSession(EvQueryEndSession)</h3>
-
+### func onQueryEndSession\(EvQueryEndSession\)
 ```cj
 func onQueryEndSession(e: EvQueryEndSession): Bool
 ```
@@ -2412,8 +2221,7 @@ func onQueryEndSession(e: EvQueryEndSession): Bool
 |---|---|---|
 |e|EvQueryEndSession||
 
-<h3 id="func-onquerynewpaletteevcore">func onQueryNewPalette(EvCore)</h3>
-
+### func onQueryNewPalette\(EvCore\)
 ```cj
 func onQueryNewPalette(e: EvCore): Bool
 ```
@@ -2425,8 +2233,7 @@ func onQueryNewPalette(e: EvCore): Bool
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onqueryopenevcore">func onQueryOpen(EvCore)</h3>
-
+### func onQueryOpen\(EvCore\)
 ```cj
 func onQueryOpen(e: EvCore): Bool
 ```
@@ -2438,8 +2245,7 @@ func onQueryOpen(e: EvCore): Bool
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onqueryuistateevcore">func onQueryUIState(EvCore)</h3>
-
+### func onQueryUIState\(EvCore\)
 ```cj
 func onQueryUIState(e: EvCore): Int64
 ```
@@ -2456,8 +2262,7 @@ UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。</p>
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onqueuesyncevcore">func onQueueSync(EvCore)</h3>
-
+### func onQueueSync\(EvCore\)
 ```cj
 func onQueueSync(e: EvCore): Unit
 ```
@@ -2469,8 +2274,7 @@ func onQueueSync(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onrbuttondblclkevmouse">func onRButtonDblClk(EvMouse)</h3>
-
+### func onRButtonDblClk\(EvMouse\)
 ```cj
 func onRButtonDblClk(e: EvMouse): Unit
 ```
@@ -2482,8 +2286,7 @@ func onRButtonDblClk(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onrbuttondownevmouse">func onRButtonDown(EvMouse)</h3>
-
+### func onRButtonDown\(EvMouse\)
 ```cj
 func onRButtonDown(e: EvMouse): Unit
 ```
@@ -2495,8 +2298,7 @@ func onRButtonDown(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onrbuttonupevmouse">func onRButtonUp(EvMouse)</h3>
-
+### func onRButtonUp\(EvMouse\)
 ```cj
 func onRButtonUp(e: EvMouse): Unit
 ```
@@ -2508,8 +2310,7 @@ func onRButtonUp(e: EvMouse): Unit
 |---|---|---|
 |e|EvMouse||
 
-<h3 id="func-onrenderallformatsevcore">func onRenderAllFormats(EvCore)</h3>
-
+### func onRenderAllFormats\(EvCore\)
 ```cj
 func onRenderAllFormats(e: EvCore): Unit
 ```
@@ -2521,8 +2322,7 @@ func onRenderAllFormats(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onrenderformatevrenderformat">func onRenderFormat(EvRenderFormat)</h3>
-
+### func onRenderFormat\(EvRenderFormat\)
 ```cj
 func onRenderFormat(e: EvRenderFormat): Unit
 ```
@@ -2534,8 +2334,7 @@ func onRenderFormat(e: EvRenderFormat): Unit
 |---|---|---|
 |e|EvRenderFormat||
 
-<h3 id="func-onsetcursorevsetcursor">func onSetCursor(EvSetCursor)</h3>
-
+### func onSetCursor\(EvSetCursor\)
 ```cj
 func onSetCursor(e: EvSetCursor): Unit
 ```
@@ -2547,8 +2346,7 @@ func onSetCursor(e: EvSetCursor): Unit
 |---|---|---|
 |e|EvSetCursor||
 
-<h3 id="func-onsetfocusevsetfocus">func onSetFocus(EvSetFocus)</h3>
-
+### func onSetFocus\(EvSetFocus\)
 ```cj
 func onSetFocus(e: EvSetFocus): Unit
 ```
@@ -2560,8 +2358,7 @@ func onSetFocus(e: EvSetFocus): Unit
 |---|---|---|
 |e|EvSetFocus||
 
-<h3 id="func-onsetfontevsetfont">func onSetFont(EvSetFont)</h3>
-
+### func onSetFont\(EvSetFont\)
 ```cj
 func onSetFont(e: EvSetFont): Unit
 ```
@@ -2573,8 +2370,7 @@ func onSetFont(e: EvSetFont): Unit
 |---|---|---|
 |e|EvSetFont||
 
-<h3 id="func-onsethotkeyevsethotkey">func onSetHotKey(EvSetHotKey)</h3>
-
+### func onSetHotKey\(EvSetHotKey\)
 ```cj
 func onSetHotKey(e: EvSetHotKey): Int64
 ```
@@ -2591,8 +2387,7 @@ func onSetHotKey(e: EvSetHotKey): Int64
 |---|---|---|
 |e|EvSetHotKey||
 
-<h3 id="func-onseticonevseticon">func onSetIcon(EvSetIcon)</h3>
-
+### func onSetIcon\(EvSetIcon\)
 ```cj
 func onSetIcon(e: EvSetIcon): CPointer < Unit >
 ```
@@ -2604,8 +2399,7 @@ func onSetIcon(e: EvSetIcon): CPointer < Unit >
 |---|---|---|
 |e|EvSetIcon||
 
-<h3 id="func-onsetredrawevsetredraw">func onSetRedraw(EvSetRedraw)</h3>
-
+### func onSetRedraw\(EvSetRedraw\)
 ```cj
 func onSetRedraw(e: EvSetRedraw): Unit
 ```
@@ -2617,8 +2411,7 @@ func onSetRedraw(e: EvSetRedraw): Unit
 |---|---|---|
 |e|EvSetRedraw||
 
-<h3 id="func-onsettextevsettext">func onSetText(EvSetText)</h3>
-
+### func onSetText\(EvSetText\)
 ```cj
 func onSetText(e: EvSetText): Bool
 ```
@@ -2630,8 +2423,7 @@ func onSetText(e: EvSetText): Bool
 |---|---|---|
 |e|EvSetText||
 
-<h3 id="func-onsettingchangeevsettingchange">func onSettingChange(EvSettingChange)</h3>
-
+### func onSettingChange\(EvSettingChange\)
 ```cj
 func onSettingChange(e: EvSettingChange): Unit
 ```
@@ -2643,8 +2435,7 @@ func onSettingChange(e: EvSettingChange): Unit
 |---|---|---|
 |e|EvSettingChange||
 
-<h3 id="func-onshowwindowevshow">func onShowWindow(EvShow)</h3>
-
+### func onShowWindow\(EvShow\)
 ```cj
 func onShowWindow(e: EvShow): Unit
 ```
@@ -2656,8 +2447,7 @@ func onShowWindow(e: EvShow): Unit
 |---|---|---|
 |e|EvShow||
 
-<h3 id="func-onsizeclipboardevsizeclipboard">func onSizeClipboard(EvSizeClipboard)</h3>
-
+### func onSizeClipboard\(EvSizeClipboard\)
 ```cj
 func onSizeClipboard(e: EvSizeClipboard): Unit
 ```
@@ -2669,8 +2459,7 @@ func onSizeClipboard(e: EvSizeClipboard): Unit
 |---|---|---|
 |e|EvSizeClipboard||
 
-<h3 id="func-onsizeevsize">func onSize(EvSize)</h3>
-
+### func onSize\(EvSize\)
 ```cj
 func onSize(e: EvSize): Unit
 ```
@@ -2682,8 +2471,7 @@ func onSize(e: EvSize): Unit
 |---|---|---|
 |e|EvSize||
 
-<h3 id="func-onsizingevsizing">func onSizing(EvSizing)</h3>
-
+### func onSizing\(EvSizing\)
 ```cj
 func onSizing(e: EvSizing): Unit
 ```
@@ -2695,8 +2483,7 @@ func onSizing(e: EvSizing): Unit
 |---|---|---|
 |e|EvSizing||
 
-<h3 id="func-onstylechangedevstylechange">func onStyleChanged(EvStyleChange)</h3>
-
+### func onStyleChanged\(EvStyleChange\)
 ```cj
 func onStyleChanged(e: EvStyleChange): Unit
 ```
@@ -2708,8 +2495,7 @@ func onStyleChanged(e: EvStyleChange): Unit
 |---|---|---|
 |e|EvStyleChange||
 
-<h3 id="func-onstylechangingevstylechange">func onStyleChanging(EvStyleChange)</h3>
-
+### func onStyleChanging\(EvStyleChange\)
 ```cj
 func onStyleChanging(e: EvStyleChange): Unit
 ```
@@ -2721,8 +2507,7 @@ func onStyleChanging(e: EvStyleChange): Unit
 |---|---|---|
 |e|EvStyleChange||
 
-<h3 id="func-onsyncpaintevcore">func onSyncPaint(EvCore)</h3>
-
+### func onSyncPaint\(EvCore\)
 ```cj
 func onSyncPaint(e: EvCore): Int64
 ```
@@ -2734,8 +2519,7 @@ func onSyncPaint(e: EvCore): Int64
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onsyscharevchar">func onSysChar(EvChar)</h3>
-
+### func onSysChar\(EvChar\)
 ```cj
 func onSysChar(e: EvChar): Unit
 ```
@@ -2747,8 +2531,7 @@ func onSysChar(e: EvChar): Unit
 |---|---|---|
 |e|EvChar||
 
-<h3 id="func-onsyscolorchangeevcore">func onSysColorChange(EvCore)</h3>
-
+### func onSysColorChange\(EvCore\)
 ```cj
 func onSysColorChange(e: EvCore): Unit
 ```
@@ -2760,8 +2543,7 @@ func onSysColorChange(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onsyscommandevsyscommand">func onSysCommand(EvSysCommand)</h3>
-
+### func onSysCommand\(EvSysCommand\)
 ```cj
 func onSysCommand(e: EvSysCommand): Int64
 ```
@@ -2773,8 +2555,7 @@ func onSysCommand(e: EvSysCommand): Int64
 |---|---|---|
 |e|EvSysCommand||
 
-<h3 id="func-onsysdeadcharevchar">func onSysDeadChar(EvChar)</h3>
-
+### func onSysDeadChar\(EvChar\)
 ```cj
 func onSysDeadChar(e: EvChar): Unit
 ```
@@ -2786,8 +2567,7 @@ func onSysDeadChar(e: EvChar): Unit
 |---|---|---|
 |e|EvChar||
 
-<h3 id="func-onsyskeydownevkey">func onSysKeyDown(EvKey)</h3>
-
+### func onSysKeyDown\(EvKey\)
 ```cj
 func onSysKeyDown(e: EvKey): Unit
 ```
@@ -2799,8 +2579,7 @@ func onSysKeyDown(e: EvKey): Unit
 |---|---|---|
 |e|EvKey||
 
-<h3 id="func-onsyskeyupevkey">func onSysKeyUp(EvKey)</h3>
-
+### func onSysKeyUp\(EvKey\)
 ```cj
 func onSysKeyUp(e: EvKey): Unit
 ```
@@ -2812,8 +2591,7 @@ func onSysKeyUp(e: EvKey): Unit
 |---|---|---|
 |e|EvKey||
 
-<h3 id="func-ontcardevtcard">func onTCard(EvTCard)</h3>
-
+### func onTCard\(EvTCard\)
 ```cj
 func onTCard(e: EvTCard): Unit
 ```
@@ -2825,8 +2603,7 @@ func onTCard(e: EvTCard): Unit
 |---|---|---|
 |e|EvTCard||
 
-<h3 id="func-onthemechangedevcore">func onThemeChanged(EvCore)</h3>
-
+### func onThemeChanged\(EvCore\)
 ```cj
 func onThemeChanged(e: EvCore): Unit
 ```
@@ -2838,8 +2615,7 @@ func onThemeChanged(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ontimechangeevcore">func onTimeChange(EvCore)</h3>
-
+### func onTimeChange\(EvCore\)
 ```cj
 func onTimeChange(e: EvCore): Unit
 ```
@@ -2851,8 +2627,7 @@ func onTimeChange(e: EvCore): Unit
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-ontimerevtimer">func onTimer(EvTimer)</h3>
-
+### func onTimer\(EvTimer\)
 ```cj
 func onTimer(e: EvTimer): Unit
 ```
@@ -2864,8 +2639,7 @@ func onTimer(e: EvTimer): Unit
 |---|---|---|
 |e|EvTimer||
 
-<h3 id="func-ontouchhittestingevtouchhittesting">func onTouchHitTesting(EvTouchHitTesting)</h3>
-
+### func onTouchHitTesting\(EvTouchHitTesting\)
 ```cj
 func onTouchHitTesting(e: EvTouchHitTesting): Int64
 ```
@@ -2877,8 +2651,7 @@ func onTouchHitTesting(e: EvTouchHitTesting): Int64
 |---|---|---|
 |e|EvTouchHitTesting||
 
-<h3 id="func-ontouchevtouch">func onTouch(EvTouch)</h3>
-
+### func onTouch\(EvTouch\)
 ```cj
 func onTouch(e: EvTouch): Unit
 ```
@@ -2890,8 +2663,7 @@ func onTouch(e: EvTouch): Unit
 |---|---|---|
 |e|EvTouch||
 
-<h3 id="func-onundoevcore">func onUnDo(EvCore)</h3>
-
+### func onUnDo\(EvCore\)
 ```cj
 func onUnDo(e: EvCore): Bool
 ```
@@ -2903,8 +2675,7 @@ func onUnDo(e: EvCore): Bool
 |---|---|---|
 |e|EvCore||
 
-<h3 id="func-onuninitmenupopupevuninitmenupopup">func onUnInitMenuPopup(EvUnInitMenuPopup)</h3>
-
+### func onUnInitMenuPopup\(EvUnInitMenuPopup\)
 ```cj
 func onUnInitMenuPopup(e: EvUnInitMenuPopup): Unit
 ```
@@ -2916,8 +2687,7 @@ func onUnInitMenuPopup(e: EvUnInitMenuPopup): Unit
 |---|---|---|
 |e|EvUnInitMenuPopup||
 
-<h3 id="func-onunicharevchar">func onUniChar(EvChar)</h3>
-
+### func onUniChar\(EvChar\)
 ```cj
 func onUniChar(e: EvChar): Unit
 ```
@@ -2929,8 +2699,7 @@ Unicode字符输入 UTF-32
 |---|---|---|
 |e|EvChar||
 
-<h3 id="func-onupdateuistateevuistate">func onUpdateUIState(EvUIState)</h3>
-
+### func onUpdateUIState\(EvUIState\)
 ```cj
 func onUpdateUIState(e: EvUIState): Unit
 ```
@@ -2942,8 +2711,7 @@ func onUpdateUIState(e: EvUIState): Unit
 |---|---|---|
 |e|EvUIState||
 
-<h3 id="func-onvkeytoitemevvkeytoitem">func onVKeyToItem(EvVKeyToItem)</h3>
-
+### func onVKeyToItem\(EvVKeyToItem\)
 ```cj
 func onVKeyToItem(e: EvVKeyToItem): Int64
 ```
@@ -2959,8 +2727,7 @@ func onVKeyToItem(e: EvVKeyToItem): Int64
 |---|---|---|
 |e|EvVKeyToItem||
 
-<h3 id="func-onvscrollclipboardevscrollclipboard">func onVScrollClipboard(EvScrollClipboard)</h3>
-
+### func onVScrollClipboard\(EvScrollClipboard\)
 ```cj
 func onVScrollClipboard(e: EvScrollClipboard): Unit
 ```
@@ -2972,8 +2739,7 @@ func onVScrollClipboard(e: EvScrollClipboard): Unit
 |---|---|---|
 |e|EvScrollClipboard||
 
-<h3 id="func-onvscrollevscroll">func onVScroll(EvScroll)</h3>
-
+### func onVScroll\(EvScroll\)
 ```cj
 func onVScroll(e: EvScroll): Unit
 ```
@@ -2985,8 +2751,7 @@ func onVScroll(e: EvScroll): Unit
 |---|---|---|
 |e|EvScroll||
 
-<h3 id="func-onwindowposchangedevwindowposchange">func onWindowPosChanged(EvWindowPosChange)</h3>
-
+### func onWindowPosChanged\(EvWindowPosChange\)
 ```cj
 func onWindowPosChanged(e: EvWindowPosChange): Unit
 ```
@@ -2998,8 +2763,7 @@ func onWindowPosChanged(e: EvWindowPosChange): Unit
 |---|---|---|
 |e|EvWindowPosChange||
 
-<h3 id="func-onwindowposchangingevwindowposchange">func onWindowPosChanging(EvWindowPosChange)</h3>
-
+### func onWindowPosChanging\(EvWindowPosChange\)
 ```cj
 func onWindowPosChanging(e: EvWindowPosChange): Unit
 ```
@@ -3011,8 +2775,7 @@ func onWindowPosChanging(e: EvWindowPosChange): Unit
 |---|---|---|
 |e|EvWindowPosChange||
 
-<h3 id="func-onwtssessionchangeevwtssessionchange">func onWtsSessionChange(EvWtsSessionChange)</h3>
-
+### func onWtsSessionChange\(EvWtsSessionChange\)
 ```cj
 func onWtsSessionChange(e: EvWtsSessionChange): Unit
 ```
@@ -3024,8 +2787,7 @@ func onWtsSessionChange(e: EvWtsSessionChange): Unit
 |---|---|---|
 |e|EvWtsSessionChange||
 
-<h3 id="func-onxbuttondblclkevxmouse">func onXButtonDblClk(EvXMouse)</h3>
-
+### func onXButtonDblClk\(EvXMouse\)
 ```cj
 func onXButtonDblClk(e: EvXMouse): Unit
 ```
@@ -3037,8 +2799,7 @@ func onXButtonDblClk(e: EvXMouse): Unit
 |---|---|---|
 |e|EvXMouse||
 
-<h3 id="func-onxbuttondownevxmouse">func onXButtonDown(EvXMouse)</h3>
-
+### func onXButtonDown\(EvXMouse\)
 ```cj
 func onXButtonDown(e: EvXMouse): Unit
 ```
@@ -3050,8 +2811,7 @@ func onXButtonDown(e: EvXMouse): Unit
 |---|---|---|
 |e|EvXMouse||
 
-<h3 id="func-onxbuttonupevxmouse">func onXButtonUp(EvXMouse)</h3>
-
+### func onXButtonUp\(EvXMouse\)
 ```cj
 func onXButtonUp(e: EvXMouse): Unit
 ```

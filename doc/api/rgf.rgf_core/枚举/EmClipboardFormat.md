@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emclipboardformat">enum EmClipboardFormat</h2>
-
+## enum EmClipboardFormat
 ```cj
 public enum EmClipboardFormat
 ```
 剪贴板内容类型
-<h3 id="func-=emclipboardformat">func !=(EmClipboardFormat)</h3>
 
+### func \!\=\(EmClipboardFormat\)
 ```cj
 public operator func !=(right: EmClipboardFormat): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmClipboardFormat): Bool
 |---|---|---|
 |right|EmClipboardFormat||
 
-<h3 id="func-==emclipboardformat">func ==(EmClipboardFormat)</h3>
-
+### func \=\=\(EmClipboardFormat\)
 ```cj
 public operator func ==(right: EmClipboardFormat): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmClipboardFormat): Bool
 |---|---|---|
 |right|EmClipboardFormat||
 
-<h3 id="func-e2numemclipboardformat">func e2Num(EmClipboardFormat)</h3>
-
+### func e2Num\(EmClipboardFormat\)
 ```cj
 public const static func e2Num(tk: EmClipboardFormat): UInt16
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmClipboardFormat): UInt16
 |---|---|---|
 |tk|EmClipboardFormat||
 
-<h3 id="func-num2euint16">func num2e(UInt16)</h3>
-
+### func num2e\(UInt16\)
 ```cj
 public const static func num2e(num: UInt16): EmClipboardFormat
 ```
@@ -58,165 +53,165 @@ public const static func num2e(num: UInt16): EmClipboardFormat
 |---|---|---|
 |num|UInt16||
 
-<h3 id="bitmap">Bitmap</h3>
-
+### Bitmap
 ```cj
 Bitmap
 ```
 
-<h3 id="dibv5">DibV5</h3>
 
+### DibV5
 ```cj
 DibV5
 ```
 
-<h3 id="dib">Dib</h3>
 
+### Dib
 ```cj
 Dib
 ```
 
-<h3 id="dif">Dif</h3>
 
+### Dif
 ```cj
 Dif
 ```
 
-<h3 id="dspbitmap">DspBitmap</h3>
 
+### DspBitmap
 ```cj
 DspBitmap
 ```
 
-<h3 id="dspenhmetafile">DspEnhMetafile</h3>
 
+### DspEnhMetafile
 ```cj
 DspEnhMetafile
 ```
 
-<h3 id="dspmetafilepict">DspMetafilePict</h3>
 
+### DspMetafilePict
 ```cj
 DspMetafilePict
 ```
 
-<h3 id="dsptext">DspText</h3>
 
+### DspText
 ```cj
 DspText
 ```
 
-<h3 id="enhmetafile">EnhMetafile</h3>
 
+### EnhMetafile
 ```cj
 EnhMetafile
 ```
 
-<h3 id="gdiobjfirst">GdiObjFirst</h3>
 
+### GdiObjFirst
 ```cj
 GdiObjFirst
 ```
 
-<h3 id="gdiobjlast">GdiObjLast</h3>
 
+### GdiObjLast
 ```cj
 GdiObjLast
 ```
 
-<h3 id="hdrop">Hdrop</h3>
 
+### Hdrop
 ```cj
 Hdrop
 ```
 
-<h3 id="locale">Locale</h3>
 
+### Locale
 ```cj
 Locale
 ```
 
-<h3 id="metafilepict">MetafilePict</h3>
 
+### MetafilePict
 ```cj
 MetafilePict
 ```
 
-<h3 id="oemtext">OemText</h3>
 
+### OemText
 ```cj
 OemText
 ```
 
-<h3 id="ownerdisplay">OwnerDisplay</h3>
 
+### OwnerDisplay
 ```cj
 OwnerDisplay
 ```
 
-<h3 id="palette">Palette</h3>
 
+### Palette
 ```cj
 Palette
 ```
 
-<h3 id="pendata">PenData</h3>
 
+### PenData
 ```cj
 PenData
 ```
 
-<h3 id="privatefirst">PrivateFirst</h3>
 
+### PrivateFirst
 ```cj
 PrivateFirst
 ```
 
-<h3 id="privatelast">PrivateLast</h3>
 
+### PrivateLast
 ```cj
 PrivateLast
 ```
 
-<h3 id="riff">Riff</h3>
 
+### Riff
 ```cj
 Riff
 ```
 
-<h3 id="sylk">Sylk</h3>
 
+### Sylk
 ```cj
 Sylk
 ```
 
-<h3 id="text">Text</h3>
 
+### Text
 ```cj
 Text
 ```
 
-<h3 id="tiff">Tiff</h3>
 
+### Tiff
 ```cj
 Tiff
 ```
 
-<h3 id="unicodetext">UnicodeText</h3>
 
+### UnicodeText
 ```cj
 UnicodeText
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
 
-<h3 id="wave">Wave</h3>
 
+### Wave
 ```cj
 Wave
 ```
+
 

@@ -1,15 +1,14 @@
 # 结构体
-
-<h2 id="struct-iunknown">struct IUnknown</h2>
-
+## struct IUnknown
 ```cj
 @C
 public struct IUnknown
 ```
 
-<h3 id="var-lpvtbl">var lpVtbl</h3>
 
+### var lpVtbl
 ```cj
 public var lpVtbl: CPointer < Unit >= CPointer < Unit >()
 ```
+
 

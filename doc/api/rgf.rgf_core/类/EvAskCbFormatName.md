@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evaskcbformatname">class EvAskCbFormatName</h2>
-
+## class EvAskCbFormatName
 ```cj
 public open class EvAskCbFormatName <: EvCore
 ```
 询问剪贴板格式名 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,16 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="func-postprocess">func postProcess()</h3>
-
+### func postProcess\(\)
 ```cj
 public func postProcess()
 ```
 
 
-<h3 id="var-name">var name</h3>
-
+### var name
 ```cj
 public var name: String
 ```
+
 

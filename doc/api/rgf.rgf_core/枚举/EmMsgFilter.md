@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emmsgfilter">enum EmMsgFilter</h2>
-
+## enum EmMsgFilter
 ```cj
 public enum EmMsgFilter
 ```
 消息过滤类型
-<h3 id="func-=emmsgfilter">func !=(EmMsgFilter)</h3>
 
+### func \!\=\(EmMsgFilter\)
 ```cj
 public operator func !=(right: EmMsgFilter): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmMsgFilter): Bool
 |---|---|---|
 |right|EmMsgFilter||
 
-<h3 id="func-==emmsgfilter">func ==(EmMsgFilter)</h3>
-
+### func \=\=\(EmMsgFilter\)
 ```cj
 public operator func ==(right: EmMsgFilter): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmMsgFilter): Bool
 |---|---|---|
 |right|EmMsgFilter||
 
-<h3 id="func-e2numemmsgfilter">func e2Num(EmMsgFilter)</h3>
-
+### func e2Num\(EmMsgFilter\)
 ```cj
 public const static func e2Num(tk: EmMsgFilter): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmMsgFilter): UInt8
 |---|---|---|
 |tk|EmMsgFilter||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmMsgFilter
 ```
@@ -58,33 +53,33 @@ public const static func num2e(num: UInt8): EmMsgFilter
 |---|---|---|
 |num|UInt8||
 
-<h3 id="dialogbox">DialogBox</h3>
-
+### DialogBox
 ```cj
 DialogBox
 ```
 
-<h3 id="menu">Menu</h3>
 
+### Menu
 ```cj
 Menu
 ```
 
-<h3 id="messagebox">MessageBox</h3>
 
+### MessageBox
 ```cj
 MessageBox
 ```
 
-<h3 id="nextwindow">NextWindow</h3>
 
+### NextWindow
 ```cj
 NextWindow
 ```
 
-<h3 id="scrollbar">ScrollBar</h3>
 
+### ScrollBar
 ```cj
 ScrollBar
 ```
+
 

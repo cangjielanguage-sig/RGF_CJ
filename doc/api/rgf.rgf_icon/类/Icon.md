@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-icon">class Icon</h2>
-
+## class Icon
 ```cj
 public open class Icon <: IObjLink
 ```
 基础小图标
-<h3 id="func-getint32">func get(Int32)</h3>
 
+### func get\(Int32\)
 ```cj
 public func get(vType: Int32): Option < Any >
 ```
@@ -25,8 +23,7 @@ public func get(vType: Int32): Option < Any >
 
 - 返回底层内部对象
 
-<h3 id="func-inithandleicontype">func init(HANDLE,IconType)</h3>
-
+### func init\(HANDLE\,IconType\)
 ```cj
 public init(handle: HANDLE, tp: IconType)
 ```
@@ -39,8 +36,7 @@ public init(handle: HANDLE, tp: IconType)
 |handle|HANDLE|图标句柄|
 |tp|IconType|类型|
 
-<h3 id="func-initstringicontype">func init(String,IconType)</h3>
-
+### func init\(String\,IconType\)
 ```cj
 public init(iconPath: String, tp: IconType)
 ```
@@ -53,15 +49,13 @@ public init(iconPath: String, tp: IconType)
 |iconPath|String|文件路径|
 |tp|IconType|类型|
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 创建空图标实例
 
-<h3 id="func-isvalid">func isValid()</h3>
-
+### func isValid\(\)
 ```cj
 public func isValid(): Bool
 ```
@@ -71,8 +65,7 @@ public func isValid(): Bool
 
 - 是否有效
 
-<h3 id="func-loadstringicontype">func load(String,IconType)</h3>
-
+### func load\(String\,IconType\)
 ```cj
 public func load(iconPath: String, tp: IconType): Bool
 ```
@@ -89,8 +82,7 @@ public func load(iconPath: String, tp: IconType): Bool
 
 - 是否成功
 
-<h3 id="func-release">func release()</h3>
-
+### func release\(\)
 ```cj
 public func release(): Bool
 ```
@@ -100,8 +92,7 @@ public func release(): Bool
 
 - 是否释放成功
 
-<h3 id="func-setcursor">func setCursor()</h3>
-
+### func setCursor\(\)
 ```cj
 public func setCursor(): Option < Icon >
 ```
@@ -111,8 +102,7 @@ public func setCursor(): Option < Icon >
 
 - 旧光标句柄
 
-<h3 id="func-setwiniconrgfhwnd">func setWinIcon(RgfHwnd)</h3>
-
+### func setWinIcon\(RgfHwnd\)
 ```cj
 public func setWinIcon(hWnd: RgfHwnd): Bool
 ```
@@ -128,8 +118,7 @@ public func setWinIcon(hWnd: RgfHwnd): Bool
 
 - 是否成功
 
-<h3 id="func-setwiniconwincore">func setWinIcon(WinCore)</h3>
-
+### func setWinIcon\(WinCore\)
 ```cj
 public func setWinIcon(win: WinCore): Bool
 ```
@@ -145,8 +134,7 @@ public func setWinIcon(win: WinCore): Bool
 
 - 是否成功
 
-<h3 id="func-setwiniconiwinmethod">func setWinIcon(IWinMethod)</h3>
-
+### func setWinIcon\(IWinMethod\)
 ```cj
 public func setWinIcon(win: IWinMethod): Bool
 ```
@@ -162,8 +150,7 @@ public func setWinIcon(win: IWinMethod): Bool
 
 - 是否成功
 
-<h3 id="func-setanyint32">func set(Any,Int32)</h3>
-
+### func set\(Any\,Int32\)
 ```cj
 public func set(vAny: Any, vType: Int32): Bool
 ```

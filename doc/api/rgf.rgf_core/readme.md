@@ -2,7 +2,7 @@
 
 ## API列表
 
-## 函数
+### 函数
 |  名称   | 描述  |
 |  ----  | ----  |
 |[rsCreateSysTimer(CFunc<(CPointer<Unit>,UInt8)->Unit>,CPointer<Unit>,UInt32,UInt32)](./函数.md#func-rscreatesystimercfunccpointerunituint8-unitcpointerunituint32uint32)|设置一个定时器|
@@ -42,7 +42,7 @@
 |[rwRegister(WinContext,String,UInt32,Int32)](./函数.md#func-rwregisterwincontextstringuint32int32)|RGF绘制库封装的窗口类注册方法|
 |[rwUnregister(WinContext)](./函数.md#func-rwunregisterwincontext)|RGF绘制库封装的窗口类注销方法|
 
-## 类
+### 类
 |  名称   | 描述  |
 |  ----  | ----  |
 |[BindSurface](./类/BindSurface.md#class-bindsurface)|绑定式渲染表面|
@@ -206,7 +206,7 @@
 |[WinContext](./类/WinContext.md#class-wincontext)|窗口上下文|
 |[WinCore](./类/WinCore.md#class-wincore)|RGF窗口核心|
 
-## 接口
+### 接口
 |  名称   | 描述  |
 |  ----  | ----  |
 |[IBindEvent](./接口/IBindEvent.md#interface-ibindevent)|事件绑定式分发接口|
@@ -218,13 +218,13 @@
 |[IRenderEvent](./接口/IRenderEvent.md#interface-irenderevent)|窗口渲染事件|
 |[IWinMethod](./接口/IWinMethod.md#interface-iwinmethod)|窗口常用方法接口|
 
-## 结构体
+### 结构体
 |  名称   | 描述  |
 |  ----  | ----  |
 |[ColorPct](./结构体/ColorPct.md#struct-colorpct)|颜色及百分比值|
 |[Context](./结构体/Context.md#struct-context)|技术上下文|
 
-## 枚举
+### 枚举
 |  名称   | 描述  |
 |  ----  | ----  |
 |[Antialias](./枚举/Antialias.md#enum-antialias)|抗锯齿模式|
@@ -282,14 +282,14 @@
 |[WinStyle](./枚举/WinStyle.md#enum-winstyle)|窗口风格|
 |[WordWrapping](./枚举/WordWrapping.md#enum-wordwrapping)|自动换行模式|
 
-## 类型别名
+### 类型别名
 |  名称   | 描述  |
 |  ----  | ----  |
 |[RgfHdc](./类型别名.md#type-rgfhdc)|设备上下文|
 |[RgfHwnd](./类型别名.md#type-rgfhwnd)|窗口句柄|
 |[RgfTimer](./类型别名.md#type-rgftimer)|Timer句柄|
 
-## 变量与常量
+### 变量与常量
 |  名称   | 描述  |
 |  ----  | ----  |
 |[rgfErrorArrLenOverflow](./变量与常量.md#const-rgferrorarrlenoverflow)|数组长度超出最大限额！|
@@ -311,7 +311,7 @@
 |[rgfWarningNote](./变量与常量.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
 |[rgfWarningNote](./变量与常量.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
 
-## 异常
+### 异常
 |  名称   | 描述  |
 |  ----  | ----  |
 |[WinException](./异常/WinException.md#class-winexception)|Win异常类（本异常为系统相关异常）|

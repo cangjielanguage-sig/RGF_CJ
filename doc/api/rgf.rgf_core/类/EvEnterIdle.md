@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-eventeridle">class EvEnterIdle</h2>
-
+## class EvEnterIdle
 ```cj
 public open class EvEnterIdle <: EvCore
 ```
 进入空闲状态 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-ftype">let fType</h3>
-
+### let fType
 ```cj
 public let fType: EmMsgFilter
 ```
 DialogBox 或 MessageBox
-<h3 id="let-hwnd">let hwnd</h3>
 
+### let hwnd
 ```cj
 public let hwnd: RgfHwnd
 ```
 进入空闲态的句柄
+

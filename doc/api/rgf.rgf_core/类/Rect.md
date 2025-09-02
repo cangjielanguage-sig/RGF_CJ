@@ -1,20 +1,17 @@
 # 类
-
-<h2 id="class-rect">class Rect</h2>
-
+## class Rect
 ```cj
 public class Rect <: ToString
 ```
 矩形值
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initlonglonglonglong">func init(LONG,LONG,LONG,LONG)</h3>
-
+### func init\(LONG\,LONG\,LONG\,LONG\)
 ```cj
 public init(l: LONG, t: LONG, r: LONG, b: LONG)
 ```
@@ -29,8 +26,7 @@ public init(l: LONG, t: LONG, r: LONG, b: LONG)
 |r|LONG||
 |b|LONG||
 
-<h3 id="func-initfrect">func init(FRect)</h3>
-
+### func init\(FRect\)
 ```cj
 public init(rect: FRect)
 ```
@@ -42,34 +38,33 @@ public init(rect: FRect)
 |---|---|---|
 |rect|FRect||
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override func toString(): String
 ```
 
 
-<h3 id="let-bottom">let bottom</h3>
-
+### let bottom
 ```cj
 public let bottom: LONG
 ```
 
-<h3 id="let-left">let left</h3>
 
+### let left
 ```cj
 public let left: LONG
 ```
 
-<h3 id="let-right">let right</h3>
 
+### let right
 ```cj
 public let right: LONG
 ```
 
-<h3 id="let-top">let top</h3>
 
+### let top
 ```cj
 public let top: LONG
 ```
+
 

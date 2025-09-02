@@ -1,15 +1,13 @@
 # 类
-
-<h2 id="class-strokestyle">class StrokeStyle</h2>
-
+## class StrokeStyle
 ```cj
 public open class StrokeStyle <: SfcSubObjBase
 ```
 笔划风格
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
-<h3 id="func-getdashcap">func getDashCap()</h3>
-
+### func getDashCap\(\)
 ```cj
 public func getDashCap(): CapStyle
 ```
@@ -23,8 +21,7 @@ public func getDashCap(): CapStyle
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getdashoffset">func getDashOffset()</h3>
-
+### func getDashOffset\(\)
 ```cj
 public func getDashOffset(): Float32
 ```
@@ -38,8 +35,7 @@ public func getDashOffset(): Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getdashstyle">func getDashStyle()</h3>
-
+### func getDashStyle\(\)
 ```cj
 public func getDashStyle(): DashStyle
 ```
@@ -53,8 +49,7 @@ public func getDashStyle(): DashStyle
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getdashescount">func getDashesCount()</h3>
-
+### func getDashesCount\(\)
 ```cj
 public func getDashesCount(): Int64
 ```
@@ -68,8 +63,7 @@ public func getDashesCount(): Int64
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getdashes">func getDashes()</h3>
-
+### func getDashes\(\)
 ```cj
 public func getDashes(): Array < Float32 >
 ```
@@ -83,8 +77,7 @@ public func getDashes(): Array < Float32 >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getendcap">func getEndCap()</h3>
-
+### func getEndCap\(\)
 ```cj
 public func getEndCap(): CapStyle
 ```
@@ -98,8 +91,7 @@ public func getEndCap(): CapStyle
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getlinejoin">func getLineJoin()</h3>
-
+### func getLineJoin\(\)
 ```cj
 public func getLineJoin(): LineJoin
 ```
@@ -113,8 +105,7 @@ public func getLineJoin(): LineJoin
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getmiterlimit">func getMiterLimit()</h3>
-
+### func getMiterLimit\(\)
 ```cj
 public func getMiterLimit(): Float32
 ```
@@ -128,8 +119,7 @@ public func getMiterLimit(): Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getstartcap">func getStartCap()</h3>
-
+### func getStartCap\(\)
 ```cj
 public func getStartCap(): CapStyle
 ```
@@ -143,15 +133,13 @@ public func getStartCap(): CapStyle
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 创建空画刷实例
 
-<h3 id="func-release">func release()</h3>
-
+### func release\(\)
 ```cj
 public override func release(): Bool
 ```

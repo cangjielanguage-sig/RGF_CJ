@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-eminputdevicechange">enum EmInputDeviceChange</h2>
-
+## enum EmInputDeviceChange
 ```cj
 public enum EmInputDeviceChange
 ```
 输入设备变更类型
-<h3 id="func-=eminputdevicechange">func !=(EmInputDeviceChange)</h3>
 
+### func \!\=\(EmInputDeviceChange\)
 ```cj
 public operator func !=(right: EmInputDeviceChange): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmInputDeviceChange): Bool
 |---|---|---|
 |right|EmInputDeviceChange||
 
-<h3 id="func-==eminputdevicechange">func ==(EmInputDeviceChange)</h3>
-
+### func \=\=\(EmInputDeviceChange\)
 ```cj
 public operator func ==(right: EmInputDeviceChange): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmInputDeviceChange): Bool
 |---|---|---|
 |right|EmInputDeviceChange||
 
-<h3 id="func-e2numeminputdevicechange">func e2Num(EmInputDeviceChange)</h3>
-
+### func e2Num\(EmInputDeviceChange\)
 ```cj
 public const static func e2Num(tk: EmInputDeviceChange): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmInputDeviceChange): UInt8
 |---|---|---|
 |tk|EmInputDeviceChange||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmInputDeviceChange
 ```
@@ -58,21 +53,21 @@ public const static func num2e(num: UInt8): EmInputDeviceChange
 |---|---|---|
 |num|UInt8||
 
-<h3 id="arrival">Arrival</h3>
-
+### Arrival
 ```cj
 Arrival
 ```
 
-<h3 id="removal">Removal</h3>
 
+### Removal
 ```cj
 Removal
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
+
 

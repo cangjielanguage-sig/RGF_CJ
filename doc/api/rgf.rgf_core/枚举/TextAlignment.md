@@ -1,32 +1,31 @@
 # 枚举
-
-<h2 id="enum-textalignment">enum TextAlignment</h2>
-
+## enum TextAlignment
 ```cj
 public enum TextAlignment
 ```
 文本对齐
-<h3 id="center">Center</h3>
 
+### Center
 ```cj
 Center
 ```
 
-<h3 id="justified">Justified</h3>
 
+### Justified
 ```cj
 Justified
 ```
 
-<h3 id="leading">Leading</h3>
 
+### Leading
 ```cj
 Leading
 ```
 
-<h3 id="trailing">Trailing</h3>
 
+### Trailing
 ```cj
 Trailing
 ```
+
 

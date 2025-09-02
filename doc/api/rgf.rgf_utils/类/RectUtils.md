@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rectutils">class RectUtils</h2>
-
+## class RectUtils
 ```cj
 public class RectUtils
 ```
 矩形运算工具类
-<h3 id="func-abreastfrectfrect">func abreast(FRect,FRect)</h3>
 
+### func abreast\(FRect\,FRect\)
 ```cj
 public static func abreast(rect1: FRect, rect2: FRect): Int8
 ```
@@ -24,8 +22,7 @@ public static func abreast(rect1: FRect, rect2: FRect): Int8
 
 - 0 无; 1;横向并列 2;纵向并列
 
-<h3 id="func-abreastrectrect">func abreast(Rect,Rect)</h3>
-
+### func abreast\(Rect\,Rect\)
 ```cj
 public static func abreast(rect1: Rect, rect2: Rect): Int8
 ```
@@ -42,8 +39,7 @@ public static func abreast(rect1: Rect, rect2: Rect): Int8
 
 - 0 无; 1;横向并列 2;纵向并列
 
-<h3 id="func-additionfrectfrectoptionint8">func addition(FRect,FRect,Option<Int8>)</h3>
-
+### func addition\(FRect\,FRect\,Option\<Int8\>\)
 ```cj
 public static func addition(rect1: FRect, rect2: FRect, haveAbreast!: Option < Int8 >= Option < Int8 >.None): Option < FRect >
 ```
@@ -61,8 +57,7 @@ public static func addition(rect1: FRect, rect2: FRect, haveAbreast!: Option < I
 
 - 成功则返回相加后的矩形
 
-<h3 id="func-additionrectrectoptionint8">func addition(Rect,Rect,Option<Int8>)</h3>
-
+### func addition\(Rect\,Rect\,Option\<Int8\>\)
 ```cj
 public static func addition(rect1: Rect, rect2: Rect, haveAbreast!: Option < Int8 >= Option < Int8 >.None): Option < Rect >
 ```
@@ -80,8 +75,7 @@ public static func addition(rect1: Rect, rect2: Rect, haveAbreast!: Option < Int
 
 - 成功则返回相加后的矩形
 
-<h3 id="func-boundingarrayfrect">func bounding(Array<FRect>)</h3>
-
+### func bounding\(Array\<FRect\>\)
 ```cj
 public static func bounding(arr: Array < FRect >): Option < FRect >
 ```
@@ -97,8 +91,7 @@ public static func bounding(arr: Array < FRect >): Option < FRect >
 
 - 成功则返回相加后的矩形
 
-<h3 id="func-boundingarrayrect">func bounding(Array<Rect>)</h3>
-
+### func bounding\(Array\<Rect\>\)
 ```cj
 public static func bounding(arr: Array < Rect >): Option < Rect >
 ```
@@ -114,8 +107,7 @@ public static func bounding(arr: Array < Rect >): Option < Rect >
 
 - 成功则返回相加后的矩形
 
-<h3 id="func-intersectfrectfrect">func intersect(FRect,FRect)</h3>
-
+### func intersect\(FRect\,FRect\)
 ```cj
 public static func intersect(rect1: FRect, rect2: FRect): Option < FRect >
 ```
@@ -132,8 +124,7 @@ public static func intersect(rect1: FRect, rect2: FRect): Option < FRect >
 
 - 返回相交部分
 
-<h3 id="func-intersectrectrect">func intersect(Rect,Rect)</h3>
-
+### func intersect\(Rect\,Rect\)
 ```cj
 public static func intersect(rect1: Rect, rect2: Rect): Option < Rect >
 ```
@@ -150,8 +141,7 @@ public static func intersect(rect1: Rect, rect2: Rect): Option < Rect >
 
 - 返回相交部分
 
-<h3 id="func-posinrectfrectfpoint">func posInRect(FRect,FPoint)</h3>
-
+### func posInRect\(FRect\,FPoint\)
 ```cj
 public static func posInRect(rect: FRect, pos: FPoint): Bool
 ```
@@ -168,8 +158,7 @@ public static func posInRect(rect: FRect, pos: FPoint): Bool
 
 - 是否存在
 
-<h3 id="func-posinrectrectpoint">func posInRect(Rect,Point)</h3>
-
+### func posInRect\(Rect\,Point\)
 ```cj
 public static func posInRect(rect: Rect, pos: Point): Bool
 ```
@@ -186,8 +175,7 @@ public static func posInRect(rect: Rect, pos: Point): Bool
 
 - 是否存在
 
-<h3 id="func-subtractfrectfrectoptionfrect">func subtract(FRect,FRect,Option<FRect>)</h3>
-
+### func subtract\(FRect\,FRect\,Option\<FRect\>\)
 ```cj
 public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option < FRect >= Option < FRect >.None): Array < FRect >
 ```
@@ -205,8 +193,7 @@ public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option <
 
 - 返回减去后的矩形数组
 
-<h3 id="func-subtractrectrectoptionrect">func subtract(Rect,Rect,Option<Rect>)</h3>
-
+### func subtract\(Rect\,Rect\,Option\<Rect\>\)
 ```cj
 public static func subtract(rect1: Rect, rect2: Rect, haveIntersect!: Option < Rect >= Option < Rect >.None): Array < Rect >
 ```

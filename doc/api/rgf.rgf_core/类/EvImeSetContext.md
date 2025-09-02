@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evimesetcontext">class EvImeSetContext</h2>
-
+## class EvImeSetContext
 ```cj
 public open class EvImeSetContext <: EvCore
 ```
 输入法IME设置上下文 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-active">let active</h3>
-
+### let active
 ```cj
 public let active: Bool
 ```
 
-<h3 id="let-flags">let flags</h3>
 
+### let flags
 ```cj
 public let flags: UInt32
 ```
+
 

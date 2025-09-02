@@ -2,7 +2,7 @@
 
 ## API列表
 
-## 函数
+### 函数
 |  名称   | 描述  |
 |  ----  | ----  |
 |[wImmAssociateContextEx(HWND,HIMC,DWORD)](./函数.md#func-wimmassociatecontextexhwndhimcdword)||
@@ -69,7 +69,7 @@
 |[wImmUnregisterWordA(HKL,LPCSTR,DWORD,LPCSTR)](./函数.md#func-wimmunregisterwordahkllpcstrdwordlpcstr)||
 |[wImmUnregisterWordW(HKL,LPCWSTR,DWORD,LPCWSTR)](./函数.md#func-wimmunregisterwordwhkllpcwstrdwordlpcwstr)||
 
-## 结构体
+### 结构体
 |  名称   | 描述  |
 |  ----  | ----  |
 |[tagCANDIDATEFORM](./结构体/tagCANDIDATEFORM.md#struct-tagcandidateform)||
@@ -86,7 +86,7 @@
 |[tagSTYLEBUFA](./结构体/tagSTYLEBUFA.md#struct-tagstylebufa)||
 |[tagSTYLEBUFW](./结构体/tagSTYLEBUFW.md#struct-tagstylebufw)||
 
-## 类型别名
+### 类型别名
 |  名称   | 描述  |
 |  ----  | ----  |
 |[CANDIDATEFORM](./类型别名.md#type-candidateform)||
@@ -148,7 +148,7 @@
 |[STYLEBUFA](./类型别名.md#type-stylebufa)||
 |[STYLEBUFW](./类型别名.md#type-stylebufw)||
 
-## 变量与常量
+### 变量与常量
 |  名称   | 描述  |
 |  ----  | ----  |
 |[ATTR_CONVERTED](./变量与常量.md#const-attr_converted)||

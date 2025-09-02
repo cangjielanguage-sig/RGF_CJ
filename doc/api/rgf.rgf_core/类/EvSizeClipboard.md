@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evsizeclipboard">class EvSizeClipboard</h2>
-
+## class EvSizeClipboard
 ```cj
 public open class EvSizeClipboard <: EvCore
 ```
 剪贴板尺寸变更 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-handle">let handle</h3>
-
+### let handle
 ```cj
 public let handle: CPointer < Unit >
 ```
 
-<h3 id="let-hwnd">let hwnd</h3>
 
+### let hwnd
 ```cj
 public let hwnd: RgfHwnd
 ```
+
 

@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-tagregisterworda">struct tagREGISTERWORDA</h2>
-
+## struct tagREGISTERWORDA
 ```cj
 @C
 public struct tagREGISTERWORDA
 ```
+
 

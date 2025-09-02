@@ -1,15 +1,13 @@
 # 类
-
-<h2 id="class-matrix">class Matrix</h2>
-
+## class Matrix
 ```cj
 public open class Matrix <: SfcSubObjBase
 ```
 矩阵
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备无关资源</p>
 
-<h3 id="func-getmatrix">func getMatrix()</h3>
-
+### func getMatrix\(\)
 ```cj
 public func getMatrix(): Matrix3X3
 ```
@@ -23,8 +21,7 @@ public func getMatrix(): Matrix3X3
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-identity">func identity()</h3>
-
+### func identity\(\)
 ```cj
 public func identity(): Unit
 ```
@@ -34,8 +31,7 @@ public func identity(): Unit
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-initfloat32float32float32float32float32float32">func init(Float32,Float32,Float32,Float32,Float32,Float32)</h3>
-
+### func init\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\)
 ```cj
 public init(m11!: Float32 = 1.0, m12!: Float32 = 0.0, m21!: Float32 = 0.0, m22!: Float32 = 1.0, dx!: Float32 = 0.0, dy!: Float32 = 0.0)
 ```
@@ -52,8 +48,7 @@ public init(m11!: Float32 = 1.0, m12!: Float32 = 0.0, m21!: Float32 = 0.0, m22!:
 |dx|Float32|3行1列值|
 |dy|Float32|3行2列值|
 
-<h3 id="func-invert">func invert()</h3>
-
+### func invert\(\)
 ```cj
 public func invert(): Bool
 ```
@@ -67,8 +62,7 @@ public func invert(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-isidentity">func isIdentity()</h3>
-
+### func isIdentity\(\)
 ```cj
 public func isIdentity(): Bool
 ```
@@ -82,8 +76,7 @@ public func isIdentity(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-isinvertible">func isInvertible()</h3>
-
+### func isInvertible\(\)
 ```cj
 public func isInvertible(): Bool
 ```
@@ -97,8 +90,7 @@ public func isInvertible(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-rotationfloat32float32float32matrixorder">func rotation(Float32,Float32,Float32,MatrixOrder)</h3>
-
+### func rotation\(Float32\,Float32\,Float32\,MatrixOrder\)
 ```cj
 public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -117,8 +109,7 @@ public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: M
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-scalefloat32float32matrixorder">func scale(Float32,Float32,MatrixOrder)</h3>
-
+### func scale\(Float32\,Float32\,MatrixOrder\)
 ```cj
 public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -136,8 +127,7 @@ public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOr
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setproductmatrixmatrixorder">func setProduct(Matrix,MatrixOrder)</h3>
-
+### func setProduct\(Matrix\,MatrixOrder\)
 ```cj
 public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -154,8 +144,7 @@ public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-shearfloat32float32matrixorder">func shear(Float32,Float32,MatrixOrder)</h3>
-
+### func shear\(Float32\,Float32\,MatrixOrder\)
 ```cj
 public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -173,8 +162,7 @@ public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOr
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-transformpointfloat32float32">func transformPoint(Float32,Float32)</h3>
-
+### func transformPoint\(Float32\,Float32\)
 ```cj
 public func transformPoint(x: Float32, y: Float32): FPoint
 ```
@@ -195,8 +183,7 @@ public func transformPoint(x: Float32, y: Float32): FPoint
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-translationfloat32float32matrixorder">func translation(Float32,Float32,MatrixOrder)</h3>
-
+### func translation\(Float32\,Float32\,MatrixOrder\)
 ```cj
 public func translation(offsetX: Float32, offsetY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```

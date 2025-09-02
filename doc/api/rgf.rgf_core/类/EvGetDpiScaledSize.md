@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evgetdpiscaledsize">class EvGetDpiScaledSize</h2>
-
+## class EvGetDpiScaledSize
 ```cj
 public open class EvGetDpiScaledSize <: EvCore
 ```
 窗口DPI缩放变更 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,22 +19,21 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="func-postprocess">func postProcess()</h3>
-
+### func postProcess\(\)
 ```cj
 public func postProcess()
 ```
 
 
-<h3 id="let-dpi">let dpi</h3>
-
+### let dpi
 ```cj
 public let dpi: UInt32
 ```
 
-<h3 id="let-size">let size</h3>
 
+### let size
 ```cj
 public let size: Size
 ```
+
 

@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evdwmncrenderingchanged">class EvDwmNcRenderingChanged</h2>
-
+## class EvDwmNcRenderingChanged
 ```cj
 public open class EvDwmNcRenderingChanged <: EvCore
 ```
 DWM非客户区渲染变更 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,9 +19,9 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-isrendering">let isRendering</h3>
-
+### let isRendering
 ```cj
 public let isRendering: Bool
 ```
+
 

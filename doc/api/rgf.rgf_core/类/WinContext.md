@@ -1,21 +1,19 @@
 # 类
-
-<h2 id="class-wincontext">class WinContext</h2>
-
+## class WinContext
 ```cj
 public class WinContext
 ```
 窗口上下文
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="prop-classname-string">prop className: String</h3>
-
+### prop className\: String
 ```cj
 public prop className: String
 ```
+
 

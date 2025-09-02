@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evwtssessionchange">class EvWtsSessionChange</h2>
-
+## class EvWtsSessionChange
 ```cj
 public open class EvWtsSessionChange <: EvCore
 ```
 通知应用程序会话状态的更改 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-sessionid">let sessionId</h3>
-
+### let sessionId
 ```cj
 public let sessionId: UInt32
 ```
 
-<h3 id="let-state">let state</h3>
 
+### let state
 ```cj
 public let state: EmWinTerminalServerState
 ```
 光标位置的命中测试结果
+

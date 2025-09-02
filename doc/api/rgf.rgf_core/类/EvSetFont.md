@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evsetfont">class EvSetFont</h2>
-
+## class EvSetFont
 ```cj
 public open class EvSetFont <: EvCore
 ```
 设置字体 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,15 +18,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-font">let font</h3>
-
+### let font
 ```cj
 public let font:?CPointer < Unit >
 ```
 
-<h3 id="let-redraw">let redraw</h3>
 
+### let redraw
 ```cj
 public let redraw: Bool
 ```
+
 

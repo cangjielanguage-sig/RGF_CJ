@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evinputlangchangerequest">class EvInputLangChangeRequest</h2>
-
+## class EvInputLangChangeRequest
 ```cj
 public open class EvInputLangChangeRequest <: EvCore
 ```
 输入语言变更请求 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-flags">let flags</h3>
-
+### let flags
 ```cj
 public let flags: UInt32
 ```
 
-<h3 id="let-localeid">let localeId</h3>
 
+### let localeId
 ```cj
 public let localeId: UInt32
 ```
+
 

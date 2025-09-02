@@ -1,26 +1,25 @@
 # 枚举
-
-<h2 id="enum-menuanimationh">enum MenuAnimationH</h2>
-
+## enum MenuAnimationH
 ```cj
 public enum MenuAnimationH
 ```
 水平动画
-<h3 id="lefttoright">LeftToRight</h3>
 
+### LeftToRight
 ```cj
 LeftToRight
 ```
 
-<h3 id="none">None</h3>
 
+### None
 ```cj
 None
 ```
 
-<h3 id="righttoleft">RightToLeft</h3>
 
+### RightToLeft
 ```cj
 RightToLeft
 ```
+
 

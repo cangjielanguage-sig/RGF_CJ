@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evtouchhittesting">class EvTouchHitTesting</h2>
-
+## class EvTouchHitTesting
 ```cj
 public open class EvTouchHitTesting <: EvCore
 ```
 多指触控命中测试 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,40 +19,39 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="func-postprocess">func postProcess()</h3>
-
+### func postProcess\(\)
 ```cj
 public func postProcess()
 ```
 
 
-<h3 id="var-boundingbox">var boundingBox</h3>
-
+### var boundingBox
 ```cj
 public var boundingBox: Rect
 ```
 
-<h3 id="var-nonoccludedboundingbox">var nonOccludedBoundingBox</h3>
 
+### var nonOccludedBoundingBox
 ```cj
 public var nonOccludedBoundingBox: Rect
 ```
 
-<h3 id="var-orientation">var orientation</h3>
 
+### var orientation
 ```cj
 public var orientation: UInt32
 ```
 
-<h3 id="var-point">var point</h3>
 
+### var point
 ```cj
 public var point: Point
 ```
 
-<h3 id="var-pointerid">var pointerId</h3>
 
+### var pointerId
 ```cj
 public var pointerId: UInt32
 ```
+
 

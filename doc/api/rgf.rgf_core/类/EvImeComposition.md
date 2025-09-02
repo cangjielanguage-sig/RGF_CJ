@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evimecomposition">class EvImeComposition</h2>
-
+## class EvImeComposition
 ```cj
 public open class EvImeComposition <: EvCore
 ```
 输入法IME组合窗 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-dbcschar">let dbcsChar</h3>
-
+### let dbcsChar
 ```cj
 public let dbcsChar: UInt32
 ```
 DBCS 字符
-<h3 id="let-flags">let flags</h3>
 
+### let flags
 ```cj
 public let flags: UInt32
 ```
 GCS_RESULTCLAUSE                0x1000
+

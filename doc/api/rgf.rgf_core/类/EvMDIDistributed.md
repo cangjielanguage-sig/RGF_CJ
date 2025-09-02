@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evmdidistributed">class EvMDIDistributed</h2>
-
+## class EvMDIDistributed
 ```cj
 public open class EvMDIDistributed <: EvCore
 ```
 多文档窗口子窗口布局 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```
@@ -21,9 +19,9 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-mditype">let mdiType</h3>
-
+### let mdiType
 ```cj
 public let mdiType: EmMDIDistributed
 ```
+
 

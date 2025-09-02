@@ -1,21 +1,18 @@
 # 结构体
-
-<h2 id="struct-tagpoints">struct tagPOINTS</h2>
-
+## struct tagPOINTS
 ```cj
 @C
 public struct tagPOINTS
 ```
 
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initshortshort">func init(SHORT,SHORT)</h3>
-
+### func init\(SHORT\,SHORT\)
 ```cj
 public init(x: SHORT, y: SHORT)
 ```
@@ -28,15 +25,15 @@ public init(x: SHORT, y: SHORT)
 |x|SHORT||
 |y|SHORT||
 
-<h3 id="var-x">var x</h3>
-
+### var x
 ```cj
 public var x: SHORT
 ```
 
-<h3 id="var-y">var y</h3>
 
+### var y
 ```cj
 public var y: SHORT
 ```
+
 

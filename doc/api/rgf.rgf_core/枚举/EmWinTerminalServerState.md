@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emwinterminalserverstate">enum EmWinTerminalServerState</h2>
-
+## enum EmWinTerminalServerState
 ```cj
 public enum EmWinTerminalServerState
 ```
 窗口终端服务状态
-<h3 id="func-=emwinterminalserverstate">func !=(EmWinTerminalServerState)</h3>
 
+### func \!\=\(EmWinTerminalServerState\)
 ```cj
 public operator func !=(right: EmWinTerminalServerState): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmWinTerminalServerState): Bool
 |---|---|---|
 |right|EmWinTerminalServerState||
 
-<h3 id="func-==emwinterminalserverstate">func ==(EmWinTerminalServerState)</h3>
-
+### func \=\=\(EmWinTerminalServerState\)
 ```cj
 public operator func ==(right: EmWinTerminalServerState): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmWinTerminalServerState): Bool
 |---|---|---|
 |right|EmWinTerminalServerState||
 
-<h3 id="func-e2numemwinterminalserverstate">func e2Num(EmWinTerminalServerState)</h3>
-
+### func e2Num\(EmWinTerminalServerState\)
 ```cj
 public const static func e2Num(tk: EmWinTerminalServerState): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmWinTerminalServerState): UInt8
 |---|---|---|
 |tk|EmWinTerminalServerState||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmWinTerminalServerState
 ```
@@ -58,75 +53,75 @@ public const static func num2e(num: UInt8): EmWinTerminalServerState
 |---|---|---|
 |num|UInt8||
 
-<h3 id="consoleconnect">ConsoleConnect</h3>
-
+### ConsoleConnect
 ```cj
 ConsoleConnect
 ```
 
-<h3 id="consoledisconnect">ConsoleDisconnect</h3>
 
+### ConsoleDisconnect
 ```cj
 ConsoleDisconnect
 ```
 
-<h3 id="remoteconnect">RemoteConnect</h3>
 
+### RemoteConnect
 ```cj
 RemoteConnect
 ```
 
-<h3 id="remotedisconnect">RemoteDisconnect</h3>
 
+### RemoteDisconnect
 ```cj
 RemoteDisconnect
 ```
 
-<h3 id="sessioncreate">SessionCreate</h3>
 
+### SessionCreate
 ```cj
 SessionCreate
 ```
 
-<h3 id="sessionlock">SessionLock</h3>
 
+### SessionLock
 ```cj
 SessionLock
 ```
 
-<h3 id="sessionlogoff">SessionLogoff</h3>
 
+### SessionLogoff
 ```cj
 SessionLogoff
 ```
 
-<h3 id="sessionlogon">SessionLogon</h3>
 
+### SessionLogon
 ```cj
 SessionLogon
 ```
 
-<h3 id="sessionremotecontrol">SessionRemoteControl</h3>
 
+### SessionRemoteControl
 ```cj
 SessionRemoteControl
 ```
 
-<h3 id="sessionterminate">SessionTerminate</h3>
 
+### SessionTerminate
 ```cj
 SessionTerminate
 ```
 
-<h3 id="sessionunlock">SessionUnlock</h3>
 
+### SessionUnlock
 ```cj
 SessionUnlock
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
+
 

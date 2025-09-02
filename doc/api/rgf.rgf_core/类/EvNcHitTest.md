@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evnchittest">class EvNcHitTest</h2>
-
+## class EvNcHitTest
 ```cj
 public open class EvNcHitTest <: EvCore
 ```
 非客户区命中测试 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,9 +18,9 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-pos">let pos</h3>
-
+### let pos
 ```cj
 public let pos: Point
 ```
+
 

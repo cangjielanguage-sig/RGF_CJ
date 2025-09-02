@@ -1,15 +1,13 @@
 # 枚举
-
-<h2 id="enum-winclassstyle">enum WinClassStyle</h2>
-
+## enum WinClassStyle
 ```cj
 public enum WinClassStyle
 ```
 窗口类风格
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>与Win32窗口类风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-class-styles]</p>
 
-<h3 id="func-winclassstyle">func &(WinClassStyle)</h3>
-
+### func \&\(WinClassStyle\)
 ```cj
 public operator func &(right: WinClassStyle): UInt32
 ```
@@ -25,8 +23,7 @@ public operator func &(right: WinClassStyle): UInt32
 
 - 结果
 
-<h3 id="func-uint32">func &(UInt32)</h3>
-
+### func \&\(UInt32\)
 ```cj
 public operator func &(right: UInt32): UInt32
 ```
@@ -42,8 +39,7 @@ public operator func &(right: UInt32): UInt32
 
 - 结果
 
-<h3 id="func-e2nwinclassstyle">func e2n(WinClassStyle)</h3>
-
+### func e2n\(WinClassStyle\)
 ```cj
 public const static func e2n(tk: WinClassStyle): UInt32
 ```
@@ -59,8 +55,7 @@ public const static func e2n(tk: WinClassStyle): UInt32
 
 - 数值
 
-<h3 id="func-n2euint32">func n2e(UInt32)</h3>
-
+### func n2e\(UInt32\)
 ```cj
 public const static func n2e(num: UInt32): WinClassStyle
 ```
@@ -76,8 +71,7 @@ public const static func n2e(num: UInt32): WinClassStyle
 
 - 枚举值
 
-<h3 id="func-winclassstyle">func |(WinClassStyle)</h3>
-
+### func \|\(WinClassStyle\)
 ```cj
 public operator func |(right: WinClassStyle): UInt32
 ```
@@ -93,8 +87,7 @@ public operator func |(right: WinClassStyle): UInt32
 
 - 结果
 
-<h3 id="func-uint32">func |(UInt32)</h3>
-
+### func \|\(UInt32\)
 ```cj
 public operator func |(right: UInt32): UInt32
 ```
@@ -110,87 +103,87 @@ public operator func |(right: UInt32): UInt32
 
 - 结果
 
-<h3 id="bytealignclient">ByteAlignClient</h3>
-
+### ByteAlignClient
 ```cj
 ByteAlignClient
 ```
 
-<h3 id="bytealignwindow">ByteAlignWindow</h3>
 
+### ByteAlignWindow
 ```cj
 ByteAlignWindow
 ```
 
-<h3 id="classdc">ClassDC</h3>
 
+### ClassDC
 ```cj
 ClassDC
 ```
 
-<h3 id="dblclks">DblClks</h3>
 
+### DblClks
 ```cj
 DblClks
 ```
 
-<h3 id="default">Default</h3>
 
+### Default
 ```cj
 Default
 ```
 
-<h3 id="dropshadow">DropShadow</h3>
 
+### DropShadow
 ```cj
 DropShadow
 ```
 
-<h3 id="globalclass">GlobalClass</h3>
 
+### GlobalClass
 ```cj
 GlobalClass
 ```
 
-<h3 id="hredraw">HRedraw</h3>
 
+### HRedraw
 ```cj
 HRedraw
 ```
 
-<h3 id="ime">Ime</h3>
 
+### Ime
 ```cj
 Ime
 ```
 
-<h3 id="noclose">NoClose</h3>
 
+### NoClose
 ```cj
 NoClose
 ```
 
-<h3 id="owndc">OwnDC</h3>
 
+### OwnDC
 ```cj
 OwnDC
 ```
 
-<h3 id="parentdc">ParentDC</h3>
 
+### ParentDC
 ```cj
 ParentDC
 ```
 
-<h3 id="savebits">SaveBits</h3>
 
+### SaveBits
 ```cj
 SaveBits
 ```
 
-<h3 id="vredraw">VRedraw</h3>
 
+### VRedraw
 ```cj
 VRedraw
 ```
+
 

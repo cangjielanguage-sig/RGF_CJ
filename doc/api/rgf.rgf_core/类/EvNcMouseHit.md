@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evncmousehit">class EvNcMouseHit</h2>
-
+## class EvNcMouseHit
 ```cj
 public open class EvNcMouseHit <: EvCore
 ```
 非客户区鼠标命中测试 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,15 +18,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-hittest">let hitTest</h3>
-
+### let hitTest
 ```cj
 public let hitTest: EmHitTest
 ```
 光标位置的命中测试结果
-<h3 id="let-point">let point</h3>
 
+### let point
 ```cj
 public let point: Point
 ```
+
 

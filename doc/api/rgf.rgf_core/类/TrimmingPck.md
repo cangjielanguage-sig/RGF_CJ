@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-trimmingpck">class TrimmingPck</h2>
-
+## class TrimmingPck
 ```cj
 public class TrimmingPck
 ```
 
-<h3 id="func-inittrimmingoptiontextinlineobj">func init(Trimming,Option<TextInlineObj>)</h3>
 
+### func init\(Trimming\,Option\<TextInlineObj\>\)
 ```cj
 public init(trimmingOptions!: Trimming = Trimming(), trimmingSign!: Option < TextInlineObj >= Option < TextInlineObj >.None)
 ```
@@ -20,15 +18,15 @@ public init(trimmingOptions!: Trimming = Trimming(), trimmingSign!: Option < Tex
 |trimmingOptions|Trimming||
 |trimmingSign|Option<TextInlineObj>||
 
-<h3 id="let-trimmingoptions">let trimmingOptions</h3>
-
+### let trimmingOptions
 ```cj
 public let trimmingOptions: Trimming
 ```
 
-<h3 id="let-trimmingsign">let trimmingSign</h3>
 
+### let trimmingSign
 ```cj
 public let trimmingSign: Option < TextInlineObj >
 ```
+
 

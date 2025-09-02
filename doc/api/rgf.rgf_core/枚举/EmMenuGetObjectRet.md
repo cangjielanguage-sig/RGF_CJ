@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emmenugetobjectret">enum EmMenuGetObjectRet</h2>
-
+## enum EmMenuGetObjectRet
 ```cj
 public enum EmMenuGetObjectRet
 ```
 菜单获取对象返回值
-<h3 id="func-=emmenugetobjectret">func !=(EmMenuGetObjectRet)</h3>
 
+### func \!\=\(EmMenuGetObjectRet\)
 ```cj
 public operator func !=(right: EmMenuGetObjectRet): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmMenuGetObjectRet): Bool
 |---|---|---|
 |right|EmMenuGetObjectRet||
 
-<h3 id="func-==emmenugetobjectret">func ==(EmMenuGetObjectRet)</h3>
-
+### func \=\=\(EmMenuGetObjectRet\)
 ```cj
 public operator func ==(right: EmMenuGetObjectRet): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmMenuGetObjectRet): Bool
 |---|---|---|
 |right|EmMenuGetObjectRet||
 
-<h3 id="func-e2numemmenugetobjectret">func e2Num(EmMenuGetObjectRet)</h3>
-
+### func e2Num\(EmMenuGetObjectRet\)
 ```cj
 public const static func e2Num(tk: EmMenuGetObjectRet): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmMenuGetObjectRet): UInt8
 |---|---|---|
 |tk|EmMenuGetObjectRet||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmMenuGetObjectRet
 ```
@@ -58,15 +53,15 @@ public const static func num2e(num: UInt8): EmMenuGetObjectRet
 |---|---|---|
 |num|UInt8||
 
-<h3 id="noerror">NoError</h3>
-
+### NoError
 ```cj
 NoError
 ```
 
-<h3 id="nointerface">NoInterface</h3>
 
+### NoInterface
 ```cj
 NoInterface
 ```
+
 

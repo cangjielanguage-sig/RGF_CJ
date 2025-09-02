@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-value_entw">struct value_entW</h2>
-
+## struct value\_entW
 ```cj
 @C
 public struct value_entW
 ```
+
 

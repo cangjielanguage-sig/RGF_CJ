@@ -1,33 +1,32 @@
 # 结构体
-
-<h2 id="struct-tagtrackmouseevent">struct tagTRACKMOUSEEVENT</h2>
-
+## struct tagTRACKMOUSEEVENT
 ```cj
 @C
 public struct tagTRACKMOUSEEVENT
 ```
 
-<h3 id="var-cbsize">var cbSize</h3>
 
+### var cbSize
 ```cj
 public var cbSize: DWORD = 0
 ```
 
-<h3 id="var-dwflags">var dwFlags</h3>
 
+### var dwFlags
 ```cj
 public var dwFlags: DWORD = 0
 ```
 
-<h3 id="var-dwhovertime">var dwHoverTime</h3>
 
+### var dwHoverTime
 ```cj
 public var dwHoverTime: DWORD = 0
 ```
 
-<h3 id="var-hwndtrack">var hwndTrack</h3>
 
+### var hwndTrack
 ```cj
 public var hwndTrack: HWND = HWND()
 ```
+
 

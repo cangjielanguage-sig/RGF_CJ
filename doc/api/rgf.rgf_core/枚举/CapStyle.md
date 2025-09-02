@@ -1,32 +1,31 @@
 # 枚举
-
-<h2 id="enum-capstyle">enum CapStyle</h2>
-
+## enum CapStyle
 ```cj
 public enum CapStyle
 ```
 线段风格
-<h3 id="flat">Flat</h3>
 
+### Flat
 ```cj
 Flat
 ```
 扁平
-<h3 id="round">Round</h3>
 
+### Round
 ```cj
 Round
 ```
 圆形
-<h3 id="square">Square</h3>
 
+### Square
 ```cj
 Square
 ```
 方形
-<h3 id="triangle">Triangle</h3>
 
+### Triangle
 ```cj
 Triangle
 ```
 三角形
+

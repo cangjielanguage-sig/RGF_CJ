@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evsyscommand">class EvSysCommand</h2>
-
+## class EvSysCommand
 ```cj
 public open class EvSysCommand <: EvCore
 ```
 系统命令 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-cmd">let cmd</h3>
-
+### let cmd
 ```cj
 public let cmd: EmSysCommand
 ```
 命令类型
-<h3 id="let-point">let point</h3>
 
+### let point
 ```cj
 public let point:?Point
 ```
 光标位置
+

@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evdpichanged">class EvDpiChanged</h2>
-
+## class EvDpiChanged
 ```cj
 public open class EvDpiChanged <: EvCore
 ```
 DPI变更 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,21 +19,21 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-dpix">let dpiX</h3>
-
+### let dpiX
 ```cj
 public let dpiX: UInt32
 ```
 
-<h3 id="let-dpiy">let dpiY</h3>
 
+### let dpiY
 ```cj
 public let dpiY: UInt32
 ```
 
-<h3 id="let-rect">let rect</h3>
 
+### let rect
 ```cj
 public let rect: Rect
 ```
+
 

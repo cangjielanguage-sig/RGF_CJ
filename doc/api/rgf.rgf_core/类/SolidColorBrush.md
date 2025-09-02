@@ -1,15 +1,13 @@
 # 类
-
-<h2 id="class-solidcolorbrush">class SolidColorBrush</h2>
-
+## class SolidColorBrush
 ```cj
 public open class SolidColorBrush <: Brush
 ```
 纯色画刷
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
-<h3 id="func-getcolor">func getColor()</h3>
-
+### func getColor\(\)
 ```cj
 public func getColor(): Color
 ```
@@ -23,15 +21,13 @@ public func getColor(): Color
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 创建空纯色画刷实例
 
-<h3 id="func-setcolorfloat32float32float32float32">func setColor(Float32,Float32,Float32,Float32)</h3>
-
+### func setColor\(Float32\,Float32\,Float32\,Float32\)
 ```cj
 public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 ```
@@ -41,10 +37,10 @@ public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|r|Float32|0.0~1.0红色|
-|g|Float32|0.0~1.0绿色|
-|b|Float32|0.0~1.0蓝色|
-|a|Float32|0.0~1.0透明度|
+|r|Float32|0.0~1.0 红色|
+|g|Float32|0.0~1.0 绿色|
+|b|Float32|0.0~1.0 蓝色|
+|a|Float32|0.0~1.0 透明度|
 
 返回: 
 
@@ -54,8 +50,7 @@ public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setcolorcolor">func setColor(Color)</h3>
-
+### func setColor\(Color\)
 ```cj
 public func setColor(color: Color): Bool
 ```
@@ -75,8 +70,7 @@ public func setColor(color: Color): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override open func toString(): String
 ```

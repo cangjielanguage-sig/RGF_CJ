@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evpointerwheel">class EvPointerWheel</h2>
-
+## class EvPointerWheel
 ```cj
 public open class EvPointerWheel <: EvCore
 ```
 旋转滚轮 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,21 +20,21 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-delta">let delta</h3>
-
+### let delta
 ```cj
 public let delta: Int16
 ```
 
-<h3 id="let-point">let point</h3>
 
+### let point
 ```cj
 public let point: Point
 ```
 
-<h3 id="let-pointerid">let pointerId</h3>
 
+### let pointerId
 ```cj
 public let pointerId: UInt32
 ```
 指针标识符
+

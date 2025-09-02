@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emicon">enum EmIcon</h2>
-
+## enum EmIcon
 ```cj
 public enum EmIcon
 ```
 图标类型
-<h3 id="func-=emicon">func !=(EmIcon)</h3>
 
+### func \!\=\(EmIcon\)
 ```cj
 public operator func !=(right: EmIcon): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmIcon): Bool
 |---|---|---|
 |right|EmIcon||
 
-<h3 id="func-==emicon">func ==(EmIcon)</h3>
-
+### func \=\=\(EmIcon\)
 ```cj
 public operator func ==(right: EmIcon): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmIcon): Bool
 |---|---|---|
 |right|EmIcon||
 
-<h3 id="func-e2numemicon">func e2Num(EmIcon)</h3>
-
+### func e2Num\(EmIcon\)
 ```cj
 public const static func e2Num(tk: EmIcon): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmIcon): UInt8
 |---|---|---|
 |tk|EmIcon||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmIcon
 ```
@@ -58,21 +53,21 @@ public const static func num2e(num: UInt8): EmIcon
 |---|---|---|
 |num|UInt8||
 
-<h3 id="big">Big</h3>
-
+### Big
 ```cj
 Big
 ```
 
-<h3 id="small2">Small2</h3>
 
+### Small2
 ```cj
 Small2
 ```
 
-<h3 id="small">Small</h3>
 
+### Small
 ```cj
 Small
 ```
+
 

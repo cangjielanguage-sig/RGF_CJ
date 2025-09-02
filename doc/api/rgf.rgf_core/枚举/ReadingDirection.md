@@ -1,32 +1,31 @@
 # 枚举
-
-<h2 id="enum-readingdirection">enum ReadingDirection</h2>
-
+## enum ReadingDirection
 ```cj
 public enum ReadingDirection
 ```
 阅读方向
-<h3 id="bottomtotop">BottomToTop</h3>
 
+### BottomToTop
 ```cj
 BottomToTop
 ```
 
-<h3 id="lefttoright">LeftToRight</h3>
 
+### LeftToRight
 ```cj
 LeftToRight
 ```
 
-<h3 id="righttoleft">RightToLeft</h3>
 
+### RightToLeft
 ```cj
 RightToLeft
 ```
 
-<h3 id="toptobottom">TopToBottom</h3>
 
+### TopToBottom
 ```cj
 TopToBottom
 ```
+
 

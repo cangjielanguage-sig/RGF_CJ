@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evgettitlebarinfoex">class EvGetTitleBarInfoEx</h2>
-
+## class EvGetTitleBarInfoEx
 ```cj
 public open class EvGetTitleBarInfoEx <: EvCore
 ```
 扩展标题栏信息 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,28 +18,27 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="func-postprocess">func postProcess()</h3>
-
+### func postProcess\(\)
 ```cj
 public func postProcess()
 ```
 
 
-<h3 id="var-rect">var rect</h3>
-
+### var rect
 ```cj
 public var rect: Array < Rect >
 ```
 
-<h3 id="var-state">var state</h3>
 
+### var state
 ```cj
 public var state: Array < UInt32 >
 ```
 
-<h3 id="var-titlebar">var titleBar</h3>
 
+### var titleBar
 ```cj
 public var titleBar: Rect
 ```
+
 

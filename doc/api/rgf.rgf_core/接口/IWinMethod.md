@@ -1,13 +1,11 @@
 # 接口
-
-<h2 id="interface-iwinmethod">interface IWinMethod</h2>
-
+## interface IWinMethod
 ```cj
 public interface IWinMethod
 ```
 窗口常用方法接口
-<h3 id="func-clienttoscreenpoint">func clientToScreen(Point)</h3>
 
+### func clientToScreen\(Point\)
 ```cj
 func clientToScreen(point: Point): Point
 ```
@@ -28,8 +26,7 @@ func clientToScreen(point: Point): Point
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 
-<h3 id="func-enablebool">func enable(Bool)</h3>
-
+### func enable\(Bool\)
 ```cj
 func enable(enable: Bool): Unit
 ```
@@ -45,8 +42,7 @@ func enable(enable: Bool): Unit
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-getactivewindow">func getActiveWindow()</h3>
-
+### func getActiveWindow\(\)
 ```cj
 func getActiveWindow(): RgfHwnd
 ```
@@ -56,8 +52,7 @@ func getActiveWindow(): RgfHwnd
 
 - 窗口句柄
 
-<h3 id="func-getclientrect">func getClientRect()</h3>
-
+### func getClientRect\(\)
 ```cj
 func getClientRect(): Rect
 ```
@@ -71,8 +66,7 @@ func getClientRect(): Rect
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 
-<h3 id="func-getfocus">func getFocus()</h3>
-
+### func getFocus\(\)
 ```cj
 func getFocus(): RgfHwnd
 ```
@@ -86,8 +80,7 @@ func getFocus(): RgfHwnd
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-getnextfocusbool">func getNextFocus(Bool)</h3>
-
+### func getNextFocus\(Bool\)
 ```cj
 func getNextFocus(previous: Bool): Option < RgfHwnd >
 ```
@@ -107,8 +100,7 @@ func getNextFocus(previous: Bool): Option < RgfHwnd >
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-getparent">func getParent()</h3>
-
+### func getParent\(\)
 ```cj
 func getParent(): RgfHwnd
 ```
@@ -122,8 +114,7 @@ func getParent(): RgfHwnd
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-getwindowrect">func getWindowRect()</h3>
-
+### func getWindowRect\(\)
 ```cj
 func getWindowRect(): Rect
 ```
@@ -137,8 +128,7 @@ func getWindowRect(): Rect
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 
-<h3 id="func-hdcacquire">func hdcAcquire()</h3>
-
+### func hdcAcquire\(\)
 ```cj
 func hdcAcquire(): RgfHdc
 ```
@@ -154,8 +144,7 @@ func hdcAcquire(): RgfHdc
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-hdcreleasergfhdc">func hdcRelease(RgfHdc)</h3>
-
+### func hdcRelease\(RgfHdc\)
 ```cj
 func hdcRelease(hdc: RgfHdc): Int32
 ```
@@ -171,8 +160,7 @@ func hdcRelease(hdc: RgfHdc): Int32
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-ischildwincore">func isChild(WinCore)</h3>
-
+### func isChild\(WinCore\)
 ```cj
 func isChild(parent: WinCore): Bool
 ```
@@ -192,8 +180,7 @@ func isChild(parent: WinCore): Bool
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-<h3 id="func-ischildiwinmethod">func isChild(IWinMethod)</h3>
-
+### func isChild\(IWinMethod\)
 ```cj
 func isChild(parent: IWinMethod): Bool
 ```
@@ -213,8 +200,7 @@ func isChild(parent: IWinMethod): Bool
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-<h3 id="func-ischildrgfhwnd">func isChild(RgfHwnd)</h3>
-
+### func isChild\(RgfHwnd\)
 ```cj
 func isChild(parent: RgfHwnd): Bool
 ```
@@ -234,8 +220,7 @@ func isChild(parent: RgfHwnd): Bool
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-<h3 id="func-isenable">func isEnable()</h3>
-
+### func isEnable\(\)
 ```cj
 func isEnable(): Bool
 ```
@@ -249,8 +234,7 @@ func isEnable(): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-isshow">func isShow()</h3>
-
+### func isShow\(\)
 ```cj
 func isShow(): Bool
 ```
@@ -264,8 +248,7 @@ func isShow(): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-killtimeruint64">func killTimer(UInt64)</h3>
-
+### func killTimer\(UInt64\)
 ```cj
 func killTimer(id: UInt64): Bool
 ```
@@ -281,8 +264,7 @@ func killTimer(id: UInt64): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-mousecapture">func mouseCapture()</h3>
-
+### func mouseCapture\(\)
 ```cj
 func mouseCapture(): Bool
 ```
@@ -296,8 +278,7 @@ func mouseCapture(): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-mousehoveruint32bool">func mouseHover(UInt32,Bool)</h3>
-
+### func mouseHover\(UInt32\,Bool\)
 ```cj
 func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 ```
@@ -318,8 +299,7 @@ func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-mouseleaveboolbool">func mouseLeave(Bool,Bool)</h3>
-
+### func mouseLeave\(Bool\,Bool\)
 ```cj
 func mouseLeave(use: Bool, noNClient: Bool): Bool
 ```
@@ -340,8 +320,7 @@ func mouseLeave(use: Bool, noNClient: Bool): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-mouserelease">func mouseRelease()</h3>
-
+### func mouseRelease\(\)
 ```cj
 func mouseRelease(): Bool
 ```
@@ -355,8 +334,7 @@ func mouseRelease(): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-moveint32int32int32int32">func move(Int32,Int32,Int32,Int32)</h3>
-
+### func move\(Int32\,Int32\,Int32\,Int32\)
 ```cj
 func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 ```
@@ -379,8 +357,7 @@ func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-moverect">func move(Rect)</h3>
-
+### func move\(Rect\)
 ```cj
 func move(rect: Rect): Bool
 ```
@@ -400,8 +377,7 @@ func move(rect: Rect): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-movefrect">func move(FRect)</h3>
-
+### func move\(FRect\)
 ```cj
 func move(rect: FRect): Bool
 ```
@@ -421,8 +397,7 @@ func move(rect: FRect): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-screentoclientpoint">func screenToClient(Point)</h3>
-
+### func screenToClient\(Point\)
 ```cj
 func screenToClient(point: Point): Point
 ```
@@ -443,8 +418,7 @@ func screenToClient(point: Point): Point
 
 - 若请求时窗口未创建，则抛出异常；若底层Windows api出现预期外结果，则抛出异常
 
-<h3 id="func-setactivewindow">func setActiveWindow()</h3>
-
+### func setActiveWindow\(\)
 ```cj
 func setActiveWindow(): RgfHwnd
 ```
@@ -458,8 +432,7 @@ func setActiveWindow(): RgfHwnd
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-setfocus">func setFocus()</h3>
-
+### func setFocus\(\)
 ```cj
 func setFocus(): RgfHwnd
 ```
@@ -473,8 +446,7 @@ func setFocus(): RgfHwnd
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-setparentwincore">func setParent(WinCore)</h3>
-
+### func setParent\(WinCore\)
 ```cj
 func setParent(parent: WinCore): RgfHwnd
 ```
@@ -494,8 +466,7 @@ func setParent(parent: WinCore): RgfHwnd
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-<h3 id="func-setparentiwinmethod">func setParent(IWinMethod)</h3>
-
+### func setParent\(IWinMethod\)
 ```cj
 func setParent(parent: IWinMethod): RgfHwnd
 ```
@@ -515,8 +486,7 @@ func setParent(parent: IWinMethod): RgfHwnd
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-<h3 id="func-setparentrgfhwnd">func setParent(RgfHwnd)</h3>
-
+### func setParent\(RgfHwnd\)
 ```cj
 func setParent(parent: RgfHwnd): RgfHwnd
 ```
@@ -536,8 +506,7 @@ func setParent(parent: RgfHwnd): RgfHwnd
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-<h3 id="func-settimeruint64uint32optioncfunchwnduintuint_ptrdword-unit">func setTimer(UInt64,UInt32,Option<CFunc<(HWND,UINT,UINT_PTR,DWORD)->Unit>>)</h3>
-
+### func setTimer\(UInt64\,UInt32\,Option\<CFunc\<\(HWND\,UINT\,UINT\_PTR\,DWORD\)\-\>Unit\>\>\)
 ```cj
 func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UINT, UINT_PTR, DWORD) -> Unit >>)
 ```
@@ -555,8 +524,7 @@ func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UI
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-setwindowtopbool">func setWindowTop(Bool)</h3>
-
+### func setWindowTop\(Bool\)
 ```cj
 func setWindowTop(top: Bool): Bool
 ```
@@ -576,8 +544,7 @@ func setWindowTop(top: Bool): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-showuint32">func show(UInt32)</h3>
-
+### func show\(UInt32\)
 ```cj
 func show(cmd: UInt32): Unit
 ```
@@ -593,9 +560,9 @@ func show(cmd: UInt32): Unit
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="prop-hwnd-rgfhwnd">prop hWnd: RgfHwnd</h3>
-
+### prop hWnd\: RgfHwnd
 ```cj
 prop hWnd: RgfHwnd
 ```
 扩展实现 hWnd 时应该确保其中进行了窗口的有效性验证 例如：if(obj.gfState >= GFState.Created) 或 isCreated()
+

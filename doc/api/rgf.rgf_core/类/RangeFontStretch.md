@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rangefontstretch">class RangeFontStretch</h2>
-
+## class RangeFontStretch
 ```cj
 public class RangeFontStretch
 ```
 局部字体拉伸
-<h3 id="func-initfontstretchtextrange">func init(FontStretch,TextRange)</h3>
 
+### func init\(FontStretch\,TextRange\)
 ```cj
 public init(stretch!: FontStretch = FontStretch.Normal, range!: TextRange = TextRange())
 ```
@@ -20,15 +18,15 @@ public init(stretch!: FontStretch = FontStretch.Normal, range!: TextRange = Text
 |stretch|FontStretch||
 |range|TextRange||
 
-<h3 id="var-range">var range</h3>
-
+### var range
 ```cj
 public var range: TextRange
 ```
 
-<h3 id="var-stretch">var stretch</h3>
 
+### var stretch
 ```cj
 public var stretch: FontStretch
 ```
+
 

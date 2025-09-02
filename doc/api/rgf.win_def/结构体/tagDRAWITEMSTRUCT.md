@@ -1,63 +1,62 @@
 # 结构体
-
-<h2 id="struct-tagdrawitemstruct">struct tagDRAWITEMSTRUCT</h2>
-
+## struct tagDRAWITEMSTRUCT
 ```cj
 @C
 public struct tagDRAWITEMSTRUCT
 ```
 
-<h3 id="var-ctlid">var CtlID</h3>
 
+### var CtlID
 ```cj
 public var CtlID: UINT = 0
 ```
 
-<h3 id="var-ctltype">var CtlType</h3>
 
+### var CtlType
 ```cj
 public var CtlType: UINT = 0
 ```
 
-<h3 id="var-hdc">var hDC</h3>
 
+### var hDC
 ```cj
 public var hDC: HDC = HDC()
 ```
 
-<h3 id="var-hwnditem">var hwndItem</h3>
 
+### var hwndItem
 ```cj
 public var hwndItem: HWND = HWND()
 ```
 
-<h3 id="var-itemaction">var itemAction</h3>
 
+### var itemAction
 ```cj
 public var itemAction: UINT = 0
 ```
 
-<h3 id="var-itemdata">var itemData</h3>
 
+### var itemData
 ```cj
 public var itemData: ULONG_PTR = 0
 ```
 
-<h3 id="var-itemid">var itemID</h3>
 
+### var itemID
 ```cj
 public var itemID: UINT = 0
 ```
 
-<h3 id="var-itemstate">var itemState</h3>
 
+### var itemState
 ```cj
 public var itemState: UINT = 0
 ```
 
-<h3 id="var-rcitem">var rcItem</h3>
 
+### var rcItem
 ```cj
 public var rcItem: RECT = RECT()
 ```
+
 

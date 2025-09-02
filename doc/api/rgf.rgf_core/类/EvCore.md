@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evcore">class EvCore</h2>
-
+## class EvCore
 ```cj
 public open class EvCore
 ```
 核心事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```
@@ -21,21 +19,21 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-lparam">let lParam</h3>
-
+### let lParam
 ```cj
 public let lParam: Int64
 ```
 
-<h3 id="let-message">let message</h3>
 
+### let message
 ```cj
 public let message: UInt32
 ```
 
-<h3 id="let-wparam">let wParam</h3>
 
+### let wParam
 ```cj
 public let wParam: UInt64
 ```
+
 

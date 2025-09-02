@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emcompare">enum EmCompare</h2>
-
+## enum EmCompare
 ```cj
 public enum EmCompare
 ```
 比较
-<h3 id="func-=emcompare">func !=(EmCompare)</h3>
 
+### func \!\=\(EmCompare\)
 ```cj
 public operator func !=(right: EmCompare): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmCompare): Bool
 |---|---|---|
 |right|EmCompare||
 
-<h3 id="func-==emcompare">func ==(EmCompare)</h3>
-
+### func \=\=\(EmCompare\)
 ```cj
 public operator func ==(right: EmCompare): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmCompare): Bool
 |---|---|---|
 |right|EmCompare||
 
-<h3 id="func-e2numemcompare">func e2Num(EmCompare)</h3>
-
+### func e2Num\(EmCompare\)
 ```cj
 public const static func e2Num(tk: EmCompare): Int8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmCompare): Int8
 |---|---|---|
 |tk|EmCompare||
 
-<h3 id="func-num2eint8">func num2e(Int8)</h3>
-
+### func num2e\(Int8\)
 ```cj
 public const static func num2e(num: Int8): EmCompare
 ```
@@ -58,21 +53,21 @@ public const static func num2e(num: Int8): EmCompare
 |---|---|---|
 |num|Int8||
 
-<h3 id="equal">Equal</h3>
-
+### Equal
 ```cj
 Equal
 ```
 
-<h3 id="greater">Greater</h3>
 
+### Greater
 ```cj
 Greater
 ```
 
-<h3 id="less">Less</h3>
 
+### Less
 ```cj
 Less
 ```
+
 

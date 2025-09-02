@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evsethotkey">class EvSetHotKey</h2>
-
+## class EvSetHotKey
 ```cj
 public open class EvSetHotKey <: EvCore
 ```
 设置热键 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,33 +18,33 @@ Shift 键 是否按下
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-alt">let alt</h3>
-
+### let alt
 ```cj
 public let alt: Bool
 ```
 
-<h3 id="let-control">let control</h3>
 
+### let control
 ```cj
 public let control: Bool
 ```
 Alt 键 是否按下
-<h3 id="let-ext">let ext</h3>
 
+### let ext
 ```cj
 public let ext: Bool
 ```
 Ctrl 键 是否按下
-<h3 id="let-key">let key</h3>
 
+### let key
 ```cj
 public let key: EmKey
 ```
 
-<h3 id="let-shift">let shift</h3>
 
+### let shift
 ```cj
 public let shift: Bool
 ```
 扩展 键 是否按下
+

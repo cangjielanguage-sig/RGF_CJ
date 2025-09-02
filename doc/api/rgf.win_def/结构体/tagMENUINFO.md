@@ -1,51 +1,50 @@
 # 结构体
-
-<h2 id="struct-tagmenuinfo">struct tagMENUINFO</h2>
-
+## struct tagMENUINFO
 ```cj
 @C
 public struct tagMENUINFO
 ```
 
-<h3 id="var-cbsize">var cbSize</h3>
 
+### var cbSize
 ```cj
 public var cbSize: DWORD = 0
 ```
 
-<h3 id="var-cymax">var cyMax</h3>
 
+### var cyMax
 ```cj
 public var cyMax: UINT = 0
 ```
 
-<h3 id="var-dwcontexthelpid">var dwContextHelpID</h3>
 
+### var dwContextHelpID
 ```cj
 public var dwContextHelpID: DWORD = 0
 ```
 
-<h3 id="var-dwmenudata">var dwMenuData</h3>
 
+### var dwMenuData
 ```cj
 public var dwMenuData: ULONG_PTR = 0
 ```
 
-<h3 id="var-dwstyle">var dwStyle</h3>
 
+### var dwStyle
 ```cj
 public var dwStyle: DWORD = 0
 ```
 
-<h3 id="var-fmask">var fMask</h3>
 
+### var fMask
 ```cj
 public var fMask: DWORD = 0
 ```
 
-<h3 id="var-hbrback">var hbrBack</h3>
 
+### var hbrBack
 ```cj
 public var hbrBack: HBRUSH = HBRUSH()
 ```
+
 

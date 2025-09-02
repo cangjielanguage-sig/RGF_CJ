@@ -1,26 +1,25 @@
 # 枚举
-
-<h2 id="enum-paragraphalignment">enum ParagraphAlignment</h2>
-
+## enum ParagraphAlignment
 ```cj
 public enum ParagraphAlignment
 ```
 段落对齐
-<h3 id="center">Center</h3>
 
+### Center
 ```cj
 Center
 ```
 
-<h3 id="far">Far</h3>
 
+### Far
 ```cj
 Far
 ```
 
-<h3 id="near">Near</h3>
 
+### Near
 ```cj
 Near
 ```
+
 

@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-winmenu">class WinMenu</h2>
-
+## class WinMenu
 ```cj
 public open class WinMenu <: Menu
 ```
 窗口菜单栏
-<h3 id="func-createpopup">func createPopup()</h3>
 
+### func createPopup\(\)
 ```cj
 public static func createPopup(): Menu
 ```
@@ -17,8 +15,7 @@ public static func createPopup(): Menu
 
 - Menu 菜单类
 
-<h3 id="func-creatergfhwnd">func create(RgfHwnd)</h3>
-
+### func create\(RgfHwnd\)
 ```cj
 public func create(hwnd: RgfHwnd): Bool
 ```
@@ -34,8 +31,7 @@ public func create(hwnd: RgfHwnd): Bool
 
 - 是否成功创建
 
-<h3 id="func-createhwnd">func create(HWND)</h3>
-
+### func create\(HWND\)
 ```cj
 public func create(hwnd: HWND): Bool
 ```
@@ -51,8 +47,7 @@ public func create(hwnd: HWND): Bool
 
 - 是否成功创建
 
-<h3 id="func-createwincore">func create(WinCore)</h3>
-
+### func create\(WinCore\)
 ```cj
 public func create(win: WinCore): Bool
 ```
@@ -68,8 +63,7 @@ public func create(win: WinCore): Bool
 
 - 是否成功创建
 
-<h3 id="func-drawbar">func drawBar()</h3>
-
+### func drawBar\(\)
 ```cj
 public func drawBar(): Bool
 ```
@@ -81,8 +75,7 @@ public func drawBar(): Bool
 
 - Bool 是否成功重绘
 
-<h3 id="func-getitemrectuint32">func getItemRect(UInt32)</h3>
-
+### func getItemRect\(UInt32\)
 ```cj
 public func getItemRect(itemPos: UInt32): Option < Rect >
 ```
@@ -98,8 +91,7 @@ public func getItemRect(itemPos: UInt32): Option < Rect >
 
 - 返回矩形
 
-<h3 id="func-getsystemrgfhwndbool">func getSystem(RgfHwnd,Bool)</h3>
-
+### func getSystem\(RgfHwnd\,Bool\)
 ```cj
 public static func getSystem(hwnd: RgfHwnd, revert: Bool): Option < Menu >
 ```
@@ -116,8 +108,7 @@ public static func getSystem(hwnd: RgfHwnd, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-<h3 id="func-getsystemhwndbool">func getSystem(HWND,Bool)</h3>
-
+### func getSystem\(HWND\,Bool\)
 ```cj
 public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 ```
@@ -134,8 +125,7 @@ public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-<h3 id="func-getsystemwincorebool">func getSystem(WinCore,Bool)</h3>
-
+### func getSystem\(WinCore\,Bool\)
 ```cj
 public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 ```
@@ -152,8 +142,7 @@ public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-<h3 id="func-hiliteitemuint32boolbool">func hiliteItem(UInt32,Bool,Bool)</h3>
-
+### func hiliteItem\(UInt32\,Bool\,Bool\)
 ```cj
 public func hiliteItem(itemId: UInt32, hilite: Bool, useId!: Bool = true): Bool
 ```
@@ -163,16 +152,15 @@ public func hiliteItem(itemId: UInt32, hilite: Bool, useId!: Bool = true): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|itemId|UInt32|菜单标识或偏移量|
+|itemId|UInt32|菜单标识 或 偏移量|
 |hilite|Bool|是否突出显示|
-|useId|Bool|决定itemId参数是菜单ID还是偏移量|
+|useId|Bool|决定 itemId 参数是 菜单ID 还是 偏移量|
 
 返回: 
 
 - Bool 是否设置成功
 
-<h3 id="func-itemfrompointpoint">func itemFromPoint(Point)</h3>
-
+### func itemFromPoint\(Point\)
 ```cj
 public func itemFromPoint(screenPos: Point): Option < Int32 >
 ```

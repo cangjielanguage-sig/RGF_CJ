@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emdevicemsg">enum EmDeviceMsg</h2>
-
+## enum EmDeviceMsg
 ```cj
 public enum EmDeviceMsg
 ```
 设备消息
-<h3 id="func-=emdevicemsg">func !=(EmDeviceMsg)</h3>
 
+### func \!\=\(EmDeviceMsg\)
 ```cj
 public operator func !=(right: EmDeviceMsg): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmDeviceMsg): Bool
 |---|---|---|
 |right|EmDeviceMsg||
 
-<h3 id="func-==emdevicemsg">func ==(EmDeviceMsg)</h3>
-
+### func \=\=\(EmDeviceMsg\)
 ```cj
 public operator func ==(right: EmDeviceMsg): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmDeviceMsg): Bool
 |---|---|---|
 |right|EmDeviceMsg||
 
-<h3 id="func-e2numemdevicemsg">func e2Num(EmDeviceMsg)</h3>
-
+### func e2Num\(EmDeviceMsg\)
 ```cj
 public const static func e2Num(tk: EmDeviceMsg): UInt16
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmDeviceMsg): UInt16
 |---|---|---|
 |tk|EmDeviceMsg||
 
-<h3 id="func-num2euint16">func num2e(UInt16)</h3>
-
+### func num2e\(UInt16\)
 ```cj
 public const static func num2e(num: UInt16): EmDeviceMsg
 ```
@@ -58,171 +53,171 @@ public const static func num2e(num: UInt16): EmDeviceMsg
 |---|---|---|
 |num|UInt16||
 
-<h3 id="appybegin">AppyBegin</h3>
-
+### AppyBegin
 ```cj
 AppyBegin
 ```
 
-<h3 id="appyend">AppyEnd</h3>
 
+### AppyEnd
 ```cj
 AppyEnd
 ```
 
-<h3 id="configchangecanceled">ConfigChangeCanceled</h3>
 
+### ConfigChangeCanceled
 ```cj
 ConfigChangeCanceled
 ```
 
-<h3 id="configchanged">ConfigChanged</h3>
 
+### ConfigChanged
 ```cj
 ConfigChanged
 ```
 
-<h3 id="configmgapi32">ConfigMgApi32</h3>
 
+### ConfigMgApi32
 ```cj
 ConfigMgApi32
 ```
 
-<h3 id="configmgprivate">ConfigMgPrivate</h3>
 
+### ConfigMgPrivate
 ```cj
 ConfigMgPrivate
 ```
 
-<h3 id="customevent">CustomEvent</h3>
 
+### CustomEvent
 ```cj
 CustomEvent
 ```
 
-<h3 id="devicearrival">DeviceArrival</h3>
 
+### DeviceArrival
 ```cj
 DeviceArrival
 ```
 
-<h3 id="devicequeryremovefailed">DeviceQueryRemoveFailed</h3>
 
+### DeviceQueryRemoveFailed
 ```cj
 DeviceQueryRemoveFailed
 ```
 
-<h3 id="devicequeryremove">DeviceQueryRemove</h3>
 
+### DeviceQueryRemove
 ```cj
 DeviceQueryRemove
 ```
 
-<h3 id="deviceremovecomplete">DeviceRemoveComplete</h3>
 
+### DeviceRemoveComplete
 ```cj
 DeviceRemoveComplete
 ```
 
-<h3 id="deviceremovepending">DeviceRemovePending</h3>
 
+### DeviceRemovePending
 ```cj
 DeviceRemovePending
 ```
 
-<h3 id="devicetypespecific">DeviceTypeSpecific</h3>
 
+### DeviceTypeSpecific
 ```cj
 DeviceTypeSpecific
 ```
 
-<h3 id="devnodeschanged">DevnodesChanged</h3>
 
+### DevnodesChanged
 ```cj
 DevnodesChanged
 ```
 
-<h3 id="lowdiskspace">LowDiskSpace</h3>
 
+### LowDiskSpace
 ```cj
 LowDiskSpace
 ```
 
-<h3 id="monitorchange">MonitorChange</h3>
 
+### MonitorChange
 ```cj
 MonitorChange
 ```
 
-<h3 id="nodiskspace">NoDiskSpace</h3>
 
+### NoDiskSpace
 ```cj
 NoDiskSpace
 ```
 
-<h3 id="querychangeconfig">QueryChangeConfig</h3>
 
+### QueryChangeConfig
 ```cj
 QueryChangeConfig
 ```
 
-<h3 id="shellloggedon">ShellLoggedOn</h3>
 
+### ShellLoggedOn
 ```cj
 ShellLoggedOn
 ```
 
-<h3 id="userdefined">UserDefined</h3>
 
+### UserDefined
 ```cj
 UserDefined
 ```
 
-<h3 id="vpowerdapi">VPowerDapi</h3>
 
+### VPowerDapi
 ```cj
 VPowerDapi
 ```
 
-<h3 id="vollocklockfailed">VolLockLockFailed</h3>
 
+### VolLockLockFailed
 ```cj
 VolLockLockFailed
 ```
 
-<h3 id="vollocklockreleased">VolLockLockReleased</h3>
 
+### VolLockLockReleased
 ```cj
 VolLockLockReleased
 ```
 
-<h3 id="vollocklocktaken">VolLockLockTaken</h3>
 
+### VolLockLockTaken
 ```cj
 VolLockLockTaken
 ```
 
-<h3 id="vollockquerylock">VolLockQueryLock</h3>
 
+### VolLockQueryLock
 ```cj
 VolLockQueryLock
 ```
 
-<h3 id="vollockqueryunlock">VolLockQueryUnlock</h3>
 
+### VolLockQueryUnlock
 ```cj
 VolLockQueryUnlock
 ```
 
-<h3 id="vollockunlockfailed">VolLockUnlockFailed</h3>
 
+### VolLockUnlockFailed
 ```cj
 VolLockUnlockFailed
 ```
 
-<h3 id="vxdinitcomplete">VxdInitComplete</h3>
 
+### VxdInitComplete
 ```cj
 VxdInitComplete
 ```
+
 

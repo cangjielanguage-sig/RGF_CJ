@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-winexception">class WinException</h2>
-
+## class WinException
 ```cj
 public open class WinException <: Exception
 ```
 Win异常类（本异常为系统相关异常）
-<h3 id="func-getclassname">func getClassName()</h3>
 
+### func getClassName\(\)
 ```cj
 public open override func getClassName(): String
 ```
@@ -17,8 +15,7 @@ public open override func getClassName(): String
 
 - "WinException"
 
-<h3 id="func-geterrorcode">func getErrorCode()</h3>
-
+### func getErrorCode\(\)
 ```cj
 public open func getErrorCode(): UInt32
 ```
@@ -28,8 +25,7 @@ public open func getErrorCode(): UInt32
 
 - 错误码 (同 wGetLastError)
 
-<h3 id="func-inituint32">func init(UInt32)</h3>
-
+### func init\(UInt32\)
 ```cj
 public init(winErrorCode: UInt32)
 ```

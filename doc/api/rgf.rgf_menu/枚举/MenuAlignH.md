@@ -1,26 +1,25 @@
 # 枚举
-
-<h2 id="enum-menualignh">enum MenuAlignH</h2>
-
+## enum MenuAlignH
 ```cj
 public enum MenuAlignH
 ```
 水平对齐
-<h3 id="center">Center</h3>
 
+### Center
 ```cj
 Center
 ```
 
-<h3 id="left">Left</h3>
 
+### Left
 ```cj
 Left
 ```
 
-<h3 id="right">Right</h3>
 
+### Right
 ```cj
 Right
 ```
+
 

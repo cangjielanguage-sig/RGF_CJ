@@ -1,15 +1,13 @@
 # 接口
-
-<h2 id="interface-iautoeqfast-t-where-t-hashable">interface IAutoEqFast < T > where T <: Hashable</h2>
-
+## interface IAutoEqFast \< T \> where T \<\: Hashable
 ```cj
 public interface IAutoEqFast < T > <: Hashable & Equatable < T > where T <: Hashable
 ```
 自动化相等判断接口（速度优先，理论层面不绝对安全）
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()</p>
 
-<h3 id="func-=t">func !=(T)</h3>
-
+### func \!\=\(T\)
 ```cj
 operator func !=(rhs: T): Bool
 ```
@@ -29,8 +27,7 @@ operator func !=(rhs: T): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-==t">func ==(T)</h3>
-
+### func \=\=\(T\)
 ```cj
 operator func ==(rhs: T): Bool
 ```
@@ -50,15 +47,13 @@ operator func ==(rhs: T): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-allocatecode">func allocateCode()</h3>
-
+### func allocateCode\(\)
 ```cj
 func allocateCode(): Unit
 ```
 为当前实例分配唯一码（每个实例只执行一次）
 
-<h3 id="func-hashcode">func hashCode()</h3>
-
+### func hashCode\(\)
 ```cj
 func hashCode(): Int64
 ```
@@ -72,15 +67,15 @@ func hashCode(): Int64
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="prop-globalcode-int64">prop globalCode: Int64</h3>
-
+### prop globalCode\: Int64
 ```cj
 static mut prop globalCode: Int64
 ```
 全局静态依赖
-<h3 id="prop-hashcodeval-int64">prop hashCodeVal: Int64</h3>
 
+### prop hashCodeVal\: Int64
 ```cj
 mut prop hashCodeVal: Int64
 ```
 本类唯一码
+

@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evendsession">class EvEndSession</h2>
-
+## class EvEndSession
 ```cj
 public open class EvEndSession <: EvCore
 ```
 结束会话
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,8 +19,7 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-clossapp">let clossApp</h3>
-
+### let clossApp
 ```cj
 public let clossApp: Bool
 ```
@@ -30,21 +27,22 @@ public let clossApp: Bool
 当应用程序使用需要替换的文件、必须为系统提供服务或系统资源耗尽时，重启管理器会发送此消息。
 如果应用程序已注册使用 RegisterApplicationRestart 函数进行重启，则会重启。
 如果 wParam 为 FALSE，则应用程序不应关闭。
-<h3 id="let-critical">let critical</h3>
 
+### let critical
 ```cj
 public let critical: Bool
 ```
 应用程序被强制关闭。
-<h3 id="let-isending">let isEnding</h3>
 
+### let isEnding
 ```cj
 public let isEnding: Bool
 ```
 如果会话正在结束，则此参数为 TRUE;会话可以在所有应用程序返回处理此消息后的任何时间结束。 否则为 FALSE。
-<h3 id="let-loggingoff">let loggingOff</h3>
 
+### let loggingOff
 ```cj
 public let loggingOff: Bool
 ```
 用户正在注销
+

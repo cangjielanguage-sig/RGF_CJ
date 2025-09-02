@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-taglogfontw">struct tagLOGFONTW</h2>
-
+## struct tagLOGFONTW
 ```cj
 @C
 public struct tagLOGFONTW
 ```
+
 

@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evmdicreate">class EvMDICreate</h2>
-
+## class EvMDICreate
 ```cj
 public open class EvMDICreate <: EvCore
 ```
 多文档窗口创建 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,57 +18,57 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="var-cx">var cx</h3>
-
+### var cx
 ```cj
 public var cx: Int32
 ```
 
-<h3 id="var-cy">var cy</h3>
 
+### var cy
 ```cj
 public var cy: Int32
 ```
 
-<h3 id="var-owner">var owner</h3>
 
+### var owner
 ```cj
 public var owner: CPointer < Unit >
 ```
 
-<h3 id="var-paraml">var paramL</h3>
 
+### var paramL
 ```cj
 public var paramL: Int64
 ```
 
-<h3 id="var-style">var style</h3>
 
+### var style
 ```cj
 public var style: UInt32
 ```
 
-<h3 id="var-szclass">var szClass</h3>
 
+### var szClass
 ```cj
 public var szClass: String
 ```
 
-<h3 id="var-sztitle">var szTitle</h3>
 
+### var szTitle
 ```cj
 public var szTitle: String
 ```
 
-<h3 id="var-x">var x</h3>
 
+### var x
 ```cj
 public var x: Int32
 ```
 
-<h3 id="var-y">var y</h3>
 
+### var y
 ```cj
 public var y: Int32
 ```
+
 

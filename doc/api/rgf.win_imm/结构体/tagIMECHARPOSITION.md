@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-tagimecharposition">struct tagIMECHARPOSITION</h2>
-
+## struct tagIMECHARPOSITION
 ```cj
 @C
 public struct tagIMECHARPOSITION
 ```
+
 

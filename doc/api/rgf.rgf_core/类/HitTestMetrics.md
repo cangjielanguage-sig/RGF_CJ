@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-hittestmetrics">class HitTestMetrics</h2>
-
+## class HitTestMetrics
 ```cj
 public class HitTestMetrics
 ```
 命中测试度量结果
-<h3 id="func-inituint32uint32float32float32float32float32uint32int32int32">func init(UInt32,UInt32,Float32,Float32,Float32,Float32,UInt32,Int32,Int32)</h3>
 
+### func init\(UInt32\,UInt32\,Float32\,Float32\,Float32\,Float32\,UInt32\,Int32\,Int32\)
 ```cj
 public init(textPosition!: UInt32 = 0, length!: UInt32 = 0, left!: Float32 = 0.0, top!: Float32 = 0.0, width!: Float32 = 0.0, height!: Float32 = 0.0, bidiLevel!: UInt32 = 0, isText!: Int32 = 0, isTrimmed!: Int32 = 0)
 ```
@@ -27,57 +25,57 @@ public init(textPosition!: UInt32 = 0, length!: UInt32 = 0, left!: Float32 = 0.0
 |isText|Int32||
 |isTrimmed|Int32||
 
-<h3 id="let-bidilevel">let bidiLevel</h3>
-
+### let bidiLevel
 ```cj
 public let bidiLevel: UInt32
 ```
 
-<h3 id="let-height">let height</h3>
 
+### let height
 ```cj
 public let height: Float32
 ```
 
-<h3 id="let-istext">let isText</h3>
 
+### let isText
 ```cj
 public let isText: Int32
 ```
 
-<h3 id="let-istrimmed">let isTrimmed</h3>
 
+### let isTrimmed
 ```cj
 public let isTrimmed: Int32
 ```
 
-<h3 id="let-left">let left</h3>
 
+### let left
 ```cj
 public let left: Float32
 ```
 
-<h3 id="let-length">let length</h3>
 
+### let length
 ```cj
 public let length: UInt32
 ```
 
-<h3 id="let-textposition">let textPosition</h3>
 
+### let textPosition
 ```cj
 public let textPosition: UInt32
 ```
 
-<h3 id="let-top">let top</h3>
 
+### let top
 ```cj
 public let top: Float32
 ```
 
-<h3 id="let-width">let width</h3>
 
+### let width
 ```cj
 public let width: Float32
 ```
+
 

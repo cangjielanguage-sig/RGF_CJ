@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evcreate">class EvCreate</h2>
-
+## class EvCreate
 ```cj
 public open class EvCreate <: EvCore
 ```
 创建窗口 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```
@@ -21,59 +19,59 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-cx">let cx</h3>
-
+### let cx
 ```cj
 public let cx: Int32
 ```
 
-<h3 id="let-cy">let cy</h3>
 
+### let cy
 ```cj
 public let cy: Int32
 ```
 
-<h3 id="let-dwexstyle">let dwExStyle</h3>
 
+### let dwExStyle
 ```cj
 public let dwExStyle: UInt32
 ```
 
-<h3 id="let-hwndparent">let hwndParent</h3>
 
+### let hwndParent
 ```cj
 public let hwndParent: RgfHwnd
 ```
 public var lpCreateParams:LPVOID;
 public var hInstance:HINSTANCE;
 public var hMenu:HMENU;
-<h3 id="let-lpszclass">let lpszClass</h3>
 
+### let lpszClass
 ```cj
 public let lpszClass: String
 ```
 
-<h3 id="let-lpszname">let lpszName</h3>
 
+### let lpszName
 ```cj
 public let lpszName: String
 ```
 
-<h3 id="let-style">let style</h3>
 
+### let style
 ```cj
 public let style: Int32
 ```
 
-<h3 id="let-x">let x</h3>
 
+### let x
 ```cj
 public let x: Int32
 ```
 
-<h3 id="let-y">let y</h3>
 
+### let y
 ```cj
 public let y: Int32
 ```
+
 

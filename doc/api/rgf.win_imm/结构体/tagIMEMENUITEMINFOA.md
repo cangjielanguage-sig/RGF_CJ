@@ -1,9 +1,8 @@
 # 结构体
-
-<h2 id="struct-tagimemenuiteminfoa">struct tagIMEMENUITEMINFOA</h2>
-
+## struct tagIMEMENUITEMINFOA
 ```cj
 @C
 public struct tagIMEMENUITEMINFOA
 ```
+
 

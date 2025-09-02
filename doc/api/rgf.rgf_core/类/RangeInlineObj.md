@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rangeinlineobj">class RangeInlineObj</h2>
-
+## class RangeInlineObj
 ```cj
 public class RangeInlineObj
 ```
 局部内联对象
-<h3 id="func-initoptiontextinlineobjtextrange">func init(Option<TextInlineObj>,TextRange)</h3>
 
+### func init\(Option\<TextInlineObj\>\,TextRange\)
 ```cj
 public init(obj!: Option < TextInlineObj >= Option < TextInlineObj >.None, range!: TextRange = TextRange())
 ```
@@ -20,15 +18,15 @@ public init(obj!: Option < TextInlineObj >= Option < TextInlineObj >.None, range
 |obj|Option<TextInlineObj>||
 |range|TextRange||
 
-<h3 id="var-obj">var obj</h3>
-
+### var obj
 ```cj
 public var obj: Option < TextInlineObj >
 ```
 
-<h3 id="var-range">var range</h3>
 
+### var range
 ```cj
 public var range: TextRange
 ```
+
 

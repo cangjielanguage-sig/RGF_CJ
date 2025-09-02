@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evncactivate">class EvNcActivate</h2>
-
+## class EvNcActivate
 ```cj
 public open class EvNcActivate <: EvCore
 ```
 非客户区激活 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,9 +18,9 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-active">let active</h3>
-
+### let active
 ```cj
 public let active: Bool
 ```
+
 

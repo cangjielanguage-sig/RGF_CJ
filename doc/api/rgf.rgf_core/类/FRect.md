@@ -1,20 +1,17 @@
 # 类
-
-<h2 id="class-frect">class FRect</h2>
-
+## class FRect
 ```cj
 public class FRect <: ToString
 ```
 浮点矩形值
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initfloat32float32float32float32">func init(Float32,Float32,Float32,Float32)</h3>
-
+### func init\(Float32\,Float32\,Float32\,Float32\)
 ```cj
 public init(l: Float32, t: Float32, r: Float32, b: Float32)
 ```
@@ -29,8 +26,7 @@ public init(l: Float32, t: Float32, r: Float32, b: Float32)
 |r|Float32||
 |b|Float32||
 
-<h3 id="func-initrect">func init(Rect)</h3>
-
+### func init\(Rect\)
 ```cj
 public init(rect: Rect)
 ```
@@ -42,34 +38,33 @@ public init(rect: Rect)
 |---|---|---|
 |rect|Rect||
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override func toString(): String
 ```
 
 
-<h3 id="let-bottom">let bottom</h3>
-
+### let bottom
 ```cj
 public let bottom: Float32
 ```
 
-<h3 id="let-left">let left</h3>
 
+### let left
 ```cj
 public let left: Float32
 ```
 
-<h3 id="let-right">let right</h3>
 
+### let right
 ```cj
 public let right: Float32
 ```
 
-<h3 id="let-top">let top</h3>
 
+### let top
 ```cj
 public let top: Float32
 ```
+
 

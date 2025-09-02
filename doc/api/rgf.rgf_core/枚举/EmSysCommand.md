@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emsyscommand">enum EmSysCommand</h2>
-
+## enum EmSysCommand
 ```cj
 public enum EmSysCommand
 ```
 系统命令
-<h3 id="func-=emsyscommand">func !=(EmSysCommand)</h3>
 
+### func \!\=\(EmSysCommand\)
 ```cj
 public operator func !=(right: EmSysCommand): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmSysCommand): Bool
 |---|---|---|
 |right|EmSysCommand||
 
-<h3 id="func-==emsyscommand">func ==(EmSysCommand)</h3>
-
+### func \=\=\(EmSysCommand\)
 ```cj
 public operator func ==(right: EmSysCommand): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmSysCommand): Bool
 |---|---|---|
 |right|EmSysCommand||
 
-<h3 id="func-e2numemsyscommand">func e2Num(EmSysCommand)</h3>
-
+### func e2Num\(EmSysCommand\)
 ```cj
 public const static func e2Num(tk: EmSysCommand): UInt16
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmSysCommand): UInt16
 |---|---|---|
 |tk|EmSysCommand||
 
-<h3 id="func-num2euint16">func num2e(UInt16)</h3>
-
+### func num2e\(UInt16\)
 ```cj
 public const static func num2e(num: UInt16): EmSysCommand
 ```
@@ -58,129 +53,129 @@ public const static func num2e(num: UInt16): EmSysCommand
 |---|---|---|
 |num|UInt16||
 
-<h3 id="arrange">Arrange</h3>
-
+### Arrange
 ```cj
 Arrange
 ```
 
-<h3 id="close">Close</h3>
 
+### Close
 ```cj
 Close
 ```
 
-<h3 id="contexthelp">ContextHelp</h3>
 
+### ContextHelp
 ```cj
 ContextHelp
 ```
 
-<h3 id="default">Default</h3>
 
+### Default
 ```cj
 Default
 ```
 
-<h3 id="hscroll">HScroll</h3>
 
+### HScroll
 ```cj
 HScroll
 ```
 
-<h3 id="hotkey">HotKey</h3>
 
+### HotKey
 ```cj
 HotKey
 ```
 
-<h3 id="keymenu">KeyMenu</h3>
 
+### KeyMenu
 ```cj
 KeyMenu
 ```
 
-<h3 id="maximize">Maximize</h3>
 
+### Maximize
 ```cj
 Maximize
 ```
 
-<h3 id="minimize">Minimize</h3>
 
+### Minimize
 ```cj
 Minimize
 ```
 
-<h3 id="monitorpower">MonitorPower</h3>
 
+### MonitorPower
 ```cj
 MonitorPower
 ```
 
-<h3 id="mousemenu">MouseMenu</h3>
 
+### MouseMenu
 ```cj
 MouseMenu
 ```
 
-<h3 id="move">Move</h3>
 
+### Move
 ```cj
 Move
 ```
 
-<h3 id="nextwindow">NextWindow</h3>
 
+### NextWindow
 ```cj
 NextWindow
 ```
 
-<h3 id="prevwindow">PrevWindow</h3>
 
+### PrevWindow
 ```cj
 PrevWindow
 ```
 
-<h3 id="restore">Restore</h3>
 
+### Restore
 ```cj
 Restore
 ```
 
-<h3 id="screensave">ScreenSave</h3>
 
+### ScreenSave
 ```cj
 ScreenSave
 ```
 
-<h3 id="separator">Separator</h3>
 
+### Separator
 ```cj
 Separator
 ```
 
-<h3 id="size">Size</h3>
 
+### Size
 ```cj
 Size
 ```
 
-<h3 id="tasklist">TaskList</h3>
 
+### TaskList
 ```cj
 TaskList
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
 
-<h3 id="vscroll">VScroll</h3>
 
+### VScroll
 ```cj
 VScroll
 ```
+
 

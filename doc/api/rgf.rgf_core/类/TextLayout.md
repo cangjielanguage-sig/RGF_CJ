@@ -1,15 +1,13 @@
 # 类
-
-<h2 id="class-textlayout">class TextLayout</h2>
-
+## class TextLayout
 ```cj
 public open class TextLayout <: TextFormat
 ```
 文本布局
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
-<h3 id="func-determineminwidth">func determineMinWidth()</h3>
-
+### func determineMinWidth\(\)
 ```cj
 public func determineMinWidth(): Option < Float32 >
 ```
@@ -23,8 +21,7 @@ public func determineMinWidth(): Option < Float32 >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getclustermetrics">func getClusterMetrics()</h3>
-
+### func getClusterMetrics\(\)
 ```cj
 public func getClusterMetrics(): Option < Array < ClusterMetrics >>
 ```
@@ -38,8 +35,7 @@ public func getClusterMetrics(): Option < Array < ClusterMetrics >>
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontfamilynameuint32">func getFontFamilyName(UInt32)</h3>
-
+### func getFontFamilyName\(UInt32\)
 ```cj
 public func getFontFamilyName(currentPosition: UInt32): Option < RangeName >
 ```
@@ -59,8 +55,7 @@ public func getFontFamilyName(currentPosition: UInt32): Option < RangeName >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontsizeuint32">func getFontSize(UInt32)</h3>
-
+### func getFontSize\(UInt32\)
 ```cj
 public func getFontSize(currentPosition: UInt32): Option < RangeTextSize >
 ```
@@ -80,8 +75,7 @@ public func getFontSize(currentPosition: UInt32): Option < RangeTextSize >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontstretchuint32">func getFontStretch(UInt32)</h3>
-
+### func getFontStretch\(UInt32\)
 ```cj
 public func getFontStretch(currentPosition: UInt32): Option < RangeFontStretch >
 ```
@@ -101,8 +95,7 @@ public func getFontStretch(currentPosition: UInt32): Option < RangeFontStretch >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontstyleuint32">func getFontStyle(UInt32)</h3>
-
+### func getFontStyle\(UInt32\)
 ```cj
 public func getFontStyle(currentPosition: UInt32): Option < RangeFontStyle >
 ```
@@ -122,8 +115,7 @@ public func getFontStyle(currentPosition: UInt32): Option < RangeFontStyle >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontweightuint32">func getFontWeight(UInt32)</h3>
-
+### func getFontWeight\(UInt32\)
 ```cj
 public func getFontWeight(currentPosition: UInt32): Option < RangeFontWeight >
 ```
@@ -143,8 +135,7 @@ public func getFontWeight(currentPosition: UInt32): Option < RangeFontWeight >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getinlineobjectuint32">func getInlineObject(UInt32)</h3>
-
+### func getInlineObject\(UInt32\)
 ```cj
 public func getInlineObject(currentPosition: UInt32): Option < RangeInlineObj >
 ```
@@ -164,8 +155,7 @@ public func getInlineObject(currentPosition: UInt32): Option < RangeInlineObj >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getlinemetrics">func getLineMetrics()</h3>
-
+### func getLineMetrics\(\)
 ```cj
 public func getLineMetrics(): Option < Array < LineMetrics >>
 ```
@@ -179,8 +169,7 @@ public func getLineMetrics(): Option < Array < LineMetrics >>
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getlocalenameuint32">func getLocaleName(UInt32)</h3>
-
+### func getLocaleName\(UInt32\)
 ```cj
 public func getLocaleName(currentPosition: UInt32): Option < RangeName >
 ```
@@ -200,8 +189,7 @@ public func getLocaleName(currentPosition: UInt32): Option < RangeName >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getmaxheight">func getMaxHeight()</h3>
-
+### func getMaxHeight\(\)
 ```cj
 public func getMaxHeight(): Float32
 ```
@@ -215,8 +203,7 @@ public func getMaxHeight(): Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getmaxwidth">func getMaxWidth()</h3>
-
+### func getMaxWidth\(\)
 ```cj
 public func getMaxWidth(): Float32
 ```
@@ -230,8 +217,7 @@ public func getMaxWidth(): Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getmetrics">func getMetrics()</h3>
-
+### func getMetrics\(\)
 ```cj
 public func getMetrics(): Option < TextMetrics >
 ```
@@ -245,8 +231,7 @@ public func getMetrics(): Option < TextMetrics >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getoverhangmetrics">func getOverhangMetrics()</h3>
-
+### func getOverhangMetrics\(\)
 ```cj
 public func getOverhangMetrics(): Option < OverhangMetrics >
 ```
@@ -263,8 +248,7 @@ public func getOverhangMetrics(): Option < OverhangMetrics >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getstrikethroughuint32">func getStrikethrough(UInt32)</h3>
-
+### func getStrikethrough\(UInt32\)
 ```cj
 public func getStrikethrough(currentPosition: UInt32): Option < TextRange >
 ```
@@ -284,8 +268,7 @@ public func getStrikethrough(currentPosition: UInt32): Option < TextRange >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getunderlineuint32">func getUnderline(UInt32)</h3>
-
+### func getUnderline\(UInt32\)
 ```cj
 public func getUnderline(currentPosition: UInt32): Option < TextRange >
 ```
@@ -305,8 +288,7 @@ public func getUnderline(currentPosition: UInt32): Option < TextRange >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-hittestpointfloat32float32">func hitTestPoint(Float32,Float32)</h3>
-
+### func hitTestPoint\(Float32\,Float32\)
 ```cj
 public func hitTestPoint(pointX: Float32, pointY: Float32): Option < HitTestMetricsPosPck >
 ```
@@ -328,8 +310,7 @@ public func hitTestPoint(pointX: Float32, pointY: Float32): Option < HitTestMetr
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-hittesttextpositionuint32bool">func hitTestTextPosition(UInt32,Bool)</h3>
-
+### func hitTestTextPosition\(UInt32\,Bool\)
 ```cj
 public func hitTestTextPosition(textPosition: UInt32, isTrailingHit: Bool): Option < HitTestMetricsTxtPck >
 ```
@@ -351,8 +332,7 @@ public func hitTestTextPosition(textPosition: UInt32, isTrailingHit: Bool): Opti
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-hittesttextrangeuint32uint32float32float32">func hitTestTextRange(UInt32,UInt32,Float32,Float32)</h3>
-
+### func hitTestTextRange\(UInt32\,UInt32\,Float32\,Float32\)
 ```cj
 public func hitTestTextRange(textPosition: UInt32, textLength: UInt32, originX: Float32, originY: Float32): Option < Array < HitTestMetrics >>
 ```
@@ -376,15 +356,13 @@ public func hitTestTextRange(textPosition: UInt32, textLength: UInt32, originX: 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-setfontfamilynamestringtextrange">func setFontFamilyName(String,TextRange)</h3>
-
+### func setFontFamilyName\(String\,TextRange\)
 ```cj
 public func setFontFamilyName(fontFamilyName: String, textRange: TextRange): Bool
 ```
@@ -405,8 +383,7 @@ public func setFontFamilyName(fontFamilyName: String, textRange: TextRange): Boo
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setfontsizefloat32textrange">func setFontSize(Float32,TextRange)</h3>
-
+### func setFontSize\(Float32\,TextRange\)
 ```cj
 public func setFontSize(fontSize: Float32, textRange: TextRange): Bool
 ```
@@ -427,8 +404,7 @@ public func setFontSize(fontSize: Float32, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setfontstretchfontstretchtextrange">func setFontStretch(FontStretch,TextRange)</h3>
-
+### func setFontStretch\(FontStretch\,TextRange\)
 ```cj
 public func setFontStretch(fontStretch: FontStretch, textRange: TextRange): Bool
 ```
@@ -449,8 +425,7 @@ public func setFontStretch(fontStretch: FontStretch, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setfontstylefontstyletextrange">func setFontStyle(FontStyle,TextRange)</h3>
-
+### func setFontStyle\(FontStyle\,TextRange\)
 ```cj
 public func setFontStyle(fontStyle: FontStyle, textRange: TextRange): Bool
 ```
@@ -471,8 +446,7 @@ public func setFontStyle(fontStyle: FontStyle, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setfontweightfontweighttextrange">func setFontWeight(FontWeight,TextRange)</h3>
-
+### func setFontWeight\(FontWeight\,TextRange\)
 ```cj
 public func setFontWeight(fontWeight: FontWeight, textRange: TextRange): Bool
 ```
@@ -493,8 +467,7 @@ public func setFontWeight(fontWeight: FontWeight, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setinlineobjecttextinlineobjuint32uint32">func setInlineObject(TextInlineObj,UInt32,UInt32)</h3>
-
+### func setInlineObject\(TextInlineObj\,UInt32\,UInt32\)
 ```cj
 public func setInlineObject(object: TextInlineObj, startPosition: UInt32, length: UInt32): Bool
 ```
@@ -516,8 +489,7 @@ public func setInlineObject(object: TextInlineObj, startPosition: UInt32, length
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setinlineobjecttextinlineobjtextrange">func setInlineObject(TextInlineObj,TextRange)</h3>
-
+### func setInlineObject\(TextInlineObj\,TextRange\)
 ```cj
 public func setInlineObject(object: TextInlineObj, textRange: TextRange): Bool
 ```
@@ -538,8 +510,7 @@ public func setInlineObject(object: TextInlineObj, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setlocalenamestringtextrange">func setLocaleName(String,TextRange)</h3>
-
+### func setLocaleName\(String\,TextRange\)
 ```cj
 public func setLocaleName(localeName: String, textRange: TextRange): Bool
 ```
@@ -560,8 +531,7 @@ public func setLocaleName(localeName: String, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setmaxheightfloat32">func setMaxHeight(Float32)</h3>
-
+### func setMaxHeight\(Float32\)
 ```cj
 public func setMaxHeight(maxHeight: Float32): Bool
 ```
@@ -581,8 +551,7 @@ public func setMaxHeight(maxHeight: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setmaxwidthfloat32">func setMaxWidth(Float32)</h3>
-
+### func setMaxWidth\(Float32\)
 ```cj
 public func setMaxWidth(maxWidth: Float32): Bool
 ```
@@ -602,8 +571,7 @@ public func setMaxWidth(maxWidth: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setstrikethroughbooluint32uint32">func setStrikethrough(Bool,UInt32,UInt32)</h3>
-
+### func setStrikethrough\(Bool\,UInt32\,UInt32\)
 ```cj
 public func setStrikethrough(hasStrikethrough: Bool, startPosition: UInt32, length: UInt32): Bool
 ```
@@ -625,8 +593,7 @@ public func setStrikethrough(hasStrikethrough: Bool, startPosition: UInt32, leng
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setstrikethroughbooltextrange">func setStrikethrough(Bool,TextRange)</h3>
-
+### func setStrikethrough\(Bool\,TextRange\)
 ```cj
 public func setStrikethrough(hasStrikethrough: Bool, textRange: TextRange): Bool
 ```
@@ -647,8 +614,7 @@ public func setStrikethrough(hasStrikethrough: Bool, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setunderlinebooltextrange">func setUnderline(Bool,TextRange)</h3>
-
+### func setUnderline\(Bool\,TextRange\)
 ```cj
 public func setUnderline(hasUnderline: Bool, textRange: TextRange): Bool
 ```
@@ -669,8 +635,7 @@ public func setUnderline(hasUnderline: Bool, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setunderlinebooluint32uint32">func setUnderline(Bool,UInt32,UInt32)</h3>
-
+### func setUnderline\(Bool\,UInt32\,UInt32\)
 ```cj
 public func setUnderline(hasUnderline: Bool, startPosition: UInt32, length: UInt32): Bool
 ```

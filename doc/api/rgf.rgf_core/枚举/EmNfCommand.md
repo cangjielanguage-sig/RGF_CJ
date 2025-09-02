@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emnfcommand">enum EmNfCommand</h2>
-
+## enum EmNfCommand
 ```cj
 public enum EmNfCommand
 ```
 通知类型
-<h3 id="func-=emnfcommand">func !=(EmNfCommand)</h3>
 
+### func \!\=\(EmNfCommand\)
 ```cj
 public operator func !=(right: EmNfCommand): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmNfCommand): Bool
 |---|---|---|
 |right|EmNfCommand||
 
-<h3 id="func-==emnfcommand">func ==(EmNfCommand)</h3>
-
+### func \=\=\(EmNfCommand\)
 ```cj
 public operator func ==(right: EmNfCommand): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmNfCommand): Bool
 |---|---|---|
 |right|EmNfCommand||
 
-<h3 id="func-e2numemnfcommand">func e2Num(EmNfCommand)</h3>
-
+### func e2Num\(EmNfCommand\)
 ```cj
 public const static func e2Num(tk: EmNfCommand): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmNfCommand): UInt8
 |---|---|---|
 |tk|EmNfCommand||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmNfCommand
 ```
@@ -58,21 +53,21 @@ public const static func num2e(num: UInt8): EmNfCommand
 |---|---|---|
 |num|UInt8||
 
-<h3 id="query">Query</h3>
-
+### Query
 ```cj
 Query
 ```
 
-<h3 id="requery">ReQuery</h3>
 
+### ReQuery
 ```cj
 ReQuery
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
+
 

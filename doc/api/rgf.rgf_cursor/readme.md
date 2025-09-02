@@ -2,17 +2,17 @@
 
 ## API列表
 
-## 函数
+### 函数
 |  名称   | 描述  |
 |  ----  | ----  |
 |[ruToHCursor(RgfHCursor)](./函数.md#func-rutohcursorrgfhcursor)|RgfHCursor 转 Win HCURSOR|
 
-## 类
+### 类
 |  名称   | 描述  |
 |  ----  | ----  |
 |[Cursor](./类/Cursor.md#class-cursor)|光标管理类|
 
-## 枚举
+### 枚举
 |  名称   | 描述  |
 |  ----  | ----  |
 |[SysCursorId](./枚举/SysCursorId.md#enum-syscursorid)|系统内置光标|

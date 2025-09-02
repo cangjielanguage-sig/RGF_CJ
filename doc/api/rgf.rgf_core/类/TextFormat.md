@@ -1,15 +1,13 @@
 # 类
-
-<h2 id="class-textformat">class TextFormat</h2>
-
+## class TextFormat
 ```cj
 public open class TextFormat <: SfcSubObjBase
 ```
 文本格式
+
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
-<h3 id="func-getflowdirection">func getFlowDirection()</h3>
-
+### func getFlowDirection\(\)
 ```cj
 public func getFlowDirection(): FlowDirection
 ```
@@ -23,8 +21,7 @@ public func getFlowDirection(): FlowDirection
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontfamilyname">func getFontFamilyName()</h3>
-
+### func getFontFamilyName\(\)
 ```cj
 public func getFontFamilyName(): String
 ```
@@ -38,8 +35,7 @@ public func getFontFamilyName(): String
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontsize">func getFontSize()</h3>
-
+### func getFontSize\(\)
 ```cj
 public func getFontSize(): Float32
 ```
@@ -53,8 +49,7 @@ public func getFontSize(): Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontstretch">func getFontStretch()</h3>
-
+### func getFontStretch\(\)
 ```cj
 public func getFontStretch(): FontStretch
 ```
@@ -68,8 +63,7 @@ public func getFontStretch(): FontStretch
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontstyle">func getFontStyle()</h3>
-
+### func getFontStyle\(\)
 ```cj
 public func getFontStyle(): FontStyle
 ```
@@ -83,8 +77,7 @@ public func getFontStyle(): FontStyle
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getfontweight">func getFontWeight()</h3>
-
+### func getFontWeight\(\)
 ```cj
 public func getFontWeight(): FontWeight
 ```
@@ -98,8 +91,7 @@ public func getFontWeight(): FontWeight
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getincrementaltabstop">func getIncrementalTabStop()</h3>
-
+### func getIncrementalTabStop\(\)
 ```cj
 public func getIncrementalTabStop(): Float32
 ```
@@ -113,8 +105,7 @@ public func getIncrementalTabStop(): Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getlinespacing">func getLineSpacing()</h3>
-
+### func getLineSpacing\(\)
 ```cj
 public func getLineSpacing(): Option < LineSpacing >
 ```
@@ -128,8 +119,7 @@ public func getLineSpacing(): Option < LineSpacing >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getlocalename">func getLocaleName()</h3>
-
+### func getLocaleName\(\)
 ```cj
 public func getLocaleName(): String
 ```
@@ -143,8 +133,7 @@ public func getLocaleName(): String
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getparagraphalignment">func getParagraphAlignment()</h3>
-
+### func getParagraphAlignment\(\)
 ```cj
 public func getParagraphAlignment(): ParagraphAlignment
 ```
@@ -158,8 +147,7 @@ public func getParagraphAlignment(): ParagraphAlignment
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getreadingdirection">func getReadingDirection()</h3>
-
+### func getReadingDirection\(\)
 ```cj
 public func getReadingDirection(): ReadingDirection
 ```
@@ -173,8 +161,7 @@ public func getReadingDirection(): ReadingDirection
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-gettextalignment">func getTextAlignment()</h3>
-
+### func getTextAlignment\(\)
 ```cj
 public func getTextAlignment(): TextAlignment
 ```
@@ -188,8 +175,7 @@ public func getTextAlignment(): TextAlignment
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-gettrimming">func getTrimming()</h3>
-
+### func getTrimming\(\)
 ```cj
 public func getTrimming(): Option < TrimmingPck >
 ```
@@ -203,8 +189,7 @@ public func getTrimming(): Option < TrimmingPck >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-getwordwrapping">func getWordWrapping()</h3>
-
+### func getWordWrapping\(\)
 ```cj
 public func getWordWrapping(): WordWrapping
 ```
@@ -218,15 +203,13 @@ public func getWordWrapping(): WordWrapping
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 创建空文本格式实例
 
-<h3 id="func-setflowdirectionflowdirection">func setFlowDirection(FlowDirection)</h3>
-
+### func setFlowDirection\(FlowDirection\)
 ```cj
 public func setFlowDirection(flowDirection: FlowDirection): Bool
 ```
@@ -242,8 +225,7 @@ public func setFlowDirection(flowDirection: FlowDirection): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setincrementaltabstopfloat32">func setIncrementalTabStop(Float32)</h3>
-
+### func setIncrementalTabStop\(Float32\)
 ```cj
 public func setIncrementalTabStop(incrementalTabStop: Float32): Bool
 ```
@@ -263,8 +245,7 @@ public func setIncrementalTabStop(incrementalTabStop: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setlinespacinglinespacingmethodfloat32float32">func setLineSpacing(LineSpacingMethod,Float32,Float32)</h3>
-
+### func setLineSpacing\(LineSpacingMethod\,Float32\,Float32\)
 ```cj
 public func setLineSpacing(lineSpacingMethod: LineSpacingMethod, lineSpacing: Float32, baseline: Float32): Bool
 ```
@@ -286,8 +267,7 @@ public func setLineSpacing(lineSpacingMethod: LineSpacingMethod, lineSpacing: Fl
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setlinespacinglinespacing">func setLineSpacing(LineSpacing)</h3>
-
+### func setLineSpacing\(LineSpacing\)
 ```cj
 public func setLineSpacing(lineSpacin: LineSpacing): Bool
 ```
@@ -307,8 +287,7 @@ public func setLineSpacing(lineSpacin: LineSpacing): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setparagraphalignmentparagraphalignment">func setParagraphAlignment(ParagraphAlignment)</h3>
-
+### func setParagraphAlignment\(ParagraphAlignment\)
 ```cj
 public func setParagraphAlignment(paragraphAlignment: ParagraphAlignment): Bool
 ```
@@ -324,8 +303,7 @@ public func setParagraphAlignment(paragraphAlignment: ParagraphAlignment): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setreadingdirectionreadingdirection">func setReadingDirection(ReadingDirection)</h3>
-
+### func setReadingDirection\(ReadingDirection\)
 ```cj
 public func setReadingDirection(readingDirection: ReadingDirection): Bool
 ```
@@ -341,8 +319,7 @@ public func setReadingDirection(readingDirection: ReadingDirection): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-settextalignmenttextalignment">func setTextAlignment(TextAlignment)</h3>
-
+### func setTextAlignment\(TextAlignment\)
 ```cj
 public func setTextAlignment(textAlignment: TextAlignment): Bool
 ```
@@ -358,8 +335,7 @@ public func setTextAlignment(textAlignment: TextAlignment): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-settrimmingtrimmingoptiontextinlineobj">func setTrimming(Trimming,Option<TextInlineObj>)</h3>
-
+### func setTrimming\(Trimming\,Option\<TextInlineObj\>\)
 ```cj
 public func setTrimming(trimmingOptions: Trimming, trimmingSign: Option < TextInlineObj >): Bool
 ```
@@ -377,8 +353,7 @@ public func setTrimming(trimmingOptions: Trimming, trimmingSign: Option < TextIn
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-settrimmingtrimmingpck">func setTrimming(TrimmingPck)</h3>
-
+### func setTrimming\(TrimmingPck\)
 ```cj
 public func setTrimming(trimming: TrimmingPck): Bool
 ```
@@ -395,8 +370,7 @@ public func setTrimming(trimming: TrimmingPck): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-setwordwrappingwordwrapping">func setWordWrapping(WordWrapping)</h3>
-
+### func setWordWrapping\(WordWrapping\)
 ```cj
 public func setWordWrapping(wordWrapping: WordWrapping): Bool
 ```

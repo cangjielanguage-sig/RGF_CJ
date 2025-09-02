@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emhotkeyid">enum EmHotKeyId</h2>
-
+## enum EmHotKeyId
 ```cj
 public enum EmHotKeyId
 ```
 热键触发标识
-<h3 id="func-=emhotkeyid">func !=(EmHotKeyId)</h3>
 
+### func \!\=\(EmHotKeyId\)
 ```cj
 public operator func !=(right: EmHotKeyId): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmHotKeyId): Bool
 |---|---|---|
 |right|EmHotKeyId||
 
-<h3 id="func-==emhotkeyid">func ==(EmHotKeyId)</h3>
-
+### func \=\=\(EmHotKeyId\)
 ```cj
 public operator func ==(right: EmHotKeyId): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmHotKeyId): Bool
 |---|---|---|
 |right|EmHotKeyId||
 
-<h3 id="func-e2numemhotkeyid">func e2Num(EmHotKeyId)</h3>
-
+### func e2Num\(EmHotKeyId\)
 ```cj
 public const static func e2Num(tk: EmHotKeyId): Int8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmHotKeyId): Int8
 |---|---|---|
 |tk|EmHotKeyId||
 
-<h3 id="func-num2eint8">func num2e(Int8)</h3>
-
+### func num2e\(Int8\)
 ```cj
 public const static func num2e(num: Int8): EmHotKeyId
 ```
@@ -58,21 +53,21 @@ public const static func num2e(num: Int8): EmHotKeyId
 |---|---|---|
 |num|Int8||
 
-<h3 id="snapdesktop">SnapDesktop</h3>
-
+### SnapDesktop
 ```cj
 SnapDesktop
 ```
 
-<h3 id="snapwindow">SnapWindow</h3>
 
+### SnapWindow
 ```cj
 SnapWindow
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
+
 

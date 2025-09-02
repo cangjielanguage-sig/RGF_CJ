@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evncxmouse">class EvNcXMouse</h2>
-
+## class EvNcXMouse
 ```cj
 public open class EvNcXMouse <: EvCore
 ```
 非客户区X鼠标操作 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,21 +20,21 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-key">let key</h3>
-
+### let key
 ```cj
 public let key: EmKey
 ```
 
-<h3 id="let-point">let point</h3>
 
+### let point
 ```cj
 public let point: Point
 ```
 
-<h3 id="let-xbutton">let xButton</h3>
 
+### let xButton
 ```cj
 public let xButton: UInt32
 ```
+
 

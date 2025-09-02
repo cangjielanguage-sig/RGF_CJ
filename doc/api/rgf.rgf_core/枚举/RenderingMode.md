@@ -1,50 +1,49 @@
 # 枚举
-
-<h2 id="enum-renderingmode">enum RenderingMode</h2>
-
+## enum RenderingMode
 ```cj
 public enum RenderingMode
 ```
 文本渲染模式
-<h3 id="aliased">Aliased</h3>
 
+### Aliased
 ```cj
 Aliased
 ```
 
-<h3 id="default">Default</h3>
 
+### Default
 ```cj
 Default
 ```
 
-<h3 id="gdiclassic">GdiClassic</h3>
 
+### GdiClassic
 ```cj
 GdiClassic
 ```
 
-<h3 id="gdinatural">GdiNatural</h3>
 
+### GdiNatural
 ```cj
 GdiNatural
 ```
 
-<h3 id="naturalsymmetric">NaturalSymmetric</h3>
 
+### NaturalSymmetric
 ```cj
 NaturalSymmetric
 ```
 
-<h3 id="natural">Natural</h3>
 
+### Natural
 ```cj
 Natural
 ```
 
-<h3 id="outline">Outline</h3>
 
+### Outline
 ```cj
 Outline
 ```
+
 

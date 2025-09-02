@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-trimming">class Trimming</h2>
-
+## class Trimming
 ```cj
 public class Trimming
 ```
 溢出布局框的文本的剪裁选项
-<h3 id="func-inittrimminggranularityruneuint32">func init(TrimmingGranularity,Rune,UInt32)</h3>
 
+### func init\(TrimmingGranularity\,Rune\,UInt32\)
 ```cj
 public init(granularity!: TrimmingGranularity = TrimmingGranularity.None, delimiter!: Rune = r"\0", delimiterCount!: UInt32 = 0)
 ```
@@ -21,21 +19,21 @@ public init(granularity!: TrimmingGranularity = TrimmingGranularity.None, delimi
 |delimiter|Rune||
 |delimiterCount|UInt32||
 
-<h3 id="let-delimitercount">let delimiterCount</h3>
-
+### let delimiterCount
 ```cj
 public let delimiterCount: UInt32
 ```
 
-<h3 id="let-delimiter">let delimiter</h3>
 
+### let delimiter
 ```cj
 public let delimiter: Rune
 ```
 
-<h3 id="let-granularity">let granularity</h3>
 
+### let granularity
 ```cj
 public let granularity: TrimmingGranularity
 ```
+
 

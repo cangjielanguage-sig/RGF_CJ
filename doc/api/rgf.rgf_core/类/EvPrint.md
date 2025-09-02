@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evprint">class EvPrint</h2>
-
+## class EvPrint
 ```cj
 public open class EvPrint <: EvCore
 ```
 打印 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,15 +20,15 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-flags">let flags</h3>
-
+### let flags
 ```cj
 public let flags: UInt32
 ```
 
-<h3 id="let-hdc">let hdc</h3>
 
+### let hdc
 ```cj
 public let hdc: RgfHdc
 ```
+
 

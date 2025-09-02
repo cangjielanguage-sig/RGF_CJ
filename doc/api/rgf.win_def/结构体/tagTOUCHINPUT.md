@@ -1,69 +1,68 @@
 # 结构体
-
-<h2 id="struct-tagtouchinput">struct tagTOUCHINPUT</h2>
-
+## struct tagTOUCHINPUT
 ```cj
 @C
 public struct tagTOUCHINPUT
 ```
 
-<h3 id="var-cxcontact">var cxContact</h3>
 
+### var cxContact
 ```cj
 public var cxContact: DWORD = 0
 ```
 
-<h3 id="var-cycontact">var cyContact</h3>
 
+### var cyContact
 ```cj
 public var cyContact: DWORD = 0
 ```
 
-<h3 id="var-dwextrainfo">var dwExtraInfo</h3>
 
+### var dwExtraInfo
 ```cj
 public var dwExtraInfo: ULONG_PTR = 0
 ```
 
-<h3 id="var-dwflags">var dwFlags</h3>
 
+### var dwFlags
 ```cj
 public var dwFlags: DWORD = 0
 ```
 
-<h3 id="var-dwid">var dwID</h3>
 
+### var dwID
 ```cj
 public var dwID: DWORD = 0
 ```
 
-<h3 id="var-dwmask">var dwMask</h3>
 
+### var dwMask
 ```cj
 public var dwMask: DWORD = 0
 ```
 
-<h3 id="var-dwtime">var dwTime</h3>
 
+### var dwTime
 ```cj
 public var dwTime: DWORD = 0
 ```
 
-<h3 id="var-hsource">var hSource</h3>
 
+### var hSource
 ```cj
 public var hSource: HANDLE = HANDLE()
 ```
 
-<h3 id="var-x">var x</h3>
 
+### var x
 ```cj
 public var x: LONG = 0
 ```
 
-<h3 id="var-y">var y</h3>
 
+### var y
 ```cj
 public var y: LONG = 0
 ```
+
 

@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-hittestmetricstxtpck">class HitTestMetricsTxtPck</h2>
-
+## class HitTestMetricsTxtPck
 ```cj
 public class HitTestMetricsTxtPck
 ```
 命中测试度量结果文本包装
-<h3 id="func-inithittestmetricsfpoint">func init(HitTestMetrics,FPoint)</h3>
 
+### func init\(HitTestMetrics\,FPoint\)
 ```cj
 public init(hitInfo!: HitTestMetrics = HitTestMetrics(), point!: FPoint = FPoint())
 ```
@@ -20,15 +18,15 @@ public init(hitInfo!: HitTestMetrics = HitTestMetrics(), point!: FPoint = FPoint
 |hitInfo|HitTestMetrics||
 |point|FPoint||
 
-<h3 id="var-hitinfo">var hitInfo</h3>
-
+### var hitInfo
 ```cj
 public var hitInfo: HitTestMetrics
 ```
 
-<h3 id="var-point">var point</h3>
 
+### var point
 ```cj
 public var point: FPoint
 ```
+
 

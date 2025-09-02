@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emnotifyrtv">enum EmNotifyRtv</h2>
-
+## enum EmNotifyRtv
 ```cj
 public enum EmNotifyRtv
 ```
 通知返回编码类型
-<h3 id="func-=emnotifyrtv">func !=(EmNotifyRtv)</h3>
 
+### func \!\=\(EmNotifyRtv\)
 ```cj
 public operator func !=(right: EmNotifyRtv): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmNotifyRtv): Bool
 |---|---|---|
 |right|EmNotifyRtv||
 
-<h3 id="func-==emnotifyrtv">func ==(EmNotifyRtv)</h3>
-
+### func \=\=\(EmNotifyRtv\)
 ```cj
 public operator func ==(right: EmNotifyRtv): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmNotifyRtv): Bool
 |---|---|---|
 |right|EmNotifyRtv||
 
-<h3 id="func-e2numemnotifyrtv">func e2Num(EmNotifyRtv)</h3>
-
+### func e2Num\(EmNotifyRtv\)
 ```cj
 public const static func e2Num(tk: EmNotifyRtv): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmNotifyRtv): UInt8
 |---|---|---|
 |tk|EmNotifyRtv||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmNotifyRtv
 ```
@@ -58,21 +53,21 @@ public const static func num2e(num: UInt8): EmNotifyRtv
 |---|---|---|
 |num|UInt8||
 
-<h3 id="ansi">Ansi</h3>
-
+### Ansi
 ```cj
 Ansi
 ```
 
-<h3 id="error">Error</h3>
 
+### Error
 ```cj
 Error
 ```
 
-<h3 id="unicode">Unicode</h3>
 
+### Unicode
 ```cj
 Unicode
 ```
+
 

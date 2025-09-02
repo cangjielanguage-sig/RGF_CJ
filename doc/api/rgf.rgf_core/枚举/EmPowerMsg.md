@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-empowermsg">enum EmPowerMsg</h2>
-
+## enum EmPowerMsg
 ```cj
 public enum EmPowerMsg
 ```
 电量消息类型
-<h3 id="func-=empowermsg">func !=(EmPowerMsg)</h3>
 
+### func \!\=\(EmPowerMsg\)
 ```cj
 public operator func !=(right: EmPowerMsg): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmPowerMsg): Bool
 |---|---|---|
 |right|EmPowerMsg||
 
-<h3 id="func-==empowermsg">func ==(EmPowerMsg)</h3>
-
+### func \=\=\(EmPowerMsg\)
 ```cj
 public operator func ==(right: EmPowerMsg): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmPowerMsg): Bool
 |---|---|---|
 |right|EmPowerMsg||
 
-<h3 id="func-e2numempowermsg">func e2Num(EmPowerMsg)</h3>
-
+### func e2Num\(EmPowerMsg\)
 ```cj
 public const static func e2Num(tk: EmPowerMsg): UInt16
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmPowerMsg): UInt16
 |---|---|---|
 |tk|EmPowerMsg||
 
-<h3 id="func-num2euint16">func num2e(UInt16)</h3>
-
+### func num2e\(UInt16\)
 ```cj
 public const static func num2e(num: UInt16): EmPowerMsg
 ```
@@ -58,87 +53,87 @@ public const static func num2e(num: UInt16): EmPowerMsg
 |---|---|---|
 |num|UInt16||
 
-<h3 id="apmbatterylow">ApmBatteryLow</h3>
-
+### ApmBatteryLow
 ```cj
 ApmBatteryLow
 ```
 
-<h3 id="apmoemevent">ApmOemEvent</h3>
 
+### ApmOemEvent
 ```cj
 ApmOemEvent
 ```
 
-<h3 id="apmpowerstatuschange">ApmPowerStatusChange</h3>
 
+### ApmPowerStatusChange
 ```cj
 ApmPowerStatusChange
 ```
 
-<h3 id="apmquerystandbyfailed">ApmQueryStandbyFailed</h3>
 
+### ApmQueryStandbyFailed
 ```cj
 ApmQueryStandbyFailed
 ```
 
-<h3 id="apmquerystandby">ApmQueryStandby</h3>
 
+### ApmQueryStandby
 ```cj
 ApmQueryStandby
 ```
 
-<h3 id="apmquerysuspendfailed">ApmQuerySuspendFailed</h3>
 
+### ApmQuerySuspendFailed
 ```cj
 ApmQuerySuspendFailed
 ```
 
-<h3 id="apmquerysuspend">ApmQuerySuspend</h3>
 
+### ApmQuerySuspend
 ```cj
 ApmQuerySuspend
 ```
 
-<h3 id="apmresumeautomatic">ApmResumeAutomatic</h3>
 
+### ApmResumeAutomatic
 ```cj
 ApmResumeAutomatic
 ```
 
-<h3 id="apmresumecritical">ApmResumeCritical</h3>
 
+### ApmResumeCritical
 ```cj
 ApmResumeCritical
 ```
 
-<h3 id="apmresumestandby">ApmResumeStandby</h3>
 
+### ApmResumeStandby
 ```cj
 ApmResumeStandby
 ```
 
-<h3 id="apmresumesuspend">ApmResumeSuspend</h3>
 
+### ApmResumeSuspend
 ```cj
 ApmResumeSuspend
 ```
 
-<h3 id="apmstandby">ApmStandby</h3>
 
+### ApmStandby
 ```cj
 ApmStandby
 ```
 
-<h3 id="apmsuspend">ApmSuspend</h3>
 
+### ApmSuspend
 ```cj
 ApmSuspend
 ```
 
-<h3 id="powersettingchange">PowerSettingChange</h3>
 
+### PowerSettingChange
 ```cj
 PowerSettingChange
 ```
+
 

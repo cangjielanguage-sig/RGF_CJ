@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emactionid">enum EmActionId</h2>
-
+## enum EmActionId
 ```cj
 public enum EmActionId
 ```
 动作类型
-<h3 id="func-=emactionid">func !=(EmActionId)</h3>
 
+### func \!\=\(EmActionId\)
 ```cj
 public operator func !=(right: EmActionId): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmActionId): Bool
 |---|---|---|
 |right|EmActionId||
 
-<h3 id="func-==emactionid">func ==(EmActionId)</h3>
-
+### func \=\=\(EmActionId\)
 ```cj
 public operator func ==(right: EmActionId): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmActionId): Bool
 |---|---|---|
 |right|EmActionId||
 
-<h3 id="func-e2numemactionid">func e2Num(EmActionId)</h3>
-
+### func e2Num\(EmActionId\)
 ```cj
 public const static func e2Num(tk: EmActionId): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmActionId): UInt8
 |---|---|---|
 |tk|EmActionId||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmActionId
 ```
@@ -58,75 +53,75 @@ public const static func num2e(num: UInt8): EmActionId
 |---|---|---|
 |num|UInt8||
 
-<h3 id="abort">Abort</h3>
-
+### Abort
 ```cj
 Abort
 ```
 
-<h3 id="cancel">Cancel</h3>
 
+### Cancel
 ```cj
 Cancel
 ```
 
-<h3 id="close">Close</h3>
 
+### Close
 ```cj
 Close
 ```
 
-<h3 id="continue">Continue</h3>
 
+### Continue
 ```cj
 Continue
 ```
 
-<h3 id="help">Help</h3>
 
+### Help
 ```cj
 Help
 ```
 
-<h3 id="ignore">Ignore</h3>
 
+### Ignore
 ```cj
 Ignore
 ```
 
-<h3 id="no">No</h3>
 
+### No
 ```cj
 No
 ```
 
-<h3 id="ok">Ok</h3>
 
+### Ok
 ```cj
 Ok
 ```
 
-<h3 id="retry">Retry</h3>
 
+### Retry
 ```cj
 Retry
 ```
 
-<h3 id="tryagain">TryAgain</h3>
 
+### TryAgain
 ```cj
 TryAgain
 ```
 
-<h3 id="unknow">Unknow</h3>
 
+### Unknow
 ```cj
 Unknow
 ```
 
-<h3 id="yes">Yes</h3>
 
+### Yes
 ```cj
 Yes
 ```
+
 

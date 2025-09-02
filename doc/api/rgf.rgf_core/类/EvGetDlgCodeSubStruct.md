@@ -1,44 +1,43 @@
 # 类
-
-<h2 id="class-evgetdlgcodesubstruct">class EvGetDlgCodeSubStruct</h2>
-
+## class EvGetDlgCodeSubStruct
 ```cj
 public class EvGetDlgCodeSubStruct
 ```
 获取对话框代码子结构 - 事件参数
-<h3 id="var-hwnd">var hwnd</h3>
 
+### var hwnd
 ```cj
 public var hwnd: RgfHwnd = 0
 ```
 
-<h3 id="var-msg">var msg</h3>
 
+### var msg
 ```cj
 public var msg: UInt32 = 0
 ```
 
-<h3 id="var-paraml">var paramL</h3>
 
+### var paramL
 ```cj
 public var paramL: Int64 = 0
 ```
 
-<h3 id="var-paramw">var paramW</h3>
 
+### var paramW
 ```cj
 public var paramW: UInt64 = 0
 ```
 
-<h3 id="var-pt">var pt</h3>
 
+### var pt
 ```cj
 public var pt: Point = Point()
 ```
 
-<h3 id="var-time">var time</h3>
 
+### var time
 ```cj
 public var time: UInt32 = 0
 ```
+
 

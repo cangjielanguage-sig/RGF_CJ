@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evuistate">class EvUIState</h2>
-
+## class EvUIState
 ```cj
 public open class EvUIState <: EvCore
 ```
 修改用户界面状态 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,15 +20,15 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-action">let action</h3>
-
+### let action
 ```cj
 public let action: UInt32
 ```
 
-<h3 id="let-uielement">let uiElement</h3>
 
+### let uiElement
 ```cj
 public let uiElement: UInt32
 ```
+
 

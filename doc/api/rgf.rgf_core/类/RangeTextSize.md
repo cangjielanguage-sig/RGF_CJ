@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rangetextsize">class RangeTextSize</h2>
-
+## class RangeTextSize
 ```cj
 public class RangeTextSize
 ```
 局部文本大小
-<h3 id="func-initfloat32textrange">func init(Float32,TextRange)</h3>
 
+### func init\(Float32\,TextRange\)
 ```cj
 public init(size!: Float32 = 0.0, range!: TextRange = TextRange())
 ```
@@ -20,15 +18,15 @@ public init(size!: Float32 = 0.0, range!: TextRange = TextRange())
 |size|Float32||
 |range|TextRange||
 
-<h3 id="var-range">var range</h3>
-
+### var range
 ```cj
 public var range: TextRange
 ```
 
-<h3 id="var-size">var size</h3>
 
+### var size
 ```cj
 public var size: Float32
 ```
+
 

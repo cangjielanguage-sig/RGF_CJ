@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emmouseactivate">enum EmMouseActivate</h2>
-
+## enum EmMouseActivate
 ```cj
 public enum EmMouseActivate
 ```
 鼠标激活类型
-<h3 id="func-=emmouseactivate">func !=(EmMouseActivate)</h3>
 
+### func \!\=\(EmMouseActivate\)
 ```cj
 public operator func !=(right: EmMouseActivate): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmMouseActivate): Bool
 |---|---|---|
 |right|EmMouseActivate||
 
-<h3 id="func-==emmouseactivate">func ==(EmMouseActivate)</h3>
-
+### func \=\=\(EmMouseActivate\)
 ```cj
 public operator func ==(right: EmMouseActivate): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmMouseActivate): Bool
 |---|---|---|
 |right|EmMouseActivate||
 
-<h3 id="func-e2numemmouseactivate">func e2Num(EmMouseActivate)</h3>
-
+### func e2Num\(EmMouseActivate\)
 ```cj
 public const static func e2Num(tk: EmMouseActivate): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmMouseActivate): UInt8
 |---|---|---|
 |tk|EmMouseActivate||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmMouseActivate
 ```
@@ -58,27 +53,27 @@ public const static func num2e(num: UInt8): EmMouseActivate
 |---|---|---|
 |num|UInt8||
 
-<h3 id="activateandeat">ActivateAndEat</h3>
-
+### ActivateAndEat
 ```cj
 ActivateAndEat
 ```
 激活窗口，并丢弃鼠标消息。
-<h3 id="activate">Activate</h3>
 
+### Activate
 ```cj
 Activate
 ```
 激活窗口，并且不丢弃鼠标消息。
-<h3 id="noactivateandeat">NoActivateAndEat</h3>
 
+### NoActivateAndEat
 ```cj
 NoActivateAndEat
 ```
 不激活窗口，但丢弃鼠标消息。
-<h3 id="noactivate">NoActivate</h3>
 
+### NoActivate
 ```cj
 NoActivate
 ```
 不激活窗口，并且不丢弃鼠标消息。
+

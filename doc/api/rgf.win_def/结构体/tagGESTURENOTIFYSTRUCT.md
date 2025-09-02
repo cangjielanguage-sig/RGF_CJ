@@ -1,39 +1,38 @@
 # 结构体
-
-<h2 id="struct-taggesturenotifystruct">struct tagGESTURENOTIFYSTRUCT</h2>
-
+## struct tagGESTURENOTIFYSTRUCT
 ```cj
 @C
 public struct tagGESTURENOTIFYSTRUCT
 ```
 
-<h3 id="var-cbsize">var cbSize</h3>
 
+### var cbSize
 ```cj
 public var cbSize: UINT = 0
 ```
 
-<h3 id="var-dwflags">var dwFlags</h3>
 
+### var dwFlags
 ```cj
 public var dwFlags: DWORD = 0
 ```
 
-<h3 id="var-dwinstanceid">var dwInstanceID</h3>
 
+### var dwInstanceID
 ```cj
 public var dwInstanceID: DWORD = 0
 ```
 
-<h3 id="var-hwndtarget">var hwndTarget</h3>
 
+### var hwndTarget
 ```cj
 public var hwndTarget: HWND = HWND()
 ```
 
-<h3 id="var-ptslocation">var ptsLocation</h3>
 
+### var ptsLocation
 ```cj
 public var ptsLocation: POINTS = POINTS()
 ```
+
 

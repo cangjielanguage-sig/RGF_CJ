@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-bindsurface">class BindSurface</h2>
-
+## class BindSurface
 ```cj
 public open class BindSurface <: SurfaceCore
 ```
 绑定式渲染表面
-<h3 id="func-bindcontextrgfhdcint32int32substratefloat32float32">func bind(Context,RgfHdc,Int32,Int32,Substrate,Float32,Float32)</h3>
 
+### func bind\(Context\,RgfHdc\,Int32\,Int32\,Substrate\,Float32\,Float32\)
 ```cj
 public open func bind(token: Context, hdc: RgfHdc, width: Int32, height: Int32, substrate!: Substrate, dpiX!: Float32, dpiY!: Float32): Bool
 ```
@@ -21,7 +19,7 @@ public open func bind(token: Context, hdc: RgfHdc, width: Int32, height: Int32, 
 |hdc|RgfHdc|设备上下文|
 |width|Int32|宽度|
 |height|Int32|高度|
-|substrate|Substrate|底层技术(推荐:Direct2D)|
+|substrate|Substrate|底层技术 (推荐:Direct2D)|
 |dpiX|Float32|横向DPI|
 |dpiY|Float32|纵向DPI|
 
@@ -29,8 +27,7 @@ public open func bind(token: Context, hdc: RgfHdc, width: Int32, height: Int32, 
 
 - 是否成功
 
-<h3 id="func-bindcontextrgfhdcsizesubstratefloat32float32">func bind(Context,RgfHdc,Size,Substrate,Float32,Float32)</h3>
-
+### func bind\(Context\,RgfHdc\,Size\,Substrate\,Float32\,Float32\)
 ```cj
 public open func bind(token: Context, hdc: RgfHdc, size: Size, substrate!: Substrate, dpiX!: Float32, dpiY!: Float32): Bool
 ```
@@ -43,7 +40,7 @@ public open func bind(token: Context, hdc: RgfHdc, size: Size, substrate!: Subst
 |token|Context|Rgf全局上下文(令牌)|
 |hdc|RgfHdc|设备上下文|
 |size|Size|尺寸|
-|substrate|Substrate|底层技术(推荐:Direct2D)|
+|substrate|Substrate|底层技术 (推荐:Direct2D)|
 |dpiX|Float32|横向DPI|
 |dpiY|Float32|纵向DPI|
 
@@ -51,8 +48,7 @@ public open func bind(token: Context, hdc: RgfHdc, size: Size, substrate!: Subst
 
 - 是否成功
 
-<h3 id="func-blendint32int32int32int32int32int32int32int32float32">func blend(Int32,Int32,Int32,Int32,Int32,Int32,Int32,Int32,Float32)</h3>
-
+### func blend\(Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Float32\)
 ```cj
 @When[debug]
 public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, srcX: Int32, srcY: Int32, srcW: Int32, srcH: Int32, alpha!: Float32): Bool
@@ -71,7 +67,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 |srcY|Int32|源顶边|
 |srcW|Int32||
 |srcH|Int32||
-|alpha|Float32|0.0~1.0透明度|
+|alpha|Float32|0.0~1.0 透明度|
 
 返回: 
 
@@ -81,8 +77,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-blendint32int32int32int32int32int32int32int32float32">func blend(Int32,Int32,Int32,Int32,Int32,Int32,Int32,Int32,Float32)</h3>
-
+### func blend\(Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Float32\)
 ```cj
 @When[! debug]
 public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, srcX: Int32, srcY: Int32, srcW: Int32, srcH: Int32, alpha!: Float32): Bool
@@ -101,14 +96,13 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 |srcY|Int32|源顶边|
 |srcW|Int32||
 |srcH|Int32||
-|alpha|Float32|0.0~1.0透明度|
+|alpha|Float32|0.0~1.0 透明度|
 
 返回: 
 
 - 是否成功
 
-<h3 id="func-blendrectrectfloat32">func blend(Rect,Rect,Float32)</h3>
-
+### func blend\(Rect\,Rect\,Float32\)
 ```cj
 public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 ```
@@ -122,7 +116,7 @@ public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 |---|---|---|
 |destRect|Rect|目标矩形|
 |srcRect|Rect|源矩形|
-|alpha|Float32|0.0~1.0透明度|
+|alpha|Float32|0.0~1.0 透明度|
 
 返回: 
 
@@ -132,8 +126,7 @@ public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-blendfrectfrectfloat32">func blend(FRect,FRect,Float32)</h3>
-
+### func blend\(FRect\,FRect\,Float32\)
 ```cj
 public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 ```
@@ -147,7 +140,7 @@ public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 |---|---|---|
 |destRect|FRect|目标浮点矩形|
 |srcRect|FRect|源浮点矩形|
-|alpha|Float32|0.0~1.0透明度|
+|alpha|Float32|0.0~1.0 透明度|
 
 返回: 
 
@@ -157,22 +150,19 @@ public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-createdeviceresources">func createDeviceResources()</h3>
-
+### func createDeviceResources\(\)
 ```cj
 public open func createDeviceResources(): Bool
 ```
 创建设备/渲染相关资源
 
-<h3 id="func-destroydeviceresources">func destroyDeviceResources()</h3>
-
+### func destroyDeviceResources\(\)
 ```cj
 public open func destroyDeviceResources(): Bool
 ```
 销毁设备/渲染相关资源
 
-<h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
-
+### func draw\(Option\<Rect\>\)
 ```cj
 @When[debug]
 public open func draw(wRect: Option < Rect >): Bool
@@ -185,7 +175,7 @@ public open func draw(wRect: Option < Rect >): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|wRect|Option<Rect>|需要重绘的矩形(留空表示全量重绘)|
+|wRect|Option<Rect>|需要重绘的矩形 (留空表示全量重绘)|
 
 返回: 
 
@@ -195,8 +185,7 @@ public open func draw(wRect: Option < Rect >): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-drawoptionrect">func draw(Option<Rect>)</h3>
-
+### func draw\(Option\<Rect\>\)
 ```cj
 @When[! debug]
 public open func draw(wRect: Option < Rect >): Bool
@@ -209,21 +198,19 @@ public open func draw(wRect: Option < Rect >): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|wRect|Option<Rect>|需要重绘的矩形(留空表示全量重绘)|
+|wRect|Option<Rect>|需要重绘的矩形 (留空表示全量重绘)|
 
 返回: 
 
 - 是否成功调用
 
-<h3 id="func-init">func init()</h3>
-
+### func init\(\)
 ```cj
 public init()
 ```
 创建空绑定式渲染表面实例
 
-<h3 id="func-listencreatedeviceresources-boolbool">func listenCreateDeviceResources(()->(Bool,Bool))</h3>
-
+### func listenCreateDeviceResources\(\(\)\-\>\(Bool\,Bool\)\)
 ```cj
 public func listenCreateDeviceResources(callback:() ->(Bool, Bool))
 ```
@@ -235,8 +222,7 @@ public func listenCreateDeviceResources(callback:() ->(Bool, Bool))
 |---|---|---|
 |callback|()->(Bool,Bool)||
 
-<h3 id="func-listendestroydeviceresources-boolbool">func listenDestroyDeviceResources(()->(Bool,Bool))</h3>
-
+### func listenDestroyDeviceResources\(\(\)\-\>\(Bool\,Bool\)\)
 ```cj
 public func listenDestroyDeviceResources(callback:() ->(Bool, Bool))
 ```
@@ -248,8 +234,7 @@ public func listenDestroyDeviceResources(callback:() ->(Bool, Bool))
 |---|---|---|
 |callback|()->(Bool,Bool)||
 
-<h3 id="func-listenonpaintrect-bool">func listenOnPaint((Rect)->Bool)</h3>
-
+### func listenOnPaint\(\(Rect\)\-\>Bool\)
 ```cj
 public func listenOnPaint(callback:(wRect: Rect) -> Bool)
 ```
@@ -261,8 +246,7 @@ public func listenOnPaint(callback:(wRect: Rect) -> Bool)
 |---|---|---|
 |callback|(Rect)->Bool||
 
-<h3 id="func-onpaintrect">func onPaint(Rect)</h3>
-
+### func onPaint\(Rect\)
 ```cj
 public open func onPaint(wRect: Rect): Unit
 ```
@@ -274,8 +258,7 @@ public open func onPaint(wRect: Rect): Unit
 |---|---|---|
 |wRect|Rect||
 
-<h3 id="func-release">func release()</h3>
-
+### func release\(\)
 ```cj
 public override open func release(): Bool
 ```
@@ -285,8 +268,7 @@ public override open func release(): Bool
 
 - 是否成功
 
-<h3 id="func-resetint32int32">func reset(Int32,Int32)</h3>
-
+### func reset\(Int32\,Int32\)
 ```cj
 public open func reset(width: Int32, height: Int32): Bool
 ```
@@ -307,8 +289,7 @@ public open func reset(width: Int32, height: Int32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="func-resetsize">func reset(Size)</h3>
-
+### func reset\(Size\)
 ```cj
 public open func reset(size: Size): Bool
 ```
@@ -328,9 +309,9 @@ public open func reset(size: Size): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-<h3 id="prop-surface-surfacecore">prop surface: SurfaceCore</h3>
-
+### prop surface\: SurfaceCore
 ```cj
 public prop surface: SurfaceCore
 ```
 渲染表面
+

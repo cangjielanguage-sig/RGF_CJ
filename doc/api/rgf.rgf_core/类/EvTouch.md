@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evtouch">class EvTouch</h2>
-
+## class EvTouch
 ```cj
 public open class EvTouch <: EvCore
 ```
 多指触控 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-handle">let handle</h3>
-
+### let handle
 ```cj
 public let handle: CPointer < Unit >
 ```
 
-<h3 id="let-ninputscount">let nInputsCount</h3>
 
+### let nInputsCount
 ```cj
 public let nInputsCount: UInt32
 ```
+
 

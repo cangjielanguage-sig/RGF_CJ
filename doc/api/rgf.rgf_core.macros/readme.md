@@ -2,7 +2,7 @@
 
 ## API列表
 
-## 宏
+### 宏
 |  名称   | 描述  |
 |  ----  | ----  |
 |[Abbr(Tokens)](./宏.md#macro-abbrtokens)|替换 - 色彩字面量 本宏|

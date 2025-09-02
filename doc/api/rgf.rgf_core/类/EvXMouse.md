@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evxmouse">class EvXMouse</h2>
-
+## class EvXMouse
 ```cj
 public open class EvXMouse <: EvCore
 ```
 X鼠标操作 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,8 +20,7 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-keyflags">let keyFlags</h3>
-
+### let keyFlags
 ```cj
 public let keyFlags: UInt32
 ```
@@ -34,15 +31,16 @@ MK_RBUTTON 0x0002 鼠标右键已按下。
 MK_SHIFT 0x0004 SHIFT 键已按下。
 MK_XBUTTON1 0x0020 XBUTTON1已按下。
 MK_XBUTTON2 0x0040 XBUTTON2已按下。
-<h3 id="let-point">let point</h3>
 
+### let point
 ```cj
 public let point: Point
 ```
 
-<h3 id="let-xbutton">let xButton</h3>
 
+### let xButton
 ```cj
 public let xButton: UInt32
 ```
+
 

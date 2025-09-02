@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-winbase">class WinBase</h2>
-
+## class WinBase
 ```cj
 public open class WinBase <: WinCore & IWinMethod
 ```
 基础窗口类
-<h3 id="func-getnextfocus">func getNextFocus()</h3>
 
+### func getNextFocus\(\)
 ```cj
 public func getNextFocus(): Option < RgfHwnd >
 ```
@@ -17,8 +15,7 @@ public func getNextFocus(): Option < RgfHwnd >
 
 - 窗口句柄
 
-<h3 id="func-mousehoveruint32">func mouseHover(UInt32)</h3>
-
+### func mouseHover\(UInt32\)
 ```cj
 public func mouseHover(hoverTime: UInt32): Bool
 ```
@@ -38,8 +35,7 @@ public func mouseHover(hoverTime: UInt32): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-mouseleavebool">func mouseLeave(Bool)</h3>
-
+### func mouseLeave\(Bool\)
 ```cj
 public func mouseLeave(use: Bool): Bool
 ```
@@ -59,8 +55,7 @@ public func mouseLeave(use: Bool): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-<h3 id="func-showbool">func show(Bool)</h3>
-
+### func show\(Bool\)
 ```cj
 public func show(show: Bool): Unit
 ```

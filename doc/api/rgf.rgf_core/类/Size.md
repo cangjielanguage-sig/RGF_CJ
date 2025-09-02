@@ -1,20 +1,17 @@
 # 类
-
-<h2 id="class-size">class Size</h2>
-
+## class Size
 ```cj
 public class Size <: ToString
 ```
 尺寸值
-<h3 id="func-init">func init()</h3>
 
+### func init\(\)
 ```cj
 public init()
 ```
 
 
-<h3 id="func-initlonglong">func init(LONG,LONG)</h3>
-
+### func init\(LONG\,LONG\)
 ```cj
 public init(w: LONG, h: LONG)
 ```
@@ -27,8 +24,7 @@ public init(w: LONG, h: LONG)
 |w|LONG||
 |h|LONG||
 
-<h3 id="func-initrect">func init(Rect)</h3>
-
+### func init\(Rect\)
 ```cj
 public init(rect: Rect)
 ```
@@ -40,8 +36,7 @@ public init(rect: Rect)
 |---|---|---|
 |rect|Rect||
 
-<h3 id="func-initfrect">func init(FRect)</h3>
-
+### func init\(FRect\)
 ```cj
 public init(rect: FRect)
 ```
@@ -53,22 +48,21 @@ public init(rect: FRect)
 |---|---|---|
 |rect|FRect||
 
-<h3 id="func-tostring">func toString()</h3>
-
+### func toString\(\)
 ```cj
 public override func toString(): String
 ```
 
 
-<h3 id="let-height">let height</h3>
-
+### let height
 ```cj
 public let height: LONG
 ```
 
-<h3 id="let-width">let width</h3>
 
+### let width
 ```cj
 public let width: LONG
 ```
+
 

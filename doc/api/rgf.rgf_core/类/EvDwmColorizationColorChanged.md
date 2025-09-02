@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evdwmcolorizationcolorchanged">class EvDwmColorizationColorChanged</h2>
-
+## class EvDwmColorizationColorChanged
 ```cj
 public open class EvDwmColorizationColorChanged <: EvCore
 ```
 DWM着色器色彩变更 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -21,15 +19,15 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-colorizationcolor">let colorizationColor</h3>
-
+### let colorizationColor
 ```cj
 public let colorizationColor: UInt32
 ```
 0xAARRGGBB
-<h3 id="let-opacity">let opacity</h3>
 
+### let opacity
 ```cj
 public let opacity: Bool
 ```
+
 

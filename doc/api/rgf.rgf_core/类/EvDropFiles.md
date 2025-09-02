@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evdropfiles">class EvDropFiles</h2>
-
+## class EvDropFiles
 ```cj
 public open class EvDropFiles <: EvCore
 ```
 窗口拖放文件 - 事件参数
-<h3 id="func-inituint64int64">func init(UInt64,Int64)</h3>
 
+### func init\(UInt64\,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
@@ -20,9 +18,9 @@ public init(wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-hdropinfo">let hDropInfo</h3>
-
+### let hDropInfo
 ```cj
 public let hDropInfo: CPointer < Unit >
 ```
+
 

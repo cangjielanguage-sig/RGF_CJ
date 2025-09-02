@@ -1,38 +1,37 @@
 # 枚举
-
-<h2 id="enum-wordwrapping">enum WordWrapping</h2>
-
+## enum WordWrapping
 ```cj
 public enum WordWrapping
 ```
 自动换行模式
-<h3 id="character">Character</h3>
 
+### Character
 ```cj
 Character
 ```
 
-<h3 id="emergencybreak">EmergencyBreak</h3>
 
+### EmergencyBreak
 ```cj
 EmergencyBreak
 ```
 
-<h3 id="nowrap">NoWrap</h3>
 
+### NoWrap
 ```cj
 NoWrap
 ```
 
-<h3 id="wholeword">WholeWord</h3>
 
+### WholeWord
 ```cj
 WholeWord
 ```
 
-<h3 id="wrap">Wrap</h3>
 
+### Wrap
 ```cj
 Wrap
 ```
+
 

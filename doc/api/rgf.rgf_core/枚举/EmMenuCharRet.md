@@ -1,13 +1,11 @@
 # 枚举
-
-<h2 id="enum-emmenucharret">enum EmMenuCharRet</h2>
-
+## enum EmMenuCharRet
 ```cj
 public enum EmMenuCharRet
 ```
 菜单字符处理结果
-<h3 id="func-=emmenucharret">func !=(EmMenuCharRet)</h3>
 
+### func \!\=\(EmMenuCharRet\)
 ```cj
 public operator func !=(right: EmMenuCharRet): Bool
 ```
@@ -19,8 +17,7 @@ public operator func !=(right: EmMenuCharRet): Bool
 |---|---|---|
 |right|EmMenuCharRet||
 
-<h3 id="func-==emmenucharret">func ==(EmMenuCharRet)</h3>
-
+### func \=\=\(EmMenuCharRet\)
 ```cj
 public operator func ==(right: EmMenuCharRet): Bool
 ```
@@ -32,8 +29,7 @@ public operator func ==(right: EmMenuCharRet): Bool
 |---|---|---|
 |right|EmMenuCharRet||
 
-<h3 id="func-e2numemmenucharret">func e2Num(EmMenuCharRet)</h3>
-
+### func e2Num\(EmMenuCharRet\)
 ```cj
 public const static func e2Num(tk: EmMenuCharRet): UInt8
 ```
@@ -45,8 +41,7 @@ public const static func e2Num(tk: EmMenuCharRet): UInt8
 |---|---|---|
 |tk|EmMenuCharRet||
 
-<h3 id="func-num2euint8">func num2e(UInt8)</h3>
-
+### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmMenuCharRet
 ```
@@ -58,27 +53,27 @@ public const static func num2e(num: UInt8): EmMenuCharRet
 |---|---|---|
 |num|UInt8||
 
-<h3 id="close">Close</h3>
-
+### Close
 ```cj
 Close
 ```
 
-<h3 id="execute">Execute</h3>
 
+### Execute
 ```cj
 Execute
 ```
 
-<h3 id="ignore">Ignore</h3>
 
+### Ignore
 ```cj
 Ignore
 ```
 
-<h3 id="select">Select</h3>
 
+### Select
 ```cj
 Select
 ```
+
 

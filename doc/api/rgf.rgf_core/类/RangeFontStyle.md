@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-rangefontstyle">class RangeFontStyle</h2>
-
+## class RangeFontStyle
 ```cj
 public class RangeFontStyle
 ```
 局部字体风格
-<h3 id="func-initfontstyletextrange">func init(FontStyle,TextRange)</h3>
 
+### func init\(FontStyle\,TextRange\)
 ```cj
 public init(style!: FontStyle = FontStyle.Normal, range!: TextRange = TextRange())
 ```
@@ -20,15 +18,15 @@ public init(style!: FontStyle = FontStyle.Normal, range!: TextRange = TextRange(
 |style|FontStyle||
 |range|TextRange||
 
-<h3 id="var-range">var range</h3>
-
+### var range
 ```cj
 public var range: TextRange
 ```
 
-<h3 id="var-style">var style</h3>
 
+### var style
 ```cj
 public var style: FontStyle
 ```
+
 

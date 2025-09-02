@@ -1,26 +1,25 @@
 # 枚举
-
-<h2 id="enum-trimminggranularity">enum TrimmingGranularity</h2>
-
+## enum TrimmingGranularity
 ```cj
 public enum TrimmingGranularity
 ```
 溢出裁剪模式
-<h3 id="character">Character</h3>
 
+### Character
 ```cj
 Character
 ```
 
-<h3 id="none">None</h3>
 
+### None
 ```cj
 None
 ```
 
-<h3 id="word">Word</h3>
 
+### Word
 ```cj
 Word
 ```
+
 

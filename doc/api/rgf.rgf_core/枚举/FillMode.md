@@ -1,20 +1,19 @@
 # 枚举
-
-<h2 id="enum-fillmode">enum FillMode</h2>
-
+## enum FillMode
 ```cj
 public enum FillMode
 ```
 填充模式
-<h3 id="alternate">Alternate</h3>
 
+### Alternate
 ```cj
 Alternate
 ```
 交替
-<h3 id="winding">Winding</h3>
 
+### Winding
 ```cj
 Winding
 ```
 环绕
+

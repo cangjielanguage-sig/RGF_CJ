@@ -1,13 +1,11 @@
 # 类
-
-<h2 id="class-evkey">class EvKey</h2>
-
+## class EvKey
 ```cj
 public open class EvKey <: EvCore
 ```
 触发键 - 事件参数
-<h3 id="func-inituint32uint64int64">func init(UInt32,UInt64,Int64)</h3>
 
+### func init\(UInt32\,UInt64\,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
@@ -22,21 +20,21 @@ public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 |wParam|UInt64||
 |lParam|Int64||
 
-<h3 id="let-flags">let flags</h3>
-
+### let flags
 ```cj
 public let flags: UInt32
 ```
 
-<h3 id="let-key">let key</h3>
 
+### let key
 ```cj
 public let key: EmKey
 ```
 
-<h3 id="let-repeatcount">let repeatCount</h3>
 
+### let repeatCount
 ```cj
 public let repeatCount: UInt32
 ```
+
 
