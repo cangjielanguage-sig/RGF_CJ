@@ -253,11 +253,14 @@ cjpm build
 
 ## 开源协议
 
-详见文件：LICENSE
+详见文件：[LICENSE](./LICENSE)
 
 ## 联系方式 ##
 
 ![QQ群](https://24dim.com/other/qq%20group.png)
+<a href="https://24dim.com/other/qq%20group.png"><img alt="QQ群" src="https://24dim.com/other/qq%20group.png" style="display: inline-block;" /></a>
+
+'注：由于使用的是外链，部分平台可能无法在线预览，请下载文件后本地浏览，或者点击加载异常图标尝试跳转浏览。
 
 ## 参与贡献
 
