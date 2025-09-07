@@ -5,7 +5,7 @@ public open class EvPointerCaptureChanged <: EvCore
 ```
 窗口点位捕获状态变更 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```

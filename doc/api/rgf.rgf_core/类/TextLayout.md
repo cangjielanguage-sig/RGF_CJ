@@ -288,7 +288,7 @@ public func getUnderline(currentPosition: UInt32): Option < TextRange >
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func hitTestPoint\(Float32\,Float32\)
+### func hitTestPoint\(Float32,Float32\)
 ```cj
 public func hitTestPoint(pointX: Float32, pointY: Float32): Option < HitTestMetricsPosPck >
 ```
@@ -310,7 +310,7 @@ public func hitTestPoint(pointX: Float32, pointY: Float32): Option < HitTestMetr
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func hitTestTextPosition\(UInt32\,Bool\)
+### func hitTestTextPosition\(UInt32,Bool\)
 ```cj
 public func hitTestTextPosition(textPosition: UInt32, isTrailingHit: Bool): Option < HitTestMetricsTxtPck >
 ```
@@ -332,7 +332,7 @@ public func hitTestTextPosition(textPosition: UInt32, isTrailingHit: Bool): Opti
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func hitTestTextRange\(UInt32\,UInt32\,Float32\,Float32\)
+### func hitTestTextRange\(UInt32,UInt32,Float32,Float32\)
 ```cj
 public func hitTestTextRange(textPosition: UInt32, textLength: UInt32, originX: Float32, originY: Float32): Option < Array < HitTestMetrics >>
 ```
@@ -362,7 +362,7 @@ public init()
 ```
 
 
-### func setFontFamilyName\(String\,TextRange\)
+### func setFontFamilyName\(String,TextRange\)
 ```cj
 public func setFontFamilyName(fontFamilyName: String, textRange: TextRange): Bool
 ```
@@ -383,7 +383,7 @@ public func setFontFamilyName(fontFamilyName: String, textRange: TextRange): Boo
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setFontSize\(Float32\,TextRange\)
+### func setFontSize\(Float32,TextRange\)
 ```cj
 public func setFontSize(fontSize: Float32, textRange: TextRange): Bool
 ```
@@ -404,7 +404,7 @@ public func setFontSize(fontSize: Float32, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setFontStretch\(FontStretch\,TextRange\)
+### func setFontStretch\(FontStretch,TextRange\)
 ```cj
 public func setFontStretch(fontStretch: FontStretch, textRange: TextRange): Bool
 ```
@@ -425,7 +425,7 @@ public func setFontStretch(fontStretch: FontStretch, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setFontStyle\(FontStyle\,TextRange\)
+### func setFontStyle\(FontStyle,TextRange\)
 ```cj
 public func setFontStyle(fontStyle: FontStyle, textRange: TextRange): Bool
 ```
@@ -446,7 +446,7 @@ public func setFontStyle(fontStyle: FontStyle, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setFontWeight\(FontWeight\,TextRange\)
+### func setFontWeight\(FontWeight,TextRange\)
 ```cj
 public func setFontWeight(fontWeight: FontWeight, textRange: TextRange): Bool
 ```
@@ -467,7 +467,7 @@ public func setFontWeight(fontWeight: FontWeight, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setInlineObject\(TextInlineObj\,UInt32\,UInt32\)
+### func setInlineObject\(TextInlineObj,UInt32,UInt32\)
 ```cj
 public func setInlineObject(object: TextInlineObj, startPosition: UInt32, length: UInt32): Bool
 ```
@@ -489,7 +489,7 @@ public func setInlineObject(object: TextInlineObj, startPosition: UInt32, length
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setInlineObject\(TextInlineObj\,TextRange\)
+### func setInlineObject\(TextInlineObj,TextRange\)
 ```cj
 public func setInlineObject(object: TextInlineObj, textRange: TextRange): Bool
 ```
@@ -510,7 +510,7 @@ public func setInlineObject(object: TextInlineObj, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setLocaleName\(String\,TextRange\)
+### func setLocaleName\(String,TextRange\)
 ```cj
 public func setLocaleName(localeName: String, textRange: TextRange): Bool
 ```
@@ -571,7 +571,28 @@ public func setMaxWidth(maxWidth: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setStrikethrough\(Bool\,UInt32\,UInt32\)
+### func setStrikethrough\(Bool,TextRange\)
+```cj
+public func setStrikethrough(hasStrikethrough: Bool, textRange: TextRange): Bool
+```
+设置删除线
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|hasStrikethrough|Bool|是否启用|
+|textRange|TextRange|文本范围|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func setStrikethrough\(Bool,UInt32,UInt32\)
 ```cj
 public func setStrikethrough(hasStrikethrough: Bool, startPosition: UInt32, length: UInt32): Bool
 ```
@@ -593,28 +614,7 @@ public func setStrikethrough(hasStrikethrough: Bool, startPosition: UInt32, leng
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setStrikethrough\(Bool\,TextRange\)
-```cj
-public func setStrikethrough(hasStrikethrough: Bool, textRange: TextRange): Bool
-```
-设置删除线
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|hasStrikethrough|Bool|是否启用|
-|textRange|TextRange|文本范围|
-
-返回: 
-
-- 是否成功
-
-异常: 
-
-- 若请求时底层对象未创建，则抛出异常 
-
-### func setUnderline\(Bool\,TextRange\)
+### func setUnderline\(Bool,TextRange\)
 ```cj
 public func setUnderline(hasUnderline: Bool, textRange: TextRange): Bool
 ```
@@ -635,7 +635,7 @@ public func setUnderline(hasUnderline: Bool, textRange: TextRange): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setUnderline\(Bool\,UInt32\,UInt32\)
+### func setUnderline\(Bool,UInt32,UInt32\)
 ```cj
 public func setUnderline(hasUnderline: Bool, startPosition: UInt32, length: UInt32): Bool
 ```
@@ -656,4 +656,16 @@ public func setUnderline(hasUnderline: Bool, startPosition: UInt32, length: UInt
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
+
+### prop content: String
+```cj
+public prop content: String
+```
+获取被布局的文本内容
+
+### prop lins: Int64
+```cj
+public prop lins: Int64
+```
+获取被布局文本内容的行数
 

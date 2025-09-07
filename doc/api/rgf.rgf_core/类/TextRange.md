@@ -5,7 +5,7 @@ public class TextRange
 ```
 文本范围
 
-### func init\(UInt32\,UInt32\)
+### func init\(UInt32,UInt32\)
 ```cj
 public init(startPosition!: UInt32 = 0, length!: UInt32 = 0)
 ```

@@ -5,7 +5,7 @@ public enum EmSysCommand
 ```
 系统命令
 
-### func \!\=\(EmSysCommand\)
+### func \!=\(EmSysCommand\)
 ```cj
 public operator func !=(right: EmSysCommand): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmSysCommand): Bool
 |---|---|---|
 |right|EmSysCommand||
 
-### func \=\=\(EmSysCommand\)
+### func ==\(EmSysCommand\)
 ```cj
 public operator func ==(right: EmSysCommand): Bool
 ```

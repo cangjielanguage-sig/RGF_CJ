@@ -5,7 +5,7 @@ public class LineSpacing
 ```
 行距
 
-### func init\(LineSpacingMethod\,Float32\,Float32\)
+### func init\(LineSpacingMethod,Float32,Float32\)
 ```cj
 public init(lineSpacingMethod!: LineSpacingMethod = LineSpacingMethod.Default, lineSpacing!: Float32 = 0.0, baseline!: Float32 = 0.0)
 ```

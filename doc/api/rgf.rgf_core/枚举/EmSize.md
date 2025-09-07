@@ -5,7 +5,7 @@ public enum EmSize
 ```
 尺寸变更类型
 
-### func \!\=\(EmSize\)
+### func \!=\(EmSize\)
 ```cj
 public operator func !=(right: EmSize): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmSize): Bool
 |---|---|---|
 |right|EmSize||
 
-### func \=\=\(EmSize\)
+### func ==\(EmSize\)
 ```cj
 public operator func ==(right: EmSize): Bool
 ```

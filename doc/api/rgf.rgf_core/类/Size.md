@@ -11,7 +11,7 @@ public init()
 ```
 
 
-### func init\(LONG\,LONG\)
+### func init\(LONG,LONG\)
 ```cj
 public init(w: LONG, h: LONG)
 ```

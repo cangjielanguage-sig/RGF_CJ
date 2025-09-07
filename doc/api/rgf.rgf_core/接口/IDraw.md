@@ -21,7 +21,7 @@ func beginDraw(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func clear\(Float32\,Float32\,Float32\,Float32\)
+### func clear\(Float32,Float32,Float32,Float32\)
 ```cj
 func clear(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 ```
@@ -64,7 +64,7 @@ func clear(rgba: Color): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawBitmap\(FRect\,Bitmap\,FRect\,Float32\)
+### func drawBitmap\(FRect,Bitmap,FRect,Float32\)
 ```cj
 func drawBitmap(destRect: FRect, bitmap: Bitmap, srcRect: FRect, alpha!: Float32): Bool
 ```
@@ -87,7 +87,7 @@ func drawBitmap(destRect: FRect, bitmap: Bitmap, srcRect: FRect, alpha!: Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawBitmap\(Rect\,Bitmap\,Rect\,Float32\)
+### func drawBitmap\(Rect,Bitmap,Rect,Float32\)
 ```cj
 func drawBitmap(destRect: Rect, bitmap: Bitmap, srcRect: Rect, alpha!: Float32): Bool
 ```
@@ -110,7 +110,7 @@ func drawBitmap(destRect: Rect, bitmap: Bitmap, srcRect: Rect, alpha!: Float32):
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawBitmap\(Float32\,Float32\,Float32\,Float32\,Bitmap\,Float32\,Float32\,Float32\,Float32\,Float32\)
+### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32,Float32,Float32,Float32,Float32\)
 ```cj
 func drawBitmap(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, bitmap: Bitmap, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32): Bool
 ```
@@ -139,7 +139,7 @@ func drawBitmap(destX: Float32, destY: Float32, destWidth: Float32, destHeight: 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawBitmap\(FRect\,Bitmap\,Float32\)
+### func drawBitmap\(FRect,Bitmap,Float32\)
 ```cj
 func drawBitmap(rectDestSrc: FRect, bitmap: Bitmap, alpha!: Float32): Bool
 ```
@@ -161,7 +161,7 @@ func drawBitmap(rectDestSrc: FRect, bitmap: Bitmap, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawBitmap\(Rect\,Bitmap\,Float32\)
+### func drawBitmap\(Rect,Bitmap,Float32\)
 ```cj
 func drawBitmap(rectDestSrc: Rect, bitmap: Bitmap, alpha!: Float32): Bool
 ```
@@ -183,7 +183,7 @@ func drawBitmap(rectDestSrc: Rect, bitmap: Bitmap, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawBitmap\(Float32\,Float32\,Float32\,Float32\,Bitmap\,Float32\)
+### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32\)
 ```cj
 func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, bitmap: Bitmap, alpha!: Float32): Bool
 ```
@@ -208,7 +208,7 @@ func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, Hei
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawEllipseRadius\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipseRadius\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -233,7 +233,7 @@ func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawEllipseRadius\(FPoint\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipseRadius\(FPoint,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -257,7 +257,7 @@ func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawEllipseRadius\(Point\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipseRadius\(Point,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -281,7 +281,7 @@ func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawEllipse\(FRect\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipse\(FRect,Brush,Option<StrokeStyle>\)
 ```cj
 func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -303,7 +303,7 @@ func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawEllipse\(Rect\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipse\(Rect,Brush,Option<StrokeStyle>\)
 ```cj
 func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -325,7 +325,7 @@ func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawEllipse\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipse\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -350,7 +350,7 @@ func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawLine\(Point\,Point\,Brush\,Option\<StrokeStyle\>\)
+### func drawLine\(Point,Point,Brush,Option<StrokeStyle>\)
 ```cj
 func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -373,7 +373,7 @@ func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < S
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawLine\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawLine\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -398,7 +398,7 @@ func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush,
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawLine\(FPoint\,FPoint\,Brush\,Option\<StrokeStyle\>\)
+### func drawLine\(FPoint,FPoint,Brush,Option<StrokeStyle>\)
 ```cj
 func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -421,7 +421,7 @@ func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option <
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawPath\(Path\,Brush\,Option\<StrokeStyle\>\)
+### func drawPath\(Path,Brush,Option<StrokeStyle>\)
 ```cj
 func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -443,7 +443,7 @@ func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >):
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawRectangle\(FRect\,Brush\,Option\<StrokeStyle\>\)
+### func drawRectangle\(FRect,Brush,Option<StrokeStyle>\)
 ```cj
 func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -465,7 +465,7 @@ func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeSty
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawRectangle\(Rect\,Brush\,Option\<StrokeStyle\>\)
+### func drawRectangle\(Rect,Brush,Option<StrokeStyle>\)
 ```cj
 func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -487,7 +487,7 @@ func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyl
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawRectangle\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRectangle\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -512,7 +512,7 @@ func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawRoundedRectangle\(FRect\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRoundedRectangle\(FRect,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -536,7 +536,7 @@ func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawRoundedRectangle\(Rect\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRoundedRectangle\(Rect,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -560,7 +560,7 @@ func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawRoundedRectangle\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
 ```
@@ -587,7 +587,7 @@ func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float3
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func drawTexts\(TextCore\,Brush\,TextLayout\,Float32\,Float32\)
+### func drawTexts\(TextCore,Brush,TextLayout,Float32,Float32\)
 ```cj
 func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: Float32, originY!: Float32): Bool
 ```
@@ -611,7 +611,7 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func draw\(\(\)\-\>Unit\)
+### func draw\(\(\)\->Unit\)
 ```cj
 func draw(callback:() -> Unit): Bool
 ```
@@ -649,7 +649,7 @@ func endDraw(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillEllipseRadius\(Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillEllipseRadius\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -673,7 +673,7 @@ func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillEllipseRadius\(FPoint\,Float32\,Float32\,Brush\)
+### func fillEllipseRadius\(FPoint,Float32,Float32,Brush\)
 ```cj
 func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -696,7 +696,7 @@ func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillEllipseRadius\(Point\,Float32\,Float32\,Brush\)
+### func fillEllipseRadius\(Point,Float32,Float32,Brush\)
 ```cj
 func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -719,7 +719,7 @@ func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillEllipse\(FRect\,Brush\)
+### func fillEllipse\(FRect,Brush\)
 ```cj
 func fillEllipse(rect: FRect, pBrush: Brush): Bool
 ```
@@ -740,7 +740,7 @@ func fillEllipse(rect: FRect, pBrush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillEllipse\(Rect\,Brush\)
+### func fillEllipse\(Rect,Brush\)
 ```cj
 func fillEllipse(rect: Rect, pBrush: Brush): Bool
 ```
@@ -761,7 +761,7 @@ func fillEllipse(rect: Rect, pBrush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillEllipse\(Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillEllipse\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush): Bool
 ```
@@ -785,7 +785,7 @@ func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillOpacityMask\(FRect\,Image\,Brush\,FRect\)
+### func fillOpacityMask\(FRect,Image,Brush,FRect\)
 ```cj
 func fillOpacityMask(destRect: FRect, mask: Image, brush: Brush, srcRect: FRect): Bool
 ```
@@ -808,7 +808,7 @@ func fillOpacityMask(destRect: FRect, mask: Image, brush: Brush, srcRect: FRect)
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillOpacityMask\(Rect\,Image\,Brush\,Rect\)
+### func fillOpacityMask\(Rect,Image,Brush,Rect\)
 ```cj
 func fillOpacityMask(destRect: Rect, mask: Image, brush: Brush, srcRect: Rect): Bool
 ```
@@ -831,7 +831,7 @@ func fillOpacityMask(destRect: Rect, mask: Image, brush: Brush, srcRect: Rect): 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillOpacityMask\(Float32\,Float32\,Float32\,Float32\,Image\,Brush\,Float32\,Float32\,Float32\,Float32\)
+### func fillOpacityMask\(Float32,Float32,Float32,Float32,Image,Brush,Float32,Float32,Float32,Float32\)
 ```cj
 func fillOpacityMask(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, mask: Image, brush: Brush, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32): Bool
 ```
@@ -860,7 +860,7 @@ func fillOpacityMask(destX: Float32, destY: Float32, destWidth: Float32, destHei
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillOpacityMask\(FRect\,Image\,Brush\)
+### func fillOpacityMask\(FRect,Image,Brush\)
 ```cj
 func fillOpacityMask(rectDestSrc: FRect, mask: Image, brush: Brush): Bool
 ```
@@ -882,7 +882,7 @@ func fillOpacityMask(rectDestSrc: FRect, mask: Image, brush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillOpacityMask\(Rect\,Image\,Brush\)
+### func fillOpacityMask\(Rect,Image,Brush\)
 ```cj
 func fillOpacityMask(rectDestSrc: Rect, mask: Image, brush: Brush): Bool
 ```
@@ -904,7 +904,7 @@ func fillOpacityMask(rectDestSrc: Rect, mask: Image, brush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillOpacityMask\(Float32\,Float32\,Float32\,Float32\,Image\,Brush\)
+### func fillOpacityMask\(Float32,Float32,Float32,Float32,Image,Brush\)
 ```cj
 func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, mask: Image, brush: Brush): Bool
 ```
@@ -929,7 +929,7 @@ func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillPath\(Path\,Brush\)
+### func fillPath\(Path,Brush\)
 ```cj
 func fillPath(path: Path, pBrush: Brush): Bool
 ```
@@ -950,7 +950,7 @@ func fillPath(path: Path, pBrush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillRectangle\(FRect\,Brush\)
+### func fillRectangle\(FRect,Brush\)
 ```cj
 func fillRectangle(rect: FRect, pBrush: Brush): Bool
 ```
@@ -971,7 +971,7 @@ func fillRectangle(rect: FRect, pBrush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillRectangle\(Rect\,Brush\)
+### func fillRectangle\(Rect,Brush\)
 ```cj
 func fillRectangle(rect: Rect, pBrush: Brush): Bool
 ```
@@ -992,7 +992,7 @@ func fillRectangle(rect: Rect, pBrush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillRectangle\(Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillRectangle\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush): Bool
 ```
@@ -1016,7 +1016,7 @@ func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillRoundedRectangle\(FRect\,Float32\,Float32\,Brush\)
+### func fillRoundedRectangle\(FRect,Float32,Float32,Brush\)
 ```cj
 func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -1039,7 +1039,7 @@ func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillRoundedRectangle\(Rect\,Float32\,Float32\,Brush\)
+### func fillRoundedRectangle\(Rect,Float32,Float32,Brush\)
 ```cj
 func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -1062,7 +1062,7 @@ func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func fillRoundedRectangle\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush\)
 ```cj
 func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -1118,7 +1118,7 @@ func getTransform(transform: Matrix): Unit
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func pushLayer\(FRect\,Layer\,FRect\,Float32\)
+### func pushLayer\(FRect,Layer,FRect,Float32\)
 ```cj
 func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32): Bool
 ```
@@ -1141,7 +1141,7 @@ func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32):
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func pushLayer\(Rect\,Layer\,Rect\,Float32\)
+### func pushLayer\(Rect,Layer,Rect,Float32\)
 ```cj
 func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32): Bool
 ```
@@ -1164,7 +1164,7 @@ func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32): B
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func pushLayer\(Float32\,Float32\,Float32\,Float32\,Layer\,Float32\,Float32\,Float32\,Float32\,Float32\)
+### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32,Float32,Float32,Float32,Float32\)
 ```cj
 func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, pLayer: Layer, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32): Bool
 ```
@@ -1193,7 +1193,7 @@ func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: F
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func pushLayer\(FRect\,Layer\,Float32\)
+### func pushLayer\(FRect,Layer,Float32\)
 ```cj
 func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32): Bool
 ```
@@ -1215,7 +1215,7 @@ func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func pushLayer\(Rect\,Layer\,Float32\)
+### func pushLayer\(Rect,Layer,Float32\)
 ```cj
 func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32): Bool
 ```
@@ -1237,7 +1237,7 @@ func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func pushLayer\(Float32\,Float32\,Float32\,Float32\,Layer\,Float32\)
+### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32\)
 ```cj
 func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, pLayer: Layer, alpha!: Float32): Bool
 ```

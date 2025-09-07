@@ -12,7 +12,7 @@ public init()
 ```
 
 
-### func init\(LONG\,LONG\)
+### func init\(LONG,LONG\)
 ```cj
 public init(x: LONG, y: LONG)
 ```

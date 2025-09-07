@@ -5,7 +5,7 @@ public enum EmSpiFlags
 ```
 系统范围参数标识
 
-### func \!\=\(EmSpiFlags\)
+### func \!=\(EmSpiFlags\)
 ```cj
 public operator func !=(right: EmSpiFlags): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmSpiFlags): Bool
 |---|---|---|
 |right|EmSpiFlags||
 
-### func \=\=\(EmSpiFlags\)
+### func ==\(EmSpiFlags\)
 ```cj
 public operator func ==(right: EmSpiFlags): Bool
 ```

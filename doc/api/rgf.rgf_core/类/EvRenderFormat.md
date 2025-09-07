@@ -5,7 +5,7 @@ public open class EvRenderFormat <: EvCore
 ```
 呈现剪贴板 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

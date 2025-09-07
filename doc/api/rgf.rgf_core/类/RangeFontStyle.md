@@ -5,7 +5,7 @@ public class RangeFontStyle
 ```
 局部字体风格
 
-### func init\(FontStyle\,TextRange\)
+### func init\(FontStyle,TextRange\)
 ```cj
 public init(style!: FontStyle = FontStyle.Normal, range!: TextRange = TextRange())
 ```

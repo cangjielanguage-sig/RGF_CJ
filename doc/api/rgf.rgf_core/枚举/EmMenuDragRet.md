@@ -5,7 +5,7 @@ public enum EmMenuDragRet
 ```
 菜单拖动返回值
 
-### func \!\=\(EmMenuDragRet\)
+### func \!=\(EmMenuDragRet\)
 ```cj
 public operator func !=(right: EmMenuDragRet): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmMenuDragRet): Bool
 |---|---|---|
 |right|EmMenuDragRet||
 
-### func \=\=\(EmMenuDragRet\)
+### func ==\(EmMenuDragRet\)
 ```cj
 public operator func ==(right: EmMenuDragRet): Bool
 ```

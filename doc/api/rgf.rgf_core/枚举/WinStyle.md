@@ -7,7 +7,7 @@ public enum WinStyle
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>与Win32窗口风格对应，可见(链接)[https://learn.microsoft.com/zh-cn/windows/win32/winmsg/window-styles]</p>
 
-### func \&\(WinStyle\)
+### func &\(WinStyle\)
 ```cj
 public operator func &(right: WinStyle): UInt32
 ```
@@ -23,7 +23,7 @@ public operator func &(right: WinStyle): UInt32
 
 - 结果
 
-### func \&\(UInt32\)
+### func &\(UInt32\)
 ```cj
 public operator func &(right: UInt32): UInt32
 ```

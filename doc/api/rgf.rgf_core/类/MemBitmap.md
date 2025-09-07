@@ -59,7 +59,7 @@ public func loadFromScreen(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func saveToFile\(String\,ImgFormat\)
+### func saveToFile\(String,ImgFormat\)
 ```cj
 public func saveToFile(uri: String, format: ImgFormat): Bool
 ```
@@ -80,7 +80,7 @@ public func saveToFile(uri: String, format: ImgFormat): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func traversePixels\(UInt32\,UInt32\,UInt32\,UInt32\,ImgLock\,\(Box\<Color\>\)\-\>Unit\)
+### func traversePixels\(UInt32,UInt32,UInt32,UInt32,ImgLock,\(Box<Color>\)\->Unit\)
 ```cj
 public func traversePixels(x: UInt32, y: UInt32, width: UInt32, height: UInt32, lockMod: ImgLock, callback:(color: Box < Color >) -> Unit): Bool
 ```
@@ -105,7 +105,7 @@ public func traversePixels(x: UInt32, y: UInt32, width: UInt32, height: UInt32, 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func traversePixels\(Rect\,ImgLock\,\(Box\<Color\>\)\-\>Unit\)
+### func traversePixels\(Rect,ImgLock,\(Box<Color>\)\->Unit\)
 ```cj
 public func traversePixels(rect: Rect, lockMod: ImgLock, callback:(color: Box < Color >) -> Unit): Bool
 ```
@@ -127,7 +127,7 @@ public func traversePixels(rect: Rect, lockMod: ImgLock, callback:(color: Box < 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func traversePixels\(FRect\,ImgLock\,\(Box\<Color\>\)\-\>Unit\)
+### func traversePixels\(FRect,ImgLock,\(Box<Color>\)\->Unit\)
 ```cj
 public func traversePixels(rect: FRect, lockMod: ImgLock, callback:(color: Box < Color >) -> Unit): Bool
 ```

@@ -5,7 +5,7 @@ public class RangeTextSize
 ```
 局部文本大小
 
-### func init\(Float32\,TextRange\)
+### func init\(Float32,TextRange\)
 ```cj
 public init(size!: Float32 = 0.0, range!: TextRange = TextRange())
 ```

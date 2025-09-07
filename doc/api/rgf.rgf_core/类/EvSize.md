@@ -5,7 +5,7 @@ public open class EvSize <: EvCore
 ```
 窗口尺寸变更 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

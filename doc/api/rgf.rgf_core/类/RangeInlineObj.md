@@ -5,7 +5,7 @@ public class RangeInlineObj
 ```
 局部内联对象
 
-### func init\(Option\<TextInlineObj\>\,TextRange\)
+### func init\(Option<TextInlineObj>,TextRange\)
 ```cj
 public init(obj!: Option < TextInlineObj >= Option < TextInlineObj >.None, range!: TextRange = TextRange())
 ```

@@ -5,7 +5,7 @@ public enum EmWinTerminalServerState
 ```
 窗口终端服务状态
 
-### func \!\=\(EmWinTerminalServerState\)
+### func \!=\(EmWinTerminalServerState\)
 ```cj
 public operator func !=(right: EmWinTerminalServerState): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmWinTerminalServerState): Bool
 |---|---|---|
 |right|EmWinTerminalServerState||
 
-### func \=\=\(EmWinTerminalServerState\)
+### func ==\(EmWinTerminalServerState\)
 ```cj
 public operator func ==(right: EmWinTerminalServerState): Bool
 ```

@@ -5,7 +5,7 @@ public open class EvNcPaint <: EvCore
 ```
 非客户区绘制 - 事件参数
 
-### func init\(RgfHwnd\,UInt64\,Int64\)
+### func init\(RgfHwnd,UInt64,Int64\)
 ```cj
 public init(hwnd: RgfHwnd, wParam: UInt64, lParam: Int64)
 ```

@@ -5,7 +5,7 @@ public enum EmNotifyRtv
 ```
 通知返回编码类型
 
-### func \!\=\(EmNotifyRtv\)
+### func \!=\(EmNotifyRtv\)
 ```cj
 public operator func !=(right: EmNotifyRtv): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmNotifyRtv): Bool
 |---|---|---|
 |right|EmNotifyRtv||
 
-### func \=\=\(EmNotifyRtv\)
+### func ==\(EmNotifyRtv\)
 ```cj
 public operator func ==(right: EmNotifyRtv): Bool
 ```

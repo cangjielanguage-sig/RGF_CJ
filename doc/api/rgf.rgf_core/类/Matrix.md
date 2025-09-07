@@ -31,7 +31,7 @@ public func identity(): Unit
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func init\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\)
+### func init\(Float32,Float32,Float32,Float32,Float32,Float32\)
 ```cj
 public init(m11!: Float32 = 1.0, m12!: Float32 = 0.0, m21!: Float32 = 0.0, m22!: Float32 = 1.0, dx!: Float32 = 0.0, dy!: Float32 = 0.0)
 ```
@@ -90,7 +90,7 @@ public func isInvertible(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func rotation\(Float32\,Float32\,Float32\,MatrixOrder\)
+### func rotation\(Float32,Float32,Float32,MatrixOrder\)
 ```cj
 public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -109,7 +109,7 @@ public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: M
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func scale\(Float32\,Float32\,MatrixOrder\)
+### func scale\(Float32,Float32,MatrixOrder\)
 ```cj
 public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -127,7 +127,7 @@ public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOr
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setProduct\(Matrix\,MatrixOrder\)
+### func setProduct\(Matrix,MatrixOrder\)
 ```cj
 public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -144,7 +144,7 @@ public func setProduct(matrix: Matrix, ord!: MatrixOrder = MatrixOrder.Append): 
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func shear\(Float32\,Float32\,MatrixOrder\)
+### func shear\(Float32,Float32,MatrixOrder\)
 ```cj
 public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```
@@ -162,7 +162,7 @@ public func shear(shearX: Float32, shearY: Float32, ord!: MatrixOrder = MatrixOr
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func transformPoint\(Float32\,Float32\)
+### func transformPoint\(Float32,Float32\)
 ```cj
 public func transformPoint(x: Float32, y: Float32): FPoint
 ```
@@ -183,7 +183,7 @@ public func transformPoint(x: Float32, y: Float32): FPoint
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func translation\(Float32\,Float32\,MatrixOrder\)
+### func translation\(Float32,Float32,MatrixOrder\)
 ```cj
 public func translation(offsetX: Float32, offsetY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
 ```

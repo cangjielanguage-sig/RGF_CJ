@@ -5,7 +5,7 @@ public enum EmScrollCode
 ```
 滚动条代码
 
-### func \!\=\(EmScrollCode\)
+### func \!=\(EmScrollCode\)
 ```cj
 public operator func !=(right: EmScrollCode): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmScrollCode): Bool
 |---|---|---|
 |right|EmScrollCode||
 
-### func \=\=\(EmScrollCode\)
+### func ==\(EmScrollCode\)
 ```cj
 public operator func ==(right: EmScrollCode): Bool
 ```

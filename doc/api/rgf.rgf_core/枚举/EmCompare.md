@@ -5,7 +5,7 @@ public enum EmCompare
 ```
 比较
 
-### func \!\=\(EmCompare\)
+### func \!=\(EmCompare\)
 ```cj
 public operator func !=(right: EmCompare): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmCompare): Bool
 |---|---|---|
 |right|EmCompare||
 
-### func \=\=\(EmCompare\)
+### func ==\(EmCompare\)
 ```cj
 public operator func ==(right: EmCompare): Bool
 ```

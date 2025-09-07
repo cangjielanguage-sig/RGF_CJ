@@ -278,7 +278,7 @@ func mouseCapture(): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func mouseHover\(UInt32\,Bool\)
+### func mouseHover\(UInt32,Bool\)
 ```cj
 func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 ```
@@ -299,7 +299,7 @@ func mouseHover(hoverTime: UInt32, noNClient: Bool): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func mouseLeave\(Bool\,Bool\)
+### func mouseLeave\(Bool,Bool\)
 ```cj
 func mouseLeave(use: Bool, noNClient: Bool): Bool
 ```
@@ -334,7 +334,7 @@ func mouseRelease(): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func move\(Int32\,Int32\,Int32\,Int32\)
+### func move\(Int32,Int32,Int32,Int32\)
 ```cj
 func move(x: Int32, y: Int32, nWidth: Int32, nHeight: Int32): Bool
 ```
@@ -506,7 +506,7 @@ func setParent(parent: RgfHwnd): RgfHwnd
 
 - 若请求时窗口或父窗口未创建，则抛出异常 
 
-### func setTimer\(UInt64\,UInt32\,Option\<CFunc\<\(HWND\,UINT\,UINT\_PTR\,DWORD\)\-\>Unit\>\>\)
+### func setTimer\(UInt64,UInt32,Option<CFunc<\(HWND,UINT,UINT\_PTR,DWORD\)\->Unit>>\)
 ```cj
 func setTimer(id: UInt64, elapse: UInt32, lpTimerFunc: Option < CFunc <(HWND, UINT, UINT_PTR, DWORD) -> Unit >>)
 ```
@@ -560,7 +560,7 @@ func show(cmd: UInt32): Unit
 
 - 若请求时窗口未创建，则抛出异常 
 
-### prop hWnd\: RgfHwnd
+### prop hWnd: RgfHwnd
 ```cj
 prop hWnd: RgfHwnd
 ```

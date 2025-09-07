@@ -11,7 +11,7 @@ public init()
 ```
 
 
-### prop className\: String
+### prop className: String
 ```cj
 public prop className: String
 ```

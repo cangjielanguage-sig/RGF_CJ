@@ -7,7 +7,7 @@ public open class Path <: SfcSubObjBase
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备相关资源</p>
 
-### func addBezier\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\)
+### func addBezier\(Float32,Float32,Float32,Float32,Float32,Float32\)
 ```cj
 public func addBezier(cx1: Float32, cy1: Float32, cx2: Float32, cy2: Float32, ex: Float32, ey: Float32): Bool
 ```
@@ -32,7 +32,7 @@ public func addBezier(cx1: Float32, cy1: Float32, cx2: Float32, cy2: Float32, ex
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func addLine\(Float32\,Float32\)
+### func addLine\(Float32,Float32\)
 ```cj
 public func addLine(ex: Float32, ey: Float32): Bool
 ```
@@ -53,7 +53,7 @@ public func addLine(ex: Float32, ey: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func beginFigure\(Float32\,Float32\)
+### func beginFigure\(Float32,Float32\)
 ```cj
 public func beginFigure(sx: Float32, sy: Float32): Bool
 ```
@@ -76,7 +76,7 @@ public func beginFigure(sx: Float32, sy: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func bezierPoint\(Array\<FPoint\>\,Float64\)
+### func bezierPoint\(Array<FPoint>,Float64\)
 ```cj
 public static func bezierPoint(controlPoints: Array < FPoint >, t: Float64): FPoint
 ```

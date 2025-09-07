@@ -5,7 +5,7 @@ public class TextMetrics
 ```
 文本度量结果
 
-### func init\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\,Float32\,UInt32\,UInt32\)
+### func init\(Float32,Float32,Float32,Float32,Float32,Float32,Float32,UInt32,UInt32\)
 ```cj
 public init(left!: Float32 = 0.0, top!: Float32 = 0.0, width!: Float32 = 0.0, widthIncludingTrailingWhitespace!: Float32 = 0.0, height!: Float32 = 0.0, layoutWidth!: Float32 = 0.0, layoutHeight!: Float32 = 0.0, maxBidiReorderingDepth!: UInt32 = 0, lineCount!: UInt32 = 0)
 ```

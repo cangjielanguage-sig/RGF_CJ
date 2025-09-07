@@ -245,7 +245,7 @@ public func setIncrementalTabStop(incrementalTabStop: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setLineSpacing\(LineSpacingMethod\,Float32\,Float32\)
+### func setLineSpacing\(LineSpacingMethod,Float32,Float32\)
 ```cj
 public func setLineSpacing(lineSpacingMethod: LineSpacingMethod, lineSpacing: Float32, baseline: Float32): Bool
 ```
@@ -335,7 +335,7 @@ public func setTextAlignment(textAlignment: TextAlignment): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func setTrimming\(Trimming\,Option\<TextInlineObj\>\)
+### func setTrimming\(Trimming,Option<TextInlineObj>\)
 ```cj
 public func setTrimming(trimmingOptions: Trimming, trimmingSign: Option < TextInlineObj >): Bool
 ```

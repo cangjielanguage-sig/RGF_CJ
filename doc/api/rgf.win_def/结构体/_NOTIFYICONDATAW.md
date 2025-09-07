@@ -6,13 +6,13 @@ public struct _NOTIFYICONDATAW
 ```
 
 
-### prop uTimeout\: UINT
+### prop uTimeout: UINT
 ```cj
 public prop uTimeout: UINT
 ```
 联合体
 
-### prop uVersion\: UINT
+### prop uVersion: UINT
 ```cj
 public prop uVersion: UINT
 ```

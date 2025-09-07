@@ -1,5 +1,5 @@
 # 类
-## class Safe \< T \> where T \<\: IObjLink
+## class Safe < T > where T <: IObjLink
 ```cj
 public class Safe < T > where T <: IObjLink
 ```

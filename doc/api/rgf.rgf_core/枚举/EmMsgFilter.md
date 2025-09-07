@@ -5,7 +5,7 @@ public enum EmMsgFilter
 ```
 消息过滤类型
 
-### func \!\=\(EmMsgFilter\)
+### func \!=\(EmMsgFilter\)
 ```cj
 public operator func !=(right: EmMsgFilter): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmMsgFilter): Bool
 |---|---|---|
 |right|EmMsgFilter||
 
-### func \=\=\(EmMsgFilter\)
+### func ==\(EmMsgFilter\)
 ```cj
 public operator func ==(right: EmMsgFilter): Bool
 ```

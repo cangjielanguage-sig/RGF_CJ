@@ -1,3 +1,11 @@
+# [2.4.4]
+
+## Feature
+
++ 开放TextLayout的content、line成员
++ 基于 cjdoc v0.12.1 更新文档
+
+
 # [2.4.3]
 
 ## Feature

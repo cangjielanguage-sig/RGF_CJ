@@ -5,7 +5,7 @@ public open class EvMenuGetObject <: EvCore
 ```
 菜单获取对象
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

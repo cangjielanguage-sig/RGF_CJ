@@ -5,7 +5,7 @@ public class MenuInfo <: ToString
 ```
 菜单信息类
 
-### func init\(HBRUSH\,UInt32\,UInt32\,UInt32\,UInt32\,UInt64\)
+### func init\(HBRUSH,UInt32,UInt32,UInt32,UInt32,UInt64\)
 ```cj
 public init(hbrBack: HBRUSH, fMask: UInt32, dwStyle: UInt32, cyMax: UInt32, dwContextHelpID: UInt32, dwMenuData: UInt64)
 ```

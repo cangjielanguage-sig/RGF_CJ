@@ -5,7 +5,7 @@ public open class EvWindowPosChange <: EvCore
 ```
 窗口位置变更 - 事件参数
 
-### func init\(UInt32\,UInt64\,Int64\)
+### func init\(UInt32,UInt64,Int64\)
 ```cj
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```

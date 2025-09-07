@@ -5,7 +5,7 @@ public enum EmHitTest
 ```
 命中类型
 
-### func \!\=\(EmHitTest\)
+### func \!=\(EmHitTest\)
 ```cj
 public operator func !=(right: EmHitTest): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmHitTest): Bool
 |---|---|---|
 |right|EmHitTest||
 
-### func \=\=\(EmHitTest\)
+### func ==\(EmHitTest\)
 ```cj
 public operator func ==(right: EmHitTest): Bool
 ```

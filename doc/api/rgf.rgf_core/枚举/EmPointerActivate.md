@@ -5,7 +5,7 @@ public enum EmPointerActivate
 ```
 点位激活状态
 
-### func \!\=\(EmPointerActivate\)
+### func \!=\(EmPointerActivate\)
 ```cj
 public operator func !=(right: EmPointerActivate): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmPointerActivate): Bool
 |---|---|---|
 |right|EmPointerActivate||
 
-### func \=\=\(EmPointerActivate\)
+### func ==\(EmPointerActivate\)
 ```cj
 public operator func ==(right: EmPointerActivate): Bool
 ```

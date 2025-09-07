@@ -12,7 +12,7 @@ public const init()
 ```
 
 
-### func init\(UINT32\,UINT16\,UINT16\,UCHAR\,UCHAR\,UCHAR\,UCHAR\,UCHAR\,UCHAR\,UCHAR\,UCHAR\)
+### func init\(UINT32,UINT16,UINT16,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR,UCHAR\)
 ```cj
 public const init(l: UINT32, w1: UINT16, w2: UINT16, b1: UCHAR, b2: UCHAR, b3: UCHAR, b4: UCHAR, b5: UCHAR, b6: UCHAR, b7: UCHAR, b8: UCHAR)
 ```

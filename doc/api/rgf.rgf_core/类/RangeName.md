@@ -5,7 +5,7 @@ public class RangeName
 ```
 局部区域名称
 
-### func init\(String\,TextRange\)
+### func init\(String,TextRange\)
 ```cj
 public init(name!: String = "", range!: TextRange = TextRange())
 ```

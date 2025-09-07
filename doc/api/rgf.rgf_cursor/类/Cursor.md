@@ -21,7 +21,7 @@ public static func setCursor(h: Icon): Option < Icon >
 
 - 旧光标句柄
 
-### func setSystemCursor\(Icon\,SysCursorId\)
+### func setSystemCursor\(Icon,SysCursorId\)
 ```cj
 public static func setSystemCursor(h: Icon, id: SysCursorId): Unit
 ```
@@ -54,19 +54,19 @@ public static func show(show: Bool): Int32
 
 - 显示计数
 
-### prop clip\: Rect
+### prop clip: Rect
 ```cj
 public static mut prop clip: Rect
 ```
 设置或获取光标裁剪空间，限制光标位置
 
-### prop cursor\: Icon
+### prop cursor: Icon
 ```cj
 public static prop cursor: Icon
 ```
 获取光标句柄
 
-### prop pos\: Point
+### prop pos: Point
 ```cj
 public static mut prop pos: Point
 ```

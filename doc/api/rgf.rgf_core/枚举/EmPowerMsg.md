@@ -5,7 +5,7 @@ public enum EmPowerMsg
 ```
 电量消息类型
 
-### func \!\=\(EmPowerMsg\)
+### func \!=\(EmPowerMsg\)
 ```cj
 public operator func !=(right: EmPowerMsg): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmPowerMsg): Bool
 |---|---|---|
 |right|EmPowerMsg||
 
-### func \=\=\(EmPowerMsg\)
+### func ==\(EmPowerMsg\)
 ```cj
 public operator func ==(right: EmPowerMsg): Bool
 ```

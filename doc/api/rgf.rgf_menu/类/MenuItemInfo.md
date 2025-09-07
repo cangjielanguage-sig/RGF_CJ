@@ -5,7 +5,7 @@ public class MenuItemInfo <: ToString
 ```
 菜单项信息类
 
-### func init\(UINT\,UINT\,UINT\,UINT\,HMENU\,HBITMAP\,HBITMAP\,ULONG\_PTR\,String\,UINT\,HBITMAP\)
+### func init\(UINT,UINT,UINT,UINT,HMENU,HBITMAP,HBITMAP,ULONG\_PTR,String,UINT,HBITMAP\)
 ```cj
 public init(fMask: UINT, fType: UINT, fState: UINT, wID: UINT, hSubMenu: HMENU, hbmpChecked: HBITMAP, hbmpUnchecked: HBITMAP, dwItemData: ULONG_PTR, dwTypeData: String, cch: UINT, hbmpItem: HBITMAP)
 ```

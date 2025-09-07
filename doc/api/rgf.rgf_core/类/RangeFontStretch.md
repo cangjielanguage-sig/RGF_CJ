@@ -5,7 +5,7 @@ public class RangeFontStretch
 ```
 局部字体拉伸
 
-### func init\(FontStretch\,TextRange\)
+### func init\(FontStretch,TextRange\)
 ```cj
 public init(stretch!: FontStretch = FontStretch.Normal, range!: TextRange = TextRange())
 ```

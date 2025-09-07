@@ -5,7 +5,7 @@ public open class EvEndSession <: EvCore
 ```
 结束会话
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)
@@ -24,9 +24,9 @@ public init(wParam: UInt64, lParam: Int64)
 public let clossApp: Bool
 ```
 如果 wParam 为 TRUE，则必须关闭应用程序。任何数据都应自动保存，而不提示用户。 
-当应用程序使用需要替换的文件、必须为系统提供服务或系统资源耗尽时，重启管理器会发送此消息。
-如果应用程序已注册使用 RegisterApplicationRestart 函数进行重启，则会重启。
-如果 wParam 为 FALSE，则应用程序不应关闭。
+        当应用程序使用需要替换的文件、必须为系统提供服务或系统资源耗尽时，重启管理器会发送此消息。
+        如果应用程序已注册使用 RegisterApplicationRestart 函数进行重启，则会重启。
+        如果 wParam 为 FALSE，则应用程序不应关闭。
 
 ### let critical
 ```cj

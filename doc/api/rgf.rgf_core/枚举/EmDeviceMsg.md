@@ -5,7 +5,7 @@ public enum EmDeviceMsg
 ```
 设备消息
 
-### func \!\=\(EmDeviceMsg\)
+### func \!=\(EmDeviceMsg\)
 ```cj
 public operator func !=(right: EmDeviceMsg): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmDeviceMsg): Bool
 |---|---|---|
 |right|EmDeviceMsg||
 
-### func \=\=\(EmDeviceMsg\)
+### func ==\(EmDeviceMsg\)
 ```cj
 public operator func ==(right: EmDeviceMsg): Bool
 ```

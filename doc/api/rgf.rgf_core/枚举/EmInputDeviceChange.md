@@ -5,7 +5,7 @@ public enum EmInputDeviceChange
 ```
 输入设备变更类型
 
-### func \!\=\(EmInputDeviceChange\)
+### func \!=\(EmInputDeviceChange\)
 ```cj
 public operator func !=(right: EmInputDeviceChange): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmInputDeviceChange): Bool
 |---|---|---|
 |right|EmInputDeviceChange||
 
-### func \=\=\(EmInputDeviceChange\)
+### func ==\(EmInputDeviceChange\)
 ```cj
 public operator func ==(right: EmInputDeviceChange): Bool
 ```

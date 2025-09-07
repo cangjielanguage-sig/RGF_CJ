@@ -11,7 +11,7 @@ public init()
 ```
 
 
-### func init\(Float32\,Float32\,Float32\,Float32\)
+### func init\(Float32,Float32,Float32,Float32\)
 ```cj
 public init(r: Float32, g: Float32, b: Float32, a: Float32)
 ```
@@ -26,7 +26,7 @@ public init(r: Float32, g: Float32, b: Float32, a: Float32)
 |b|Float32||
 |a|Float32||
 
-### func init\(Float32\,Float32\,Float32\)
+### func init\(Float32,Float32,Float32\)
 ```cj
 public init(r: Float32, g: Float32, b: Float32)
 ```
@@ -40,7 +40,7 @@ public init(r: Float32, g: Float32, b: Float32)
 |g|Float32||
 |b|Float32||
 
-### func init\(UInt8\,UInt8\,UInt8\,UInt8\)
+### func init\(UInt8,UInt8,UInt8,UInt8\)
 ```cj
 public init(r: UInt8, g: UInt8, b: UInt8, a: UInt8)
 ```
@@ -55,7 +55,7 @@ public init(r: UInt8, g: UInt8, b: UInt8, a: UInt8)
 |b|UInt8||
 |a|UInt8||
 
-### func init\(UInt8\,UInt8\,UInt8\)
+### func init\(UInt8,UInt8,UInt8\)
 ```cj
 public init(r: UInt8, g: UInt8, b: UInt8)
 ```

@@ -5,7 +5,7 @@ public class RangeFontWeight
 ```
 局部字体权重
 
-### func init\(FontWeight\,TextRange\)
+### func init\(FontWeight,TextRange\)
 ```cj
 public init(weight!: FontWeight = FontWeight.Normal, range!: TextRange = TextRange())
 ```

@@ -5,7 +5,7 @@ public class ColorUtils
 ```
 色彩工具类
 
-### func lerp\(Color\,Color\,Float32\)
+### func lerp\(Color,Color,Float32\)
 ```cj
 public static func lerp(color1: Color, color2: Color, t: Float32): Color
 ```

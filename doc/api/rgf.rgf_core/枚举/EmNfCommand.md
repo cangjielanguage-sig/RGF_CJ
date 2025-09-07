@@ -5,7 +5,7 @@ public enum EmNfCommand
 ```
 通知类型
 
-### func \!\=\(EmNfCommand\)
+### func \!=\(EmNfCommand\)
 ```cj
 public operator func !=(right: EmNfCommand): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmNfCommand): Bool
 |---|---|---|
 |right|EmNfCommand||
 
-### func \=\=\(EmNfCommand\)
+### func ==\(EmNfCommand\)
 ```cj
 public operator func ==(right: EmNfCommand): Bool
 ```

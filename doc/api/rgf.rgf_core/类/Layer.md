@@ -13,7 +13,7 @@ public override func beginDraw(): Bool
 ```
 
 
-### func clear\(Float32\,Float32\,Float32\,Float32\)
+### func clear\(Float32,Float32,Float32,Float32\)
 ```cj
 public override func clear(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 ```
@@ -40,7 +40,7 @@ public override func clear(rgba: Color): Bool
 |---|---|---|
 |rgba|Color||
 
-### func drawBitmap\(Float32\,Float32\,Float32\,Float32\,Bitmap\,Float32\,Float32\,Float32\,Float32\,Float32\)
+### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32,Float32,Float32,Float32,Float32\)
 ```cj
 public override func drawBitmap(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, bitmap: Bitmap, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32 = 1.0): Bool
 ```
@@ -61,7 +61,7 @@ public override func drawBitmap(destX: Float32, destY: Float32, destWidth: Float
 |srcHeight|Float32||
 |alpha|Float32||
 
-### func drawBitmap\(FRect\,Bitmap\,FRect\,Float32\)
+### func drawBitmap\(FRect,Bitmap,FRect,Float32\)
 ```cj
 public override func drawBitmap(destRect: FRect, bitmap: Bitmap, srcRect: FRect, alpha!: Float32 = 1.0): Bool
 ```
@@ -76,7 +76,7 @@ public override func drawBitmap(destRect: FRect, bitmap: Bitmap, srcRect: FRect,
 |srcRect|FRect||
 |alpha|Float32||
 
-### func drawBitmap\(Rect\,Bitmap\,Rect\,Float32\)
+### func drawBitmap\(Rect,Bitmap,Rect,Float32\)
 ```cj
 public override func drawBitmap(destRect: Rect, bitmap: Bitmap, srcRect: Rect, alpha!: Float32 = 1.0): Bool
 ```
@@ -91,7 +91,7 @@ public override func drawBitmap(destRect: Rect, bitmap: Bitmap, srcRect: Rect, a
 |srcRect|Rect||
 |alpha|Float32||
 
-### func drawBitmap\(FRect\,Bitmap\,Float32\)
+### func drawBitmap\(FRect,Bitmap,Float32\)
 ```cj
 public override func drawBitmap(rectDestSrc: FRect, bitmap: Bitmap, alpha!: Float32 = 1.0): Bool
 ```
@@ -105,7 +105,7 @@ public override func drawBitmap(rectDestSrc: FRect, bitmap: Bitmap, alpha!: Floa
 |bitmap|Bitmap||
 |alpha|Float32||
 
-### func drawBitmap\(Rect\,Bitmap\,Float32\)
+### func drawBitmap\(Rect,Bitmap,Float32\)
 ```cj
 public override func drawBitmap(rectDestSrc: Rect, bitmap: Bitmap, alpha!: Float32 = 1.0): Bool
 ```
@@ -119,7 +119,7 @@ public override func drawBitmap(rectDestSrc: Rect, bitmap: Bitmap, alpha!: Float
 |bitmap|Bitmap||
 |alpha|Float32||
 
-### func drawBitmap\(Float32\,Float32\,Float32\,Float32\,Bitmap\,Float32\)
+### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32\)
 ```cj
 public override func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, bitmap: Bitmap, alpha!: Float32 = 1.0): Bool
 ```
@@ -136,7 +136,7 @@ public override func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestS
 |bitmap|Bitmap||
 |alpha|Float32||
 
-### func drawEllipseRadius\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipseRadius\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -153,7 +153,7 @@ public override func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32,
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawEllipseRadius\(FPoint\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipseRadius\(FPoint,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -169,7 +169,7 @@ public override func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius:
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawEllipseRadius\(Point\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipseRadius\(Point,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -185,7 +185,7 @@ public override func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: 
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawEllipse\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipse\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -202,7 +202,7 @@ public override func drawEllipse(x: Float32, y: Float32, width: Float32, height:
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawEllipse\(FRect\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipse\(FRect,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -216,7 +216,7 @@ public override func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Opti
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawEllipse\(Rect\,Brush\,Option\<StrokeStyle\>\)
+### func drawEllipse\(Rect,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -230,7 +230,7 @@ public override func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Optio
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawLine\(FPoint\,FPoint\,Brush\,Option\<StrokeStyle\>\)
+### func drawLine\(FPoint,FPoint,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -245,7 +245,7 @@ public override func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStroke
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawLine\(Point\,Point\,Brush\,Option\<StrokeStyle\>\)
+### func drawLine\(Point,Point,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -260,7 +260,7 @@ public override func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeSt
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawLine\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawLine\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -277,7 +277,7 @@ public override func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawPath\(Path\,Brush\,Option\<StrokeStyle\>\)
+### func drawPath\(Path,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -291,7 +291,7 @@ public override func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option <
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawRectangle\(Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRectangle\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -308,7 +308,7 @@ public override func drawRectangle(x: Float32, y: Float32, width: Float32, heigh
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawRectangle\(FRect\,Brush\,Option\<StrokeStyle\>\)
+### func drawRectangle\(FRect,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -322,7 +322,7 @@ public override func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Op
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawRectangle\(Rect\,Brush\,Option\<StrokeStyle\>\)
+### func drawRectangle\(Rect,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -336,7 +336,7 @@ public override func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Opt
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawRoundedRectangle\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -355,7 +355,7 @@ public override func drawRoundedRectangle(x: Float32, y: Float32, width: Float32
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawRoundedRectangle\(FRect\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRoundedRectangle\(FRect,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -371,7 +371,7 @@ public override func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawRoundedRectangle\(Rect\,Float32\,Float32\,Brush\,Option\<StrokeStyle\>\)
+### func drawRoundedRectangle\(Rect,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
@@ -387,7 +387,7 @@ public override func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius:
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawTexts\(TextCore\,Brush\,TextLayout\,Float32\,Float32\)
+### func drawTexts\(TextCore,Brush,TextLayout,Float32,Float32\)
 ```cj
 public override func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: Float32 = 0.0, originY!: Float32 = 0.0): Bool
 ```
@@ -403,7 +403,7 @@ public override func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLa
 |originX|Float32||
 |originY|Float32||
 
-### func draw\(\(\)\-\>Unit\)
+### func draw\(\(\)\->Unit\)
 ```cj
 public func draw(callback:() -> Unit): Bool
 ```
@@ -427,7 +427,7 @@ public override func endDraw(): Bool
 ```
 
 
-### func fillEllipseRadius\(Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillEllipseRadius\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 public override func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -443,7 +443,7 @@ public override func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32,
 |yRadius|Float32||
 |pBrush|Brush||
 
-### func fillEllipseRadius\(FPoint\,Float32\,Float32\,Brush\)
+### func fillEllipseRadius\(FPoint,Float32,Float32,Brush\)
 ```cj
 public override func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -458,7 +458,7 @@ public override func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius:
 |yRadius|Float32||
 |pBrush|Brush||
 
-### func fillEllipseRadius\(Point\,Float32\,Float32\,Brush\)
+### func fillEllipseRadius\(Point,Float32,Float32,Brush\)
 ```cj
 public override func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -473,7 +473,7 @@ public override func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: 
 |yRadius|Float32||
 |pBrush|Brush||
 
-### func fillEllipse\(Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillEllipse\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 public override func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush): Bool
 ```
@@ -489,7 +489,7 @@ public override func fillEllipse(x: Float32, y: Float32, width: Float32, height:
 |height|Float32||
 |pBrush|Brush||
 
-### func fillEllipse\(FRect\,Brush\)
+### func fillEllipse\(FRect,Brush\)
 ```cj
 public override func fillEllipse(rect: FRect, pBrush: Brush): Bool
 ```
@@ -502,7 +502,7 @@ public override func fillEllipse(rect: FRect, pBrush: Brush): Bool
 |rect|FRect||
 |pBrush|Brush||
 
-### func fillEllipse\(Rect\,Brush\)
+### func fillEllipse\(Rect,Brush\)
 ```cj
 public override func fillEllipse(rect: Rect, pBrush: Brush): Bool
 ```
@@ -515,7 +515,7 @@ public override func fillEllipse(rect: Rect, pBrush: Brush): Bool
 |rect|Rect||
 |pBrush|Brush||
 
-### func fillOpacityMask\(Float32\,Float32\,Float32\,Float32\,Image\,Brush\,Float32\,Float32\,Float32\,Float32\)
+### func fillOpacityMask\(Float32,Float32,Float32,Float32,Image,Brush,Float32,Float32,Float32,Float32\)
 ```cj
 public override func fillOpacityMask(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, mask: Image, brush: Brush, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32): Bool
 ```
@@ -536,7 +536,7 @@ public override func fillOpacityMask(destX: Float32, destY: Float32, destWidth: 
 |srcWidth|Float32||
 |srcHeight|Float32||
 
-### func fillOpacityMask\(FRect\,Image\,Brush\,FRect\)
+### func fillOpacityMask\(FRect,Image,Brush,FRect\)
 ```cj
 public override func fillOpacityMask(destRect: FRect, mask: Image, brush: Brush, srcRect: FRect): Bool
 ```
@@ -551,7 +551,7 @@ public override func fillOpacityMask(destRect: FRect, mask: Image, brush: Brush,
 |brush|Brush||
 |srcRect|FRect||
 
-### func fillOpacityMask\(Rect\,Image\,Brush\,Rect\)
+### func fillOpacityMask\(Rect,Image,Brush,Rect\)
 ```cj
 public override func fillOpacityMask(destRect: Rect, mask: Image, brush: Brush, srcRect: Rect): Bool
 ```
@@ -566,7 +566,7 @@ public override func fillOpacityMask(destRect: Rect, mask: Image, brush: Brush, 
 |brush|Brush||
 |srcRect|Rect||
 
-### func fillOpacityMask\(FRect\,Image\,Brush\)
+### func fillOpacityMask\(FRect,Image,Brush\)
 ```cj
 public override func fillOpacityMask(rectDestSrc: FRect, mask: Image, brush: Brush): Bool
 ```
@@ -580,7 +580,7 @@ public override func fillOpacityMask(rectDestSrc: FRect, mask: Image, brush: Bru
 |mask|Image||
 |brush|Brush||
 
-### func fillOpacityMask\(Rect\,Image\,Brush\)
+### func fillOpacityMask\(Rect,Image,Brush\)
 ```cj
 public override func fillOpacityMask(rectDestSrc: Rect, mask: Image, brush: Brush): Bool
 ```
@@ -594,7 +594,7 @@ public override func fillOpacityMask(rectDestSrc: Rect, mask: Image, brush: Brus
 |mask|Image||
 |brush|Brush||
 
-### func fillOpacityMask\(Float32\,Float32\,Float32\,Float32\,Image\,Brush\)
+### func fillOpacityMask\(Float32,Float32,Float32,Float32,Image,Brush\)
 ```cj
 public override func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, mask: Image, brush: Brush): Bool
 ```
@@ -611,7 +611,7 @@ public override func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, width
 |mask|Image||
 |brush|Brush||
 
-### func fillPath\(Path\,Brush\)
+### func fillPath\(Path,Brush\)
 ```cj
 public override func fillPath(path: Path, pBrush: Brush): Bool
 ```
@@ -624,7 +624,7 @@ public override func fillPath(path: Path, pBrush: Brush): Bool
 |path|Path||
 |pBrush|Brush||
 
-### func fillRectangle\(Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillRectangle\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 public override func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush): Bool
 ```
@@ -640,7 +640,7 @@ public override func fillRectangle(x: Float32, y: Float32, width: Float32, heigh
 |height|Float32||
 |pBrush|Brush||
 
-### func fillRectangle\(FRect\,Brush\)
+### func fillRectangle\(FRect,Brush\)
 ```cj
 public override func fillRectangle(rect: FRect, pBrush: Brush): Bool
 ```
@@ -653,7 +653,7 @@ public override func fillRectangle(rect: FRect, pBrush: Brush): Bool
 |rect|FRect||
 |pBrush|Brush||
 
-### func fillRectangle\(Rect\,Brush\)
+### func fillRectangle\(Rect,Brush\)
 ```cj
 public override func fillRectangle(rect: Rect, pBrush: Brush): Bool
 ```
@@ -666,7 +666,7 @@ public override func fillRectangle(rect: Rect, pBrush: Brush): Bool
 |rect|Rect||
 |pBrush|Brush||
 
-### func fillRoundedRectangle\(Float32\,Float32\,Float32\,Float32\,Float32\,Float32\,Brush\)
+### func fillRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush\)
 ```cj
 public override func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -684,7 +684,7 @@ public override func fillRoundedRectangle(x: Float32, y: Float32, width: Float32
 |yRadius|Float32||
 |pBrush|Brush||
 
-### func fillRoundedRectangle\(FRect\,Float32\,Float32\,Brush\)
+### func fillRoundedRectangle\(FRect,Float32,Float32,Brush\)
 ```cj
 public override func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -699,7 +699,7 @@ public override func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius
 |yRadius|Float32||
 |pBrush|Brush||
 
-### func fillRoundedRectangle\(Rect\,Float32\,Float32\,Brush\)
+### func fillRoundedRectangle\(Rect,Float32,Float32,Brush\)
 ```cj
 public override func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
 ```
@@ -762,7 +762,7 @@ public init()
 ```
 创建空图层实例
 
-### func pushLayer\(Float32\,Float32\,Float32\,Float32\,Layer\,Float32\,Float32\,Float32\,Float32\,Float32\)
+### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32,Float32,Float32,Float32,Float32\)
 ```cj
 public override func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, pLayer: Layer, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32 = 1.0): Bool
 ```
@@ -783,7 +783,7 @@ public override func pushLayer(destX: Float32, destY: Float32, destWidth: Float3
 |srcHeight|Float32||
 |alpha|Float32||
 
-### func pushLayer\(FRect\,Layer\,FRect\,Float32\)
+### func pushLayer\(FRect,Layer,FRect,Float32\)
 ```cj
 public override func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32 = 1.0): Bool
 ```
@@ -798,7 +798,7 @@ public override func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, a
 |srcRect|FRect||
 |alpha|Float32||
 
-### func pushLayer\(Rect\,Layer\,Rect\,Float32\)
+### func pushLayer\(Rect,Layer,Rect,Float32\)
 ```cj
 public override func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32 = 1.0): Bool
 ```
@@ -813,7 +813,7 @@ public override func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alp
 |srcRect|Rect||
 |alpha|Float32||
 
-### func pushLayer\(FRect\,Layer\,Float32\)
+### func pushLayer\(FRect,Layer,Float32\)
 ```cj
 public override func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32 = 1.0): Bool
 ```
@@ -827,7 +827,7 @@ public override func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float3
 |pLayer|Layer||
 |alpha|Float32||
 
-### func pushLayer\(Rect\,Layer\,Float32\)
+### func pushLayer\(Rect,Layer,Float32\)
 ```cj
 public override func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32 = 1.0): Bool
 ```
@@ -841,7 +841,7 @@ public override func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32
 |pLayer|Layer||
 |alpha|Float32||
 
-### func pushLayer\(Float32\,Float32\,Float32\,Float32\,Layer\,Float32\)
+### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32\)
 ```cj
 public override func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, pLayer: Layer, alpha!: Float32 = 1.0): Bool
 ```

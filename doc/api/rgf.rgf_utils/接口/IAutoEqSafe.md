@@ -1,5 +1,5 @@
 # 接口
-## interface IAutoEqSafe \< T \> where T \<\: Hashable
+## interface IAutoEqSafe < T > where T <: Hashable
 ```cj
 public interface IAutoEqSafe < T > <: Hashable & Equatable < T > where T <: Hashable
 ```
@@ -7,7 +7,7 @@ public interface IAutoEqSafe < T > <: Hashable & Equatable < T > where T <: Hash
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()，释放时调用 recycleCode()</p>
 
-### func \!\=\(T\)
+### func \!=\(T\)
 ```cj
 operator func !=(rhs: T): Bool
 ```
@@ -27,7 +27,7 @@ operator func !=(rhs: T): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func \=\=\(T\)
+### func ==\(T\)
 ```cj
 operator func ==(rhs: T): Bool
 ```
@@ -73,13 +73,13 @@ func recycleCode(): Unit
 ```
 回收唯一码（每个实例只执行一次）
 
-### prop hashCodeMgr\:\(Int64\, ArrayList \< Int64 \>\)
+### prop hashCodeMgr:\(Int64, ArrayList < Int64 >\)
 ```cj
 static mut prop hashCodeMgr:(Int64, ArrayList < Int64 >)
 ```
 全局静态依赖
 
-### prop hashCodeVal\: Int64
+### prop hashCodeVal: Int64
 ```cj
 mut prop hashCodeVal: Int64
 ```

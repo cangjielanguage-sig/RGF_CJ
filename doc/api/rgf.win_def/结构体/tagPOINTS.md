@@ -12,7 +12,7 @@ public init()
 ```
 
 
-### func init\(SHORT\,SHORT\)
+### func init\(SHORT,SHORT\)
 ```cj
 public init(x: SHORT, y: SHORT)
 ```

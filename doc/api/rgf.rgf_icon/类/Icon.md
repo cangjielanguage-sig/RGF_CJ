@@ -23,7 +23,7 @@ public func get(vType: Int32): Option < Any >
 
 - 返回底层内部对象
 
-### func init\(HANDLE\,IconType\)
+### func init\(HANDLE,IconType\)
 ```cj
 public init(handle: HANDLE, tp: IconType)
 ```
@@ -36,7 +36,7 @@ public init(handle: HANDLE, tp: IconType)
 |handle|HANDLE|图标句柄|
 |tp|IconType|类型|
 
-### func init\(String\,IconType\)
+### func init\(String,IconType\)
 ```cj
 public init(iconPath: String, tp: IconType)
 ```
@@ -65,7 +65,7 @@ public func isValid(): Bool
 
 - 是否有效
 
-### func load\(String\,IconType\)
+### func load\(String,IconType\)
 ```cj
 public func load(iconPath: String, tp: IconType): Bool
 ```
@@ -150,7 +150,7 @@ public func setWinIcon(win: IWinMethod): Bool
 
 - 是否成功
 
-### func set\(Any\,Int32\)
+### func set\(Any,Int32\)
 ```cj
 public func set(vAny: Any, vType: Int32): Bool
 ```

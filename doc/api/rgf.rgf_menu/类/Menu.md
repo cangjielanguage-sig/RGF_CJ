@@ -5,7 +5,7 @@ public open class Menu <: IObjLink
 ```
 基础菜单
 
-### func append\(String\,UInt32\,MenuEnable\,Bool\,MenuBreak\,Bool\)
+### func append\(String,UInt32,MenuEnable,Bool,MenuBreak,Bool\)
 ```cj
 public func append(content: String, itemId: UInt32, enable!: MenuEnable = MenuEnable.Enabled, checked!: Bool = false, barBreak!: MenuBreak = MenuBreak.None, ownerDraw!: Bool = false)
 ```
@@ -26,7 +26,7 @@ public func append(content: String, itemId: UInt32, enable!: MenuEnable = MenuEn
 
 - 成功且指定项存在标识符时，返回标识符
 
-### func append\(String\,Menu\,MenuEnable\,Bool\,MenuBreak\,Bool\)
+### func append\(String,Menu,MenuEnable,Bool,MenuBreak,Bool\)
 ```cj
 public func append(content: String, menu: Menu, enable!: MenuEnable = MenuEnable.Enabled, checked!: Bool = false, barBreak!: MenuBreak = MenuBreak.None, ownerDraw!: Bool = false)
 ```
@@ -47,7 +47,7 @@ public func append(content: String, menu: Menu, enable!: MenuEnable = MenuEnable
 
 - 成功且指定项存在标识符时，返回标识符
 
-### func delete\(UInt32\,Bool\)
+### func delete\(UInt32,Bool\)
 ```cj
 public func delete(itemId: UInt32, useId!: Bool = true): Bool
 ```
@@ -64,7 +64,7 @@ public func delete(itemId: UInt32, useId!: Bool = true): Bool
 
 - 是否成功
 
-### func enableItem\(UInt32\,MenuEnable\,Bool\)
+### func enableItem\(UInt32,MenuEnable,Bool\)
 ```cj
 public func enableItem(itemId: UInt32, enable: MenuEnable, useId!: Bool = true): Bool
 ```
@@ -92,7 +92,7 @@ public func end(): Bool
 
 - 是否成功
 
-### func getDefaultItem\(Bool\,Bool\,Bool\)
+### func getDefaultItem\(Bool,Bool,Bool\)
 ```cj
 public func getDefaultItem(goIntoPopups!: Bool = false, useDisabled!: Bool = false, useId!: Bool = true): UInt32
 ```
@@ -146,7 +146,7 @@ public func getItemId(pos: Int32): Option < UInt32 >
 
 - 成功且指定项存在标识符时，返回标识符
 
-### func getItemInfo\(UInt32\,Bool\)
+### func getItemInfo\(UInt32,Bool\)
 ```cj
 public func getItemInfo(itemId: UInt32, useId!: Bool = true): Option < MenuItemInfo >
 ```
@@ -163,7 +163,7 @@ public func getItemInfo(itemId: UInt32, useId!: Bool = true): Option < MenuItemI
 
 - 成功返回菜单项信息
 
-### func getItemRect\(Option\<HWND\>\,UInt32\)
+### func getItemRect\(Option<HWND>,UInt32\)
 ```cj
 public func getItemRect(hWnd: Option < HWND >, itemPos: UInt32): Option < Rect >
 ```
@@ -180,7 +180,7 @@ public func getItemRect(hWnd: Option < HWND >, itemPos: UInt32): Option < Rect >
 
 - 返回矩形
 
-### func getItemRect\(Option\<RgfHwnd\>\,UInt32\)
+### func getItemRect\(Option<RgfHwnd>,UInt32\)
 ```cj
 public func getItemRect(hWnd: Option < RgfHwnd >, itemPos: UInt32): Option < Rect >
 ```
@@ -197,7 +197,7 @@ public func getItemRect(hWnd: Option < RgfHwnd >, itemPos: UInt32): Option < Rec
 
 - 返回矩形
 
-### func getItemRect\(Option\<WinCore\>\,UInt32\)
+### func getItemRect\(Option<WinCore>,UInt32\)
 ```cj
 public func getItemRect(win: Option < WinCore >, itemPos: UInt32): Option < Rect >
 ```
@@ -254,7 +254,7 @@ public init(menu: HMENU)
 |---|---|---|
 |menu|HMENU|菜单句柄|
 
-### func insertItem\(UInt32\,MenuItemInfo\,Bool\)
+### func insertItem\(UInt32,MenuItemInfo,Bool\)
 ```cj
 public func insertItem(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true): Bool
 ```
@@ -279,7 +279,7 @@ public func isValid(): Bool
 TODO 待增加的相关于 位图 的菜单操作方法
 SetMenuItemBitmaps
 
-### func itemFromPoint\(Option\<HWND\>\,Point\)
+### func itemFromPoint\(Option<HWND>,Point\)
 ```cj
 public func itemFromPoint(hWnd: Option < HWND >, screenPos: Point): Option < Int32 >
 ```
@@ -296,7 +296,7 @@ public func itemFromPoint(hWnd: Option < HWND >, screenPos: Point): Option < Int
 
 - 返回偏移量位置
 
-### func itemFromPoint\(Option\<RgfHwnd\>\,Point\)
+### func itemFromPoint\(Option<RgfHwnd>,Point\)
 ```cj
 public func itemFromPoint(hWnd: Option < RgfHwnd >, screenPos: Point): Option < Int32 >
 ```
@@ -313,7 +313,7 @@ public func itemFromPoint(hWnd: Option < RgfHwnd >, screenPos: Point): Option < 
 
 - 返回偏移量位置
 
-### func itemFromPoint\(Option\<WinCore\>\,Point\)
+### func itemFromPoint\(Option<WinCore>,Point\)
 ```cj
 public func itemFromPoint(win: Option < WinCore >, screenPos: Point): Option < Int32 >
 ```
@@ -336,7 +336,7 @@ public func release(): Bool
 ```
 
 
-### func remove\(UInt32\,Bool\)
+### func remove\(UInt32,Bool\)
 ```cj
 public func remove(itemId: UInt32, useId!: Bool = true): Bool
 ```
@@ -355,7 +355,7 @@ public func remove(itemId: UInt32, useId!: Bool = true): Bool
 
 - 是否成功
 
-### func setDefaultItem\(UInt32\,Bool\)
+### func setDefaultItem\(UInt32,Bool\)
 ```cj
 public func setDefaultItem(itemId: UInt32, useId!: Bool = true): Bool
 ```
@@ -388,7 +388,7 @@ public func setInfo(info: MenuInfo): Bool
 
 - 是否成功
 
-### func setItemInfo\(UInt32\,MenuItemInfo\,Bool\)
+### func setItemInfo\(UInt32,MenuItemInfo,Bool\)
 ```cj
 public func setItemInfo(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true): Bool
 ```
@@ -406,7 +406,7 @@ public func setItemInfo(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true)
 
 - 是否成功
 
-### func set\(Any\,Int32\)
+### func set\(Any,Int32\)
 ```cj
 public func set(vAny: Any, vType: Int32): Bool
 ```
@@ -419,7 +419,7 @@ public func set(vAny: Any, vType: Int32): Bool
 |vAny|Any||
 |vType|Int32||
 
-### func trackPopup\(INT\,INT\,HWND\,MenuAlignH\,MenuAlignV\,MenuAnimationH\,MenuAnimationV\,MenuNotify\,Bool\)
+### func trackPopup\(INT,INT,HWND,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
 public func trackPopup(x: INT, y: INT, hWnd: HWND, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
@@ -443,7 +443,7 @@ public func trackPopup(x: INT, y: INT, hWnd: HWND, horizontal!: MenuAlignH = Men
 
 - 是否成功
 
-### func trackPopup\(INT\,INT\,RgfHwnd\,MenuAlignH\,MenuAlignV\,MenuAnimationH\,MenuAnimationV\,MenuNotify\,Bool\)
+### func trackPopup\(INT,INT,RgfHwnd,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
 public func trackPopup(x: INT, y: INT, hWnd: RgfHwnd, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
@@ -467,7 +467,7 @@ public func trackPopup(x: INT, y: INT, hWnd: RgfHwnd, horizontal!: MenuAlignH = 
 
 - 是否成功
 
-### func trackPopup\(INT\,INT\,WinCore\,MenuAlignH\,MenuAlignV\,MenuAnimationH\,MenuAnimationV\,MenuNotify\,Bool\)
+### func trackPopup\(INT,INT,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
 public func trackPopup(x: INT, y: INT, win: WinCore, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
@@ -491,7 +491,7 @@ public func trackPopup(x: INT, y: INT, win: WinCore, horizontal!: MenuAlignH = M
 
 - 是否成功
 
-### func trackPopup\(Point\,HWND\,MenuAlignH\,MenuAlignV\,MenuAnimationH\,MenuAnimationV\,MenuNotify\,Bool\)
+### func trackPopup\(Point,HWND,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
 public func trackPopup(pos: Point, hWnd: HWND, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
@@ -514,7 +514,7 @@ public func trackPopup(pos: Point, hWnd: HWND, horizontal!: MenuAlignH = MenuAli
 
 - 是否成功
 
-### func trackPopup\(Point\,RgfHwnd\,MenuAlignH\,MenuAlignV\,MenuAnimationH\,MenuAnimationV\,MenuNotify\,Bool\)
+### func trackPopup\(Point,RgfHwnd,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
 public func trackPopup(pos: Point, hWnd: RgfHwnd, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
@@ -537,7 +537,7 @@ public func trackPopup(pos: Point, hWnd: RgfHwnd, horizontal!: MenuAlignH = Menu
 
 - 是否成功
 
-### func trackPopup\(Point\,WinCore\,MenuAlignH\,MenuAlignV\,MenuAnimationH\,MenuAnimationV\,MenuNotify\,Bool\)
+### func trackPopup\(Point,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
 public func trackPopup(pos: Point, win: WinCore, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
@@ -560,7 +560,7 @@ public func trackPopup(pos: Point, win: WinCore, horizontal!: MenuAlignH = MenuA
 
 - 是否成功
 
-### prop menu\: RgfMenu
+### prop menu: RgfMenu
 ```cj
 public prop menu: RgfMenu
 ```

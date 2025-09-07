@@ -5,7 +5,7 @@ public open class BindSurface <: SurfaceCore
 ```
 绑定式渲染表面
 
-### func bind\(Context\,RgfHdc\,Int32\,Int32\,Substrate\,Float32\,Float32\)
+### func bind\(Context,RgfHdc,Int32,Int32,Substrate,Float32,Float32\)
 ```cj
 public open func bind(token: Context, hdc: RgfHdc, width: Int32, height: Int32, substrate!: Substrate, dpiX!: Float32, dpiY!: Float32): Bool
 ```
@@ -27,7 +27,7 @@ public open func bind(token: Context, hdc: RgfHdc, width: Int32, height: Int32, 
 
 - 是否成功
 
-### func bind\(Context\,RgfHdc\,Size\,Substrate\,Float32\,Float32\)
+### func bind\(Context,RgfHdc,Size,Substrate,Float32,Float32\)
 ```cj
 public open func bind(token: Context, hdc: RgfHdc, size: Size, substrate!: Substrate, dpiX!: Float32, dpiY!: Float32): Bool
 ```
@@ -48,7 +48,7 @@ public open func bind(token: Context, hdc: RgfHdc, size: Size, substrate!: Subst
 
 - 是否成功
 
-### func blend\(Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Float32\)
+### func blend\(Int32,Int32,Int32,Int32,Int32,Int32,Int32,Int32,Float32\)
 ```cj
 @When[debug]
 public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, srcX: Int32, srcY: Int32, srcW: Int32, srcH: Int32, alpha!: Float32): Bool
@@ -77,7 +77,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func blend\(Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Int32\,Float32\)
+### func blend\(Int32,Int32,Int32,Int32,Int32,Int32,Int32,Int32,Float32\)
 ```cj
 @When[! debug]
 public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, srcX: Int32, srcY: Int32, srcW: Int32, srcH: Int32, alpha!: Float32): Bool
@@ -102,7 +102,7 @@ public open func blend(destX: Int32, destY: Int32, destW: Int32, destH: Int32, s
 
 - 是否成功
 
-### func blend\(Rect\,Rect\,Float32\)
+### func blend\(Rect,Rect,Float32\)
 ```cj
 public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 ```
@@ -126,7 +126,7 @@ public open func blend(destRect: Rect, srcRect: Rect, alpha!: Float32): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func blend\(FRect\,FRect\,Float32\)
+### func blend\(FRect,FRect,Float32\)
 ```cj
 public open func blend(destRect: FRect, srcRect: FRect, alpha!: Float32): Bool
 ```
@@ -162,7 +162,7 @@ public open func destroyDeviceResources(): Bool
 ```
 销毁设备/渲染相关资源
 
-### func draw\(Option\<Rect\>\)
+### func draw\(Option<Rect>\)
 ```cj
 @When[debug]
 public open func draw(wRect: Option < Rect >): Bool
@@ -185,7 +185,7 @@ public open func draw(wRect: Option < Rect >): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### func draw\(Option\<Rect\>\)
+### func draw\(Option<Rect>\)
 ```cj
 @When[! debug]
 public open func draw(wRect: Option < Rect >): Bool
@@ -210,7 +210,7 @@ public init()
 ```
 创建空绑定式渲染表面实例
 
-### func listenCreateDeviceResources\(\(\)\-\>\(Bool\,Bool\)\)
+### func listenCreateDeviceResources\(\(\)\->\(Bool,Bool\)\)
 ```cj
 public func listenCreateDeviceResources(callback:() ->(Bool, Bool))
 ```
@@ -222,7 +222,7 @@ public func listenCreateDeviceResources(callback:() ->(Bool, Bool))
 |---|---|---|
 |callback|()->(Bool,Bool)||
 
-### func listenDestroyDeviceResources\(\(\)\-\>\(Bool\,Bool\)\)
+### func listenDestroyDeviceResources\(\(\)\->\(Bool,Bool\)\)
 ```cj
 public func listenDestroyDeviceResources(callback:() ->(Bool, Bool))
 ```
@@ -234,7 +234,7 @@ public func listenDestroyDeviceResources(callback:() ->(Bool, Bool))
 |---|---|---|
 |callback|()->(Bool,Bool)||
 
-### func listenOnPaint\(\(Rect\)\-\>Bool\)
+### func listenOnPaint\(\(Rect\)\->Bool\)
 ```cj
 public func listenOnPaint(callback:(wRect: Rect) -> Bool)
 ```
@@ -268,7 +268,7 @@ public override open func release(): Bool
 
 - 是否成功
 
-### func reset\(Int32\,Int32\)
+### func reset\(Int32,Int32\)
 ```cj
 public open func reset(width: Int32, height: Int32): Bool
 ```
@@ -309,7 +309,7 @@ public open func reset(size: Size): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
-### prop surface\: SurfaceCore
+### prop surface: SurfaceCore
 ```cj
 public prop surface: SurfaceCore
 ```

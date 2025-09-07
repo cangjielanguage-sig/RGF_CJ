@@ -5,7 +5,7 @@ public enum EmClipboardFormat
 ```
 剪贴板内容类型
 
-### func \!\=\(EmClipboardFormat\)
+### func \!=\(EmClipboardFormat\)
 ```cj
 public operator func !=(right: EmClipboardFormat): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmClipboardFormat): Bool
 |---|---|---|
 |right|EmClipboardFormat||
 
-### func \=\=\(EmClipboardFormat\)
+### func ==\(EmClipboardFormat\)
 ```cj
 public operator func ==(right: EmClipboardFormat): Bool
 ```

@@ -5,7 +5,7 @@ public class OverhangMetrics
 ```
 悬垂度量结果
 
-### func init\(Float32\,Float32\,Float32\,Float32\)
+### func init\(Float32,Float32,Float32,Float32\)
 ```cj
 public init(left!: Float32 = 0.0, top!: Float32 = 0.0, right!: Float32 = 0.0, bottom!: Float32 = 0.0)
 ```

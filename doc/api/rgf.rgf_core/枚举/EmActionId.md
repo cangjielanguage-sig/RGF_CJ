@@ -5,7 +5,7 @@ public enum EmActionId
 ```
 动作类型
 
-### func \!\=\(EmActionId\)
+### func \!=\(EmActionId\)
 ```cj
 public operator func !=(right: EmActionId): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmActionId): Bool
 |---|---|---|
 |right|EmActionId||
 
-### func \=\=\(EmActionId\)
+### func ==\(EmActionId\)
 ```cj
 public operator func ==(right: EmActionId): Bool
 ```

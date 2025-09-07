@@ -5,7 +5,7 @@ public open class EvGesture <: EvCore
 ```
 手势触控 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

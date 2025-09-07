@@ -5,7 +5,7 @@ public open class EvCreate <: EvCore
 ```
 创建窗口 - 事件参数
 
-### func init\(UInt32\,UInt64\,Int64\)
+### func init\(UInt32,UInt64,Int64\)
 ```cj
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)
 ```
@@ -42,8 +42,8 @@ public let dwExStyle: UInt32
 public let hwndParent: RgfHwnd
 ```
 public var lpCreateParams:LPVOID;
-public var hInstance:HINSTANCE;
-public var hMenu:HMENU;
+    public var hInstance:HINSTANCE;
+    public var hMenu:HMENU;
 
 ### let lpszClass
 ```cj

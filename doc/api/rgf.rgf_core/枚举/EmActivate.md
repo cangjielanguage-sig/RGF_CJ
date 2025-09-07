@@ -5,7 +5,7 @@ public enum EmActivate
 ```
 窗口激活类型
 
-### func \!\=\(EmActivate\)
+### func \!=\(EmActivate\)
 ```cj
 public operator func !=(right: EmActivate): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmActivate): Bool
 |---|---|---|
 |right|EmActivate||
 
-### func \=\=\(EmActivate\)
+### func ==\(EmActivate\)
 ```cj
 public operator func ==(right: EmActivate): Bool
 ```

@@ -5,7 +5,7 @@ public open class EvDwmSendIconicThumbnail <: EvCore
 ```
 DWM获取缩略图 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

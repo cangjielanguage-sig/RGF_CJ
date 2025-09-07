@@ -5,7 +5,7 @@ public enum EmInput
 ```
 输入类型
 
-### func \!\=\(EmInput\)
+### func \!=\(EmInput\)
 ```cj
 public operator func !=(right: EmInput): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmInput): Bool
 |---|---|---|
 |right|EmInput||
 
-### func \=\=\(EmInput\)
+### func ==\(EmInput\)
 ```cj
 public operator func ==(right: EmInput): Bool
 ```

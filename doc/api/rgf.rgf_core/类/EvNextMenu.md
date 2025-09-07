@@ -5,7 +5,7 @@ public open class EvNextMenu <: EvCore
 ```
 下一个菜单项 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

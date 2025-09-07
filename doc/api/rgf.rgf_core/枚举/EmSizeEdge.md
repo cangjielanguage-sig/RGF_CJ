@@ -5,7 +5,7 @@ public enum EmSizeEdge
 ```
 尺寸变更边缘类型
 
-### func \!\=\(EmSizeEdge\)
+### func \!=\(EmSizeEdge\)
 ```cj
 public operator func !=(right: EmSizeEdge): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmSizeEdge): Bool
 |---|---|---|
 |right|EmSizeEdge||
 
-### func \=\=\(EmSizeEdge\)
+### func ==\(EmSizeEdge\)
 ```cj
 public operator func ==(right: EmSizeEdge): Bool
 ```

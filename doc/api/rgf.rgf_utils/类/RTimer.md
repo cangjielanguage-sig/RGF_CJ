@@ -5,7 +5,7 @@ public class RTimer <: Hashable & Equatable < RTimer >
 ```
 RGF定时器
 
-### func \!\=\(RTimer\)
+### func \!=\(RTimer\)
 ```cj
 public operator func !=(rhs: RTimer): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(rhs: RTimer): Bool
 |---|---|---|
 |rhs|RTimer||
 
-### func \=\=\(RTimer\)
+### func ==\(RTimer\)
 ```cj
 public operator func ==(rhs: RTimer): Bool
 ```
@@ -29,7 +29,7 @@ public operator func ==(rhs: RTimer): Bool
 |---|---|---|
 |rhs|RTimer||
 
-### func after\(Duration\,\(\)\-\>Option\<Duration\>\)
+### func after\(Duration,\(\)\->Option<Duration>\)
 ```cj
 public static func after(delay: Duration, task:() -> Option < Duration >): RTimer
 ```
@@ -58,7 +58,7 @@ public func hashCode(): Int64
 ```
 获取定时器 hash 码
 
-### func once\(Duration\,\(\)\-\>Unit\)
+### func once\(Duration,\(\)\->Unit\)
 ```cj
 public static func once(delay: Duration, task:() -> Unit): RTimer
 ```
@@ -71,7 +71,7 @@ public static func once(delay: Duration, task:() -> Unit): RTimer
 |delay|Duration|从当前时间到首次调度关联任务运行的时间间隔。|
 |task|()->Unit|由定时器调度执行的关联任务。|
 
-### func repeatDuring\(Duration\,Duration\,Duration\,\(\)\-\>Unit\,CatchupStyle\,\?\(\)\-\>Unit\)
+### func repeatDuring\(Duration,Duration,Duration,\(\)\->Unit,CatchupStyle,?\(\)\->Unit\)
 ```cj
 public static func repeatDuring(period: Duration, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
@@ -95,7 +95,7 @@ public static func repeatDuring(period: Duration, delay: Duration, interval: Dur
 - IllegalArgumentException 当 @p period 小于或等于 `Duration.Zero`，
 或者 @p interval 小于或等于 `Duration.Zero` 时抛出。
 
-### func repeatTimes\(Int64\,Duration\,Duration\,\(\)\-\>Unit\,CatchupStyle\,\?\(\)\-\>Unit\)
+### func repeatTimes\(Int64,Duration,Duration,\(\)\->Unit,CatchupStyle,?\(\)\->Unit\)
 ```cj
 public static func repeatTimes(count: Int64, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
@@ -119,7 +119,7 @@ public static func repeatTimes(count: Int64, delay: Duration, interval: Duration
 - IllegalArgumentException 当 @p count 小于或等于 0，
 或者 @p interval 小于或等于 `Duration.Zero` 时抛出。
 
-### func repeat\(Duration\,Duration\,\(\)\-\>Unit\,CatchupStyle\,\?\(\)\-\>Unit\)
+### func repeat\(Duration,Duration,\(\)\->Unit,CatchupStyle,?\(\)\->Unit\)
 ```cj
 public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```

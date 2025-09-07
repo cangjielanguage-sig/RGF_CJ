@@ -5,7 +5,7 @@ public struct ColorPct <: ToString
 ```
 颜色及百分比值
 
-### func init\(Color\,Float32\)
+### func init\(Color,Float32\)
 ```cj
 public init(color: Color, percentage: Float32)
 ```
@@ -18,7 +18,7 @@ public init(color: Color, percentage: Float32)
 |color|Color||
 |percentage|Float32||
 
-### func init\(Float32\,Float32\,Float32\,Float32\,Float32\)
+### func init\(Float32,Float32,Float32,Float32,Float32\)
 ```cj
 public init(r: Float32, g: Float32, b: Float32, a: Float32, percentage: Float32)
 ```

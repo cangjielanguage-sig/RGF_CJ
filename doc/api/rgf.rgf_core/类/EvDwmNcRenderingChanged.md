@@ -5,7 +5,7 @@ public open class EvDwmNcRenderingChanged <: EvCore
 ```
 DWM非客户区渲染变更 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

@@ -5,7 +5,7 @@ public class HitTestMetricsTxtPck
 ```
 命中测试度量结果文本包装
 
-### func init\(HitTestMetrics\,FPoint\)
+### func init\(HitTestMetrics,FPoint\)
 ```cj
 public init(hitInfo!: HitTestMetrics = HitTestMetrics(), point!: FPoint = FPoint())
 ```

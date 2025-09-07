@@ -11,7 +11,7 @@ public init()
 ```
 
 
-### func init\(Float32\,Float32\)
+### func init\(Float32,Float32\)
 ```cj
 public init(x: Float32, y: Float32)
 ```

@@ -5,7 +5,7 @@ public enum EmMenuGetObjectRet
 ```
 菜单获取对象返回值
 
-### func \!\=\(EmMenuGetObjectRet\)
+### func \!=\(EmMenuGetObjectRet\)
 ```cj
 public operator func !=(right: EmMenuGetObjectRet): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmMenuGetObjectRet): Bool
 |---|---|---|
 |right|EmMenuGetObjectRet||
 
-### func \=\=\(EmMenuGetObjectRet\)
+### func ==\(EmMenuGetObjectRet\)
 ```cj
 public operator func ==(right: EmMenuGetObjectRet): Bool
 ```

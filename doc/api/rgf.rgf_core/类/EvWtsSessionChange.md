@@ -5,7 +5,7 @@ public open class EvWtsSessionChange <: EvCore
 ```
 通知应用程序会话状态的更改 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

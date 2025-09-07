@@ -5,7 +5,7 @@ public class HitTestMetrics
 ```
 命中测试度量结果
 
-### func init\(UInt32\,UInt32\,Float32\,Float32\,Float32\,Float32\,UInt32\,Int32\,Int32\)
+### func init\(UInt32,UInt32,Float32,Float32,Float32,Float32,UInt32,Int32,Int32\)
 ```cj
 public init(textPosition!: UInt32 = 0, length!: UInt32 = 0, left!: Float32 = 0.0, top!: Float32 = 0.0, width!: Float32 = 0.0, height!: Float32 = 0.0, bidiLevel!: UInt32 = 0, isText!: Int32 = 0, isTrimmed!: Int32 = 0)
 ```

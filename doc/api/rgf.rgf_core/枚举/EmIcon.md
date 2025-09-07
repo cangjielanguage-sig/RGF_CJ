@@ -5,7 +5,7 @@ public enum EmIcon
 ```
 图标类型
 
-### func \!\=\(EmIcon\)
+### func \!=\(EmIcon\)
 ```cj
 public operator func !=(right: EmIcon): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmIcon): Bool
 |---|---|---|
 |right|EmIcon||
 
-### func \=\=\(EmIcon\)
+### func ==\(EmIcon\)
 ```cj
 public operator func ==(right: EmIcon): Bool
 ```

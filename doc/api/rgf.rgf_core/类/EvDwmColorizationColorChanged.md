@@ -5,7 +5,7 @@ public open class EvDwmColorizationColorChanged <: EvCore
 ```
 DWM着色器色彩变更 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(wParam: UInt64, lParam: Int64)

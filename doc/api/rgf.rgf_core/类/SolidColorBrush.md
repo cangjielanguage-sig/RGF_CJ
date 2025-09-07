@@ -27,7 +27,7 @@ public init()
 ```
 创建空纯色画刷实例
 
-### func setColor\(Float32\,Float32\,Float32\,Float32\)
+### func setColor\(Float32,Float32,Float32,Float32\)
 ```cj
 public func setColor(r: Float32, g: Float32, b: Float32, a: Float32): Bool
 ```

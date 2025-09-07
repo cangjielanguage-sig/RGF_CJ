@@ -5,7 +5,7 @@ public class HitTestMetricsPosPck
 ```
 命中测试度量结果位置包装
 
-### func init\(HitTestMetrics\,Bool\,Bool\)
+### func init\(HitTestMetrics,Bool,Bool\)
 ```cj
 public init(hitInfo!: HitTestMetrics = HitTestMetrics(), isTrailingHit!: Bool = false, isInside!: Bool = false)
 ```

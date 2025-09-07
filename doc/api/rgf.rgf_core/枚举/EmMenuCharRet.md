@@ -5,7 +5,7 @@ public enum EmMenuCharRet
 ```
 菜单字符处理结果
 
-### func \!\=\(EmMenuCharRet\)
+### func \!=\(EmMenuCharRet\)
 ```cj
 public operator func !=(right: EmMenuCharRet): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmMenuCharRet): Bool
 |---|---|---|
 |right|EmMenuCharRet||
 
-### func \=\=\(EmMenuCharRet\)
+### func ==\(EmMenuCharRet\)
 ```cj
 public operator func ==(right: EmMenuCharRet): Bool
 ```

@@ -5,7 +5,7 @@ public open class EvPrint <: EvCore
 ```
 打印 - 事件参数
 
-### func init\(UInt32\,UInt64\,Int64\)
+### func init\(UInt32,UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)

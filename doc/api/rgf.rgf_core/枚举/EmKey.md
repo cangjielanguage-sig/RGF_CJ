@@ -5,7 +5,7 @@ public enum EmKey
 ```
 键盘按下键类型
 
-### func \!\=\(EmKey\)
+### func \!=\(EmKey\)
 ```cj
 public operator func !=(right: EmKey): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmKey): Bool
 |---|---|---|
 |right|EmKey||
 
-### func \=\=\(EmKey\)
+### func ==\(EmKey\)
 ```cj
 public operator func ==(right: EmKey): Bool
 ```

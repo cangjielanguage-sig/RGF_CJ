@@ -91,7 +91,7 @@ public func getItemRect(itemPos: UInt32): Option < Rect >
 
 - 返回矩形
 
-### func getSystem\(RgfHwnd\,Bool\)
+### func getSystem\(RgfHwnd,Bool\)
 ```cj
 public static func getSystem(hwnd: RgfHwnd, revert: Bool): Option < Menu >
 ```
@@ -108,7 +108,7 @@ public static func getSystem(hwnd: RgfHwnd, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-### func getSystem\(HWND\,Bool\)
+### func getSystem\(HWND,Bool\)
 ```cj
 public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 ```
@@ -125,7 +125,7 @@ public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-### func getSystem\(WinCore\,Bool\)
+### func getSystem\(WinCore,Bool\)
 ```cj
 public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 ```
@@ -142,7 +142,7 @@ public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-### func hiliteItem\(UInt32\,Bool\,Bool\)
+### func hiliteItem\(UInt32,Bool,Bool\)
 ```cj
 public func hiliteItem(itemId: UInt32, hilite: Bool, useId!: Bool = true): Bool
 ```

@@ -5,7 +5,7 @@ public enum EmHotKeyId
 ```
 热键触发标识
 
-### func \!\=\(EmHotKeyId\)
+### func \!=\(EmHotKeyId\)
 ```cj
 public operator func !=(right: EmHotKeyId): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmHotKeyId): Bool
 |---|---|---|
 |right|EmHotKeyId||
 
-### func \=\=\(EmHotKeyId\)
+### func ==\(EmHotKeyId\)
 ```cj
 public operator func ==(right: EmHotKeyId): Bool
 ```

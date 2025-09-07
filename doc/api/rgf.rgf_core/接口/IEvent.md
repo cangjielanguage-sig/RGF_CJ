@@ -5,7 +5,7 @@ public interface IEvent
 ```
 事件分发接口
 
-### func callEvent\(RgfHwnd\,UInt32\,UInt64\,Int64\)
+### func callEvent\(RgfHwnd,UInt32,UInt64,Int64\)
 ```cj
 func callEvent(hwnd: RgfHwnd, uMsg: UInt32, wParam: UInt64, lParam: Int64):?Int64
 ```

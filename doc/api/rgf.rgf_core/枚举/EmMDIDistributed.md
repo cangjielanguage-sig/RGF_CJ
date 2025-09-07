@@ -5,7 +5,7 @@ public enum EmMDIDistributed
 ```
 多文档窗口子窗口分布类型 - 事件参数
 
-### func \!\=\(EmMDIDistributed\)
+### func \!=\(EmMDIDistributed\)
 ```cj
 public operator func !=(right: EmMDIDistributed): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmMDIDistributed): Bool
 |---|---|---|
 |right|EmMDIDistributed||
 
-### func \=\=\(EmMDIDistributed\)
+### func ==\(EmMDIDistributed\)
 ```cj
 public operator func ==(right: EmMDIDistributed): Bool
 ```

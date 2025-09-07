@@ -5,7 +5,7 @@ public open class EvGetTitleBarInfoEx <: EvCore
 ```
 扩展标题栏信息 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```

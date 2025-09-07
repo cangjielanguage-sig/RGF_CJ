@@ -387,23 +387,31 @@ public open class TextFormat <: SfcSubObjBase{
 *  @note 设备相关资源
 */
 public open class TextLayout <: TextFormat{
-    var content:String
-    var lins:Int64
+    var _content:String
+    var _lins:Int64
     public init(){
         super(CPointer<Unit>(),SfcSubObjType.TextLayout)
-        content = ""
-        lins = 0
+        _content = ""
+        _lins = 0
     }
     internal func initCall(str:String){
-        content = str
+        _content = str
         // 计算行数
-        lins = content.count("\n") + 1;
+        _lins = _content.count("\n") + 1;
     }
     internal init(oPtr:CPointer<Unit>,str:String){
         super(oPtr,SfcSubObjType.TextLayout)
-        content = str
+        _content = str
         // 计算行数
-        lins = content.count("\n") + 1;
+        _lins = _content.count("\n") + 1;
+    }
+    /** @brief 获取被布局的文本内容 */
+    public prop content:String{
+        get(){ _content }
+    }
+    /** @brief 获取被布局文本内容的行数 */
+    public prop lins:Int64{
+        get(){ _lins }
     }
     /**
     *  @brief 获取字体权重
@@ -730,9 +738,9 @@ public open class TextLayout <: TextFormat{
     */
     public func getClusterMetrics():Option<Array<ClusterMetrics>>{ 
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let cache:CPointer<ClusterMetrics_> = unsafe{ LibC.malloc<ClusterMetrics_>(count:content.size) }
+        let cache:CPointer<ClusterMetrics_> = unsafe{ LibC.malloc<ClusterMetrics_>(count:_content.size) }
         let retLen:CPointer<UInt32> = unsafe{ LibC.malloc<UInt32>() }
-        if(unsafe{ rApiTxtLayoutGetClusterMetrics(objPtr,cache,UInt32(content.size),retLen) }){
+        if(unsafe{ rApiTxtLayoutGetClusterMetrics(objPtr,cache,UInt32(_content.size),retLen) }){
             let len:Int64 = Int64(unsafe{ retLen.read() })
             let retArr:ArrayList<ClusterMetrics> = ArrayList(len)
             for(i in 0..len:1){
@@ -758,9 +766,9 @@ public open class TextLayout <: TextFormat{
     */
     public func getLineMetrics():Option<Array<LineMetrics>>{ 
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let cache:CPointer<LineMetrics_> = unsafe{ LibC.malloc<LineMetrics_>(count:lins) }
+        let cache:CPointer<LineMetrics_> = unsafe{ LibC.malloc<LineMetrics_>(count:_lins) }
         let retLen:CPointer<UInt32> = unsafe{ LibC.malloc<UInt32>() }
-        if(unsafe{ rApiTxtLayoutGetLineMetrics(objPtr,cache,UInt32(lins),retLen) }){
+        if(unsafe{ rApiTxtLayoutGetLineMetrics(objPtr,cache,UInt32(_lins),retLen) }){
             let len:Int64 = Int64(unsafe{ retLen.read() })
             let retArr:ArrayList<LineMetrics> = ArrayList(len)
             for(i in 0..len:1){

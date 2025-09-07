@@ -43,7 +43,7 @@ func release(): Bool
 
 - 是否释放成功
 
-### func set\(Any\,Int32\)
+### func set\(Any,Int32\)
 ```cj
 func set(vAny: Any, vType: Int32): Bool
 ```

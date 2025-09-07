@@ -5,7 +5,7 @@ public enum EmShow
 ```
 窗口可视状态
 
-### func \!\=\(EmShow\)
+### func \!=\(EmShow\)
 ```cj
 public operator func !=(right: EmShow): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmShow): Bool
 |---|---|---|
 |right|EmShow||
 
-### func \=\=\(EmShow\)
+### func ==\(EmShow\)
 ```cj
 public operator func ==(right: EmShow): Bool
 ```

@@ -5,7 +5,7 @@ public open class EvNcMouse <: EvCore
 ```
 非客户区鼠标操作 - 事件参数
 
-### func init\(UInt32\,UInt64\,Int64\)
+### func init\(UInt32,UInt64,Int64\)
 ```cj
 @OverflowWrapping
 public init(uMsg: UInt32, wParam: UInt64, lParam: Int64)

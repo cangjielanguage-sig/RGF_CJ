@@ -5,7 +5,7 @@ public enum EmMouseActivate
 ```
 鼠标激活类型
 
-### func \!\=\(EmMouseActivate\)
+### func \!=\(EmMouseActivate\)
 ```cj
 public operator func !=(right: EmMouseActivate): Bool
 ```
@@ -17,7 +17,7 @@ public operator func !=(right: EmMouseActivate): Bool
 |---|---|---|
 |right|EmMouseActivate||
 
-### func \=\=\(EmMouseActivate\)
+### func ==\(EmMouseActivate\)
 ```cj
 public operator func ==(right: EmMouseActivate): Bool
 ```

@@ -5,7 +5,7 @@ public class TrimmingPck
 ```
 
 
-### func init\(Trimming\,Option\<TextInlineObj\>\)
+### func init\(Trimming,Option<TextInlineObj>\)
 ```cj
 public init(trimmingOptions!: Trimming = Trimming(), trimmingSign!: Option < TextInlineObj >= Option < TextInlineObj >.None)
 ```

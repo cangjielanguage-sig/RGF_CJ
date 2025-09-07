@@ -5,7 +5,7 @@ public open class EvGetMinMaxInfo <: EvCore
 ```
 窗口的大小或位置即将更改 - 事件参数
 
-### func init\(UInt64\,Int64\)
+### func init\(UInt64,Int64\)
 ```cj
 public init(wParam: UInt64, lParam: Int64)
 ```
