@@ -1,10 +1,16 @@
+# [2.5.0]
+
+## Feature
+
++ **DLL 调整rApiDctClassReSetLayerSize函数入参**
++ 新增 resetLayerSize 两个新入参函数，实现更自由的图层操作
+
 # [2.4.4]
 
 ## Feature
 
 + 开放TextLayout的content、line成员
 + 基于 cjdoc v0.12.1 更新文档
-
 
 # [2.4.3]
 

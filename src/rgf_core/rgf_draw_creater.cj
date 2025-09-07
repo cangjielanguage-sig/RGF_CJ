@@ -320,6 +320,27 @@ public interface ICreater{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func resetLayerSize (layer:Layer,size:Size, copyBitmap!:Bool):Bool
+    /**
+    *  @brief 重置图层尺寸
+    *  @param layer         图层对象
+    *  @param left          左边
+    *  @param top           顶边
+    *  @param width         宽度
+    *  @param height        高度
+    *  @param copyBitmap    是否拷贝源位图内容
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func resetLayerSize (layer:Layer,left:Int32, top:Int32, width:Int32, height:Int32, copyBitmap!:Bool):Bool
+    /**
+    *  @brief 重置图层尺寸
+    *  @param layer         图层对象
+    *  @param rect          矩形
+    *  @param copyBitmap    是否拷贝源位图内容
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func resetLayerSize (layer:Layer,rect:Rect, copyBitmap!:Bool):Bool
     
     
     

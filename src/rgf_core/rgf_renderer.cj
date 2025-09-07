@@ -1042,7 +1042,7 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     // 重置图层尺寸
     public func resetLayerSize (layer:Layer,width:Int32, height:Int32, copyBitmap!:Bool = true):Bool{
         if(!isValid() || !layer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
-        let tmp:RgfLayer = unsafe{ rApiDctClassReSetLayerSize(objPtr,layer.objPtr,width,height,copyBitmap) }
+        let tmp:RgfLayer = unsafe{ rApiDctClassReSetLayerSize(objPtr,layer.objPtr,0,0,width,height,copyBitmap) }
         if(tmp.isNotNull()){
             layer.objPtr = tmp
             return true
@@ -1052,6 +1052,19 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     }
     public func resetLayerSize (layer:Layer,size:Size, copyBitmap!:Bool = true):Bool{
         return resetLayerSize(layer,size.width,size.height,copyBitmap:copyBitmap)
+    }
+    public func resetLayerSize (layer:Layer,left:Int32, top:Int32, width:Int32, height:Int32, copyBitmap!:Bool = true):Bool{
+        if(!isValid() || !layer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        let tmp:RgfLayer = unsafe{ rApiDctClassReSetLayerSize(objPtr,layer.objPtr,left,top,width,height,copyBitmap) }
+        if(tmp.isNotNull()){
+            layer.objPtr = tmp
+            return true
+        }else{
+            return false
+        }
+    }
+    public func resetLayerSize (layer:Layer,rect:Rect, copyBitmap!:Bool = true):Bool{
+        return resetLayerSize(layer,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,copyBitmap:copyBitmap)
     }
     // 创建文本核心
     public func createTextCore(gamma!:Float32 = 1.8,enhancedContrast!:Float32 = 0.5,clearTypeLevel!:Float32 = 0.5,renderingMode!:RenderingMode = RenderingMode.Default):TextCore{
