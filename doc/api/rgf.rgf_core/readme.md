@@ -215,6 +215,8 @@
 |[IDraw](./接口/IDraw.md#interface-idraw)|绘制方法接口|
 |[IEvent](./接口/IEvent.md#interface-ievent)|事件分发接口|
 |[IObjLink](./接口/IObjLink.md#interface-iobjlink)|对象接口|
+|[IPoint < T >](./接口/IPoint.md#interface-ipoint-t-)|点位接口|
+|[IRect < T >](./接口/IRect.md#interface-irect-t-)|矩形接口|
 |[IRenderEvent](./接口/IRenderEvent.md#interface-irenderevent)|窗口渲染事件|
 |[IWinMethod](./接口/IWinMethod.md#interface-iwinmethod)|窗口常用方法接口|
 

@@ -1,7 +1,7 @@
 # 类
 ## class FRect
 ```cj
-public class FRect <: ToString
+public class FRect <: IRect < Float32 > & ToString
 ```
 浮点矩形值
 
@@ -44,27 +44,27 @@ public override func toString(): String
 ```
 
 
-### let bottom
+### prop bottom: Float32
 ```cj
-public let bottom: Float32
+public prop bottom: Float32
 ```
 
 
-### let left
+### prop left: Float32
 ```cj
-public let left: Float32
+public prop left: Float32
 ```
 
 
-### let right
+### prop right: Float32
 ```cj
-public let right: Float32
+public prop right: Float32
 ```
 
 
-### let top
+### prop top: Float32
 ```cj
-public let top: Float32
+public prop top: Float32
 ```
 
 

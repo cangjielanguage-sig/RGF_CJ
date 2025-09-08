@@ -1,7 +1,7 @@
 # 类
 ## class Point
 ```cj
-public class Point <: ToString
+public class Point <: IPoint < LONG > & ToString
 ```
 位置值
 
@@ -42,15 +42,15 @@ public override func toString(): String
 ```
 
 
-### let x
+### prop x: LONG
 ```cj
-public let x: LONG
+public prop x: LONG
 ```
 
 
-### let y
+### prop y: LONG
 ```cj
-public let y: LONG
+public prop y: LONG
 ```
 
 

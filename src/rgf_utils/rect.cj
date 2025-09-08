@@ -363,6 +363,96 @@ public class RectUtils {
         var result:Rect = Rect(left,top,right,bottom)
         return result
     }
+    /**
+    *  @brief 实时计算外接矩形
+    *  @param history 历史外接矩形
+    *  @param now 新增矩形
+    *  @return 成功则返回计算后的矩形
+    */
+    public static func bounding(history:Option<Rect>,now:Rect):Rect{
+        if(let Some(old) <- history){
+            return Rect(
+                min(old.left,now.left),
+                min(old.top,now.top),
+                max(old.right,now.right),
+                max(old.bottom,now.bottom)
+            )
+        }else{
+            return now
+        }
+    }
+    /**
+    *  @brief 实时计算外接矩形
+    *  @param history 历史外接浮点矩形
+    *  @param now 新增浮点矩形
+    *  @return 成功则返回计算后的矩形
+    */
+    public static func bounding(history:Option<FRect>,now:FRect):FRect{
+        if(let Some(old) <- history){
+            return FRect(
+                min(old.left,now.left),
+                min(old.top,now.top),
+                max(old.right,now.right),
+                max(old.bottom,now.bottom)
+            )
+        }else{
+            return now
+        }
+    }
+    /**
+    *  @brief 实时计算点位外接矩形
+    *  @param history 历史外接矩形
+    *  @param now 新增点位
+    *  @return 成功则返回计算后的矩形
+    */
+    public static func bounding(history:Option<Rect>,now:Point):Rect{
+        if(let Some(old) <- history){
+            if(posInRect(old,now)){
+                return old
+            }else{
+                return Rect(
+                    min(old.left,now.x),
+                    min(old.top,now.y),
+                    max(old.right,now.x),
+                    max(old.bottom,now.y)
+                )
+            }
+        }else{
+            return Rect(
+                now.x,
+                now.y,
+                now.x + 1,
+                now.y + 1
+            )
+        }
+    }
+    /**
+    *  @brief 实时计算点位外接矩形
+    *  @param history 历史外接浮点矩形
+    *  @param now 新增浮点点位
+    *  @return 成功则返回计算后的矩形
+    */
+    public static func bounding(history:Option<FRect>,now:FPoint):FRect{
+        if(let Some(old) <- history){
+            if(posInRect(old,now)){
+                return old
+            }else{
+                return FRect(
+                    min(old.left,now.x),
+                    min(old.top,now.y),
+                    max(old.right,now.x),
+                    max(old.bottom,now.y)
+                )
+            }
+        }else{
+            return FRect(
+                now.x,
+                now.y,
+                now.x + 1.0,
+                now.y + 1.0
+            )
+        }
+    }
 
 
 

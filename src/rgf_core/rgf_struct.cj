@@ -22,6 +22,24 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
+
+/**
+*  @brief 矩形接口
+*/
+public interface IRect<T> {
+    prop left:T;
+    prop top:T;
+    prop right:T;
+    prop bottom:T;
+}
+/**
+*  @brief 点位接口
+*/
+public interface IPoint<T> {
+    prop x:T;
+    prop y:T;
+}
+
 /**
 *  @brief 尺寸值
 */
@@ -63,31 +81,35 @@ public class Size <: ToString{
 /**
 *  @brief 矩形值
 */
-public class Rect <: ToString{
-    public let left:LONG;
-    public let top:LONG;
-    public let right:LONG;
-    public let bottom:LONG;
+public class Rect <: IRect<LONG> & ToString{
+    internal let _left:LONG;
+    public prop left:LONG{ get(){ _left } }
+    internal let _top:LONG;
+    public prop top:LONG{ get(){ _top } }
+    internal let  _right:LONG;
+    public prop right:LONG{ get(){ _right } }
+    internal let _bottom:LONG;
+    public prop bottom:LONG{ get(){ _bottom } }
     const public init() { 
-        left = 0
-        top = 0
-        right = 0
-        bottom = 0
+        _left = 0
+        _top = 0
+        _right = 0
+        _bottom = 0
     }
     const public init(l:LONG,t:LONG,r:LONG,b:LONG) {
-        left = l
-        top = t
-        right = r
-        bottom = b
+        _left = l
+        _top = t
+        _right = r
+        _bottom = b
     }
     public init(rect:FRect){
-        left = Int32(rect.left)
-        top = Int32(rect.top)
-        right = Int32(rect.right)
-        bottom = Int32(rect.bottom)
+        _left = Int32(rect.left)
+        _top = Int32(rect.top)
+        _right = Int32(rect.right)
+        _bottom = Int32(rect.bottom)
     }
     protected func toStruct():tagRECT{
-        return tagRECT(left,top,right,bottom)
+        return tagRECT(_left,_top,_right,_bottom)
     }
     protected static func toClass(val:tagRECT):Rect{
         return Rect(val.left,val.top,val.right,val.bottom)
@@ -95,13 +117,13 @@ public class Rect <: ToString{
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"rect\":{\"l\":");
-        builder.append(left);
+        builder.append(_left);
         builder.append(",\"t\":");
-        builder.append(top);
+        builder.append(_top);
         builder.append(",\"r\":");
-        builder.append(right);
+        builder.append(_right);
         builder.append(",\"b\":");
-        builder.append(bottom);
+        builder.append(_bottom);
         builder.append("}");
         return builder.toString()
     }
@@ -109,23 +131,25 @@ public class Rect <: ToString{
 /**
 *  @brief 位置值
 */
-public class Point <: ToString{
-    public let x:LONG;
-    public let y:LONG;
+public class Point <: IPoint<LONG> & ToString{
+    internal let _x:LONG;
+    public prop x:LONG{ get(){ _x } }
+    internal let _y:LONG;
+    public prop y:LONG{ get(){ _y } }
     const public init() { 
-        x = 0
-        y = 0
+        _x = 0
+        _y = 0
     }
     const public init(x:LONG,y:LONG) {
-        this.x = x
-        this.y = y
+        this._x = x
+        this._y = y
     }
     public init(point:FPoint){
-        x = Int32(point.x)
-        y = Int32(point.y)
+        _x = Int32(point.x)
+        _y = Int32(point.y)
     }
     protected func toStruct():tagPOINT{
-        return tagPOINT(x,y)
+        return tagPOINT(_x,_y)
     }
     protected static func toClass(val:tagPOINT):Point{
         return Point(val.x,val.y)
@@ -133,9 +157,9 @@ public class Point <: ToString{
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"pos\":{\"x\":");
-        builder.append(x);
+        builder.append(_x);
         builder.append(",\"y\":");
-        builder.append(y);
+        builder.append(_y);
         builder.append("}");
         return builder.toString()
     }
@@ -172,42 +196,46 @@ protected struct RectF {
 /**
 *  @brief 浮点矩形值
 */
-public class FRect <: ToString{
-    public let left:Float32;
-    public let top:Float32;
-    public let right:Float32;
-    public let bottom:Float32;
+public class FRect <: IRect<Float32> & ToString{
+    internal let _left:Float32;
+    public prop left:Float32{ get(){ _left } }
+    internal let _top:Float32;
+    public prop top:Float32{ get(){ _top } }
+    internal let _right:Float32;
+    public prop right:Float32{ get(){ _right } }
+    internal let _bottom:Float32;
+    public prop bottom:Float32{ get(){ _bottom } }
     const public init() { 
-        left = 0.0
-        top = 0.0
-        right = 0.0
-        bottom = 0.0
+        _left = 0.0
+        _top = 0.0
+        _right = 0.0
+        _bottom = 0.0
     }
     const public init(l:Float32,t:Float32,r:Float32,b:Float32) {
-        left = l
-        top = t
-        right = r
-        bottom = b
+        _left = l
+        _top = t
+        _right = r
+        _bottom = b
     }
     public init(rect:Rect){
-        left = Float32(rect.left)
-        top = Float32(rect.top)
-        right = Float32(rect.right)
-        bottom = Float32(rect.bottom)
+        _left = Float32(rect.left)
+        _top = Float32(rect.top)
+        _right = Float32(rect.right)
+        _bottom = Float32(rect.bottom)
     }
     protected func toStruct():RectF{
-        return RectF(left,top,right,bottom)
+        return RectF(_left,_top,_right,_bottom)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"rect\":{\"l\":");
-        builder.append(left);
+        builder.append(_left);
         builder.append(",\"t\":");
-        builder.append(top);
+        builder.append(_top);
         builder.append(",\"r\":");
-        builder.append(right);
+        builder.append(_right);
         builder.append(",\"b\":");
-        builder.append(bottom);
+        builder.append(_bottom);
         builder.append("}");
         return builder.toString()
     }
@@ -308,30 +336,32 @@ protected struct PointF {
 /**
 *  @brief 浮点位置值
 */
-public class FPoint <: ToString{
-    public let x:Float32;
-    public let y:Float32;
+public class FPoint <: IPoint<Float32> & ToString{
+    internal let _x:Float32;
+    public prop x:Float32{ get(){ _x } }
+    internal let _y:Float32;
+    public prop y:Float32{ get(){ _y } }
     const public init() { 
-        x = 0.0
-        y = 0.0
+        _x = 0.0
+        _y = 0.0
     }
     const public init(x:Float32,y:Float32) {
-        this.x = x
-        this.y = y
+        this._x = x
+        this._y = y
     }
     public init(point:Point){
-        x = Float32(point.x)
-        y = Float32(point.y)
+        _x = Float32(point.x)
+        _y = Float32(point.y)
     }
     protected func toStruct():PointF{
-        return PointF(x,y)
+        return PointF(_x,_y)
     }
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"pos\":{\"x\":");
-        builder.append(x);
+        builder.append(_x);
         builder.append(",\"y\":");
-        builder.append(y);
+        builder.append(_y);
         builder.append("}");
         return builder.toString()
     }

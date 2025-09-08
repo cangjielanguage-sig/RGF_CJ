@@ -1,3 +1,10 @@
+# [2.5.1]
+
+## Feature
+
++ 新增 IPoint、IRect 接口
++ 增强 RectUtils 边界计算能力
+
 # [2.5.0]
 
 ## Feature

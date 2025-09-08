@@ -1,7 +1,7 @@
 # 类
 ## class FPoint
 ```cj
-public class FPoint <: ToString
+public class FPoint <: IPoint < Float32 > & ToString
 ```
 浮点位置值
 
@@ -42,15 +42,15 @@ public override func toString(): String
 ```
 
 
-### let x
+### prop x: Float32
 ```cj
-public let x: Float32
+public prop x: Float32
 ```
 
 
-### let y
+### prop y: Float32
 ```cj
-public let y: Float32
+public prop y: Float32
 ```
 
 

@@ -107,6 +107,74 @@ public static func bounding(arr: Array < Rect >): Option < Rect >
 
 - 成功则返回相加后的矩形
 
+### func bounding\(Option<Rect>,Rect\)
+```cj
+public static func bounding(history: Option < Rect >, now: Rect): Rect
+```
+实时计算外接矩形
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|history|Option<Rect>|历史外接矩形|
+|now|Rect|新增矩形|
+
+返回: 
+
+- 成功则返回计算后的矩形
+
+### func bounding\(Option<FRect>,FRect\)
+```cj
+public static func bounding(history: Option < FRect >, now: FRect): FRect
+```
+实时计算外接矩形
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|history|Option<FRect>|历史外接浮点矩形|
+|now|FRect|新增浮点矩形|
+
+返回: 
+
+- 成功则返回计算后的矩形
+
+### func bounding\(Option<Rect>,Point\)
+```cj
+public static func bounding(history: Option < Rect >, now: Point): Rect
+```
+实时计算点位外接矩形
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|history|Option<Rect>|历史外接矩形|
+|now|Point|新增点位|
+
+返回: 
+
+- 成功则返回计算后的矩形
+
+### func bounding\(Option<FRect>,FPoint\)
+```cj
+public static func bounding(history: Option < FRect >, now: FPoint): FRect
+```
+实时计算点位外接矩形
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|history|Option<FRect>|历史外接浮点矩形|
+|now|FPoint|新增浮点点位|
+
+返回: 
+
+- 成功则返回计算后的矩形
+
 ### func intersect\(FRect,FRect\)
 ```cj
 public static func intersect(rect1: FRect, rect2: FRect): Option < FRect >
