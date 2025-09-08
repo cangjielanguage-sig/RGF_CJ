@@ -210,6 +210,7 @@
 |  名称   | 描述  |
 |  ----  | ----  |
 |[IBindEvent](./接口/IBindEvent.md#interface-ibindevent)|事件绑定式分发接口|
+|[IBindRenderEventCore](./接口/IBindRenderEventCore.md#interface-ibindrendereventcore)|绑定式窗口渲染事件核心|
 |[IBindRenderEvent](./接口/IBindRenderEvent.md#interface-ibindrenderevent)|绑定式窗口渲染事件|
 |[ICreater](./接口/ICreater.md#interface-icreater)|设备相关资源创建者接口|
 |[IDraw](./接口/IDraw.md#interface-idraw)|绘制方法接口|
@@ -217,6 +218,7 @@
 |[IObjLink](./接口/IObjLink.md#interface-iobjlink)|对象接口|
 |[IPoint < T >](./接口/IPoint.md#interface-ipoint-t-)|点位接口|
 |[IRect < T >](./接口/IRect.md#interface-irect-t-)|矩形接口|
+|[IRenderEventCore](./接口/IRenderEventCore.md#interface-irendereventcore)|窗口渲染事件核心|
 |[IRenderEvent](./接口/IRenderEvent.md#interface-irenderevent)|窗口渲染事件|
 |[IWinMethod](./接口/IWinMethod.md#interface-iwinmethod)|窗口常用方法接口|
 

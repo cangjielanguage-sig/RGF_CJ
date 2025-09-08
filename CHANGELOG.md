@@ -1,3 +1,11 @@
+# [2.5.2]
+
+## Feature
+
++ 优化BindSurface事件分发，与WinCore对齐
++ 进一步细分IRenderEvent、IBindRenderEvent接口 
++ 新增resetLayerSize新参数形式函数
+
 # [2.5.1]
 
 ## Feature

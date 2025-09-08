@@ -334,15 +334,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
 }
 // ---------------------------------------------------------------------------------------------------- WinCore(RGF库窗口核心)
 /**
-*  @brief 窗口渲染事件
+*  @brief 窗口渲染事件核心
 */
-public interface IRenderEvent{
-    /**
-    *  @brief 事件 - 渲染表面已创建
-    *  @param cSfc      渲染表面对象 (在后续事件中通过 surface 成员变量访问)
-    *  @note 本事件触发在渲染表面创建后，但此时设备相关资源尚未创建
-    */
-    func rendererCreated(cSfc:Surface):Unit
+public interface IRenderEventCore{
     // 创建设备/渲染相关资源
     /**
     *  @brief 事件 - 创建设备相关/渲染相关资源
@@ -360,6 +354,17 @@ public interface IRenderEvent{
     *  @note 本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应在此处销毁核心生命周期中的设备资源
     */
     func destroyDeviceResources():Bool
+}
+/**
+*  @brief 窗口渲染事件
+*/
+public interface IRenderEvent <: IRenderEventCore{
+    /**
+    *  @brief 事件 - 渲染表面已创建
+    *  @param cSfc      渲染表面对象 (在后续事件中通过 surface 成员变量访问)
+    *  @note 本事件触发在渲染表面创建后，但此时设备相关资源尚未创建
+    */
+    func rendererCreated(cSfc:Surface):Unit
     /**
     *  @brief 事件 - 窗口渲染表面将释放
     *  @note 本事件触发在渲染表面即将创建前，此时设备相关资源已经释放
@@ -367,17 +372,22 @@ public interface IRenderEvent{
     func rendererDestroyed():Unit
 }
 /**
-*  @brief 绑定式窗口渲染事件
+*  @brief 绑定式窗口渲染事件核心
 */
-public interface IBindRenderEvent{
-    /** @brief 绑定式事件 - 渲染表面已创建 */
-    mut prop bindRendererCreated:Option<(cSfc:Surface)->Unit>
+public interface IBindRenderEventCore{
     /** @brief 绑定式事件 - 创建设备相关/渲染相关资源 */
     mut prop bindCreateDeviceResources:Option<()->Bool>
     /** @brief 绑定式事件 - 绘制 */
     mut prop bindOnPaint:Option<(wRect:Rect)->Unit>
     /** @brief 绑定式事件 - 销毁设备相关/渲染相关资源 */
     mut prop bindDestroyDeviceResources:Option<()->Bool>
+}
+/**
+*  @brief 绑定式窗口渲染事件
+*/
+public interface IBindRenderEvent <: IBindRenderEventCore{
+    /** @brief 绑定式事件 - 渲染表面已创建 */
+    mut prop bindRendererCreated:Option<(cSfc:Surface)->Unit>
     /** @brief 绑定式事件 - 窗口渲染表面将释放 */
     mut prop bindRendererDestroyed:Option<()->Unit>
 }
