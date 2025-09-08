@@ -25,11 +25,11 @@ import rgf.win_def.*
 /**
 *  @brief 绑定式渲染表面
 */
-public open class BindSurface <: SurfaceCore {
+public open class BindSurface <: SurfaceCore & IRenderEventCore & IBindRenderEventCore {
     private var reCreate = false
-    private var callbackCreateDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
-    private var callbackOnPaint:Option<(wRect:Rect)->Bool> = Option<(wRect:Rect)->Bool>.None
-    private var callbackDestroyDeviceResources:Option<()->(Bool,Bool)> = Option<()->(Bool,Bool)>.None
+    private var callbackCreateDeviceResources:Option<()->Bool> = Option<()->Bool>.None
+    private var callbackOnPaint:Option<(wRect:Rect)->Unit> = Option<(wRect:Rect)->Unit>.None
+    private var callbackDestroyDeviceResources:Option<()->Bool> = Option<()->Bool>.None
     /**
     *  @brief 创建空绑定式渲染表面实例
     */
@@ -270,29 +270,23 @@ public open class BindSurface <: SurfaceCore {
 
     // 创建设备/渲染相关资源
     private func createDeviceResources_():Bool{ 
-        let preRet:(Bool,Bool) = callbackCreateDeviceResources?() ?? (true,true)
         var retv:Bool = true
-        if(preRet[1]){
-            retv = createDeviceResources()
-        }else{
-            retv = preRet[0]
+        if(let Some(v) <- bindCreateDeviceResources?()){ retv = v }else{
+            retv = createDeviceResources();
         }
         return retv; 
     }
     // 绘制窗口
     private func onPaint_(wRect:Rect):Unit{
-        if(callbackOnPaint?(wRect) ?? true){
-            onPaint(wRect)
+        if(let Some(v) <- bindOnPaint?(wRect)){  }else{
+            onPaint(wRect);
         }
     }
     // 销毁设备/渲染相关资源
     private func destroyDeviceResources_():Bool{ 
-        let preRet:(Bool,Bool) = callbackDestroyDeviceResources?() ?? (true,true)
         var retv:Bool = true
-        if(preRet[1]){
-            retv = destroyDeviceResources()
-        }else{
-            retv = preRet[0]
+        if(let Some(v) <- bindDestroyDeviceResources?()){ retv = v }else{
+            retv = destroyDeviceResources();
         }
         return retv;
     }
@@ -314,10 +308,10 @@ public open class BindSurface <: SurfaceCore {
 
     // ---- 以下为lambda事件回调注册
 
-    /** @brief 监听式事件 - 创建设备相关/渲染相关资源 */
-    public func listenCreateDeviceResources(callback:()->(Bool,Bool)){callbackCreateDeviceResources = callback}
-    /** @brief 监听式事件 - 绘制 */
-    public func listenOnPaint(callback:(wRect:Rect)->Bool){callbackOnPaint = callback}
-    /** @brief 监听式事件 - 销毁设备相关/渲染相关资源 */
-    public func listenDestroyDeviceResources(callback:()->(Bool,Bool)){callbackDestroyDeviceResources = callback}
+    /** @brief 绑定式事件 - 创建设备相关/渲染相关资源 */
+    public mut prop bindCreateDeviceResources:Option<()->Bool>{ get(){ callbackCreateDeviceResources }set(v){ callbackCreateDeviceResources = v } }
+    /** @brief 绑定式事件 - 绘制 */
+    public mut prop bindOnPaint:Option<(wRect:Rect)->Unit>{ get(){ callbackOnPaint }set(v){ callbackOnPaint = v } }
+    /** @brief 绑定式事件 - 销毁设备相关/渲染相关资源 */
+    public mut prop bindDestroyDeviceResources:Option<()->Bool>{ get(){ callbackDestroyDeviceResources }set(v){ callbackDestroyDeviceResources = v } }
 }

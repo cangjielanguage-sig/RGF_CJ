@@ -1,7 +1,7 @@
 # 类
 ## class BindSurface
 ```cj
-public open class BindSurface <: SurfaceCore
+public open class BindSurface <: SurfaceCore & IRenderEventCore & IBindRenderEventCore
 ```
 绑定式渲染表面
 
@@ -210,42 +210,6 @@ public init()
 ```
 创建空绑定式渲染表面实例
 
-### func listenCreateDeviceResources\(\(\)\->\(Bool,Bool\)\)
-```cj
-public func listenCreateDeviceResources(callback:() ->(Bool, Bool))
-```
-监听式事件 - 创建设备相关/渲染相关资源
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->(Bool,Bool)||
-
-### func listenDestroyDeviceResources\(\(\)\->\(Bool,Bool\)\)
-```cj
-public func listenDestroyDeviceResources(callback:() ->(Bool, Bool))
-```
-监听式事件 - 销毁设备相关/渲染相关资源
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->(Bool,Bool)||
-
-### func listenOnPaint\(\(Rect\)\->Bool\)
-```cj
-public func listenOnPaint(callback:(wRect: Rect) -> Bool)
-```
-监听式事件 - 绘制
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|callback|(Rect)->Bool||
-
 ### func onPaint\(Rect\)
 ```cj
 public open func onPaint(wRect: Rect): Unit
@@ -308,6 +272,24 @@ public open func reset(size: Size): Bool
 异常: 
 
 - 若请求时底层对象未创建，则抛出异常 
+
+### prop bindCreateDeviceResources: Option <\(\) \-> Bool >
+```cj
+public mut prop bindCreateDeviceResources: Option <() -> Bool >
+```
+绑定式事件 - 创建设备相关/渲染相关资源
+
+### prop bindDestroyDeviceResources: Option <\(\) \-> Bool >
+```cj
+public mut prop bindDestroyDeviceResources: Option <() -> Bool >
+```
+绑定式事件 - 销毁设备相关/渲染相关资源
+
+### prop bindOnPaint: Option <\(wRect: Rect\) \-> Unit >
+```cj
+public mut prop bindOnPaint: Option <(wRect: Rect) -> Unit >
+```
+绑定式事件 - 绘制
 
 ### prop surface: SurfaceCore
 ```cj

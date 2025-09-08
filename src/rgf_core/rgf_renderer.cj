@@ -1066,6 +1066,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func resetLayerSize (layer:Layer,rect:Rect, copyBitmap!:Bool = true):Bool{
         return resetLayerSize(layer,rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,copyBitmap:copyBitmap)
     }
+    public func resetLayerSize (layer:Layer,rect:FRect, copyBitmap!:Bool = true):Bool{
+        return resetLayerSize(layer,Int32(rect.left),Int32(rect.top),Int32(rect.right - rect.left),Int32(rect.bottom - rect.top),copyBitmap:copyBitmap)
+    }
     // 创建文本核心
     public func createTextCore(gamma!:Float32 = 1.8,enhancedContrast!:Float32 = 0.5,clearTypeLevel!:Float32 = 0.5,renderingMode!:RenderingMode = RenderingMode.Default):TextCore{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
