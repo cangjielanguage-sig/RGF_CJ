@@ -1,3 +1,11 @@
+# [2.5.4]
+
+## Feature
+
++ **DLL 调整rApiDctClassReSetLayerSize函数入参**
++ 新增 resetLayerSize 数个新入参函数，实现更自由的图层操作
++ 增强 RectUtils 边界计算能力
+
 # [2.5.3]
 
 ## Feature
