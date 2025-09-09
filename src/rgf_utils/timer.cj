@@ -465,6 +465,7 @@ class TimerScheduler {
         }
         let timer = heap.top()
         if (!timer.isEnabled) {
+            timer.complete?()
             heap.poll()
             cancelCount.fetchSub(1)
             return
