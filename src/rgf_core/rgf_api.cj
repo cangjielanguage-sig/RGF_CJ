@@ -306,7 +306,7 @@ foreign func rApiDctClassCreatePath (dctClass:RgfDct):RgfPath;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateLayer (dctClass:RgfDct, Width:INT, Height:INT):RgfLayer;
 @CallingConv[STDCALL]
-foreign func rApiDctClassReSetLayerSize (dctClass:RgfDct, rLayerPtr:RgfLayer, Left:INT, Top:INT, Width:INT, Height:INT , Copybitmap:Bool):RgfLayer;
+foreign func rApiDctClassReSetLayerSize (dctClass:RgfDct, rLayerPtr:RgfLayer, DestX:INT, DestY:INT, SrcX:INT, SrcY:INT, Width:INT, Height:INT , Copybitmap:Bool):RgfLayer;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateTextCore(dctClass:RgfDct, gamma:Float32,enhancedContrast:Float32,clearTypeLevel:Float32,renderingMode:UInt8):Core
 @CallingConv[STDCALL]

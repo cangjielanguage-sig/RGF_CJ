@@ -929,3 +929,76 @@ func resetLayerSize(layer: Layer, rect: FRect, copyBitmap!: Bool): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func resetLayerSize\(Layer,Int32,Int32,Int32,Int32,Int32,Int32,Bool\)
+```cj
+func resetLayerSize(layer: Layer, destX: Int32, destY: Int32, srcX: Int32, srcY: Int32, width: Int32, height: Int32, copyBitmap!: Bool): Bool
+```
+重置图层尺寸
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|layer|Layer|图层对象|
+|destX|Int32|目标左边|
+|destY|Int32|目标顶边|
+|srcX|Int32|源左边|
+|srcY|Int32|源顶边|
+|width|Int32|宽度|
+|height|Int32|高度|
+|copyBitmap|Bool|是否拷贝源位图内容|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func resetLayerSize\(Layer,Point,Rect,Bool\)
+```cj
+func resetLayerSize(layer: Layer, dest: Point, rect: Rect, copyBitmap!: Bool): Bool
+```
+重置图层尺寸
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|layer|Layer|图层对象|
+|dest|Point|目标位置|
+|rect|Rect|矩形|
+|copyBitmap|Bool|是否拷贝源位图内容|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func resetLayerSize\(Layer,FPoint,FRect,Bool\)
+```cj
+func resetLayerSize(layer: Layer, dest: FPoint, rect: FRect, copyBitmap!: Bool): Bool
+```
+重置图层尺寸
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|layer|Layer|图层对象|
+|dest|FPoint|浮点目标位置|
+|rect|FRect|浮点矩形|
+|copyBitmap|Bool|是否拷贝源位图内容|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+

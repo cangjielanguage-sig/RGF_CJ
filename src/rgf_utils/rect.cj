@@ -100,89 +100,93 @@ public class RectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 返回减去后的矩形数组
     */
-    public static func subtract(rect1:FRect, rect2:FRect, haveIntersect!:Option<FRect> = Option<FRect>.None): Array<FRect>{
-        let result:ArrayList<FRect> = ArrayList<FRect>()
-    
-        // 检查两个矩形是否相交
-        if (let Some(intersection) <- if(haveIntersect.isNone()){ intersect(rect1, rect2) }else{ haveIntersect.getOrThrow() }) {
-            // 如果相交，计算四个可能的剩余区域
-            var left:FRect = FRect();
-            var top:FRect = FRect();
-            var right:FRect = FRect();
-            var bottom:FRect = FRect();
-    
-            // 上方区域
-            if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
-                result.add(FRect(
-                    rect1.left,
-                    rect1.top,
-                    rect1.right,
-                    intersection.top,
-                ));
-            }else if(intersection.top > rect2.top){
-                result.add(FRect(
-                    rect2.left,
-                    rect2.top,
-                    rect2.right,
-                    intersection.top
-                ));
+    public static func subtract(rect1:Option<Rect>, rect2:FRect, haveIntersect!:Option<FRect> = Option<FRect>.None): Array<FRect>{
+        if(let Some(rect1) <- rect1){
+            let result:ArrayList<FRect> = ArrayList<FRect>()
+        
+            // 检查两个矩形是否相交
+            if (let Some(intersection) <- if(haveIntersect.isNone()){ intersect(rect1, rect2) }else{ haveIntersect.getOrThrow() }) {
+                // 如果相交，计算四个可能的剩余区域
+                var left:FRect = FRect();
+                var top:FRect = FRect();
+                var right:FRect = FRect();
+                var bottom:FRect = FRect();
+        
+                // 上方区域
+                if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
+                    result.add(FRect(
+                        rect1.left,
+                        rect1.top,
+                        rect1.right,
+                        intersection.top,
+                    ));
+                }else if(intersection.top > rect2.top){
+                    result.add(FRect(
+                        rect2.left,
+                        rect2.top,
+                        rect2.right,
+                        intersection.top
+                    ));
+                }
+        
+                // 左边区域
+                if (intersection.left > rect1.left) {
+                    result.add(FRect(
+                        rect1.left,
+                        intersection.top,
+                        intersection.left,
+                        intersection.bottom
+                    ));
+                }else if(intersection.left > rect2.left){
+                    result.add(FRect(
+                        rect2.left,
+                        intersection.top,
+                        intersection.left,
+                        intersection.bottom
+                    ));
+                }
+        
+                // 右边区域
+                if (intersection.right < rect1.right) {
+                    result.add(FRect(
+                        intersection.right,
+                        intersection.top,
+                        rect1.right,
+                        intersection.bottom
+                    ));
+                }else if (intersection.right < rect2.right) {
+                    result.add(FRect(
+                        intersection.right,
+                        intersection.top,
+                        rect2.right,
+                        intersection.bottom
+                    ));
+                }
+        
+                // 下方区域
+                if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
+                    result.add(FRect(
+                        rect1.left,
+                        intersection.bottom,
+                        rect1.right,
+                        rect1.bottom
+                    ));
+                }else if(intersection.bottom < rect2.bottom){
+                    result.add(FRect(
+                        rect2.left,
+                        intersection.bottom,
+                        rect2.right,
+                        rect2.bottom
+                    ));
+                }
+            } else {
+                // 如果没有相交，则第一个矩形就是剩余区域
+                result.add(rect1);
             }
-    
-            // 左边区域
-            if (intersection.left > rect1.left) {
-                result.add(FRect(
-                    rect1.left,
-                    intersection.top,
-                    intersection.left,
-                    intersection.bottom
-                ));
-            }else if(intersection.left > rect2.left){
-                result.add(FRect(
-                    rect2.left,
-                    intersection.top,
-                    intersection.left,
-                    intersection.bottom
-                ));
-            }
-    
-            // 右边区域
-            if (intersection.right < rect1.right) {
-                result.add(FRect(
-                    intersection.right,
-                    intersection.top,
-                    rect1.right,
-                    intersection.bottom
-                ));
-            }else if (intersection.right < rect2.right) {
-                result.add(FRect(
-                    intersection.right,
-                    intersection.top,
-                    rect2.right,
-                    intersection.bottom
-                ));
-            }
-    
-            // 下方区域
-            if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
-                result.add(FRect(
-                    rect1.left,
-                    intersection.bottom,
-                    rect1.right,
-                    rect1.bottom
-                ));
-            }else if(intersection.bottom < rect2.bottom){
-                result.add(FRect(
-                    rect2.left,
-                    intersection.bottom,
-                    rect2.right,
-                    rect2.bottom
-                ));
-            }
-        } else {
-            // 如果没有相交，则第一个矩形就是剩余区域
-            result.add(rect1);
+            return result.toArray();
+        }else{
+            return []
         }
-        return result.toArray();
     }
     /**
     *  @brief 计算两个RECT相减后的剩余区域矩形集合
@@ -191,89 +195,93 @@ public class RectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 返回减去后的矩形数组
     */
-    public static func subtract(rect1:Rect, rect2:Rect, haveIntersect!:Option<Rect> = Option<Rect>.None): Array<Rect>{
-        let result:ArrayList<Rect> = ArrayList<Rect>()
+    public static func subtract(rect1:Option<Rect>, rect2:Rect, haveIntersect!:Option<Rect> = Option<Rect>.None): Array<Rect>{
+        if(let Some(rect1) <- rect1){
+            let result:ArrayList<Rect> = ArrayList<Rect>()
     
-        // 检查两个矩形是否相交
-        if (let Some(intersection) <- if(haveIntersect.isNone()){ intersect(rect1, rect2) }else{ haveIntersect.getOrThrow() }) {
-            // 如果相交，计算四个可能的剩余区域
-            var left:Rect = Rect();
-            var top:Rect = Rect();
-            var right:Rect = Rect();
-            var bottom:Rect = Rect();
-    
-            // 上方区域
-            if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
-                result.add(Rect(
-                    rect1.left,
-                    rect1.top,
-                    rect1.right,
-                    intersection.top,
-                ));
-            }else if(intersection.top > rect2.top){
-                result.add(Rect(
-                    rect2.left,
-                    rect2.top,
-                    rect2.right,
-                    intersection.top
-                ));
+            // 检查两个矩形是否相交
+            if (let Some(intersection) <- if(haveIntersect.isNone()){ intersect(rect1, rect2) }else{ haveIntersect.getOrThrow() }) {
+                // 如果相交，计算四个可能的剩余区域
+                var left:Rect = Rect();
+                var top:Rect = Rect();
+                var right:Rect = Rect();
+                var bottom:Rect = Rect();
+        
+                // 上方区域
+                if (intersection.top > rect1.top) {// 交集顶部大于矩形顶部
+                    result.add(Rect(
+                        rect1.left,
+                        rect1.top,
+                        rect1.right,
+                        intersection.top,
+                    ));
+                }else if(intersection.top > rect2.top){
+                    result.add(Rect(
+                        rect2.left,
+                        rect2.top,
+                        rect2.right,
+                        intersection.top
+                    ));
+                }
+        
+                // 左边区域
+                if (intersection.left > rect1.left) {
+                    result.add(Rect(
+                        rect1.left,
+                        intersection.top,
+                        intersection.left,
+                        intersection.bottom
+                    ));
+                }else if(intersection.left > rect2.left){
+                    result.add(Rect(
+                        rect2.left,
+                        intersection.top,
+                        intersection.left,
+                        intersection.bottom
+                    ));
+                }
+        
+                // 右边区域
+                if (intersection.right < rect1.right) {
+                    result.add(Rect(
+                        intersection.right,
+                        intersection.top,
+                        rect1.right,
+                        intersection.bottom
+                    ));
+                }else if (intersection.right < rect2.right) {
+                    result.add(Rect(
+                        intersection.right,
+                        intersection.top,
+                        rect2.right,
+                        intersection.bottom
+                    ));
+                }
+        
+                // 下方区域
+                if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
+                    result.add(Rect(
+                        rect1.left,
+                        intersection.bottom,
+                        rect1.right,
+                        rect1.bottom
+                    ));
+                }else if(intersection.bottom < rect2.bottom){
+                    result.add(Rect(
+                        rect2.left,
+                        intersection.bottom,
+                        rect2.right,
+                        rect2.bottom
+                    ));
+                }
+            } else {
+                // 如果没有相交，则第一个矩形就是剩余区域
+                result.add(rect1);
             }
-    
-            // 左边区域
-            if (intersection.left > rect1.left) {
-                result.add(Rect(
-                    rect1.left,
-                    intersection.top,
-                    intersection.left,
-                    intersection.bottom
-                ));
-            }else if(intersection.left > rect2.left){
-                result.add(Rect(
-                    rect2.left,
-                    intersection.top,
-                    intersection.left,
-                    intersection.bottom
-                ));
-            }
-    
-            // 右边区域
-            if (intersection.right < rect1.right) {
-                result.add(Rect(
-                    intersection.right,
-                    intersection.top,
-                    rect1.right,
-                    intersection.bottom
-                ));
-            }else if (intersection.right < rect2.right) {
-                result.add(Rect(
-                    intersection.right,
-                    intersection.top,
-                    rect2.right,
-                    intersection.bottom
-                ));
-            }
-    
-            // 下方区域
-            if (intersection.bottom < rect1.bottom) {// 交集顶部大于矩形顶部
-                result.add(Rect(
-                    rect1.left,
-                    intersection.bottom,
-                    rect1.right,
-                    rect1.bottom
-                ));
-            }else if(intersection.bottom < rect2.bottom){
-                result.add(Rect(
-                    rect2.left,
-                    intersection.bottom,
-                    rect2.right,
-                    rect2.bottom
-                ));
-            }
-        } else {
-            // 如果没有相交，则第一个矩形就是剩余区域
-            result.add(rect1);
+            return result.toArray();
+        }else{
+            return []
         }
-        return result.toArray();
     }
 
 

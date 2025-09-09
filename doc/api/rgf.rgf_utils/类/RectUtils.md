@@ -243,9 +243,9 @@ public static func posInRect(rect: Rect, pos: Point): Bool
 
 - 是否存在
 
-### func subtract\(FRect,FRect,Option<FRect>\)
+### func subtract\(Option<Rect>,FRect,Option<FRect>\)
 ```cj
-public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option < FRect >= Option < FRect >.None): Array < FRect >
+public static func subtract(rect1: Option < Rect >, rect2: FRect, haveIntersect!: Option < FRect >= Option < FRect >.None): Array < FRect >
 ```
 计算两个RECT相减后的剩余区域矩形集合
 
@@ -253,7 +253,7 @@ public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option <
 
 |名称|类型|描述|
 |---|---|---|
-|rect1|FRect|浮点矩形|
+|rect1|Option<Rect>|浮点矩形|
 |rect2|FRect|浮点矩形|
 |haveIntersect|Option<FRect>|若已有相交部分则传入|
 
@@ -261,9 +261,9 @@ public static func subtract(rect1: FRect, rect2: FRect, haveIntersect!: Option <
 
 - 返回减去后的矩形数组
 
-### func subtract\(Rect,Rect,Option<Rect>\)
+### func subtract\(Option<Rect>,Rect,Option<Rect>\)
 ```cj
-public static func subtract(rect1: Rect, rect2: Rect, haveIntersect!: Option < Rect >= Option < Rect >.None): Array < Rect >
+public static func subtract(rect1: Option < Rect >, rect2: Rect, haveIntersect!: Option < Rect >= Option < Rect >.None): Array < Rect >
 ```
 计算两个RECT相减后的剩余区域矩形集合
 
@@ -271,7 +271,7 @@ public static func subtract(rect1: Rect, rect2: Rect, haveIntersect!: Option < R
 
 |名称|类型|描述|
 |---|---|---|
-|rect1|Rect|矩形|
+|rect1|Option<Rect>|矩形|
 |rect2|Rect|矩形|
 |haveIntersect|Option<Rect>|若已有相交部分则传入|
 
