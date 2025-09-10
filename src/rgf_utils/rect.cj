@@ -100,7 +100,7 @@ public class RectUtils {
     *  @param haveIntersect 若已有相交部分则传入
     *  @return 返回减去后的矩形数组
     */
-    public static func subtract(rect1:Option<Rect>, rect2:FRect, haveIntersect!:Option<FRect> = Option<FRect>.None): Array<FRect>{
+    public static func subtract(rect1:Option<FRect>, rect2:FRect, haveIntersect!:Option<FRect> = Option<FRect>.None): Array<FRect>{
         if(let Some(rect1) <- rect1){
             let result:ArrayList<FRect> = ArrayList<FRect>()
         
