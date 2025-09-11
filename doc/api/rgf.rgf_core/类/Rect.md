@@ -5,18 +5,6 @@ public class Rect <: IRect < LONG > & ToString
 ```
 矩形值
 
-### func init\(FRect\)
-```cj
-public init(rect: FRect)
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|rect|FRect||
-
 ### func init\(\)
 ```cj
 public init()
@@ -38,6 +26,31 @@ public init(l: LONG, t: LONG, r: LONG, b: LONG)
 |r|LONG||
 |b|LONG||
 
+### func init\(Point,LONG\)
+```cj
+public init(pos: Point, radius: LONG)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos|Point||
+|radius|LONG||
+
+### func init\(FRect\)
+```cj
+public init(rect: FRect)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|FRect||
+
 ### func toString\(\)
 ```cj
 public override func toString(): String
@@ -50,9 +63,21 @@ public prop bottom: LONG
 ```
 
 
+### prop height: LONG
+```cj
+public prop height: LONG
+```
+
+
 ### prop left: LONG
 ```cj
 public prop left: LONG
+```
+
+
+### prop point: IPoint < LONG >
+```cj
+public prop point: IPoint < LONG >
 ```
 
 
@@ -62,9 +87,21 @@ public prop right: LONG
 ```
 
 
+### prop size: ISize < LONG >
+```cj
+public prop size: ISize < LONG >
+```
+
+
 ### prop top: LONG
 ```cj
 public prop top: LONG
+```
+
+
+### prop width: LONG
+```cj
+public prop width: LONG
 ```
 
 

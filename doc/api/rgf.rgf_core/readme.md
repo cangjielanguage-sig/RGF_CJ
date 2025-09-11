@@ -169,6 +169,7 @@
 |[EvXMouse](./类/EvXMouse.md#class-evxmouse)|X鼠标操作 - 事件参数|
 |[FPoint](./类/FPoint.md#class-fpoint)|浮点位置值|
 |[FRect](./类/FRect.md#class-frect)|浮点矩形值|
+|[FSize](./类/FSize.md#class-fsize)||
 |[HitTestMetricsPosPck](./类/HitTestMetricsPosPck.md#class-hittestmetricspospck)|命中测试度量结果位置包装|
 |[HitTestMetricsTxtPck](./类/HitTestMetricsTxtPck.md#class-hittestmetricstxtpck)|命中测试度量结果文本包装|
 |[HitTestMetrics](./类/HitTestMetrics.md#class-hittestmetrics)|命中测试度量结果|
@@ -220,6 +221,7 @@
 |[IRect < T >](./接口/IRect.md#interface-irect-t-)|矩形接口|
 |[IRenderEventCore](./接口/IRenderEventCore.md#interface-irendereventcore)|窗口渲染事件核心|
 |[IRenderEvent](./接口/IRenderEvent.md#interface-irenderevent)|窗口渲染事件|
+|[ISize < T >](./接口/ISize.md#interface-isize-t-)|尺寸接口|
 |[IWinMethod](./接口/IWinMethod.md#interface-iwinmethod)|窗口常用方法接口|
 
 ### 结构体
