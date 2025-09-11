@@ -5,6 +5,30 @@ public class FRect <: IRect < Float32 > & ToString
 ```
 浮点矩形值
 
+### func \+\(FPoint\)
+```cj
+public operator func +(right: FPoint): FRect
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|FPoint||
+
+### func \-\(FPoint\)
+```cj
+public operator func -(right: FPoint): FRect
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|FPoint||
+
 ### func init\(\)
 ```cj
 public init()
@@ -38,6 +62,33 @@ public init(pos: FPoint, radius: Float32)
 |---|---|---|
 |pos|FPoint||
 |radius|Float32||
+
+### func init\(FPoint,Float32,Float32\)
+```cj
+public init(pos: FPoint, width: Float32, height: Float32)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos|FPoint||
+|width|Float32||
+|height|Float32||
+
+### func init\(FPoint,FSize\)
+```cj
+public init(pos: FPoint, size: FSize)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos|FPoint||
+|size|FSize||
 
 ### func init\(Rect\)
 ```cj
@@ -75,9 +126,9 @@ public prop left: Float32
 ```
 
 
-### prop point: IPoint < Float32 >
+### prop point: FPoint
 ```cj
-public prop point: IPoint < Float32 >
+public prop point: FPoint
 ```
 
 
@@ -87,9 +138,9 @@ public prop right: Float32
 ```
 
 
-### prop size: ISize < Float32 >
+### prop size: FSize
 ```cj
-public prop size: ISize < Float32 >
+public prop size: FSize
 ```
 
 

@@ -40,6 +40,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func getRect():Rect{
         return Rect.toClass(getRectInner())
     }
+    public func getSize():Size{
+        return Rect.toClass(getRectInner()).size
+    }
     /**
     *  @brief 回调绘制方法
     *  @return 是否成功

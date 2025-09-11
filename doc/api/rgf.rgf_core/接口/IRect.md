@@ -17,21 +17,9 @@ prop left: T
 ```
 
 
-### prop point: IPoint < T >
-```cj
-prop point: IPoint < T >
-```
-
-
 ### prop right: T
 ```cj
 prop right: T
-```
-
-
-### prop size: ISize < T >
-```cj
-prop size: ISize < T >
 ```
 
 

@@ -5,6 +5,30 @@ public class FPoint <: IPoint < Float32 > & ToString
 ```
 浮点位置值
 
+### func \+\(FPoint\)
+```cj
+public operator func +(right: FPoint): FPoint
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|FPoint||
+
+### func \-\(FPoint\)
+```cj
+public operator func -(right: FPoint): FPoint
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|FPoint||
+
 ### func init\(\)
 ```cj
 public init()

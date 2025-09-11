@@ -5,19 +5,6 @@ public class FSize <: ISize < Float32 > & ToString
 ```
 
 
-### func init\(Float32,Float32\)
-```cj
-public init(w: Float32, h: Float32)
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|w|Float32||
-|h|Float32||
-
 ### func init\(Rect\)
 ```cj
 public init(rect: Rect)
@@ -47,6 +34,19 @@ public init(rect: FRect)
 public init()
 ```
 
+
+### func init\(Float32,Float32\)
+```cj
+public init(w: Float32, h: Float32)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|w|Float32||
+|h|Float32||
 
 ### func toString\(\)
 ```cj
