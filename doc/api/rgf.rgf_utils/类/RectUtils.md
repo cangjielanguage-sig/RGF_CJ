@@ -243,9 +243,9 @@ public static func posInRect(rect: Rect, pos: Point): Bool
 
 - 是否存在
 
-### func subtract\(Option<Rect>,FRect,Option<FRect>\)
+### func subtract\(Option<FRect>,FRect,Option<FRect>\)
 ```cj
-public static func subtract(rect1: Option < Rect >, rect2: FRect, haveIntersect!: Option < FRect >= Option < FRect >.None): Array < FRect >
+public static func subtract(rect1: Option < FRect >, rect2: FRect, haveIntersect!: Option < FRect >= Option < FRect >.None): Array < FRect >
 ```
 计算两个RECT相减后的剩余区域矩形集合
 
@@ -253,7 +253,7 @@ public static func subtract(rect1: Option < Rect >, rect2: FRect, haveIntersect!
 
 |名称|类型|描述|
 |---|---|---|
-|rect1|Option<Rect>|浮点矩形|
+|rect1|Option<FRect>|浮点矩形|
 |rect2|FRect|浮点矩形|
 |haveIntersect|Option<FRect>|若已有相交部分则传入|
 

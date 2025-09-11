@@ -24,13 +24,11 @@ package rgf.rgf_core
 import rgf.win_def.*
 
 /**
-*  @brief 矩形接口
+*  @brief 尺寸接口
 */
-public interface IRect<T> {
-    prop left:T;
-    prop top:T;
-    prop right:T;
-    prop bottom:T;
+public interface ISize<T> {
+    prop width:T;
+    prop height:T;
 }
 /**
 *  @brief 点位接口
@@ -39,31 +37,45 @@ public interface IPoint<T> {
     prop x:T;
     prop y:T;
 }
+/**
+*  @brief 矩形接口
+*/
+public interface IRect<T> <: ISize<T> {
+    prop left:T;
+    prop top:T;
+    prop right:T;
+    prop bottom:T;
+
+    prop size:ISize<T>;
+    prop point:IPoint<T>;
+}
 
 /**
 *  @brief 尺寸值
 */
-public class Size <: ToString{
-    public let width:LONG;
-    public let height:LONG;
+public class Size <: ISize<LONG> & ToString{
+    public let _width:LONG;
+    public let _height:LONG;
+    public prop width:LONG{ get(){ _width } }
+    public prop height:LONG{ get(){ _height } }
     const public init() { 
-        width = 0
-        height = 0
+        _width = 0
+        _height = 0
     }
     const public init(w:LONG,h:LONG) { 
-        width = w
-        height = h
+        _width = w
+        _height = h
     }
     public init(rect:Rect){
-        width = rect.left - rect.right
-        height = rect.bottom - rect.top
+        _width = rect.left - rect.right
+        _height = rect.bottom - rect.top
     }
     public init(rect:FRect){
-        width = Int32(rect.left - rect.right)
-        height = Int32(rect.bottom - rect.top)
+        _width = Int32(rect.left - rect.right)
+        _height = Int32(rect.bottom - rect.top)
     }
     protected func toStruct():tagSIZE{
-        return tagSIZE(width,height)
+        return tagSIZE(_width,_height)
     }
     protected static func toClass(val:tagSIZE):Size{
         return Size(val.cx,val.cy)
@@ -71,9 +83,43 @@ public class Size <: ToString{
     public override func toString():String{
         let builder:StringBuilder = StringBuilder();
         builder.append("\"size\":{\"w\":");
-        builder.append(width);
+        builder.append(_width);
         builder.append(",\"h\":");
-        builder.append(height);
+        builder.append(_height);
+        builder.append("}");
+        return builder.toString()
+    }
+}
+public class FSize <: ISize<Float32> & ToString{
+    public let _width:Float32;
+    public let _height:Float32;
+    public prop width:Float32{ get(){ _width } }
+    public prop height:Float32{ get(){ _height } }
+    const public init() { 
+        _width = 0.0
+        _height = 0.0
+    }
+    const public init(w:Float32,h:Float32) { 
+        _width = w
+        _height = h
+    }
+    public init(rect:Rect){
+        _width = Float32(rect.left - rect.right)
+        _height = Float32(rect.bottom - rect.top)
+    }
+    public init(rect:FRect){
+        _width = rect.left - rect.right
+        _height = rect.bottom - rect.top
+    }
+    protected func toSize():tagSIZE{
+        return tagSIZE(Int32(_width),Int32(_height))
+    }
+    public override func toString():String{
+        let builder:StringBuilder = StringBuilder();
+        builder.append("\"size\":{\"w\":");
+        builder.append(_width);
+        builder.append(",\"h\":");
+        builder.append(_height);
         builder.append("}");
         return builder.toString()
     }
@@ -90,6 +136,11 @@ public class Rect <: IRect<LONG> & ToString{
     public prop right:LONG{ get(){ _right } }
     internal let _bottom:LONG;
     public prop bottom:LONG{ get(){ _bottom } }
+
+    public prop size:ISize<LONG>{ get(){ Size(_right-_left,_bottom-_top) } }
+    public prop point:IPoint<LONG>{ get(){ Point(_left,_top) } }
+    public prop width:LONG{ get(){ _right-_left } }
+    public prop height:LONG{ get(){ _bottom-_top } }
     const public init() { 
         _left = 0
         _top = 0
@@ -101,6 +152,12 @@ public class Rect <: IRect<LONG> & ToString{
         _top = t
         _right = r
         _bottom = b
+    }
+    const public init(pos:Point,radius:LONG) {
+        _left = pos._x - radius
+        _top = pos._y - radius
+        _right = pos._x + radius
+        _bottom = pos._y + radius
     }
     public init(rect:FRect){
         _left = Int32(rect.left)
@@ -205,6 +262,11 @@ public class FRect <: IRect<Float32> & ToString{
     public prop right:Float32{ get(){ _right } }
     internal let _bottom:Float32;
     public prop bottom:Float32{ get(){ _bottom } }
+
+    public prop size:ISize<Float32>{ get(){ FSize(_right-_left,_bottom-_top) } }
+    public prop point:IPoint<Float32>{ get(){ FPoint(_left,_top) } }
+    public prop width:Float32{ get(){ _right-_left } }
+    public prop height:Float32{ get(){ _bottom-_top } }
     const public init() { 
         _left = 0.0
         _top = 0.0
@@ -216,6 +278,12 @@ public class FRect <: IRect<Float32> & ToString{
         _top = t
         _right = r
         _bottom = b
+    }
+    const public init(pos:FPoint,radius:Float32) {
+        _left = pos._x - radius
+        _top = pos._y - radius
+        _right = pos._x + radius
+        _bottom = pos._y + radius
     }
     public init(rect:Rect){
         _left = Float32(rect.left)

@@ -1,3 +1,12 @@
+# [2.5.5]
+
+## Feature
+
++ 新增 ISize<T> 接口
++ 新增 FSize 类型
++ 强化 Rect、FRect 类型，增加便于开发、运算的相关方法
+
+
 # [2.5.4]
 
 ## Feature

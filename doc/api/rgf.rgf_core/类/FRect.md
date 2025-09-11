@@ -26,6 +26,19 @@ public init(l: Float32, t: Float32, r: Float32, b: Float32)
 |r|Float32||
 |b|Float32||
 
+### func init\(FPoint,Float32\)
+```cj
+public init(pos: FPoint, radius: Float32)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos|FPoint||
+|radius|Float32||
+
 ### func init\(Rect\)
 ```cj
 public init(rect: Rect)
@@ -50,9 +63,21 @@ public prop bottom: Float32
 ```
 
 
+### prop height: Float32
+```cj
+public prop height: Float32
+```
+
+
 ### prop left: Float32
 ```cj
 public prop left: Float32
+```
+
+
+### prop point: IPoint < Float32 >
+```cj
+public prop point: IPoint < Float32 >
 ```
 
 
@@ -62,9 +87,21 @@ public prop right: Float32
 ```
 
 
+### prop size: ISize < Float32 >
+```cj
+public prop size: ISize < Float32 >
+```
+
+
 ### prop top: Float32
 ```cj
 public prop top: Float32
+```
+
+
+### prop width: Float32
+```cj
+public prop width: Float32
 ```
 
 

@@ -1,7 +1,7 @@
 # 类
 ## class Size
 ```cj
-public class Size <: ToString
+public class Size <: ISize < LONG > & ToString
 ```
 尺寸值
 
@@ -54,15 +54,27 @@ public override func toString(): String
 ```
 
 
-### let height
+### prop height: LONG
 ```cj
-public let height: LONG
+public prop height: LONG
 ```
 
 
-### let width
+### prop width: LONG
 ```cj
-public let width: LONG
+public prop width: LONG
+```
+
+
+### let \_height
+```cj
+public let _height: LONG
+```
+
+
+### let \_width
+```cj
+public let _width: LONG
 ```
 
 
