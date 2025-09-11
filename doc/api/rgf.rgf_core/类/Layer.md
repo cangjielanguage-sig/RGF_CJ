@@ -13,6 +13,12 @@ public override func beginDraw(): Bool
 ```
 
 
+### func clearClip\(\)
+```cj
+public override func clearClip(): Bool
+```
+
+
 ### func clear\(Float32,Float32,Float32,Float32\)
 ```cj
 public override func clear(r: Float32, g: Float32, b: Float32, a: Float32): Bool
@@ -756,6 +762,12 @@ public override func getWidth(): Float32
 ```
 
 
+### func haveClip\(\)
+```cj
+public override func haveClip(): Bool
+```
+
+
 ### func init\(\)
 ```cj
 public init()
@@ -869,6 +881,45 @@ public override func setAntialias(antialias: Antialias): Unit
 |名称|类型|描述|
 |---|---|---|
 |antialias|Antialias||
+
+### func setClip\(Float32,Float32,Float32,Float32\)
+```cj
+public override func setClip(x: Float32, y: Float32, width: Float32, height: Float32): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+
+### func setClip\(FRect\)
+```cj
+public override func setClip(rect: FRect): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|FRect||
+
+### func setClip\(Rect\)
+```cj
+public override func setClip(rect: Rect): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|Rect||
 
 ### func setTransform\(Matrix\)
 ```cj

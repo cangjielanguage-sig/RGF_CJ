@@ -5,6 +5,30 @@ public class Point <: IPoint < LONG > & ToString
 ```
 位置值
 
+### func \+\(Point\)
+```cj
+public operator func +(right: Point): Point
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|Point||
+
+### func \-\(Point\)
+```cj
+public operator func -(right: Point): Point
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|Point||
+
 ### func init\(\)
 ```cj
 public init()

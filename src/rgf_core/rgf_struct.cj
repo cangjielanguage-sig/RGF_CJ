@@ -45,9 +45,6 @@ public interface IRect<T> <: ISize<T> {
     prop top:T;
     prop right:T;
     prop bottom:T;
-
-    prop size:ISize<T>;
-    prop point:IPoint<T>;
 }
 
 /**
@@ -137,8 +134,8 @@ public class Rect <: IRect<LONG> & ToString{
     internal let _bottom:LONG;
     public prop bottom:LONG{ get(){ _bottom } }
 
-    public prop size:ISize<LONG>{ get(){ Size(_right-_left,_bottom-_top) } }
-    public prop point:IPoint<LONG>{ get(){ Point(_left,_top) } }
+    public prop size:Size{ get(){ Size(_right-_left,_bottom-_top) } }
+    public prop point:Point{ get(){ Point(_left,_top) } }
     public prop width:LONG{ get(){ _right-_left } }
     public prop height:LONG{ get(){ _bottom-_top } }
     const public init() { 
@@ -158,6 +155,18 @@ public class Rect <: IRect<LONG> & ToString{
         _top = pos._y - radius
         _right = pos._x + radius
         _bottom = pos._y + radius
+    }
+    const public init(pos:Point,width:LONG,height:LONG) {
+        _left = pos._x
+        _top = pos._y
+        _right = pos._x + width
+        _bottom = pos._y + height
+    }
+    const public init(pos:Point,size:Size) {
+        _left = pos._x
+        _top = pos._y
+        _right = pos._x + size._width
+        _bottom = pos._y + size._height
     }
     public init(rect:FRect){
         _left = Int32(rect.left)
@@ -183,6 +192,22 @@ public class Rect <: IRect<LONG> & ToString{
         builder.append(_bottom);
         builder.append("}");
         return builder.toString()
+    }
+    const public operator func +(right:Point):Rect{
+        return Rect(
+            this._left + right._x,
+            this._top + right._y,
+            this._right + right._x,
+            this._bottom + right._y
+        )
+    }
+    const public operator func -(right:Point):Rect{
+        return Rect(
+            this._left - right._x,
+            this._top - right._y,
+            this._right - right._x,
+            this._bottom - right._y
+        )
     }
 }
 /**
@@ -219,6 +244,18 @@ public class Point <: IPoint<LONG> & ToString{
         builder.append(_y);
         builder.append("}");
         return builder.toString()
+    }
+    const public operator func +(right:Point):Point{
+        return Point(
+            this._x + right._x,
+            this._y + right._y
+        )
+    }
+    const public operator func -(right:Point):Point{
+        return Point(
+            this._x - right._x,
+            this._y - right._y
+        )
     }
 }
 
@@ -263,8 +300,8 @@ public class FRect <: IRect<Float32> & ToString{
     internal let _bottom:Float32;
     public prop bottom:Float32{ get(){ _bottom } }
 
-    public prop size:ISize<Float32>{ get(){ FSize(_right-_left,_bottom-_top) } }
-    public prop point:IPoint<Float32>{ get(){ FPoint(_left,_top) } }
+    public prop size:FSize{ get(){ FSize(_right-_left,_bottom-_top) } }
+    public prop point:FPoint{ get(){ FPoint(_left,_top) } }
     public prop width:Float32{ get(){ _right-_left } }
     public prop height:Float32{ get(){ _bottom-_top } }
     const public init() { 
@@ -284,6 +321,18 @@ public class FRect <: IRect<Float32> & ToString{
         _top = pos._y - radius
         _right = pos._x + radius
         _bottom = pos._y + radius
+    }
+    const public init(pos:FPoint,width:Float32,height:Float32) {
+        _left = pos._x
+        _top = pos._y
+        _right = pos._x + width
+        _bottom = pos._y + height
+    }
+    const public init(pos:FPoint,size:FSize) {
+        _left = pos._x
+        _top = pos._y
+        _right = pos._x + size._width
+        _bottom = pos._y + size._height
     }
     public init(rect:Rect){
         _left = Float32(rect.left)
@@ -306,6 +355,22 @@ public class FRect <: IRect<Float32> & ToString{
         builder.append(_bottom);
         builder.append("}");
         return builder.toString()
+    }
+    const public operator func +(right:FPoint):FRect{
+        return FRect(
+            this._left + right._x,
+            this._top + right._y,
+            this._right + right._x,
+            this._bottom + right._y
+        )
+    }
+    const public operator func -(right:FPoint):FRect{
+        return FRect(
+            this._left - right._x,
+            this._top - right._y,
+            this._right - right._x,
+            this._bottom - right._y
+        )
     }
 }
 @C
@@ -432,6 +497,18 @@ public class FPoint <: IPoint<Float32> & ToString{
         builder.append(_y);
         builder.append("}");
         return builder.toString()
+    }
+    const public operator func +(right:FPoint):FPoint{
+        return FPoint(
+            this._x + right._x,
+            this._y + right._y
+        )
+    }
+    const public operator func -(right:FPoint):FPoint{
+        return FPoint(
+            this._x - right._x,
+            this._y - right._y
+        )
     }
 }
 @C

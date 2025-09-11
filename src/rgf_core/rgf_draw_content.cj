@@ -650,4 +650,43 @@ public interface IDraw{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func getAntialias():Antialias;
+
+
+
+    /**
+    *  @brief 设置裁剪区域
+    *  @param x             左边
+    *  @param y             顶边
+    *  @param width         宽度
+    *  @param height        高度
+    *  @return 是否完成设置
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func setClip (x:Float32, y:Float32, width:Float32, height:Float32):Bool;
+    /**
+    *  @brief 设置裁剪区域
+    *  @param rect          浮点裁剪区域
+    *  @return 是否完成设置
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func setClip (rect:FRect):Bool;
+    /**
+    *  @brief 设置裁剪区域
+    *  @param rect          裁剪区域
+    *  @return 是否完成设置
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func setClip (rect:Rect):Bool;
+    /**
+    *  @brief 清理裁剪区域
+    *  @return 是否需要清理并清理成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func clearClip ():Bool;
+    /**
+    *  @brief 是否存在裁剪区域
+    *  @return 是否存在裁剪区域
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func haveClip ():Bool;
 }

@@ -63,6 +63,20 @@ public func getRect(): Rect
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func getSize\(\)
+```cj
+public func getSize(): Size
+```
+获取图像尺寸
+
+返回: 
+
+- 尺寸
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func getWidth\(\)
 ```cj
 public open func getWidth(): Float32

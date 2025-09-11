@@ -48,6 +48,14 @@ public abstract class Image <: SfcSubObjBase{
     public func getRect():Rect{
         return Rect.toClass(getRectInner())
     }
+    /**
+    *  @brief 获取图像尺寸
+    *  @return 尺寸
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func getSize():Size{
+        return Size(Int32(getWidth()),Int32(getHeight()))
+    }
 
     /**
     *  @brief 获取图像宽度

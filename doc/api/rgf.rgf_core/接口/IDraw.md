@@ -21,6 +21,20 @@ func beginDraw(): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func clearClip\(\)
+```cj
+func clearClip(): Bool
+```
+清理裁剪区域
+
+返回: 
+
+- 是否需要清理并清理成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func clear\(Float32,Float32,Float32,Float32\)
 ```cj
 func clear(r: Float32, g: Float32, b: Float32, a: Float32): Bool
@@ -1118,6 +1132,20 @@ func getTransform(transform: Matrix): Unit
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func haveClip\(\)
+```cj
+func haveClip(): Bool
+```
+是否存在裁剪区域
+
+返回: 
+
+- 是否存在裁剪区域
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func pushLayer\(FRect,Layer,FRect,Float32\)
 ```cj
 func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32): Bool
@@ -1273,6 +1301,69 @@ func setAntialias(antialias: Antialias): Unit
 |名称|类型|描述|
 |---|---|---|
 |antialias|Antialias|抗锯齿模式|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func setClip\(Float32,Float32,Float32,Float32\)
+```cj
+func setClip(x: Float32, y: Float32, width: Float32, height: Float32): Bool
+```
+设置裁剪区域
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32|左边|
+|y|Float32|顶边|
+|width|Float32|宽度|
+|height|Float32|高度|
+
+返回: 
+
+- 是否完成设置
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func setClip\(FRect\)
+```cj
+func setClip(rect: FRect): Bool
+```
+设置裁剪区域
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|FRect|浮点裁剪区域|
+
+返回: 
+
+- 是否完成设置
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func setClip\(Rect\)
+```cj
+func setClip(rect: Rect): Bool
+```
+设置裁剪区域
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|Rect|裁剪区域|
+
+返回: 
+
+- 是否完成设置
 
 异常: 
 

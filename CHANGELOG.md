@@ -1,3 +1,20 @@
+# [2.6.0]
+
+## Feature
+
++ **DLL 新增 rApiDttClassSetClip API**
++ **DLL 新增 rApiDttClassClearClip API**
++ **DLL 新增 rApiDttClassHaveClip API**
++ 为 Layer、Surface、BindSurface 加入操作裁剪区域的能力
+
+# [2.5.6]
+
+## Feature
+
++ 为 Rect/FRect/Point/FPoint 新增运算操作、增加构建方法
++ 移除 IRect 接口内的 size、point 属性，改由FRect、Rect各自实现
++ 为 Layer、Surface、BindSurface 加入直接获取尺寸的方法
+
 # [2.5.5]
 
 ## Feature
@@ -5,7 +22,6 @@
 + 新增 ISize<T> 接口
 + 新增 FSize 类型
 + 强化 Rect、FRect 类型，增加便于开发、运算的相关方法
-
 
 # [2.5.4]
 
