@@ -375,6 +375,12 @@ foreign func rApiDttClassGetTransform (dttClass:RgfDtt, transform:RgfMatrix):Uni
 foreign func rApiDttClassSetAntialiasMode (dttClass:RgfDtt, antialias:UInt32):Unit;
 @CallingConv[STDCALL]
 foreign func rApiDttClassGetAntialiasMode (dttClass:RgfDtt):UInt32;
+@CallingConv[STDCALL]
+foreign func rApiDttClassSetClip (dttClass:RgfDtt,x:Float32, y:Float32, width:Float32, height:Float32):Bool;
+@CallingConv[STDCALL]
+foreign func rApiDttClassClearClip (dttClass:RgfDtt):Bool;
+@CallingConv[STDCALL]
+foreign func rApiDttClassHaveClip (dttClass:RgfDtt):Bool;
 
 // (Matrix) 矩阵相关
 

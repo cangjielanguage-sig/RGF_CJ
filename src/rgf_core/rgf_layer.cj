@@ -481,4 +481,28 @@ public open class Layer <: Image & IDraw{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return Antialias.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
     }
+    public override func setClip (x:Float32, y:Float32, width:Float32, height:Float32):Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ 
+            rApiDttClassSetClip (objPtr,x,y,width,height) 
+        }
+    }
+    public override func setClip (rect:FRect):Bool{
+        setClip(rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top)
+    }
+    public override func setClip (rect:Rect):Bool{
+        setClip(Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top))
+    }
+    public override func clearClip ():Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ 
+            rApiDttClassClearClip (objPtr) 
+        }
+    }
+    public override func haveClip ():Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ 
+            rApiDttClassHaveClip (objPtr) 
+        }
+    }
 }

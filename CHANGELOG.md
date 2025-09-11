@@ -1,3 +1,12 @@
+# [2.6.0]
+
+## Feature
+
++ **DLL 新增 rApiDttClassSetClip API**
++ **DLL 新增 rApiDttClassClearClip API**
++ **DLL 新增 rApiDttClassHaveClip API**
++ 为 Layer、Surface、BindSurface 加入操作裁剪区域的能力
+
 # [2.5.6]
 
 ## Feature
