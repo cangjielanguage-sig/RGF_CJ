@@ -1,3 +1,11 @@
+# [2.6.2]
+
+## Feature
+
++ 修改内部定时重绘，将 Timer 依赖改为 RTimer
++ 迁移 RTimer 到 rgf_core 内，但保持在 rgf_utils 公开
++ 移除 rgf_core 内最基础的 std.runtime 依赖
+
 # [2.6.1]
 
 ## Feature
