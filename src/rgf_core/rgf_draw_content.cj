@@ -27,11 +27,19 @@ package rgf.rgf_core
 public interface IDraw{
     /**
     *  @brief 绘制内容
+    *  @param callback 回调函数
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 本方法内包含 beginDraw() 和 endDraw() 方法，直接在内部进行绘制操作即可
     */
-    func draw(callback:()->Unit):Bool
+    func draw(callback:()->Unit):Bool{
+        if(beginDraw()){
+            callback()
+            endDraw()
+        }else{
+            false
+        }
+    }
     /**
     *  @brief 开始绘制
     *  @return 是否成功
@@ -689,4 +697,36 @@ public interface IDraw{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func haveClip ():Bool;
+    /**
+    *  @brief 裁剪区域内操作
+    *  @param rect          裁剪区域
+    *  @param callback      回调函数
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 本方法内包含 setClip() 和 clearClip() 方法，直接在内部进行裁剪区域操作即可
+    */
+    func clip<T>(rect:IRect<T>,callback:()->Unit):Bool{
+        if(let Some(rect) <- (rect as Rect) && setClip(rect)){
+            callback()
+            return clearClip()
+        }else if(let Some(rect) <- (rect as FRect) && setClip(rect)){
+            callback()
+            return clearClip()
+        }else{
+            false
+        }
+    }
+    /**
+    *  @brief 裁剪区域内进行绘制操作
+    *  @param rect          裁剪区域
+    *  @param callback      回调函数
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 本方法内包含 setClip() 和 clearClip() 方法，直接在内部进行裁剪区域操作即可
+    */
+    func drawClip<T>(rect:IRect<T>,callback:()->Unit):Bool{
+        draw {
+            clip(rect){
+                callback()
+            }
+        }
+    }
 }

@@ -65,19 +65,10 @@ public open class Layer <: Image & IDraw{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiLayClassGetDpiY(objPtr) }
     }
-    /**
-    *  @brief 回调绘制方法
-    *  @return 是否成功
-    *  @note 封装 beginDraw() 与 endDraw() 的流程，简化使用过程
-    */
-    public func draw(callback:()->Unit):Bool{
-        if(beginDraw()){
-            callback()
-            endDraw()
-        }else{
-            false
-        }
-    }
+
+
+
+
     public override func beginDraw():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassBeginDraw(objPtr) }

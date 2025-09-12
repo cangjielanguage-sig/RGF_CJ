@@ -78,6 +78,25 @@ func clear(rgba: Color): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func clip\(IRect<T>,\(\)\->Unit\)
+```cj
+func clip < T >(rect: IRect < T >, callback:() -> Unit): Bool
+```
+裁剪区域内操作
+
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>本方法内包含 setClip() 和 clearClip() 方法，直接在内部进行裁剪区域操作即可</p>
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|IRect<T>|裁剪区域|
+|callback|()->Unit|回调函数|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func drawBitmap\(FRect,Bitmap,FRect,Float32\)
 ```cj
 func drawBitmap(destRect: FRect, bitmap: Bitmap, srcRect: FRect, alpha!: Float32): Bool
@@ -217,6 +236,25 @@ func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, Hei
 返回: 
 
 - 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func drawClip\(IRect<T>,\(\)\->Unit\)
+```cj
+func drawClip < T >(rect: IRect < T >, callback:() -> Unit): Bool
+```
+裁剪区域内进行绘制操作
+
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>本方法内包含 setClip() 和 clearClip() 方法，直接在内部进行裁剪区域操作即可</p>
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|IRect<T>|裁剪区域|
+|callback|()->Unit|回调函数|
 
 异常: 
 
@@ -637,7 +675,7 @@ func draw(callback:() -> Unit): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|callback|()->Unit||
+|callback|()->Unit|回调函数|
 
 返回: 
 

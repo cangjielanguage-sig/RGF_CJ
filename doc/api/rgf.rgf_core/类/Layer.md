@@ -236,21 +236,6 @@ public override func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Optio
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
-### func drawLine\(FPoint,FPoint,Brush,Option<StrokeStyle>\)
-```cj
-public override func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|pos1|FPoint||
-|pos2|FPoint||
-|pBrush|Brush||
-|pStrokeStyle|Option<StrokeStyle>||
-
 ### func drawLine\(Point,Point,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
@@ -280,6 +265,21 @@ public override func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32
 |y1|Float32||
 |x2|Float32||
 |y2|Float32||
+|pBrush|Brush||
+|pStrokeStyle|Option<StrokeStyle>||
+
+### func drawLine\(FPoint,FPoint,Brush,Option<StrokeStyle>\)
+```cj
+public override func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos1|FPoint||
+|pos2|FPoint||
 |pBrush|Brush||
 |pStrokeStyle|Option<StrokeStyle>||
 
@@ -408,24 +408,6 @@ public override func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLa
 |pDwTxtLy|TextLayout||
 |originX|Float32||
 |originY|Float32||
-
-### func draw\(\(\)\->Unit\)
-```cj
-public func draw(callback:() -> Unit): Bool
-```
-回调绘制方法
-
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>封装 beginDraw() 与 endDraw() 的流程，简化使用过程</p>
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|callback|()->Unit||
-
-返回: 
-
-- 是否成功
 
 ### func endDraw\(\)
 ```cj

@@ -1,3 +1,10 @@
+# [2.6.1]
+
+## Feature
+
++ 调整 draw 的实现位置，改由 IDraw 接口内部实现
++ 新增 cilp、drawClip 函数，简化常用操作
+
 # [2.6.0]
 
 ## Feature
