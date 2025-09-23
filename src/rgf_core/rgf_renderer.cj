@@ -43,19 +43,9 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func getSize():Size{
         return Rect.toClass(getRectInner()).size
     }
-    /**
-    *  @brief 回调绘制方法
-    *  @return 是否成功
-    *  @note 封装 beginDraw() 与 endDraw() 的流程，简化使用过程
-    */
-    public func draw(callback:()->Unit):Bool{
-        if(beginDraw()){
-            callback()
-            endDraw()
-        }else{
-            false
-        }
-    }
+
+
+
     public func beginDraw():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassBeginDraw(objPtr) }

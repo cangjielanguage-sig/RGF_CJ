@@ -1,3 +1,34 @@
+# [2.7.0]
+
++ **DLL 新增 rApiAudioInitialize API**
++ **DLL 新增 rApiAudioShutdown API**
++ **DLL 新增 rApiAudioLoadAudio API**
++ **DLL 新增 rApiAudioUnloadAudio API**
++ **DLL 新增 rApiAudioPlay API**
++ **DLL 新增 rApiAudioStop API**
++ **DLL 新增 rApiAudioPause API**
++ **DLL 新增 rApiAudioResume API**
++ **DLL 新增 rApiAudioSetVolume API**
++ **DLL 新增 rApiAudioSetMasterVolume API**
++ **DLL 新增 rApiAudioStopAll API**
++ **DLL 新增 rApiAudioUpdate API**
++ 新增 rgf_audio 包，增加对 XAduio2 的音频播放支持
+
+# [2.6.2]
+
+## Feature
+
++ 修改内部定时重绘，将 Timer 依赖改为 RTimer
++ 迁移 RTimer 到 rgf_core 内，但保持在 rgf_utils 公开
++ 移除 rgf_core 内最基础的 std.runtime 依赖
+
+# [2.6.1]
+
+## Feature
+
++ 调整 draw 的实现位置，改由 IDraw 接口内部实现
++ 新增 cilp、drawClip 函数，简化常用操作
+
 # [2.6.0]
 
 ## Feature

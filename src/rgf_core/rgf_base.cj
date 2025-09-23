@@ -25,14 +25,7 @@ import rgf.win_def.*
 
 import std.collection.{HashMap}
 import std.random.*
-import std.sync.{ Timer,CatchupStyle,AtomicBool }
-// import std.time.{ Duration }
-/* 
-*  这是一个仓颉的诡异问题，由于仓颉尚未开源，因此无法了解根因。
-*  当 rsMain 启用异步执行并阻塞时，若在调试模式下不引入 std.runtime，
-*  则会随机触发内核函数级别的回调错误
-*/
-import std.runtime
+import std.sync.{ CatchupStyle,AtomicBool }
 
 // 全局唯一主窗口依据
 var haveMainWin:Bool = false;
@@ -410,7 +403,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     // 0 表示不刷新，>0 自动按照间隔刷新
     private    var refreshInterval:UInt32 = 0;
     // 自动刷新时钟在窗口创建完成时启动，渲染表面销毁前停止
-    private    var autoRefresh:Option<Timer> = Option<Timer>.None
+    private    var autoRefresh:Option<RTimer> = Option<RTimer>.None
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
     private    var callbackBeforeCreate:Option<()->Unit> = Option<()->Unit>.None
     private    var callbackRendererCreated:Option<(cSfc:Surface)->Unit> = Option<(cSfc:Surface)->Unit>.None
@@ -549,7 +542,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                             // 就绪后开始定时渲染
                             if(obj.refreshInterval > 0 && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
-                                obj.autoRefresh = Timer.repeat(Duration.Zero,Duration.millisecond * Int64(obj.refreshInterval),{=> obj.draw() },style:CatchupStyle.Skip)
+                                obj.autoRefresh = RTimer.repeat(Duration.Zero,Duration.millisecond * Int64(obj.refreshInterval),{=> obj.draw() },style:CatchupStyle.Skip)
                             }
                         }
                     },
