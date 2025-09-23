@@ -1,3 +1,19 @@
+# [2.7.0]
+
++ **DLL 新增 rApiAudioInitialize API**
++ **DLL 新增 rApiAudioShutdown API**
++ **DLL 新增 rApiAudioLoadAudio API**
++ **DLL 新增 rApiAudioUnloadAudio API**
++ **DLL 新增 rApiAudioPlay API**
++ **DLL 新增 rApiAudioStop API**
++ **DLL 新增 rApiAudioPause API**
++ **DLL 新增 rApiAudioResume API**
++ **DLL 新增 rApiAudioSetVolume API**
++ **DLL 新增 rApiAudioSetMasterVolume API**
++ **DLL 新增 rApiAudioStopAll API**
++ **DLL 新增 rApiAudioUpdate API**
++ 新增 rgf_audio 包，增加对 XAduio2 的音频播放支持
+
 # [2.6.2]
 
 ## Feature
