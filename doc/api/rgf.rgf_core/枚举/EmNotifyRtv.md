@@ -5,6 +5,24 @@ public enum EmNotifyRtv
 ```
 通知返回编码类型
 
+### Ansi
+```cj
+Ansi
+```
+
+
+### Error
+```cj
+Error
+```
+
+
+### Unicode
+```cj
+Unicode
+```
+
+
 ### func \!=\(EmNotifyRtv\)
 ```cj
 public operator func !=(right: EmNotifyRtv): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: UInt8): EmNotifyRtv
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Ansi
-```cj
-Ansi
-```
-
-
-### Error
-```cj
-Error
-```
-
-
-### Unicode
-```cj
-Unicode
-```
-
 

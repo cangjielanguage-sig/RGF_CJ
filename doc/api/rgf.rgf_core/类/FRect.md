@@ -90,6 +90,19 @@ public init(pos: FPoint, size: FSize)
 |pos|FPoint||
 |size|FSize||
 
+### func init\(FPoint,FPoint\)
+```cj
+public init(pos1: FPoint, pos2: FPoint)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos1|FPoint||
+|pos2|FPoint||
+
 ### func init\(Rect\)
 ```cj
 public init(rect: Rect)

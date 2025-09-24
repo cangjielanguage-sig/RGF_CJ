@@ -168,6 +168,22 @@ public class Rect <: IRect<LONG> & ToString{
         _right = pos._x + size._width
         _bottom = pos._y + size._height
     }
+    const public init(pos1:Point,pos2:Point) {
+        if(pos1._x <= pos2._x){
+            _left = pos1._x
+            _right = pos2._x
+        }else{
+            _left = pos2._x
+            _right = pos1._x
+        }
+        if(pos1._y <= pos2._y){
+            _top = pos1._y
+            _bottom = pos2._y
+        }else{
+            _top = pos2._y
+            _bottom = pos1._y
+        }
+    }
     public init(rect:FRect){
         _left = Int32(rect.left)
         _top = Int32(rect.top)
@@ -333,6 +349,22 @@ public class FRect <: IRect<Float32> & ToString{
         _top = pos._y
         _right = pos._x + size._width
         _bottom = pos._y + size._height
+    }
+    const public init(pos1:FPoint,pos2:FPoint) {
+        if(pos1._x <= pos2._x){
+            _left = pos1._x
+            _right = pos2._x
+        }else{
+            _left = pos2._x
+            _right = pos1._x
+        }
+        if(pos1._y <= pos2._y){
+            _top = pos1._y
+            _bottom = pos2._y
+        }else{
+            _top = pos2._y
+            _bottom = pos1._y
+        }
     }
     public init(rect:Rect){
         _left = Float32(rect.left)

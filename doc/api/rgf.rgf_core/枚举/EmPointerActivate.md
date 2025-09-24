@@ -5,6 +5,24 @@ public enum EmPointerActivate
 ```
 点位激活状态
 
+### Activate
+```cj
+Activate
+```
+
+
+### NoActivate
+```cj
+NoActivate
+```
+
+
+### Unknow
+```cj
+Unknow
+```
+
+
 ### func \!=\(EmPointerActivate\)
 ```cj
 public operator func !=(right: EmPointerActivate): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: UInt8): EmPointerActivate
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Activate
-```cj
-Activate
-```
-
-
-### NoActivate
-```cj
-NoActivate
-```
-
-
-### Unknow
-```cj
-Unknow
-```
-
 

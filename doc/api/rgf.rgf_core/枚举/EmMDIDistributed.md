@@ -5,6 +5,30 @@ public enum EmMDIDistributed
 ```
 多文档窗口子窗口分布类型 - 事件参数
 
+### Horizontal
+```cj
+Horizontal
+```
+
+
+### SkipDisabled
+```cj
+SkipDisabled
+```
+
+
+### Vertical
+```cj
+Vertical
+```
+
+
+### ZOrder
+```cj
+ZOrder
+```
+
+
 ### func \!=\(EmMDIDistributed\)
 ```cj
 public operator func !=(right: EmMDIDistributed): Bool
@@ -52,28 +76,4 @@ public const static func num2e(num: UInt8): EmMDIDistributed
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Horizontal
-```cj
-Horizontal
-```
-
-
-### SkipDisabled
-```cj
-SkipDisabled
-```
-
-
-### Vertical
-```cj
-Vertical
-```
-
-
-### ZOrder
-```cj
-ZOrder
-```
-
 

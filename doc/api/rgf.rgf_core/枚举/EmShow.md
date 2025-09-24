@@ -5,6 +5,36 @@ public enum EmShow
 ```
 窗口可视状态
 
+### Null
+```cj
+Null
+```
+正在还原窗口的所有者(父级)窗口。
+
+### OtherUnzoom
+```cj
+OtherUnzoom
+```
+
+
+### OtherZoom
+```cj
+OtherZoom
+```
+正在展示窗口，因为最大化窗口已还原或最小化。
+
+### ParentClosing
+```cj
+ParentClosing
+```
+窗口正被已最大化的另一个窗口覆盖。
+
+### ParentOpening
+```cj
+ParentOpening
+```
+窗口的所有者(父级)窗口正在最小化。
+
 ### func \!=\(EmShow\)
 ```cj
 public operator func !=(right: EmShow): Bool
@@ -52,34 +82,4 @@ public const static func num2e(num: UInt8): EmShow
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Null
-```cj
-Null
-```
-正在还原窗口的所有者(父级)窗口。
-
-### OtherUnzoom
-```cj
-OtherUnzoom
-```
-
-
-### OtherZoom
-```cj
-OtherZoom
-```
-正在展示窗口，因为最大化窗口已还原或最小化。
-
-### ParentClosing
-```cj
-ParentClosing
-```
-窗口正被已最大化的另一个窗口覆盖。
-
-### ParentOpening
-```cj
-ParentOpening
-```
-窗口的所有者(父级)窗口正在最小化。
 

@@ -90,6 +90,19 @@ public init(pos: Point, size: Size)
 |pos|Point||
 |size|Size||
 
+### func init\(Point,Point\)
+```cj
+public init(pos1: Point, pos2: Point)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos1|Point||
+|pos2|Point||
+
 ### func init\(FRect\)
 ```cj
 public init(rect: FRect)

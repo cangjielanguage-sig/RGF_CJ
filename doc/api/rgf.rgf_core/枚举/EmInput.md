@@ -5,6 +5,18 @@ public enum EmInput
 ```
 输入类型
 
+### InputSink
+```cj
+InputSink
+```
+
+
+### Input
+```cj
+Input
+```
+
+
 ### func \!=\(EmInput\)
 ```cj
 public operator func !=(right: EmInput): Bool
@@ -52,16 +64,4 @@ public const static func num2e(num: UInt8): EmInput
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### InputSink
-```cj
-InputSink
-```
-
-
-### Input
-```cj
-Input
-```
-
 

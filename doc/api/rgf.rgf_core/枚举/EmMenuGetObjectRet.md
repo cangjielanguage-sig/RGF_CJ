@@ -5,6 +5,18 @@ public enum EmMenuGetObjectRet
 ```
 菜单获取对象返回值
 
+### NoError
+```cj
+NoError
+```
+
+
+### NoInterface
+```cj
+NoInterface
+```
+
+
 ### func \!=\(EmMenuGetObjectRet\)
 ```cj
 public operator func !=(right: EmMenuGetObjectRet): Bool
@@ -52,16 +64,4 @@ public const static func num2e(num: UInt8): EmMenuGetObjectRet
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### NoError
-```cj
-NoError
-```
-
-
-### NoInterface
-```cj
-NoInterface
-```
-
 

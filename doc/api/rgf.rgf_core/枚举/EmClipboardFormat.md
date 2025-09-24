@@ -5,54 +5,6 @@ public enum EmClipboardFormat
 ```
 剪贴板内容类型
 
-### func \!=\(EmClipboardFormat\)
-```cj
-public operator func !=(right: EmClipboardFormat): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmClipboardFormat||
-
-### func ==\(EmClipboardFormat\)
-```cj
-public operator func ==(right: EmClipboardFormat): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmClipboardFormat||
-
-### func e2Num\(EmClipboardFormat\)
-```cj
-public const static func e2Num(tk: EmClipboardFormat): UInt16
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|tk|EmClipboardFormat||
-
-### func num2e\(UInt16\)
-```cj
-public const static func num2e(num: UInt16): EmClipboardFormat
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|num|UInt16||
-
 ### Bitmap
 ```cj
 Bitmap
@@ -214,4 +166,52 @@ Unknow
 Wave
 ```
 
+
+### func \!=\(EmClipboardFormat\)
+```cj
+public operator func !=(right: EmClipboardFormat): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmClipboardFormat||
+
+### func ==\(EmClipboardFormat\)
+```cj
+public operator func ==(right: EmClipboardFormat): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmClipboardFormat||
+
+### func e2Num\(EmClipboardFormat\)
+```cj
+public const static func e2Num(tk: EmClipboardFormat): UInt16
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|tk|EmClipboardFormat||
+
+### func num2e\(UInt16\)
+```cj
+public const static func num2e(num: UInt16): EmClipboardFormat
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|num|UInt16||
 

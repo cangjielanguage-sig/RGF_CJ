@@ -5,54 +5,6 @@ public enum EmSysCommand
 ```
 系统命令
 
-### func \!=\(EmSysCommand\)
-```cj
-public operator func !=(right: EmSysCommand): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmSysCommand||
-
-### func ==\(EmSysCommand\)
-```cj
-public operator func ==(right: EmSysCommand): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmSysCommand||
-
-### func e2Num\(EmSysCommand\)
-```cj
-public const static func e2Num(tk: EmSysCommand): UInt16
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|tk|EmSysCommand||
-
-### func num2e\(UInt16\)
-```cj
-public const static func num2e(num: UInt16): EmSysCommand
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|num|UInt16||
-
 ### Arrange
 ```cj
 Arrange
@@ -178,4 +130,52 @@ Unknow
 VScroll
 ```
 
+
+### func \!=\(EmSysCommand\)
+```cj
+public operator func !=(right: EmSysCommand): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmSysCommand||
+
+### func ==\(EmSysCommand\)
+```cj
+public operator func ==(right: EmSysCommand): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmSysCommand||
+
+### func e2Num\(EmSysCommand\)
+```cj
+public const static func e2Num(tk: EmSysCommand): UInt16
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|tk|EmSysCommand||
+
+### func num2e\(UInt16\)
+```cj
+public const static func num2e(num: UInt16): EmSysCommand
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|num|UInt16||
 

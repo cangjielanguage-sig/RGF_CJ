@@ -5,6 +5,24 @@ public enum EmHotKeyId
 ```
 热键触发标识
 
+### SnapDesktop
+```cj
+SnapDesktop
+```
+
+
+### SnapWindow
+```cj
+SnapWindow
+```
+
+
+### Unknow
+```cj
+Unknow
+```
+
+
 ### func \!=\(EmHotKeyId\)
 ```cj
 public operator func !=(right: EmHotKeyId): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: Int8): EmHotKeyId
 |名称|类型|描述|
 |---|---|---|
 |num|Int8||
-
-### SnapDesktop
-```cj
-SnapDesktop
-```
-
-
-### SnapWindow
-```cj
-SnapWindow
-```
-
-
-### Unknow
-```cj
-Unknow
-```
-
 

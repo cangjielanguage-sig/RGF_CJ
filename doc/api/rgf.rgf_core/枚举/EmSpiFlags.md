@@ -5,54 +5,6 @@ public enum EmSpiFlags
 ```
 系统范围参数标识
 
-### func \!=\(EmSpiFlags\)
-```cj
-public operator func !=(right: EmSpiFlags): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmSpiFlags||
-
-### func ==\(EmSpiFlags\)
-```cj
-public operator func ==(right: EmSpiFlags): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmSpiFlags||
-
-### func e2Num\(EmSpiFlags\)
-```cj
-public const static func e2Num(tk: EmSpiFlags): UInt16
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|tk|EmSpiFlags||
-
-### func num2e\(UInt16\)
-```cj
-public const static func num2e(num: UInt16): EmSpiFlags
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|num|UInt16||
-
 ### GetAccessTimeout
 ```cj
 GetAccessTimeout
@@ -1498,4 +1450,52 @@ SetWorkArea
 Unknow
 ```
 
+
+### func \!=\(EmSpiFlags\)
+```cj
+public operator func !=(right: EmSpiFlags): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmSpiFlags||
+
+### func ==\(EmSpiFlags\)
+```cj
+public operator func ==(right: EmSpiFlags): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmSpiFlags||
+
+### func e2Num\(EmSpiFlags\)
+```cj
+public const static func e2Num(tk: EmSpiFlags): UInt16
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|tk|EmSpiFlags||
+
+### func num2e\(UInt16\)
+```cj
+public const static func num2e(num: UInt16): EmSpiFlags
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|num|UInt16||
 

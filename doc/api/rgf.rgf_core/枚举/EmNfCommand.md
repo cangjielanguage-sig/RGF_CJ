@@ -5,6 +5,24 @@ public enum EmNfCommand
 ```
 通知类型
 
+### Query
+```cj
+Query
+```
+
+
+### ReQuery
+```cj
+ReQuery
+```
+
+
+### Unknow
+```cj
+Unknow
+```
+
+
 ### func \!=\(EmNfCommand\)
 ```cj
 public operator func !=(right: EmNfCommand): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: UInt8): EmNfCommand
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Query
-```cj
-Query
-```
-
-
-### ReQuery
-```cj
-ReQuery
-```
-
-
-### Unknow
-```cj
-Unknow
-```
-
 
