@@ -1,3 +1,7 @@
+# [2.7.1]
+
++ 新增 Rect、FRect 点位构造器
+
 # [2.7.0]
 
 + **DLL 新增 rApiAudioInitialize API**

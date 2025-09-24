@@ -5,54 +5,6 @@ public enum EmHitTest
 ```
 命中类型
 
-### func \!=\(EmHitTest\)
-```cj
-public operator func !=(right: EmHitTest): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmHitTest||
-
-### func ==\(EmHitTest\)
-```cj
-public operator func ==(right: EmHitTest): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmHitTest||
-
-### func e2Num\(EmHitTest\)
-```cj
-public const static func e2Num(tk: EmHitTest): Int8
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|tk|EmHitTest||
-
-### func num2e\(Int8\)
-```cj
-public const static func num2e(num: Int8): EmHitTest
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|num|Int8||
-
 ### Border
 ```cj
 Border
@@ -190,4 +142,52 @@ Transparent
 VScroll
 ```
 在垂直滚动条中
+
+### func \!=\(EmHitTest\)
+```cj
+public operator func !=(right: EmHitTest): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmHitTest||
+
+### func ==\(EmHitTest\)
+```cj
+public operator func ==(right: EmHitTest): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmHitTest||
+
+### func e2Num\(EmHitTest\)
+```cj
+public const static func e2Num(tk: EmHitTest): Int8
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|tk|EmHitTest||
+
+### func num2e\(Int8\)
+```cj
+public const static func num2e(num: Int8): EmHitTest
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|num|Int8||
 

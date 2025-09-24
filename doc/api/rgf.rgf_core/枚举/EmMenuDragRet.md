@@ -5,6 +5,18 @@ public enum EmMenuDragRet
 ```
 菜单拖动返回值
 
+### Continue
+```cj
+Continue
+```
+
+
+### End
+```cj
+End
+```
+
+
 ### func \!=\(EmMenuDragRet\)
 ```cj
 public operator func !=(right: EmMenuDragRet): Bool
@@ -52,16 +64,4 @@ public const static func num2e(num: UInt8): EmMenuDragRet
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Continue
-```cj
-Continue
-```
-
-
-### End
-```cj
-End
-```
-
 

@@ -5,6 +5,30 @@ public enum EmMouseActivate
 ```
 鼠标激活类型
 
+### ActivateAndEat
+```cj
+ActivateAndEat
+```
+激活窗口，并丢弃鼠标消息。
+
+### Activate
+```cj
+Activate
+```
+激活窗口，并且不丢弃鼠标消息。
+
+### NoActivateAndEat
+```cj
+NoActivateAndEat
+```
+不激活窗口，但丢弃鼠标消息。
+
+### NoActivate
+```cj
+NoActivate
+```
+不激活窗口，并且不丢弃鼠标消息。
+
 ### func \!=\(EmMouseActivate\)
 ```cj
 public operator func !=(right: EmMouseActivate): Bool
@@ -52,28 +76,4 @@ public const static func num2e(num: UInt8): EmMouseActivate
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### ActivateAndEat
-```cj
-ActivateAndEat
-```
-激活窗口，并丢弃鼠标消息。
-
-### Activate
-```cj
-Activate
-```
-激活窗口，并且不丢弃鼠标消息。
-
-### NoActivateAndEat
-```cj
-NoActivateAndEat
-```
-不激活窗口，但丢弃鼠标消息。
-
-### NoActivate
-```cj
-NoActivate
-```
-不激活窗口，并且不丢弃鼠标消息。
 

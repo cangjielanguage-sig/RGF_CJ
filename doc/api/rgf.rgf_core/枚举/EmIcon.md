@@ -5,6 +5,24 @@ public enum EmIcon
 ```
 图标类型
 
+### Big
+```cj
+Big
+```
+
+
+### Small2
+```cj
+Small2
+```
+
+
+### Small
+```cj
+Small
+```
+
+
 ### func \!=\(EmIcon\)
 ```cj
 public operator func !=(right: EmIcon): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: UInt8): EmIcon
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Big
-```cj
-Big
-```
-
-
-### Small2
-```cj
-Small2
-```
-
-
-### Small
-```cj
-Small
-```
-
 

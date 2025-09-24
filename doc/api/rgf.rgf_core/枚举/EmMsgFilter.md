@@ -5,6 +5,36 @@ public enum EmMsgFilter
 ```
 消息过滤类型
 
+### DialogBox
+```cj
+DialogBox
+```
+
+
+### Menu
+```cj
+Menu
+```
+
+
+### MessageBox
+```cj
+MessageBox
+```
+
+
+### NextWindow
+```cj
+NextWindow
+```
+
+
+### ScrollBar
+```cj
+ScrollBar
+```
+
+
 ### func \!=\(EmMsgFilter\)
 ```cj
 public operator func !=(right: EmMsgFilter): Bool
@@ -52,34 +82,4 @@ public const static func num2e(num: UInt8): EmMsgFilter
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### DialogBox
-```cj
-DialogBox
-```
-
-
-### Menu
-```cj
-Menu
-```
-
-
-### MessageBox
-```cj
-MessageBox
-```
-
-
-### NextWindow
-```cj
-NextWindow
-```
-
-
-### ScrollBar
-```cj
-ScrollBar
-```
-
 

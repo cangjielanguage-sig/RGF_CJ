@@ -5,6 +5,30 @@ public enum EmMenuCharRet
 ```
 菜单字符处理结果
 
+### Close
+```cj
+Close
+```
+
+
+### Execute
+```cj
+Execute
+```
+
+
+### Ignore
+```cj
+Ignore
+```
+
+
+### Select
+```cj
+Select
+```
+
+
 ### func \!=\(EmMenuCharRet\)
 ```cj
 public operator func !=(right: EmMenuCharRet): Bool
@@ -52,28 +76,4 @@ public const static func num2e(num: UInt8): EmMenuCharRet
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Close
-```cj
-Close
-```
-
-
-### Execute
-```cj
-Execute
-```
-
-
-### Ignore
-```cj
-Ignore
-```
-
-
-### Select
-```cj
-Select
-```
-
 

@@ -5,54 +5,6 @@ public enum EmKey
 ```
 键盘按下键类型
 
-### func \!=\(EmKey\)
-```cj
-public operator func !=(right: EmKey): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmKey||
-
-### func ==\(EmKey\)
-```cj
-public operator func ==(right: EmKey): Bool
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|right|EmKey||
-
-### func e2Num\(EmKey\)
-```cj
-public const static func e2Num(tk: EmKey): UInt8
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|tk|EmKey||
-
-### func num2e\(UInt8\)
-```cj
-public const static func num2e(num: UInt8): EmKey
-```
-
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|num|UInt8||
-
 ### Accept
 ```cj
 Accept
@@ -1198,4 +1150,52 @@ XButton2
 Zoom
 ```
 
+
+### func \!=\(EmKey\)
+```cj
+public operator func !=(right: EmKey): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmKey||
+
+### func ==\(EmKey\)
+```cj
+public operator func ==(right: EmKey): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|right|EmKey||
+
+### func e2Num\(EmKey\)
+```cj
+public const static func e2Num(tk: EmKey): UInt8
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|tk|EmKey||
+
+### func num2e\(UInt8\)
+```cj
+public const static func num2e(num: UInt8): EmKey
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|num|UInt8||
 

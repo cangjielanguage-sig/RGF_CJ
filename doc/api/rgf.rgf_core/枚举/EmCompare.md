@@ -5,6 +5,24 @@ public enum EmCompare
 ```
 比较
 
+### Equal
+```cj
+Equal
+```
+
+
+### Greater
+```cj
+Greater
+```
+
+
+### Less
+```cj
+Less
+```
+
+
 ### func \!=\(EmCompare\)
 ```cj
 public operator func !=(right: EmCompare): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: Int8): EmCompare
 |名称|类型|描述|
 |---|---|---|
 |num|Int8||
-
-### Equal
-```cj
-Equal
-```
-
-
-### Greater
-```cj
-Greater
-```
-
-
-### Less
-```cj
-Less
-```
-
 

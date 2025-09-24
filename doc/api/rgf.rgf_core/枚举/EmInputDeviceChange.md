@@ -5,6 +5,24 @@ public enum EmInputDeviceChange
 ```
 输入设备变更类型
 
+### Arrival
+```cj
+Arrival
+```
+
+
+### Removal
+```cj
+Removal
+```
+
+
+### Unknow
+```cj
+Unknow
+```
+
+
 ### func \!=\(EmInputDeviceChange\)
 ```cj
 public operator func !=(right: EmInputDeviceChange): Bool
@@ -52,22 +70,4 @@ public const static func num2e(num: UInt8): EmInputDeviceChange
 |名称|类型|描述|
 |---|---|---|
 |num|UInt8||
-
-### Arrival
-```cj
-Arrival
-```
-
-
-### Removal
-```cj
-Removal
-```
-
-
-### Unknow
-```cj
-Unknow
-```
-
 
