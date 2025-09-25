@@ -59,13 +59,29 @@ public open class Path <: SfcSubObjBase{
         return unsafe{ rApiPathClassBeginFigure(objPtr,sx,sy) }
     }
     /**
+    *  @brief 开始描绘
+    *  @param pos 浮点坐标
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @note beginFigure 和 endFigure 之间的绘制被视为一个路径主体
+    */
+    public func beginFigure (pos:FPoint):Bool{ beginFigure(pos.x,pos.y) }
+    /**
+    *  @brief 开始描绘
+    *  @param pos 坐标
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @note beginFigure 和 endFigure 之间的绘制被视为一个路径主体
+    */
+    public func beginFigure (pos:Point):Bool{ beginFigure(Float32(pos.x),Float32(pos.y)) }
+    /**
     *  @brief 添加贝塞尔曲线
-    *  @param cx1 x坐标
-    *  @param cy1 y坐标
-    *  @param cx2 x坐标
-    *  @param cy2 y坐标
-    *  @param ex  控制点坐标
-    *  @param ey  控制点坐标
+    *  @param cx1 x控制点坐标
+    *  @param cy1 y控制点坐标
+    *  @param cx2 x控制点坐标
+    *  @param cy2 y控制点坐标
+    *  @param ex  终点坐标
+    *  @param ey  终点坐标
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
@@ -73,6 +89,24 @@ public open class Path <: SfcSubObjBase{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiPathClassAddBezier(objPtr,cx1,cy1,cx2,cy2,ex,ey) }
     }
+    /**
+    *  @brief 添加贝塞尔曲线
+    *  @param control1  控制浮点坐标
+    *  @param control2  控制浮点坐标
+    *  @param end       终浮点坐标
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func addBezier ( control1:FPoint, control2:FPoint, end:FPoint):Bool{ addBezier(control1.x,control1.y,control2.x,control2.y,end.x,end.y) }
+    /**
+    *  @brief 添加贝塞尔曲线
+    *  @param control1  控制点坐标
+    *  @param control2  控制点坐标
+    *  @param end       终点坐标
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func addBezier ( control1:Point, control2:Point, end:Point):Bool{ addBezier(Float32(control1.x),Float32(control1.y),Float32(control2.x),Float32(control2.y),Float32(end.x),Float32(end.y)) }
     /**
     *  @brief 添加直线
     *  @param cx1 x坐标
@@ -84,6 +118,20 @@ public open class Path <: SfcSubObjBase{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiPathClassAddLine(objPtr,ex,ey) }
     }
+    /**
+    *  @brief 添加直线
+    *  @param pox 浮点坐标
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func addLine (pox:FPoint):Bool{ addLine(pox.x,pox.y) }
+    /**
+    *  @brief 添加直线
+    *  @param pox 坐标
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func addLine (pox:Point):Bool{ addLine(Float32(pox.x),Float32(pox.y)) }
     /**
     *  @brief 结束描绘
     *  @param figureEnd 结束类型
