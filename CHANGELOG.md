@@ -1,4 +1,12 @@
+# [2.7.5]
+
+## Bugfix
+
++ **DLL 修复 获取矩阵的无效问题**
+
 # [2.7.4]
+
+## Feature
 
 + 新增 Matrix(Matrix)、Matrix(Matrix3X3) 的 初始化形式
 + 新增 Matrix.copy() 方法，简化操作
@@ -6,18 +14,26 @@
 
 # [2.7.3]
 
+## Feature
+
 + 新增 drawText() 的重载形式，简化传参
 + 为文本渲染部分增加简化方法
 
 # [2.7.2]
 
+## Feature
+
 + 新增 Path 的绘制重载方法
 
 # [2.7.1]
 
+## Feature
+
 + 新增 Rect、FRect 点位构造器
 
 # [2.7.0]
+
+## Feature
 
 + **DLL 新增 rApiAudioInitialize API**
 + **DLL 新增 rApiAudioShutdown API**
