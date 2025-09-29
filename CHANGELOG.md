@@ -2,6 +2,7 @@
 
 + 新增 Matrix(Matrix)、Matrix(Matrix3X3) 的 初始化形式
 + 新增 Matrix.copy() 方法，简化操作
++ 新增矩阵运算方面的简化方法
 
 # [2.7.3]
 

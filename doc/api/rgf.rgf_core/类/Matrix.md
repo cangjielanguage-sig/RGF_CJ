@@ -147,6 +147,42 @@ public func rotation(angle: Float32, centerX: Float32, centerY: Float32, ord!: M
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func rotation\(Float32,FPoint,MatrixOrder\)
+```cj
+public func rotation(angle: Float32, center: FPoint, ord!: MatrixOrder = MatrixOrder.Append): Unit
+```
+旋转
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|angle|Float32|角度|
+|center|FPoint|中心点浮点坐标|
+|ord|MatrixOrder|顺序|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func rotation\(Float32,Point,MatrixOrder\)
+```cj
+public func rotation(angle: Float32, center: Point, ord!: MatrixOrder = MatrixOrder.Append): Unit
+```
+旋转
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|angle|Float32|角度|
+|center|Point|中心点坐标|
+|ord|MatrixOrder|顺序|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func scale\(Float32,Float32,MatrixOrder\)
 ```cj
 public func scale(scaleX: Float32, scaleY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
@@ -221,6 +257,46 @@ public func transformPoint(x: Float32, y: Float32): FPoint
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func transformPoint\(FPoint\)
+```cj
+public func transformPoint(pos: FPoint): FPoint
+```
+使用此矩阵转换指定的点并返回结果
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos|FPoint|源浮点坐标|
+
+返回: 
+
+- 浮点坐标值
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func transformPoint\(Point\)
+```cj
+public func transformPoint(pos: Point): FPoint
+```
+使用此矩阵转换指定的点并返回结果
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pos|Point|源坐标|
+
+返回: 
+
+- 浮点坐标值
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func translation\(Float32,Float32,MatrixOrder\)
 ```cj
 public func translation(offsetX: Float32, offsetY: Float32, ord!: MatrixOrder = MatrixOrder.Append): Unit
@@ -233,6 +309,40 @@ public func translation(offsetX: Float32, offsetY: Float32, ord!: MatrixOrder = 
 |---|---|---|
 |offsetX|Float32|X轴偏移量|
 |offsetY|Float32|Y轴偏移量|
+|ord|MatrixOrder|顺序|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func translation\(FPoint,MatrixOrder\)
+```cj
+public func translation(offset: FPoint, ord!: MatrixOrder = MatrixOrder.Append): Unit
+```
+平移
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|offset|FPoint|浮点偏移量|
+|ord|MatrixOrder|顺序|
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func translation\(Point,MatrixOrder\)
+```cj
+public func translation(offset: Point, ord!: MatrixOrder = MatrixOrder.Append): Unit
+```
+平移
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|offset|Point|偏移量|
 |ord|MatrixOrder|顺序|
 
 异常: 

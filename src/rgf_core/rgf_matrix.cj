@@ -104,6 +104,26 @@ public open class Matrix <: SfcSubObjBase{
         unsafe{ rApiMtxClassRotation(objPtr,angle,centerX,centerY,MatrixOrder.e2Num(ord)) }
     }
     /**
+    *  @brief 旋转
+    *  @param angle 角度
+    *  @param center 中心点浮点坐标
+    *  @param ord 顺序
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func rotation (angle:Float32, center:FPoint, ord!:MatrixOrder = MatrixOrder.Append):Unit{
+        rotation(angle,center.x,center.y,ord:ord)
+    }
+    /**
+    *  @brief 旋转
+    *  @param angle 角度
+    *  @param center 中心点坐标
+    *  @param ord 顺序
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func rotation (angle:Float32, center:Point, ord!:MatrixOrder = MatrixOrder.Append):Unit{
+        rotation(angle,Float32(center.x),Float32(center.y),ord:ord)
+    }
+    /**
     *  @brief 缩放
     *  @param scaleX X轴缩放值
     *  @param scaleY Y轴缩放值
@@ -126,6 +146,24 @@ public open class Matrix <: SfcSubObjBase{
         unsafe{ rApiMtxClassTranslation(objPtr,offsetX,offsetY,MatrixOrder.e2Num(ord)) }
     }
     /**
+    *  @brief 平移
+    *  @param offset 浮点偏移量
+    *  @param ord 顺序
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func translation (offset:FPoint, ord!:MatrixOrder = MatrixOrder.Append):Unit{
+        translation(offset.x,offset.y,ord:ord)
+    }
+    /**
+    *  @brief 平移
+    *  @param offset 偏移量
+    *  @param ord 顺序
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func translation (offset:Point, ord!:MatrixOrder = MatrixOrder.Append):Unit{
+        translation(Float32(offset.x),Float32(offset.y),ord:ord)
+    }
+    /**
     *  @brief 斜切
     *  @param shearX X轴的扭曲角度
     *  @param shearY Y轴倾斜角度
@@ -146,6 +184,24 @@ public open class Matrix <: SfcSubObjBase{
     public func transformPoint (x:Float32, y:Float32):FPoint{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMtxClassTransformPoint(objPtr,x,y) }.toClass()
+    }
+    /**
+    *  @brief 使用此矩阵转换指定的点并返回结果
+    *  @param pos 源浮点坐标
+    *  @return 浮点坐标值
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func transformPoint (pos:FPoint):FPoint{
+        transformPoint(pos.x,pos.y)
+    }
+    /**
+    *  @brief 使用此矩阵转换指定的点并返回结果
+    *  @param pos 源坐标
+    *  @return 浮点坐标值
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func transformPoint (pos:Point):FPoint{
+        transformPoint(Float32(pos.x),Float32(pos.y))
     }
     /**
     *  @brief 将两个矩阵相乘，并将结果存储在此矩阵中
