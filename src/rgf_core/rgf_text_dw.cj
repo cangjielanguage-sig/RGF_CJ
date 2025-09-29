@@ -430,6 +430,10 @@ public class TextMetrics{
             lineCount:this.lineCount
         )
     }
+
+    public prop rect:FRect{
+        get(){ FRect(left,top,left + width,top + height) }
+    }
 }
 @C
 internal struct ClusterMetrics_{
@@ -640,6 +644,10 @@ public class OverhangMetrics{
             bottom:this.bottom
         )
     }
+
+    public prop rect:FRect{
+        get(){ FRect(left,top,right,bottom) }
+    }
 }
 @C
 internal struct TextRange_{
@@ -771,6 +779,10 @@ public class HitTestMetrics{
             isText:this.isText,
             isTrimmed:this.isTrimmed
         )
+    }
+
+    public prop rect:FRect{
+        get(){ FRect(left,top,left + width,top + height) }
     }
 }
 @C
