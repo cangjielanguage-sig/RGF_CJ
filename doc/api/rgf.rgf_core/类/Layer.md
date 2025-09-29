@@ -409,6 +409,36 @@ public override func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLa
 |originX|Float32||
 |originY|Float32||
 
+### func drawTexts\(TextCore,Brush,TextLayout,FPoint\)
+```cj
+public override func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: FPoint): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pTcore|TextCore||
+|pBrush|Brush||
+|pDwTxtLy|TextLayout||
+|origin|FPoint||
+
+### func drawTexts\(TextCore,Brush,TextLayout,Point\)
+```cj
+public override func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: Point): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pTcore|TextCore||
+|pBrush|Brush||
+|pDwTxtLy|TextLayout||
+|origin|Point||
+
 ### func endDraw\(\)
 ```cj
 public override func endDraw(): Bool

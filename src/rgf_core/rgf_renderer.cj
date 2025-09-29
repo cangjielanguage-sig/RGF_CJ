@@ -439,6 +439,12 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             ) 
         }
     }
+    public func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:FPoint):Bool{
+        drawTexts(pTcore,pBrush,pDwTxtLy,originX:origin.x,originY:origin.y)
+    }
+    public func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:Point):Bool{
+        drawTexts(pTcore,pBrush,pDwTxtLy,originX:Float32(origin.x),originY:Float32(origin.y))
+    }
 
 
 

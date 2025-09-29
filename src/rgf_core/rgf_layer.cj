@@ -456,6 +456,12 @@ public open class Layer <: Image & IDraw{
             ) 
         }
     }
+    public override func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:FPoint):Bool{
+        drawTexts(pTcore,pBrush,pDwTxtLy,originX:origin.x,originY:origin.y)
+    }
+    public override func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:Point):Bool{
+        drawTexts(pTcore,pBrush,pDwTxtLy,originX:Float32(origin.x),originY:Float32(origin.y))
+    }
     public override func setTransform(transform:Matrix):Unit{
         if(!isValid() || !transform.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiDttClassSetTransform(objPtr,transform.objPtr) }

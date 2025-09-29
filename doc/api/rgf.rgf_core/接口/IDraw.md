@@ -663,6 +663,52 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: 
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func drawTexts\(TextCore,Brush,TextLayout,FPoint\)
+```cj
+func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: FPoint): Bool
+```
+绘制文本
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pTcore|TextCore|文本核心|
+|pBrush|Brush|画刷|
+|pDwTxtLy|TextLayout|文本布局|
+|origin|FPoint|横纵浮点偏移量|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func drawTexts\(TextCore,Brush,TextLayout,Point\)
+```cj
+func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: Point): Bool
+```
+绘制文本
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pTcore|TextCore|文本核心|
+|pBrush|Brush|画刷|
+|pDwTxtLy|TextLayout|文本布局|
+|origin|Point|横纵偏移量|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func draw\(\(\)\->Unit\)
 ```cj
 func draw(callback:() -> Unit): Bool
