@@ -628,6 +628,26 @@ public interface IDraw{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,originX!:Float32,originY!:Float32):Bool;
+    /**
+    *  @brief 绘制文本
+    *  @param pTcore    文本核心
+    *  @param pBrush    画刷
+    *  @param pDwTxtLy  文本布局
+    *  @param origin    横纵浮点偏移量
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:FPoint):Bool;
+    /**
+    *  @brief 绘制文本
+    *  @param pTcore    文本核心
+    *  @param pBrush    画刷
+    *  @param pDwTxtLy  文本布局
+    *  @param origin    横纵偏移量
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:Point):Bool;
     
     
     
