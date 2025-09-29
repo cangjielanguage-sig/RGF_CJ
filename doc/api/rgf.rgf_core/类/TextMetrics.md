@@ -25,6 +25,12 @@ public init(left!: Float32 = 0.0, top!: Float32 = 0.0, width!: Float32 = 0.0, wi
 |maxBidiReorderingDepth|UInt32||
 |lineCount|UInt32||
 
+### prop rect: FRect
+```cj
+public prop rect: FRect
+```
+
+
 ### let height
 ```cj
 public let height: Float32

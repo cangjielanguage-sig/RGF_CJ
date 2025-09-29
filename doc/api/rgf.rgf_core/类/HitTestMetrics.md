@@ -25,6 +25,12 @@ public init(textPosition!: UInt32 = 0, length!: UInt32 = 0, left!: Float32 = 0.0
 |isText|Int32||
 |isTrimmed|Int32||
 
+### prop rect: FRect
+```cj
+public prop rect: FRect
+```
+
+
 ### let bidiLevel
 ```cj
 public let bidiLevel: UInt32

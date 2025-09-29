@@ -20,6 +20,12 @@ public init(left!: Float32 = 0.0, top!: Float32 = 0.0, right!: Float32 = 0.0, bo
 |right|Float32||
 |bottom|Float32||
 
+### prop rect: FRect
+```cj
+public prop rect: FRect
+```
+
+
 ### let bottom
 ```cj
 public let bottom: Float32
