@@ -7,6 +7,20 @@ public open class Matrix <: SfcSubObjBase
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备无关资源</p>
 
+### func copy\(\)
+```cj
+public func copy(): Matrix
+```
+深拷贝
+
+返回: 
+
+- 矩阵
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func getMatrix\(\)
 ```cj
 public func getMatrix(): Matrix3X3
@@ -47,6 +61,30 @@ public init(m11!: Float32 = 1.0, m12!: Float32 = 0.0, m21!: Float32 = 0.0, m22!:
 |m22|Float32|2行2列值|
 |dx|Float32|3行1列值|
 |dy|Float32|3行2列值|
+
+### func init\(Matrix\)
+```cj
+public init(matrix: Matrix)
+```
+创建变换矩阵
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|matrix|Matrix|源矩阵|
+
+### func init\(Matrix3X3\)
+```cj
+public init(matrix: Matrix3X3)
+```
+创建变换矩阵
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|matrix|Matrix3X3|源矩阵|
 
 ### func invert\(\)
 ```cj

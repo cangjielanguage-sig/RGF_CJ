@@ -1,3 +1,8 @@
+# [2.7.4]
+
++ 新增 Matrix(Matrix)、Matrix(Matrix3X3) 的 初始化形式
++ 新增 Matrix.copy() 方法，简化操作
+
 # [2.7.3]
 
 + 新增 drawText() 的重载形式，简化传参

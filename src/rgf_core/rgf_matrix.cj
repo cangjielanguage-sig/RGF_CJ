@@ -38,6 +38,23 @@ public open class Matrix <: SfcSubObjBase{
     public init(m11!:Float32 = 1.0, m12!:Float32 = 0.0, m21!:Float32 = 0.0, m22!:Float32 = 1.0, dx!:Float32 = 0.0, dy!:Float32 = 0.0){
         super(unsafe{ rApiMtxClassCreateMatrix(m11,m12,m21,m22,dx,dy) },SfcSubObjType.Matrix)
     }
+    /** 
+    *  @brief 创建变换矩阵
+    *  @param matrix 源矩阵
+    */
+    public init(matrix:Matrix){
+        super(CPointer<Unit>(),SfcSubObjType.Matrix)
+        let tmp = matrix.getMatrix()
+        objPtr = unsafe{ rApiMtxClassCreateMatrix(tmp.m11,tmp.m12,tmp.m21,tmp.m22,tmp.m31,tmp.m32) }
+    }
+    /** 
+    *  @brief 创建变换矩阵
+    *  @param matrix 源矩阵
+    */
+    public init(matrix:Matrix3X3){
+        super(unsafe{ rApiMtxClassCreateMatrix(matrix.m11,matrix.m12,matrix.m21,matrix.m22,matrix.m31,matrix.m32) },SfcSubObjType.Matrix)
+    }
+
     
     /**
     *  @brief 设置为单位矩阵
@@ -148,5 +165,14 @@ public open class Matrix <: SfcSubObjBase{
     public func getMatrix ():Matrix3X3{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMtxClassGetMatrix(objPtr) }.toClass()
+    }
+    /**
+    *  @brief 深拷贝
+    *  @return 矩阵
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func copy ():Matrix{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return Matrix(this)
     }
 }
