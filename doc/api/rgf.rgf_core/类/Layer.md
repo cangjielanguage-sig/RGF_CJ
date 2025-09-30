@@ -955,3 +955,15 @@ public override open func toString(): String
 
 - 格式化文本对象本方法将内部内容转换为格式化字符串
 
+### prop antialias: Antialias
+```cj
+public mut prop antialias: Antialias
+```
+
+
+### prop transform: Matrix
+```cj
+public mut prop transform: Matrix
+```
+
+

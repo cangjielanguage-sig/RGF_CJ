@@ -1469,3 +1469,15 @@ func setTransform(transform: Matrix): Unit
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### prop antialias: Antialias
+```cj
+mut prop antialias: Antialias
+```
+抗锯齿模式属性
+
+### prop transform: Matrix
+```cj
+mut prop transform: Matrix
+```
+矩阵属性
+

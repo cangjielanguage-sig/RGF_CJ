@@ -470,6 +470,16 @@ public open class Layer <: Image & IDraw{
         if(!isValid() || !transform.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiDttClassGetTransform(objPtr,transform.objPtr) }
     }
+    public mut prop transform:Matrix{
+        get(){
+            let tmp = Matrix()
+            getTransform(tmp)
+            return tmp
+        }
+        set(v){
+            setTransform(v)
+        }
+    }
     public override func setAntialias(antialias:Antialias):Unit{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         unsafe{ rApiDttClassSetAntialiasMode(objPtr,UInt32(Antialias.e2Num(antialias))) }
@@ -477,6 +487,14 @@ public open class Layer <: Image & IDraw{
     public override func getAntialias():Antialias{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return Antialias.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
+    }
+    public mut prop antialias:Antialias{
+        get(){
+            getAntialias()
+        }
+        set(v){
+            setAntialias(v)
+        }
     }
     public override func setClip (x:Float32, y:Float32, width:Float32, height:Float32):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
