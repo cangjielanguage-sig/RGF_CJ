@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.7.6-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.7.7-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.0.1 LTS-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -18,13 +18,19 @@
 
 ### 教程与案例
 
+####  教程、资料
+
 RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
 
 本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
 
-GUI控件可见仓库：[链接 RGF_UI](https://gitcode.com/raozj/RGF_UI)
+#### 代码、案例
 
-更多案例代码与课程代码详见：[链接 RGF_CJ_Example](https://gitcode.com/raozj/RGF_CJ_Example)
+GUI控件的实现可参考此仓库代码：[链接](https://gitcode.com/raozj/RGF_UI)
+
+课程代码与更多案例代码详见：[链接](https://gitcode.com/raozj/RGF_CJ_Example)
+
+其它RGF项目详见合集：[链接](https://ai.gitcode.com/collections/1972846660882321410)
 
 ### 项目特性
 

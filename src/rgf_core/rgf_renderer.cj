@@ -469,6 +469,20 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         unsafe{ rApiDttClassGetTransform(objPtr,transform.objPtr) }
     }
     /**
+    *  @brief 矩阵属性
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public mut prop transform:Matrix{
+        get(){
+            let tmp = Matrix()
+            getTransform(tmp)
+            return tmp
+        }
+        set(v){
+            setTransform(v)
+        }
+    }
+    /**
     *  @brief 设置抗锯齿模式
     *  @param antialias 抗锯齿模式
     *  @exception 若请求时底层对象未创建，则抛出异常
@@ -485,6 +499,18 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
     public func getAntialias():Antialias{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return Antialias.num2e( UInt8(unsafe{ rApiDttClassGetAntialiasMode(objPtr) }) )
+    }
+    /**
+    *  @brief 抗锯齿模式属性
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public mut prop antialias:Antialias{
+        get(){
+            getAntialias()
+        }
+        set(v){
+            setAntialias(v)
+        }
     }
     public func setClip (x:Float32, y:Float32, width:Float32, height:Float32):Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }

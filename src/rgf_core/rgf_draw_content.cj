@@ -663,6 +663,11 @@ public interface IDraw{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func getTransform(transform:Matrix):Unit;
+    /**
+    *  @brief 矩阵属性
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    mut prop transform:Matrix;
     
     
     
@@ -678,6 +683,11 @@ public interface IDraw{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     func getAntialias():Antialias;
+    /**
+    *  @brief 抗锯齿模式属性
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    mut prop antialias:Antialias;
 
 
 
