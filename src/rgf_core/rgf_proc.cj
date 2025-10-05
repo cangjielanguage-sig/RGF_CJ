@@ -1491,7 +1491,7 @@ public open class EvDeleteItem <: EvCore{
 }
 /** @brief 键盘按下键类型 */
 public enum EmKey {
-    | Unknow
+    | Unknow(UInt8)
     | LButton
     | RButton
     | Cancel
@@ -1684,7 +1684,7 @@ public enum EmKey {
     | OemClear
     public const static func e2Num(tk:EmKey):UInt8{
         return match (tk) {
-            case Unknow => 0x00
+            case Unknow(val) => val
             case LButton => 0x01
             case RButton => 0x02
             case Cancel => 0x03
@@ -2069,7 +2069,7 @@ public enum EmKey {
             case 0xFC => Noname
             case 0xFD => Pa1
             case 0xFE => OemClear
-            case _ => Unknow
+            case val:UInt8 => Unknow(val)
         }
     }
     public operator func ==(right:EmKey):Bool{
