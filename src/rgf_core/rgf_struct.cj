@@ -185,10 +185,28 @@ public class Rect <: IRect<LONG> & ToString{
         }
     }
     public init(rect:FRect){
-        _left = Int32(rect.left)
-        _top = Int32(rect.top)
-        _right = Int32(rect.right)
-        _bottom = Int32(rect.bottom)
+        _left = Int32(rect._left)
+        _top = Int32(rect._top)
+        _right = Int32(rect._right)
+        _bottom = Int32(rect._bottom)
+    }
+    public init(rect:FRect,border:Float32){
+        _left = Int32(rect._left - border)
+        _top = Int32(rect._top - border)
+        _right = Int32(rect._right + border)
+        _bottom = Int32(rect._bottom + border)
+    }
+    const public init(rect:Rect){
+        _left = rect._left
+        _top = rect._top
+        _right = rect._right
+        _bottom = rect._bottom
+    }
+    const public init(rect:Rect,border:Int32){
+        _left = rect._left - border
+        _top = rect._top - border
+        _right = rect._right + border
+        _bottom = rect._bottom + border
     }
     protected func toStruct():tagRECT{
         return tagRECT(_left,_top,_right,_bottom)
@@ -367,10 +385,28 @@ public class FRect <: IRect<Float32> & ToString{
         }
     }
     public init(rect:Rect){
-        _left = Float32(rect.left)
-        _top = Float32(rect.top)
-        _right = Float32(rect.right)
-        _bottom = Float32(rect.bottom)
+        _left = Float32(rect._left)
+        _top = Float32(rect._top)
+        _right = Float32(rect._right)
+        _bottom = Float32(rect._bottom)
+    }
+    public init(rect:Rect,border:Int32){
+        _left = Float32(rect._left - border)
+        _top = Float32(rect._top - border)
+        _right = Float32(rect._right + border) 
+        _bottom = Float32(rect._bottom + border)
+    }
+    const public init(rect:FRect){
+        _left = rect._left
+        _top = rect._top
+        _right = rect._right
+        _bottom = rect._bottom
+    }
+    const public init(rect:FRect,border:Float32){
+        _left = rect._left - border
+        _top = rect._top - border
+        _right = rect._right + border
+        _bottom = rect._bottom + border
     }
     protected func toStruct():RectF{
         return RectF(_left,_top,_right,_bottom)

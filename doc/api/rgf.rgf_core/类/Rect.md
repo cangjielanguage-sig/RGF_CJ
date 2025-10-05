@@ -115,6 +115,44 @@ public init(rect: FRect)
 |---|---|---|
 |rect|FRect||
 
+### func init\(FRect,Float32\)
+```cj
+public init(rect: FRect, border: Float32)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|FRect||
+|border|Float32||
+
+### func init\(Rect\)
+```cj
+public init(rect: Rect)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|Rect||
+
+### func init\(Rect,Int32\)
+```cj
+public init(rect: Rect, border: Int32)
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|Rect||
+|border|Int32||
+
 ### func toString\(\)
 ```cj
 public override func toString(): String
