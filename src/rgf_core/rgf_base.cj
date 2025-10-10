@@ -1489,6 +1489,22 @@ public enum RunMode {
     | SysThreadAndWait
     // 直接基于仓颉主线程
     | CJMainThread
+
+    internal const static func e2Num(tk:RunMode):UIntNative{
+        return match (tk) {
+            case SysThreadAndAsyn => 0
+            case SysThreadAndWait => 1
+            case CJMainThread => 2
+        }
+    }
+
+    internal const static func num2e(num:UIntNative):RunMode{
+        return match (num) {
+            case 0 => SysThreadAndAsyn
+            case 1 => SysThreadAndWait
+            case _ => CJMainThread
+        }
+    }
 }
 
 internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
@@ -1511,14 +1527,19 @@ internal func rsDestroyFunc():Unit{
 @C
 @CallingConv[STDCALL]
 internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
+    let mode = RunMode.num2e(lparam.toUIntNative())
     // 获取程序模块句柄
     let hInst:HINSTANCE = wGetModuleHandleW(LPCWSTR());
     // 消息缓存对象
     let msg:LPMSG = unsafe{ LibC.malloc<MSG>(); }
     // 初始化RGF绘制库
-    // let contextPtr:ContextPtr = rsInitialize()
+    let contextPtr:ContextPtr = if(match(mode){ case RunMode.CJMainThread => true; case _ => false }){
+        initAutomaton.contextPtr
+    }else{
+        rsInitialize()
+    }
     // 创建上下文对象
-    context = Context(initAutomaton.contextPtr,hInst)
+    context = Context(contextPtr,hInst)
     // --------------------------- 窗口相关资源创建{
     rgfCreateFunc()
     // --------------------------- }
@@ -1546,7 +1567,11 @@ internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
     // 释放上下文
     context = None
     // 释放RGF绘制库
-    // rsDestroy(contextPtr);
+    if(match(mode){ case RunMode.CJMainThread => true; case _ => false }){
+        // 主线程情况下无需手动释放，交给GC处理
+    }else{
+        rsDestroy(contextPtr);
+    }
     unsafe{ 
         // 销毁前方创建的消息资源
         LibC.free<MSG>(msg)
@@ -1585,14 +1610,14 @@ public func rsMain(
 
         if(match(mode){ case RunMode.CJMainThread => true; case _ => false }){
             // 依赖仓颉主线程，则直接在主线程上调用窗口相关逻辑
-            unsafe{ rsMainInner(CPointer<Unit>()) }
+            unsafe{ rsMainInner(ruUllToPtr(RunMode.e2Num(mode))) }
         }else{
             // 创建专属于UI的UI线程
             let uiThread:HANDLE = wCreateThread(
                 CPointer<SECURITY_ATTRIBUTES>(),
                 0,
                 rsMainInner,
-                CPointer<Unit>(),
+                ruUllToPtr(RunMode.e2Num(mode)),
                 0,
                 CPointer<UInt32>()
             )
