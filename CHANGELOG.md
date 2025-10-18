@@ -1,3 +1,10 @@
+# [2.7.10]
+
+## Feature
+
++ 独立RTimer到protected包，以供rgf_core使用
++ 在rgf_utils重新公开RTimer
+
 # [2.7.9]
 
 ## Feature

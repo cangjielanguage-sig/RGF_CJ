@@ -20,7 +20,7 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-package rgf.rgf_core
+protected package rgf.rgf_protected_timer
 import std.sync.*
 import std.time.MonoTime
 
@@ -49,7 +49,7 @@ const TIMER_LIST_DEFAULT_CAPACITY = 16 // TimerList的初始容量
 /**
 *  @brief RGF定时器
 */
-protected class RTimer <: Hashable  & Equatable<RTimer>{
+public class RTimer <: Hashable  & Equatable<RTimer>{
     private static let INSTANCE_ID = AtomicInt64(1)
     private let id = INSTANCE_ID.fetchAdd(1)
 

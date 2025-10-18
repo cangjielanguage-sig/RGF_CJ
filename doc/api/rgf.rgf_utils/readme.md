@@ -6,6 +6,7 @@
 |  名称   | 描述  |
 |  ----  | ----  |
 |[ColorUtils](./类/ColorUtils.md#class-colorutils)|色彩工具类|
+|[RTimer](./类/RTimer.md#class-rtimer)|RGF定时器|
 |[RectUtils](./类/RectUtils.md#class-rectutils)|矩形运算工具类|
 |[Safe<T> where T <: IObjLink](./类/Safe.md#class-safe-t-where-t-iobjlink)|安全接管泛型类|
 |[Tween](./类/Tween.md#class-tween)|缓动函数计算类|
