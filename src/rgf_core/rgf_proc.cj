@@ -2078,6 +2078,30 @@ public enum EmKey {
     public operator func !=(right:EmKey):Bool{
         return e2Num(this) != e2Num(right);
     }
+    /** 
+    * @brief 当前键是否按下
+    * @param async 从硬件取状态（更快）
+    * @return 状态
+    */
+    public func isDown(async!:Bool = false):Bool{
+        if(async){
+            wGetAsyncKeyState(Int32(e2Num(this)))
+        }else{
+            wGetKeyState(Int32(e2Num(this)))
+        } == -32768i16
+    }
+    /** 
+    * @brief 当前键是否锁定
+    * @param async 从硬件取状态（更快）
+    * @return 状态
+    */
+    public func isCapsLockOn(async!:Bool = false):Bool{
+        if(async){
+            wGetAsyncKeyState(Int32(e2Num(this)))
+        }else{
+            wGetKeyState(Int32(e2Num(this)))
+        } == 0x0001
+    }
 }
 /** @brief 按下键跳转到指定项 - 事件参数 */
 public open class EvVKeyToItem <: EvCore{
