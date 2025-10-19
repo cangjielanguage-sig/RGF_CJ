@@ -2088,7 +2088,7 @@ public enum EmKey {
             wGetAsyncKeyState(Int32(e2Num(this)))
         }else{
             wGetKeyState(Int32(e2Num(this)))
-        } == -32768i16
+        } == -32767i16
     }
     /** 
     * @brief 当前键是否锁定
