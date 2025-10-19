@@ -2084,11 +2084,11 @@ public enum EmKey {
     * @return 状态
     */
     public func isDown(async!:Bool = false):Bool{
-        if(async){
+        (Int32(if(async){
             wGetAsyncKeyState(Int32(e2Num(this)))
         }else{
             wGetKeyState(Int32(e2Num(this)))
-        } == -32767i16
+        }) & 0x8000) != 0
     }
     /** 
     * @brief 当前键是否锁定
@@ -2096,11 +2096,11 @@ public enum EmKey {
     * @return 状态
     */
     public func isCapsLockOn(async!:Bool = false):Bool{
-        if(async){
+        (Int32(if(async){
             wGetAsyncKeyState(Int32(e2Num(this)))
         }else{
             wGetKeyState(Int32(e2Num(this)))
-        } == 0x0001
+        }) & 0x0001) != 0
     }
 }
 /** @brief 按下键跳转到指定项 - 事件参数 */
