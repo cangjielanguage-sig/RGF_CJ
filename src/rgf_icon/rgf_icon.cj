@@ -117,7 +117,7 @@ public open class Icon <: IObjLink {
     */
     public func setWinIcon(hWnd:RgfHwnd):Bool{
         if(isValid() && match(tp){
-            case IconType.Cursor => true
+            case IconType.Icon => true
             case _=> false
         }){
             let hwnd:HWND = HWND(ruUllToPtr(hWnd))
