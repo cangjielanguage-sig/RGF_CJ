@@ -1187,6 +1187,38 @@ public const static func e2Num(tk: EmKey): UInt8
 |---|---|---|
 |tk|EmKey||
 
+### func isCapsLockOn\(Bool\)
+```cj
+public func isCapsLockOn(async!: Bool = false): Bool
+```
+当前键是否锁定
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|async|Bool|从硬件取状态（更快）|
+
+返回: 
+
+- 状态
+
+### func isDown\(Bool\)
+```cj
+public func isDown(async!: Bool = false): Bool
+```
+当前键是否按下
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|async|Bool|从硬件取状态（更快）|
+
+返回: 
+
+- 状态
+
 ### func num2e\(UInt8\)
 ```cj
 public const static func num2e(num: UInt8): EmKey
