@@ -22,7 +22,6 @@ func TestCall(): Int64 {
                 WinClassStyle.VRedraw
             )
             //2. 创建窗口
-            //2. 创建窗口
             mainWin.createWin(winClass,"test",
                 Int32.Min,Int32.Min,500,500,0,
                 WinStyleEx.e2n(WinStyleEx.Default),
@@ -37,9 +36,6 @@ func TestCall(): Int64 {
             rwUnregister(winClass)
         }
     )
-    //println("OUT")
-    //sleep(Duration.second * 5);
-    //println("END")
     return 0
 }
 

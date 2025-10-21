@@ -25,7 +25,7 @@ import rgf.win_def.*
 import rgf.rgf_protected_timer.RTimer
 import std.collection.{HashMap}
 import std.random.*
-import std.sync.{ CatchupStyle,AtomicBool }
+import std.sync.*
 
 // 全局唯一主窗口依据
 var haveMainWin:Bool = false;
@@ -1507,10 +1507,37 @@ public enum RunMode {
     }
 }
 
+// 仓颉主线程等待系统线程 - 实现方式（老）{
+    @When[cjc_version < "1.0.0"]
+    var inInner:AtomicBool = AtomicBool(false)
+    @When[cjc_version < "1.0.0"]
+    func enterInner():Bool{ inInner.compareAndSwap(false, true) }
+    @When[cjc_version < "1.0.0"]
+    func exitInner():Unit{ inInner.store(false) }
+    @When[cjc_version < "1.0.0"]
+    func waitInnerThread():Unit{ while(inInner.load()){ sleep(Duration.second) } }
+    @When[cjc_version < "1.0.0"]
+    func isInInner():Bool{ inInner.load() }
+//}
+// 仓颉主线程等待系统线程 - 实现方式（新）{
+    @When[cjc_version >= "1.0.0"]
+    var inInner:Bool = false
+    @When[cjc_version >= "1.0.0"]
+    let inInnerMtx:Mutex = Mutex()
+    @When[cjc_version >= "1.0.0"]
+    let condition:Condition = synchronized(inInnerMtx){ inInnerMtx.condition() }
+    @When[cjc_version >= "1.0.0"]
+    func enterInner():Bool{ synchronized(inInnerMtx){ if(!inInner){ inInner = true;true; }else{ false } } }
+    @When[cjc_version >= "1.0.0"]
+    func exitInner():Unit{ synchronized(inInnerMtx){ inInner = false;condition.notifyAll() } }
+    @When[cjc_version >= "1.0.0"]
+    func waitInnerThread():Unit{ synchronized(inInnerMtx){ condition.wait() } }
+    @When[cjc_version >= "1.0.0"]
+    func isInInner():Bool{ synchronized(inInnerMtx){ inInner; } }
+//}
+
 internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
 internal var rgfCallBackDestroy:Option<()->Unit> = Option<()->Unit>.None
-var inInner:AtomicBool = AtomicBool(false)
-
 /** RGF创建调用 */
 internal func rgfCreateFunc():Unit{
     rgfCallBackCreate?();
@@ -1583,7 +1610,7 @@ internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
     rgfCallBackCreate = Option<()->Unit>.None
     rgfCallBackDestroy = Option<()->Unit>.None
     // 允许再次进入
-    inInner.store(false)
+    exitInner()
     return 0
 }
 
@@ -1604,7 +1631,7 @@ public func rsMain(
     //wSetConsoleOutputCP(CP_UTF8)
 
     // 开始建立 UI 线程
-    if(inInner.compareAndSwap(false, true)){
+    if(enterInner()){
         rgfCallBackCreate = create
         rgfCallBackDestroy = destroy
 
@@ -1627,9 +1654,7 @@ public func rsMain(
                     case RunMode.SysThreadAndWait =>{=>
                         // 等待线程结束
                         // （系统线程必须阻塞主线程，否则Cangjie侧部分功能表现异常）
-                        while(inInner.load()){
-                            sleep(Duration.second)
-                        }
+                        waitInnerThread()
                         // 强制结束系统线程
                         wTerminateThread(uiThread,0);
                     }()
@@ -1702,5 +1727,5 @@ public func rsMain(
 *  @note 本函数一般用于 rsMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
 */
 public func ruFinished():Bool{
-    return inInner.load()
+    return isInInner()
 }

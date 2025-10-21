@@ -1,3 +1,10 @@
+# [2.7.12]
+
+## Feature
+
++ 调整 SysThreadAndWait 模式下的仓颉主线程等待、恢复方式
++ 调整 RTimer ，增强对仓颉编译器的兼容性
+
 # [2.7.11]
 
 ## Feature

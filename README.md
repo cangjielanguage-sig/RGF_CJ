@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.7.11-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.7.12-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.0.1 LTS-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -14,7 +14,7 @@
 
 ## 介绍
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF是一个Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架（兼应用开发框架）。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力以及常用的桌面应用开发工具，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。在Windows开发方面，RGF在子包内也提供开箱即用的Windows API，确保熟悉Win32的开发者快速上手。此外，RGF还提供一些常用功能的封装（如XAudio2），以辅助开发者实现音频等扩展功能的管理。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF是Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架（兼应用开发框架）。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力以及常用的桌面应用开发工具，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。在Windows开发方面，RGF在子包内也提供开箱即用的Windows API，确保熟悉Win32的开发者快速上手。此外，RGF还提供一些常用功能的封装（如XAudio2），以辅助开发者实现音频等扩展功能的管理。
 
 ### 教程与案例
 
@@ -54,18 +54,6 @@ GUI控件的实现可参考此仓库代码：[链接](https://gitcode.com/raozj/
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF核心渲染流程由C++侧原子操作保护，确保在系统多线程以及仓颉用户态线程下始终安全渲染。此外，锁机制带有超时保护，当出现极端意外情况时自动释放锁，避免程序长时间卡死。
 
-### 项目计划
-
- - v\*.\*.\*
-
-&nbsp;&nbsp;&nbsp;&nbsp;计划向RGF中引入特效管理，以满足开发者对图像特殊处理的需求，包括但不限于：高斯模糊等
-
- - v\*.\*.\*
-
-&nbsp;&nbsp;&nbsp;&nbsp;计划基于DirectX 12实现RGF v3.0，以满足开发者的更多使用需求
-
-*(注' 以上仅为粗略计划，详细计划后续将会逐步公开)*
-
 ## 项目架构
 
 <img alt="" src="./doc/assets/architecture.png" style="display: inline-block;" width=100%/>
@@ -95,6 +83,7 @@ GUI控件的实现可参考此仓库代码：[链接](https://gitcode.com/raozj/
  │  ├─rgf_cursor/ ------------------------------# 光标管理
  │  ├─rgf_icon/ --------------------------------# ICON图标管理
  │  ├─rgf_menu/ --------------------------------# 菜单管理
+ |  ├─rgf_protected_timer/ ---------------------# RTimer内部包
  │  ├─rgf_utils/ -------------------------------# RGF开发工具包
  │  ├─win_def/ ---------------------------------# Windows平台接口封装
  │  └─win_imm/ ---------------------------------# Windows平台输入法管理
