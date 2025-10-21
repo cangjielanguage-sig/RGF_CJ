@@ -64,3 +64,6 @@ public func wGetCurrentThread ():HANDLE{ unsafe{ GetCurrentThread() } }
 @CallingConv[STDCALL]
 foreign func GetCurrentThreadId ():DWORD;
 public func wGetCurrentThreadId ():DWORD{ unsafe{ GetCurrentThreadId() } }
+@CallingConv[STDCALL]
+foreign func SwitchToThread ():WINBOOL;
+public func wSwitchToThread ():Bool{ unsafe{ GetCurrentThreadId() } != 0 }

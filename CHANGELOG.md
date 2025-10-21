@@ -1,3 +1,9 @@
+# [2.7.13]
+
+## Feature
+
++ 解决 SysThreadAndWait 下 Debug 不退出问题，减轻主线程切换影响
+
 # [2.7.12]
 
 ## Feature
