@@ -1,3 +1,9 @@
+# [2.7.14]
+
+## Feature
+
++ 还原 SysThreadAndWait 模式下的处理形式，同时保留扩展可能
+
 # [2.7.13]
 
 ## Feature
