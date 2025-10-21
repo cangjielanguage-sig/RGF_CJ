@@ -414,8 +414,25 @@ class TimerScheduler {
 
     private let queue = TimerQueue()
     private var heap = TimerHeap()
+    // 通知机制 - 新{
+    @When[cjc_version >= "1.0.0"]
     private let mtx = Mutex()
+    @When[cjc_version >= "1.0.0"]
     private let condition:Condition = synchronized(mtx) { mtx.condition() }
+    @When[cjc_version >= "1.0.0"]
+    private func mtxNotify(){ condition.notify() }
+    @When[cjc_version >= "1.0.0"]
+    private func mtxWait(timeout!: Duration = Duration.Max){ condition.wait(timeout:timeout) }
+    // }
+    // 通知机制 - 旧{
+    @When[cjc_version < "1.0.0"]
+    private let mtx = Monitor()
+    @When[cjc_version < "1.0.0"]
+    private func mtxNotify(){ mtx.notify() }
+    @When[cjc_version < "1.0.0"]
+    private func mtxWait(timeout!: Duration = Duration.Max){ mtx.wait(timeout:timeout) }
+    // }
+
     private let isRunning = AtomicBool(false)
     private let cancelCount = AtomicInt64(0)
 
@@ -426,7 +443,7 @@ class TimerScheduler {
         }
         synchronized(mtx) {
             queue.add(timer)
-            condition.notify()
+            mtxNotify()
         }
         start()
     }
@@ -458,7 +475,7 @@ class TimerScheduler {
         if (heap.isEmpty) {
             synchronized(mtx) {
                 if (queue.isEmpty()) {
-                    condition.wait()
+                    mtxWait()
                 }
             }
             return
@@ -478,7 +495,7 @@ class TimerScheduler {
             return
         }
         synchronized(mtx) {
-            condition.wait(timeout: timer.endTime - time)
+            mtxWait(timeout: timer.endTime - time)
         }
     }
 
