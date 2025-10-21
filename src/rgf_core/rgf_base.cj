@@ -1521,19 +1521,29 @@ public enum RunMode {
 //}
 // 仓颉主线程等待系统线程 - 实现方式（新）{
     @When[cjc_version >= "1.0.0"]
-    var inInner:Bool = false
+    var inInner:AtomicBool = AtomicBool(false)
     @When[cjc_version >= "1.0.0"]
     let inInnerMtx:Mutex = Mutex()
     @When[cjc_version >= "1.0.0"]
     let condition:Condition = synchronized(inInnerMtx){ inInnerMtx.condition() }
     @When[cjc_version >= "1.0.0"]
-    func enterInner():Bool{ synchronized(inInnerMtx){ if(!inInner){ inInner = true;true; }else{ false } } }
+    func enterInner():Bool{ inInner.compareAndSwap(false, true) }
     @When[cjc_version >= "1.0.0"]
-    func exitInner():Unit{ synchronized(inInnerMtx){ inInner = false;condition.notifyAll() } }
+    func exitInner():Unit{ inInner.store(false) }
     @When[cjc_version >= "1.0.0"]
-    func waitInnerThread():Unit{ synchronized(inInnerMtx){ condition.wait() } }
+    func waitInnerThread():Unit{
+        // 将轮询迁移至用户态线程，避免对仓颉主线程造成切换影响
+        spawn{ 
+            // 等待信号量
+            while(inInner.load()){ sleep(Duration.second) };
+            // 通知仓颉主线程
+            synchronized(inInnerMtx){ condition.notifyAll() } 
+        };
+        // 通过 condition 阻塞仓颉主线程
+        synchronized(inInnerMtx){ condition.wait() } 
+    }
     @When[cjc_version >= "1.0.0"]
-    func isInInner():Bool{ synchronized(inInnerMtx){ inInner; } }
+    func isInInner():Bool{ inInner.load() }
 //}
 
 internal var rgfCallBackCreate:Option<()->Unit> = Option<()->Unit>.None
