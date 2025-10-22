@@ -285,6 +285,7 @@
 |[wShowCaret(HWND)](./函数.md#func-wshowcarethwnd)||
 |[wShowCursor(Bool)](./函数.md#func-wshowcursorbool)||
 |[wShowWindow(HWND,UInt32)](./函数.md#func-wshowwindowhwnduint32)||
+|[wSwitchToThread()](./函数.md#func-wswitchtothread)||
 |[wTerminateThread(HANDLE,DWORD)](./函数.md#func-wterminatethreadhandledword)||
 |[wToUnicodeEx(UINT,UINT,CPointer<BYTE>,LPWSTR,INT,UINT,HKL)](./函数.md#func-wtounicodeexuintuintcpointerbytelpwstrintuinthkl)||
 |[wTrackMouseEvent(LPTRACKMOUSEEVENT)](./函数.md#func-wtrackmouseeventlptrackmouseevent)||

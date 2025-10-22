@@ -69,9 +69,9 @@ public open func createDeviceResources(): Bool
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为核心生命周期，此事件有可能会在一个窗口周期中被多次调用，开发者应确保此处创建的资源被正确释放</p>
 
-### func createWin\(WinContext,String,Int32,Int32,Int32,Int32,RgfHwnd,UInt32,UInt32,Substrate,Bool,BackGroundMod,UInt32\)
+### func createWin\(WinContext,String,Int32,Int32,Int32,Int32,RgfHwnd,UInt32,UInt32,Substrate,Bool,BackGroundMod,Duration\)
 ```cj
-public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32, hWndParent: RgfHwnd, dwStyle: UInt32, dwExStyle!: UInt32 = WinStyleEx.e2n(WinStyleEx.Default), substrate!: Substrate = Substrate.Direct2D, layered!: Bool = false, bgMod!: BackGroundMod = BackGroundMod.CoverNotDraw, drawInterval!: UInt32 = 0): RgfHwnd
+public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: Int32, nWidth: Int32, nHeight: Int32, hWndParent: RgfHwnd, dwStyle: UInt32, dwExStyle!: UInt32 = WinStyleEx.e2n(WinStyleEx.Default), substrate!: Substrate = Substrate.Direct2D, layered!: Bool = false, bgMod!: BackGroundMod = BackGroundMod.CoverNotDraw, interval!: Duration = Duration.Zero): RgfHwnd
 ```
 创建窗口
 
@@ -91,7 +91,7 @@ public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: In
 |substrate|Substrate|底层技术 (推荐:Direct2D)|
 |layered|Bool|窗口是否半透明|
 |bgMod|BackGroundMod|背景模式 (是否在擦除事件中也进行渲染，建议否)|
-|drawInterval|UInt32|绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)|
+|interval|Duration||
 
 返回: 
 
