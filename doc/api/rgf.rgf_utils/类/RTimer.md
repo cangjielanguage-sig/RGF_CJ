@@ -7,7 +7,7 @@ RGF定时器
 
 ### func \!=\(RTimer\)
 ```cj
-func !=(rhs: RTimer): Bool
+public operator func !=(rhs: RTimer): Bool
 ```
 检查两个RTimer实例是否实际上不同。
 
@@ -19,7 +19,7 @@ func !=(rhs: RTimer): Bool
 
 ### func ==\(RTimer\)
 ```cj
-func ==(rhs: RTimer): Bool
+public operator func ==(rhs: RTimer): Bool
 ```
 检查两个RTimer实例是否实际上是同一个。
 
@@ -31,7 +31,7 @@ func ==(rhs: RTimer): Bool
 
 ### func after\(Duration,\(\)\->Option<Duration>\)
 ```cj
-func after(delay: Duration, task:() -> Option < Duration >): RTimer
+public static func after(delay: Duration, task:() -> Option < Duration >): RTimer
 ```
 创建一个延迟定时器
 
@@ -48,19 +48,19 @@ func after(delay: Duration, task:() -> Option < Duration >): RTimer
 
 ### func cancel\(\)
 ```cj
-func cancel(): Unit
+public func cancel(): Unit
 ```
 及时取消当前定时器
 
 ### func hashCode\(\)
 ```cj
-func hashCode(): Int64
+public func hashCode(): Int64
 ```
 获取定时器 hash 码
 
 ### func once\(Duration,\(\)\->Unit\)
 ```cj
-func once(delay: Duration, task:() -> Unit): RTimer
+public static func once(delay: Duration, task:() -> Unit): RTimer
 ```
 创建一个单次调用定时器
 
@@ -73,7 +73,7 @@ func once(delay: Duration, task:() -> Unit): RTimer
 
 ### func repeatDuring\(Duration,Duration,Duration,\(\)\->Unit,CatchupStyle,?\(\)\->Unit\)
 ```cj
-func repeatDuring(period: Duration, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
+public static func repeatDuring(period: Duration, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
 创建一个重复一定时间的定时器
 
@@ -97,7 +97,7 @@ func repeatDuring(period: Duration, delay: Duration, interval: Duration, task:()
 
 ### func repeatTimes\(Int64,Duration,Duration,\(\)\->Unit,CatchupStyle,?\(\)\->Unit\)
 ```cj
-func repeatTimes(count: Int64, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
+public static func repeatTimes(count: Int64, delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
 创建一个重复一定次数的定时器
 
@@ -121,7 +121,7 @@ func repeatTimes(count: Int64, delay: Duration, interval: Duration, task:() -> U
 
 ### func repeat\(Duration,Duration,\(\)\->Unit,CatchupStyle,?\(\)\->Unit\)
 ```cj
-func repeat(delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
+public static func repeat(delay: Duration, interval: Duration, task:() -> Unit, style!: CatchupStyle = Burst, complete!:?() -> Unit = None): RTimer
 ```
 创建一个不断重复的定时器
 

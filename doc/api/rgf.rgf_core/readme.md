@@ -14,10 +14,11 @@
 |[rsGetMonitorFromPoint(FPoint)](./函数.md#func-rsgetmonitorfrompointfpoint)|获取点所在的显示器工作区宽高|
 |[rsInitialize()](./函数.md#func-rsinitialize)|RGF绘制库全局初始化|
 |[rsMain(()->Unit,()->Unit,RunMode)](./函数.md#func-rsmain-unit-unitrunmode)|RGF库主入口函数|
-|[rsMain(()->Unit)](./函数.md#func-rsmain-unit)|RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)|
-|[rsMain(()->Unit,()->Unit)](./函数.md#func-rsmain-unit-unit)|RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)|
-|[rsMain(()->Unit)](./函数.md#func-rsmain-unit)|RGF库主入口函数(Debug：直接基于仓颉主线程)|
-|[rsMain(()->Unit,()->Unit)](./函数.md#func-rsmain-unit-unit)|RGF库主入口函数(Debug：直接基于仓颉主线程)|
+|[rsMain(()->Unit)](./函数.md#func-rsmain-unit)|RGF库主入口函数|
+|[rsMain(()->Unit,()->Unit)](./函数.md#func-rsmain-unit-unit)|RGF库主入口函数|
+|[rsMain(()->Unit)](./函数.md#func-rsmain-unit)|RGF库主入口函数|
+|[rsMain(()->Unit,()->Unit)](./函数.md#func-rsmain-unit-unit)|RGF库主入口函数|
+|[rsMain(()->Unit,RunMode)](./函数.md#func-rsmain-unitrunmode)|RGF库主入口函数|
 |[rsModRefToCurrDir()](./函数.md#func-rsmodreftocurrdir)|模块当前路径配置 本函数将当前程序的存储路径作为相对路径的起始点|
 |[ruFinished()](./函数.md#func-rufinished)|判断RGF库是否执行完成|
 |[ruFree(CPointer<Unit>)](./函数.md#func-rufreecpointerunit)|释放宽字符串 本函数用于释放 ruStrToWStr 函数申请的内存空间|

@@ -1657,6 +1657,7 @@ public func rsMain(
 *  @param create 用于创建窗口相关资源
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
+@When[!debug]
 public func rsMain(
     create:()->Unit
 ):Unit{
@@ -1668,11 +1669,36 @@ public func rsMain(
 *  @param destroy 用于销毁窗口相关资源
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
+@When[!debug]
 public func rsMain(
     create:()->Unit,
     destroy:()->Unit
 ):Unit{
     rsMain(create,destroy,mode:RunMode.SysThreadAndWait)
+}
+/**
+*  @brief RGF库主入口函数
+*  @param create 用于创建窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
+@When[debug]
+public func rsMain(
+    create:()->Unit
+):Unit{
+    rsMain(create,{=>},mode:RunMode.CJMainThread)
+}
+/**
+*  @brief RGF库主入口函数
+*  @param create  用于创建窗口相关资源
+*  @param destroy 用于销毁窗口相关资源
+*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
+*/
+@When[debug]
+public func rsMain(
+    create:()->Unit,
+    destroy:()->Unit
+):Unit{
+    rsMain(create,destroy,mode:RunMode.CJMainThread)
 }
 /**
 *  @brief RGF库主入口函数

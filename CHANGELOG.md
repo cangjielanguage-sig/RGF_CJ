@@ -1,3 +1,9 @@
+# [2.7.16]
+
+## Feature
+
++ 恢复分离的 Debug、Release 下的 UI 线程模型（Debug下SysThreadAndWait仍会有概率触发异常）
+
 # [2.7.15]
 
 ## Feature
