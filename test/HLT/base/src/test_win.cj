@@ -35,7 +35,8 @@ public open class rwTest <: WinBase{
     ):RgfHwnd{
         // 创建窗口
         return super.createWin(
-            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwStyle,dwExStyle:dwExStyle,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw,drawInterval:10
+            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwStyle,dwExStyle:dwExStyle,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw,
+            interval:Duration.millisecond * 10
         ) 
     }
 

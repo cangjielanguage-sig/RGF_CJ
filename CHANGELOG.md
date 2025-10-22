@@ -1,3 +1,10 @@
+# [2.7.15]
+
+## Feature
+
++ 统一 Debug、Release 下的 UI 线程模型
++ 修改 WinCore.create|createWin 对时间间隔的传参方式
+
 # [2.7.14]
 
 ## Feature
