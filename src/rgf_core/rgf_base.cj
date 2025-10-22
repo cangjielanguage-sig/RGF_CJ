@@ -401,7 +401,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     public     let surface:Surface = Surface()
     private    var allowRendering:AtomicBool = AtomicBool(false) // 是否允许渲染(类方法涉及到渲染事件时，应该通过此判断能否执行)
     // 0 表示不刷新，>0 自动按照间隔刷新
-    private    var refreshInterval:UInt32 = 0;
+    private    var refreshInterval:Duration = Duration.Zero;
     // 自动刷新时钟在窗口创建完成时启动，渲染表面销毁前停止
     private    var autoRefresh:Option<RTimer> = Option<RTimer>.None
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
@@ -540,9 +540,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                                 obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
                             }
                             // 就绪后开始定时渲染
-                            if(obj.refreshInterval > 0 && obj.autoRefresh.isNone()){
+                            if(obj.refreshInterval > Duration.Zero && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
-                                obj.autoRefresh = RTimer.repeat(Duration.Zero,Duration.millisecond * Int64(obj.refreshInterval),{=> obj.draw() },style:CatchupStyle.Skip)
+                                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> obj.draw() },style:CatchupStyle.Skip)
                             }
                         }
                     },
@@ -568,13 +568,14 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                         let objOpt:Option<WinCore> = tmp.getObj()
                         if(objOpt.isSome()){
                             let obj:WinCore = objOpt.getOrThrow()
-                            // 释放前结束定时渲染
-                            if(!obj.autoRefresh.isNone()){
-                                // 设备资源销毁之前，则窗口及时停止定时刷新
-                                obj.autoRefresh.getOrThrow().cancel()
-                            }
                             // 表面不允许渲染
                             obj.allowRendering.store(false);
+                            // 释放前结束定时渲染
+                            if(let Some(autoRefresh) <- obj.autoRefresh){
+                                // 设备资源销毁之前，则窗口及时停止定时刷新
+                                autoRefresh.cancel()
+                                obj.autoRefresh = None
+                            }
                             // 调用事件
                             if(let Some(v) <- obj.bindRendererDestroyed?()){ }else{
                                 obj.rendererDestroyed();
@@ -642,14 +643,14 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
 		/*token:Context,*/
 		sdog:Substrate,
         layered:Bool,
-        drawInterval:UInt32
+        interval:Duration
     ):HWND{
         //if(context.isNone()){ return HWND() } // 交由 createWin 中的卫语句处理
         if(gfState == GFState.Initialized){
             let winName:LPWSTR = unsafe{ ruStrToWStr(lpWindowName) }
             // 若启动定时器定时渲染，则禁止系统渲染消息触发渲染
             //if(drawInterval > 0){ unsafe{ rApiGfClassDisableWinRenderEvent(basePackage,true) } }
-            refreshInterval = drawInterval;
+            refreshInterval = interval;
             var tmp:HWND;
             if(layered){ unsafe { rApiGfClassSetDrawNCarea(basePackage,true)/*透明窗口包含非客户区(拓展画布，切换布局计算模式)*/ } }
             tmp = unsafe { 
@@ -781,7 +782,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
 		substrate!:Substrate = Substrate.Direct2D,
         layered!:Bool = false,
         bgMod!:BackGroundMod = BackGroundMod.CoverNotDraw, 
-        drawInterval!:UInt32 = 0
+        interval!:Duration = Duration.Zero
     ):RgfHwnd{
         if(context.isNone()){ return 0 }
         if(initialize()){
@@ -790,7 +791,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                     haveMainWin = true
                 } 
             }
-            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(ruUllToPtr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,drawInterval).toUIntNative()
+            return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(ruUllToPtr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,interval).toUIntNative()
         }
         return 0
     }
@@ -1652,23 +1653,21 @@ public func rsMain(
     }
 }
 /**
-*  @brief RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
+*  @brief RGF库主入口函数
 *  @param create 用于创建窗口相关资源
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
-@When[!debug]
 public func rsMain(
     create:()->Unit
 ):Unit{
     rsMain(create,{=>},mode:RunMode.SysThreadAndWait)
 }
 /**
-*  @brief RGF库主入口函数(Release：新建系统线程，并且异步不阻塞)
+*  @brief RGF库主入口函数
 *  @param create  用于创建窗口相关资源
 *  @param destroy 用于销毁窗口相关资源
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
-@When[!debug]
 public func rsMain(
     create:()->Unit,
     destroy:()->Unit
@@ -1676,28 +1675,16 @@ public func rsMain(
     rsMain(create,destroy,mode:RunMode.SysThreadAndWait)
 }
 /**
-*  @brief RGF库主入口函数(Debug：直接基于仓颉主线程)
+*  @brief RGF库主入口函数
 *  @param create 用于创建窗口相关资源
+*  @param mode 主函数运行模式， 默认阻塞当前线程；
 *  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
 */
-@When[debug]
-public func rsMain(
-    create:()->Unit
-):Unit{
-    rsMain(create,{=>},mode:RunMode.CJMainThread)
-}
-/**
-*  @brief RGF库主入口函数(Debug：直接基于仓颉主线程)
-*  @param create 用于创建窗口相关资源
-*  @param destroy 用于销毁窗口相关资源
-*  @note 本函数内部封装了Win的主要流程，若需要更高的自由度可参考此代码结构自行实现
-*/
-@When[debug]
 public func rsMain(
     create:()->Unit,
-    destroy:()->Unit
+    mode!:RunMode
 ):Unit{
-    rsMain(create,destroy,mode:RunMode.CJMainThread)
+    rsMain(create,{=>},mode:mode)
 }
 
 /**
