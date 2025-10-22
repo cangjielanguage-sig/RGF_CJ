@@ -1,3 +1,9 @@
+# [2.7.17]
+
+## Feature
+
++ 调整 ruFinished() 的返回值逻辑
+
 # [2.7.16]
 
 ## Feature

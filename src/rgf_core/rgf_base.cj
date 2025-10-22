@@ -1715,9 +1715,9 @@ public func rsMain(
 
 /**
 *  @brief 判断RGF库是否执行完成
-*  @return true 正在执行;false 执行完成
+*  @return false 正在执行;true 执行完成
 *  @note 本函数一般用于 rsMain mode 为 SysThreadAndAsyn 的情况下，用于检查并阻塞其它线程
 */
 public func ruFinished():Bool{
-    return isInInner()
+    return !isInInner()
 }
