@@ -1,3 +1,9 @@
+# [2.8.3]
+
+## Feature
+
++ 解决 @AutoEq[mod=fast] 下的自动插入代码错误
+
 # [2.8.2]
 
 ## Feature
