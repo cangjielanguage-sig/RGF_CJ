@@ -66,14 +66,14 @@ public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
             
             if(mod){
                 // 快速模式
-                classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
+                classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = Int64.Min)))
                 classDecl.body.decls.add(VarDecl(quote(private static var _globalCode:Int64 = Int64.Min)))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
                 classDecl.body.decls.add(PropDecl(quote(public static mut prop globalCode:Int64{ get(){_globalCode} set(v){_globalCode=v} })))
                 
             }else{
                 // 安全模式
-                classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
+                classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = Int64.Min)))
                 classDecl.body.decls.add(VarDecl(quote(private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>()))))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
                 classDecl.body.decls.add(PropDecl(quote(public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))

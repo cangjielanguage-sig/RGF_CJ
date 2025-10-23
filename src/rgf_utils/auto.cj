@@ -24,10 +24,10 @@ package rgf.rgf_utils
 import std.collection.ArrayList
 
 /**
-* @brief 自动化相等判断接口（绝对安全的自动化机制）
-* @note 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()，释放时调用 recycleCode()
+* @brief 自动化相等判断接口（安全的自动化机制）
+* @note 此接口会让类实例具备判断相等和不等的能力，需要在类释放时调用 recycleCode()
 * @example IAutoEqSafe使用示例
-private var _hashCodeVal:Int64 = 0
+private var _hashCodeVal:Int64 = Int64.Min
 public mut prop hashCodeVal:Int64{
     get(){_hashCodeVal} set(v){_hashCodeVal=v}
 }
@@ -38,26 +38,13 @@ public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){
 */
 public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
     /**
-    *  @brief 本类唯一码
+    *  @brief 本类唯一码（初始值应为Int64.Min）
     */
     mut prop hashCodeVal:Int64
     /**
     *  @brief 全局静态依赖
     */
     static mut prop hashCodeMgr:(Int64,ArrayList<Int64>)
-
-    /**
-    *  @brief 为当前实例分配唯一码（每个实例只执行一次）
-    */
-    func allocateCode():Unit{
-        if(hashCodeMgr[1].size == 0){
-            hashCodeVal = hashCodeMgr[0] + 1
-            hashCodeMgr = (hashCodeMgr[0] + 1,hashCodeMgr[1])
-        }else{
-            hashCodeVal = hashCodeMgr[1][0]
-            hashCodeMgr[1].remove(at:0)
-        }
-    }
     /**
     *  @brief 回收唯一码（每个实例只执行一次）
     */
@@ -69,7 +56,21 @@ public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
     *  @return 唯一值
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func hashCode(): Int64{ hashCodeVal }
+    @OverflowThrowing
+    func hashCode(): Int64{ 
+        if(hashCodeVal == Int64.Min){
+            if(hashCodeMgr[1].size == 0){
+                hashCodeVal = hashCodeMgr[0] + 1
+                hashCodeMgr = (hashCodeMgr[0] + 1,hashCodeMgr[1])
+            }else{
+                hashCodeVal = hashCodeMgr[1][0]
+                hashCodeMgr[1].remove(at:0)
+            }
+            hashCodeVal
+        }else{
+            hashCodeVal
+        }
+    }
     /**
     *  @brief 窗口类相等判断
     *  @return 是否相同
@@ -90,9 +91,9 @@ public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
 
 /**
 * @brief 自动化相等判断接口（速度优先，理论层面不绝对安全）
-* @note 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()
+* @note 此接口会让类实例具备判断相等和不等的能力
 * @example IAutoEqSafe使用示例
-private var _hashCodeVal:Int64 = 0
+private var _hashCodeVal:Int64 = Int64.Min
 public mut prop hashCodeVal:Int64{
     get(){_hashCodeVal} set(v){_hashCodeVal=v}
 }
@@ -103,27 +104,28 @@ public static mut prop globalCode:Int64{
 */
 public interface IAutoEqFast<T> <: Hashable & Equatable<T> where T <: Hashable {
     /**
-    *  @brief 本类唯一码
+    *  @brief 本类唯一码（初始值应为Int64.Min）
     */
     mut prop hashCodeVal:Int64
     /**
     *  @brief 全局静态依赖
     */
     static mut prop globalCode:Int64
-
-    /**
-    *  @brief 为当前实例分配唯一码（每个实例只执行一次）
-    */
-    func allocateCode():Unit{
-        hashCodeVal = globalCode
-        globalCode += 1
-    }
     /**
     *  @brief 唯一哈希值
     *  @return 唯一值
     *  @exception 若请求时窗口未创建，则抛出异常
     */
-    func hashCode(): Int64{ hashCodeVal }
+    @OverflowThrowing
+    func hashCode(): Int64{
+        if(hashCodeVal == Int64.Min){
+            globalCode ++
+            hashCodeVal = globalCode
+            hashCodeVal
+        }else{
+            hashCodeVal
+        }
+    }
     /**
     *  @brief 窗口类相等判断
     *  @return 是否相同

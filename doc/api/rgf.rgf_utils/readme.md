@@ -15,5 +15,5 @@
 |  名称   | 描述  |
 |  ----  | ----  |
 |[IAutoEqFast<T> where T <: Hashable](./接口/IAutoEqFast.md#interface-iautoeqfast-t-where-t-hashable)|自动化相等判断接口（速度优先，理论层面不绝对安全）|
-|[IAutoEqSafe<T> where T <: Hashable](./接口/IAutoEqSafe.md#interface-iautoeqsafe-t-where-t-hashable)|自动化相等判断接口（绝对安全的自动化机制）|
+|[IAutoEqSafe<T> where T <: Hashable](./接口/IAutoEqSafe.md#interface-iautoeqsafe-t-where-t-hashable)|自动化相等判断接口（安全的自动化机制）|
 
