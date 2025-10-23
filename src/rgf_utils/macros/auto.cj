@@ -34,34 +34,50 @@ const MACRO_PARAM_MOD_SAFE:String = "SAFE"
 *  @attention 当前宏依赖于 std.collection.ArrayList、rgf.rgf_utils.IAutoEqSafe，请确保引入
 */
 public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
-    // 获取参数判断
-    let param = attrToMap(attr)
-    var mod = true// 默认为 true:快速模式, false:安全模式
-    if(param.contains(MACRO_PARAM_MOD)){
-        match(param.get(MACRO_PARAM_MOD).getOrThrow().value.toAsciiUpper()){
-            case "SAFE" /*MACRO_PARAM_MOD_SAFE*/ => mod = false
-            case _ => mod = true
-        }
-    }
     try {
         // 获取一个 Decl 声明节点
         let decl = parseDecl(input)
         // 确保获取到的是 Class 声明节点
         if(let Some(classDecl) <- (decl as ClassDecl)){
+            var mod = true// 默认为 true:快速模式, false:安全模式
+
+            // 如果类已经带有相关接口，则可以省略参数
+            if(ensureExistRefType(classDecl.superTypes,"IAutoEqFast")){
+                true
+            }else if(ensureExistRefType(classDecl.superTypes,"IAutoEqSafe")){
+                false
+            }else{
+                // 否则，获取参数判断模式
+                let param = attrToMap(attr)
+                if(param.contains(MACRO_PARAM_MOD)){
+                    match(param.get(MACRO_PARAM_MOD).getOrThrow().value.toAsciiUpper()){
+                        case "FAST" /*MACRO_PARAM_MOD_FAST*/ => 
+                            mod = true
+                            classDecl.superTypes.add(RefType(quote(IAutoEqFast<$(classDecl.identifier)>)))
+                        case "SAFE" /*MACRO_PARAM_MOD_SAFE*/ => 
+                            mod = false
+                            classDecl.superTypes.add(RefType(quote(IAutoEqSafe<$(classDecl.identifier)>)))
+                        case _ => diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Incorrect parameters",   "Mod only supports \"fast\" and \"safe\" modes")
+                    }
+                }else{
+                    diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Missing parameter",   "Missing parameter \"mod\"")
+                }
+            }
+            
             if(mod){
                 // 快速模式
                 classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
                 classDecl.body.decls.add(VarDecl(quote(private static var _globalCode:Int64 = Int64.Min)))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
                 classDecl.body.decls.add(PropDecl(quote(public static mut prop globalCode:Int64{ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
-                classDecl.superTypes.add(RefType(quote(IAutoEqFast<$(classDecl.identifier)>)))
+                
             }else{
                 // 安全模式
                 classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
                 classDecl.body.decls.add(VarDecl(quote(private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>()))))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
                 classDecl.body.decls.add(PropDecl(quote(public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
-                classDecl.superTypes.add(RefType(quote(IAutoEqSafe<$(classDecl.identifier)>)))
+                
             }
             return classDecl.toTokens()
         }else{
