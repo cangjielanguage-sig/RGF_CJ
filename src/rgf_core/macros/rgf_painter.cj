@@ -23,19 +23,20 @@
 macro package rgf.rgf_core.macros
 import std.ast.*
 import std.collection.{ HashMap,ArrayList }
+import rgf.protected_utils.*
 
-let MACRO_PARAM_SKIP:String = "SKIP"
-let MACRO_PARAM_DRAWER:String = "DRAWER"
+const MACRO_PARAM_SKIP:String = "SKIP"
+const MACRO_PARAM_DRAWER:String = "DRAWER"
 
-let CODE_SKIP:String = "skip"
-let CODE_DRAWER:String = "drawer"
+const CODE_SKIP:String = "skip"
+const CODE_DRAWER:String = "drawer"
 
-let DEFAULT_DRAW_FUNC = "onPaint"
+const DEFAULT_DRAW_FUNC = "onPaint"
 
-let FLAG_PAINT:String = "Paint"
-let FLAG_PAINT_NOPARAM:String = "Paint_NParam"
-let FUNC_NAME_PAINT:String = "Paint"
-let FUNC_NAME_PAINTER:String = "Painter"
+const FLAG_PAINT:String = "Paint"
+const FLAG_PAINT_NOPARAM:String = "Paint_NParam"
+const FUNC_NAME_PAINT:String = "Paint"
+const FUNC_NAME_PAINTER:String = "Painter"
 
 /**
 *  @brief 绘制方法
@@ -308,7 +309,7 @@ public macro Painter(input: Tokens): Tokens{
     // 确保获取到的是 Class 声明节点
     if(let Some(classDecl) <- (decl as ClassDecl)){
         // 开始遍历方法
-        traverseFuncAll(classDecl.body.decls,{funcDecl=>
+        traverseFuncAll(classDecl.body.decls.toArray(),{funcDecl=>
             // 若是 onPaint 则内部调用的 Paint[] 方法都跳过上锁
             if(funcDecl.identifier.value == DEFAULT_DRAW_FUNC){
                 let doObj = PainterVisitor(0,paintFuns)

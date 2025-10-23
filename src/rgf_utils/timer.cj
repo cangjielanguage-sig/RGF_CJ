@@ -22,4 +22,4 @@
  */
 package rgf.rgf_utils
 // 在 rgf.rgf_utils 内公开 RTimer
-public import rgf.rgf_protected_timer.RTimer
+public import rgf.protected_timer.RTimer

@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.7.17-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.8.0-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.0.3 LTS-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -78,12 +78,12 @@ GUI控件的实现可参考此仓库代码：[链接](https://gitcode.com/raozj/
  │  ├┈*.dll
  ├─src/ ----------------------------------------# 源码目录
  │  ├┈rgf.cj
+ |  ├─protected_*/ -----------------------------# 内部辅助包
  │  ├─rgf_audio/ -------------------------------# 音频管理
  │  ├─rgf_core/ --------------------------------# RGF库核心
  │  ├─rgf_cursor/ ------------------------------# 光标管理
  │  ├─rgf_icon/ --------------------------------# ICON图标管理
  │  ├─rgf_menu/ --------------------------------# 菜单管理
- |  ├─rgf_protected_timer/ ---------------------# RTimer内部包
  │  ├─rgf_utils/ -------------------------------# RGF开发工具包
  │  ├─win_def/ ---------------------------------# Windows平台接口封装
  │  └─win_imm/ ---------------------------------# Windows平台输入法管理
