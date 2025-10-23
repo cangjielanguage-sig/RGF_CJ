@@ -26,20 +26,68 @@
 protected package rgf.protected_utils
 import std.ast.*
 
-// 遍历所有函数声明节点
-protected func traverseFuncAll(decls:Array<Decl>,callback:(funDecl:FuncDecl)->Unit){
+/**
+* @biref 遍历所有声明节点，并找到目标类型声明进行处理
+* @param decls 源
+* @param callback 回调
+*/
+protected func traverseDecl<T>(decls:Array<Decl>,callback:(funDecl:T)->Unit):Unit{
     for (decl in decls) {
-        if(let Some(funcDecl) <- (decl as FuncDecl)){
+        if(let Some(funcDecl) <- (decl as T)){
             callback(funcDecl)
         }
     }
 }
 
-// 遍历所有变量声明节点
-protected func traverseVarAll(decls:Array<Decl>,callback:(funDecl:VarDecl)->Unit){
-    for (decl in decls) {
-        if(let Some(varDecl) <- (decl as VarDecl)){
-            callback(varDecl)
+/**
+* @biref 判断源节点中是否包含目标名称的声明，存在就执行处理函数，不存在就根据参数新增并处理
+* @param src 源
+* @param identifier 名称
+* @param process 处理回调
+* @param def 缺失默认新增值
+* @return 是否成功处理声明
+*/
+protected func ensureExistDecl<Ts,Td>(src:ArrayList<Ts>,identifier:String,process!:?(Td)->Unit = None,def!:Option<Td> = Option<Td>.None):Bool where Ts <: Decl, Td <: Decl{
+    for (e in src) {
+        if(let Some(eTmp) <- (e as Td)){
+            if(eTmp.identifier.value == identifier){
+                if(let Some(callback) <- process){ callback(eTmp) }
+                return true
+            }
         }
+    }
+    if(let Some(defVal) <- def && let Some(eTmp) <- (defVal as Ts)){
+        let tmp = defVal
+        if(let Some(callback) <- process){ callback(tmp) }
+        src.add(eTmp)
+        return true
+    }else{
+        return false
+    }
+}
+/**
+* @biref 判断源节点中是否包含目标名称的RefType，存在就执行处理函数，不存在就根据参数新增并处理
+* @param src 源
+* @param identifier 名称
+* @param process 处理回调
+* @param def 缺失默认新增值
+* @return 是否成功处理声明
+*/
+protected func ensureExistRefType<T>(src:ArrayList<T>,identifier:String,process!:?(RefType)->Unit = None,def!:Option<RefType> = Option<RefType>.None):Bool{
+    for (e in src) {
+        if(let Some(eTmp) <- (e as RefType)){
+            if(eTmp.identifier.value == identifier){
+                if(let Some(callback) <- process){ callback(eTmp) }
+                return true
+            }
+        }
+    }
+    if(let Some(defVal) <- def && let Some(eTmp) <- (defVal as T)){
+        let tmp = defVal
+        if(let Some(callback) <- process){ callback(tmp) }
+        src.add(eTmp)
+        return true
+    }else{
+        return false
     }
 }

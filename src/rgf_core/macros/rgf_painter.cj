@@ -309,7 +309,7 @@ public macro Painter(input: Tokens): Tokens{
     // 确保获取到的是 Class 声明节点
     if(let Some(classDecl) <- (decl as ClassDecl)){
         // 开始遍历方法
-        traverseFuncAll(classDecl.body.decls.toArray(),{funcDecl=>
+        traverseDecl<FuncDecl>(classDecl.body.decls.toArray(),{funcDecl=>
             // 若是 onPaint 则内部调用的 Paint[] 方法都跳过上锁
             if(funcDecl.identifier.value == DEFAULT_DRAW_FUNC){
                 let doObj = PainterVisitor(0,paintFuns)
