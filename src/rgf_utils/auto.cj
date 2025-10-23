@@ -98,7 +98,7 @@ public mut prop hashCodeVal:Int64{
 }
 private static var _globalCode:Int64 = Int64.Min
 public static mut prop globalCode:Int64{
-    get(){_hashCodeMgr} set(v){_hashCodeMgr=v}
+    get(){_globalCode} set(v){_globalCode=v}
 }
 */
 public interface IAutoEqFast<T> <: Hashable & Equatable<T> where T <: Hashable {
