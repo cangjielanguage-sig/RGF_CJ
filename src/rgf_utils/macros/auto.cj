@@ -28,9 +28,10 @@ const MACRO_PARAM_MOD:String = "MOD"
 const MACRO_PARAM_MOD_FAST:String = "FAST"
 const MACRO_PARAM_MOD_SAFE:String = "SAFE"
 /**
+*  本宏 @AutoEq[] 会自动为类实现 Hashable & Equatable<T> 接口
 *  @brief 为类自动实现 Hashable & Equatable<T> 接口
 *  @param mod 可以取值：fast（快速模式，默认）、safe（安全模式）
-*  本宏 @AutoEq[] 会自动为类实现 Hashable & Equatable<T> 接口
+*  @attention 当前宏依赖于 std.collection.ArrayList、rgf.rgf_utils.IAutoEqSafe，请确保引入
 */
 public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
     // 获取参数判断
@@ -53,12 +54,14 @@ public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
                 classDecl.body.decls.add(VarDecl(quote(private static var _globalCode:Int64 = Int64.Min)))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
                 classDecl.body.decls.add(PropDecl(quote(public static mut prop globalCode:Int64{ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
+                classDecl.superTypes.add(RefType(quote(IAutoEqFast<$(classDecl.identifier)>)))
             }else{
                 // 安全模式
                 classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
                 classDecl.body.decls.add(VarDecl(quote(private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>()))))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
                 classDecl.body.decls.add(PropDecl(quote(public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
+                classDecl.superTypes.add(RefType(quote(IAutoEqSafe<$(classDecl.identifier)>)))
             }
             return classDecl.toTokens()
         }else{
