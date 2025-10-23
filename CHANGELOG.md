@@ -1,3 +1,10 @@
+# [2.8.0]
+
+## Feature
+
++ 新增 @AutoEq[] 宏，简化开发流程（位于包 rgf.rgf_utils ）
++ 优化部分代码结构
+
 # [2.7.17]
 
 ## Feature

@@ -22,7 +22,7 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-import rgf.rgf_protected_timer.RTimer
+import rgf.protected_timer.RTimer
 import std.collection.{HashMap}
 import std.random.*
 import std.sync.*

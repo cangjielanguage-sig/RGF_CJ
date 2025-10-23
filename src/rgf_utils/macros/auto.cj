@@ -1,0 +1,72 @@
+/**
+ * Copyright 2025 RaoZiJun
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Runtime Library Exception to the Apache 2.0 License:
+ *
+ * As an exception, if you use this Software to compile your source code and
+ * portions of this Software are embedded into the binary product as a result,
+ * you may redistribute such product without providing attribution as would
+ * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
+ */
+macro package rgf.rgf_utils.macros
+import std.ast.*
+import rgf.protected_utils.*
+
+const MACRO_PARAM_MOD:String = "MOD"
+const MACRO_PARAM_MOD_FAST:String = "FAST"
+const MACRO_PARAM_MOD_SAFE:String = "SAFE"
+/**
+*  @brief 为类自动实现 Hashable & Equatable<T> 接口
+*  @param mod 可以取值：fast（快速模式，默认）、safe（安全模式）
+*  本宏 @AutoEq[] 会自动为类实现 Hashable & Equatable<T> 接口
+*/
+public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
+    // 获取参数判断
+    let param = attrToMap(attr)
+    var mod = true// 默认为 true:快速模式, false:安全模式
+    if(param.contains(MACRO_PARAM_MOD)){
+        match(param.get(MACRO_PARAM_MOD).getOrThrow().value.toAsciiUpper()){
+            case "SAFE" /*MACRO_PARAM_MOD_SAFE*/ => mod = false
+            case _ => mod = true
+        }
+    }
+    try {
+        // 获取一个 Decl 声明节点
+        let decl = parseDecl(input)
+        // 确保获取到的是 Class 声明节点
+        if(let Some(classDecl) <- (decl as ClassDecl)){
+            if(mod){
+                // 快速模式
+                classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
+                classDecl.body.decls.add(VarDecl(quote(private static var _globalCode:Int64 = Int64.Min)))
+                classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
+                classDecl.body.decls.add(PropDecl(quote(public static mut prop globalCode:Int64{ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
+            }else{
+                // 安全模式
+                classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = 0)))
+                classDecl.body.decls.add(VarDecl(quote(private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>()))))
+                classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
+                classDecl.body.decls.add(PropDecl(quote(public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
+            }
+            return classDecl.toTokens()
+        }else{
+            diagReport(DiagReportLevel.ERROR, input[0..1], "[RGF]>> Incorrect node declaration",   "Should be a class declaration")
+            return Tokens()
+        }
+    }catch(e:Exception){
+        return input
+    }
+    return input
+}

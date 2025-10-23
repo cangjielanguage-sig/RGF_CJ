@@ -23,11 +23,12 @@
 macro package rgf.rgf_core.macros
 import std.ast.*
 import std.collection.{ ArrayList }
+import rgf.protected_utils.*
 
-let FLAG_SKIP:String = "Skip"
+const FLAG_SKIP:String = "Skip"
 
-let FUNC_NAME_SKIP:String = "Skip"
-let FUNC_NAME_LIFECYCLE:String = "LifeCycle"
+const FUNC_NAME_SKIP:String = "Skip"
+const FUNC_NAME_LIFECYCLE:String = "LifeCycle"
 
 /**
 *  @brief 生命周期

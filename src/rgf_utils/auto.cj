@@ -92,7 +92,7 @@ public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
 * @brief 自动化相等判断接口（速度优先，理论层面不绝对安全）
 * @note 此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()
 * @example IAutoEqSafe使用示例
-private var IAutoEqFast:Int64 = 0
+private var _hashCodeVal:Int64 = 0
 public mut prop hashCodeVal:Int64{
     get(){_hashCodeVal} set(v){_hashCodeVal=v}
 }
