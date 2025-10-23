@@ -1,3 +1,9 @@
+# [2.8.4]
+
+## Feature
+
++ 进一步简化 IAutoEqSafe、IAutoEqFast
+
 # [2.8.3]
 
 ## Feature

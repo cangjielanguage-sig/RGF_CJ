@@ -5,7 +5,7 @@ public interface IAutoEqFast < T > <: Hashable & Equatable < T > where T <: Hash
 ```
 自动化相等判断接口（速度优先，理论层面不绝对安全）
 
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>此接口会让类实例具备判断相等和不等的能力，需要在类初始化时调用 allocateCode()</p>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>此接口会让类实例具备判断相等和不等的能力</p>
 
 ### func \!=\(T\)
 ```cj
@@ -47,14 +47,9 @@ operator func ==(rhs: T): Bool
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func allocateCode\(\)
-```cj
-func allocateCode(): Unit
-```
-为当前实例分配唯一码（每个实例只执行一次）
-
 ### func hashCode\(\)
 ```cj
+@OverflowThrowing
 func hashCode(): Int64
 ```
 唯一哈希值
@@ -77,5 +72,5 @@ static mut prop globalCode: Int64
 ```cj
 mut prop hashCodeVal: Int64
 ```
-本类唯一码
+本类唯一码（初始值应为Int64.Min）
 
