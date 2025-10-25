@@ -360,9 +360,9 @@ public interface IRenderEvent <: IRenderEventCore{
     func rendererCreated(cSfc:Surface):Unit
     /**
     *  @brief 事件 - 窗口渲染表面将释放
-    *  @note 本事件触发在渲染表面即将创建前，此时设备相关资源已经释放
+    *  @note 本事件触发在渲染表面即将销毁前，此时设备相关资源已经释放
     */
-    func rendererDestroyed():Unit
+    func rendererDestroy():Unit
 }
 /**
 *  @brief 绑定式窗口渲染事件核心
@@ -382,7 +382,7 @@ public interface IBindRenderEvent <: IBindRenderEventCore{
     /** @brief 绑定式事件 - 渲染表面已创建 */
     mut prop bindRendererCreated:Option<(cSfc:Surface)->Unit>
     /** @brief 绑定式事件 - 窗口渲染表面将释放 */
-    mut prop bindRendererDestroyed:Option<()->Unit>
+    mut prop bindRendererDestroy:Option<()->Unit>
 }
 /**
 *  @brief RGF窗口核心
@@ -410,7 +410,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     private    var callbackCreateDeviceResources:Option<()->Bool> = Option<()->Bool>.None
     private    var callbackOnPaint:Option<(wRect:Rect)->Unit> = Option<(wRect:Rect)->Unit>.None
     private    var callbackDestroyDeviceResources:Option<()->Bool> = Option<()->Bool>.None
-    private    var callbackRendererDestroyed:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackRendererDestroy:Option<()->Unit> = Option<()->Unit>.None
     private    var callbackBeforeDestroy:Option<()->Unit> = Option<()->Unit>.None
     // 安全释放内容（本部分在窗口销毁后调用，适合用于释放C++内部类或者其它需要确保释放的资源）
     // 本方法被执行时，C++底层对象已经被释放
@@ -577,8 +577,8 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                                 obj.autoRefresh = None
                             }
                             // 调用事件
-                            if(let Some(v) <- obj.bindRendererDestroyed?()){ }else{
-                                obj.rendererDestroyed();
+                            if(let Some(v) <- obj.bindRendererDestroy?()){ }else{
+                                obj.rendererDestroy();
                             }
                             // 内部渲染表面清除
                             obj.surface.release()
@@ -864,9 +864,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     public open func destroyDeviceResources():Bool{ return true; }
     /**
     *  @brief 事件 - 窗口渲染表面将释放
-    *  @note 本事件触发在渲染表面即将创建前，此时设备相关资源已经释放
+    *  @note 本事件触发在渲染表面即将销毁前，此时设备相关资源已经释放
     */
-    public open func rendererDestroyed():Unit{}
+    public open func rendererDestroy():Unit{}
     /**
     *  @brief 事件 - 窗口销毁前
     *  @note 本事件触发在窗口即将销毁之前，此时渲染表面已经释放
@@ -891,7 +891,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     /** @brief 绑定式事件 - 销毁设备相关/渲染相关资源 */
     public mut prop bindDestroyDeviceResources:Option<()->Bool>{ get(){ callbackDestroyDeviceResources }set(v){ callbackDestroyDeviceResources = v } }
     /** @brief 绑定式事件 - 窗口渲染表面将释放 */
-    public mut prop bindRendererDestroyed:Option<()->Unit>{ get(){ callbackRendererDestroyed }set(v){ callbackRendererDestroyed = v } }
+    public mut prop bindRendererDestroy:Option<()->Unit>{ get(){ callbackRendererDestroy }set(v){ callbackRendererDestroy = v } }
     /** @brief 绑定式事件 - 窗口销毁前 */
     public mut prop bindBeforeDestroy:Option<()->Unit>{ get(){ callbackBeforeDestroy }set(v){ callbackBeforeDestroy = v } }
     /** @brief 绑定式事件 - 窗口已销毁 */

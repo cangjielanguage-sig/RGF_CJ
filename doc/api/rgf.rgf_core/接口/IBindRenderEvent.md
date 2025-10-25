@@ -11,9 +11,9 @@ mut prop bindRendererCreated: Option <(cSfc: Surface) -> Unit >
 ```
 绑定式事件 - 渲染表面已创建
 
-### prop bindRendererDestroyed: Option <\(\) \-> Unit >
+### prop bindRendererDestroy: Option <\(\) \-> Unit >
 ```cj
-mut prop bindRendererDestroyed: Option <() -> Unit >
+mut prop bindRendererDestroy: Option <() -> Unit >
 ```
 绑定式事件 - 窗口渲染表面将释放
 
