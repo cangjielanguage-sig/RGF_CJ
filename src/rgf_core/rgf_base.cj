@@ -542,7 +542,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                             // 就绪后开始定时渲染
                             if(obj.refreshInterval > Duration.Zero && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
-                                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> if(obj.allowRendering.load()){ obj.draw() } },style:CatchupStyle.Skip)
+                                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> if(obj.allowRendering.load()){ obj.draw() } },style:CatchupStyle.Skip,complete:{=> obj.autoRefresh = None })
                             }
                         }
                     },
@@ -572,7 +572,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                             if(let Some(autoRefresh) <- obj.autoRefresh){
                                 // 设备资源销毁之前，则窗口及时停止定时刷新
                                 autoRefresh.cancel()
-                                obj.autoRefresh = None
+                                while(obj.autoRefresh.isSome()){
+                                    sleep(Duration.Zero)
+                                }
                             }
                             // 表面不允许渲染
                             obj.allowRendering.store(false);
