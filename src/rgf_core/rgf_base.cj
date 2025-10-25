@@ -540,7 +540,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                                 obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
                             }
                             // 就绪后开始定时渲染
-                            if(obj.refreshInterval >= Duration.Zero && obj.autoRefresh.isNone()){
+                            if(obj.refreshInterval > Duration.Zero && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
                                 obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> if(obj.allowRendering.load()){ obj.draw() } },style:CatchupStyle.Skip)
                             }
