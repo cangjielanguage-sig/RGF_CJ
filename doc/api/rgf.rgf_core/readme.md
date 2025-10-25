@@ -8,6 +8,7 @@
 |[rsCreateSysTimer(CFunc<(CPointer<Unit>,UInt8)->Unit>,CPointer<Unit>,UInt32,UInt32)](./函数.md#func-rscreatesystimercfunccpointerunituint8-unitcpointerunituint32uint32)|设置一个定时器|
 |[rsDestroySysTimer(RgfTimer)](./函数.md#func-rsdestroysystimerrgftimer)|注销一个定时器|
 |[rsDestroy(ContextPtr)](./函数.md#func-rsdestroycontextptr)|RGF绘制库全局释放|
+|[rsEnd(UInt32)](./函数.md#func-rsenduint32)|结束进程|
 |[rsGetContext()](./函数.md#func-rsgetcontext)|获取全局上下文|
 |[rsGetMonitorFromPoint(Int32,Int32)](./函数.md#func-rsgetmonitorfrompointint32int32)|获取点所在的显示器工作区宽高|
 |[rsGetMonitorFromPoint(Point)](./函数.md#func-rsgetmonitorfrompointpoint)|获取点所在的显示器工作区宽高|

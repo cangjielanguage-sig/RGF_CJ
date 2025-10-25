@@ -1,3 +1,10 @@
+# [2.9.3]
+
+## Feature
+
++ 新增 rsEnd() 函数
++ 新增 wExitProcess() 系统API，退出进程
+
 # [2.9.2]
 
 ## Bugfix
