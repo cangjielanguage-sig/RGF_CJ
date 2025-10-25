@@ -228,7 +228,7 @@ public open class rwTest <: WinBase{
         return true
     }
     // 窗口渲染表面将释放
-    public override open func rendererDestroyed():Unit{
+    public override open func rendererDestroy():Unit{
         mtx.release()
         println("rendererDestroyed")
     }
