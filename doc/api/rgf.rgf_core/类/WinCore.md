@@ -91,7 +91,7 @@ public func createWin(winCtxt: WinContext, lpWindowName: String, x: Int32, y: In
 |substrate|Substrate|底层技术 (推荐:Direct2D)|
 |layered|Bool|窗口是否半透明|
 |bgMod|BackGroundMod|背景模式 (是否在擦除事件中也进行渲染，建议否)|
-|interval|Duration||
+|interval|Duration|绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)|
 
 返回: 
 

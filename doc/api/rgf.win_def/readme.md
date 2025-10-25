@@ -56,6 +56,7 @@
 |[wEndMenu()](./函数.md#func-wendmenu)||
 |[wEnumClipboardFormats(UINT)](./函数.md#func-wenumclipboardformatsuint)||
 |[wEnumDisplayMonitors(HDC,LPCRECT,CFunc<(HMONITOR,HDC,LPRECT,LPARAM)->WINBOOL>,LPARAM)](./函数.md#func-wenumdisplaymonitorshdclpcrectcfunchmonitorhdclprectlparam-winboollparam)||
+|[wExitProcess(UINT)](./函数.md#func-wexitprocessuint)||
 |[wExitThread(DWORD)](./函数.md#func-wexitthreaddword)||
 |[wFlashWindowEx(FLASHWINFO)](./函数.md#func-wflashwindowexflashwinfo)||
 |[wFlashWindow(HWND,Bool)](./函数.md#func-wflashwindowhwndbool)||

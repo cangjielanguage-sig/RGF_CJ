@@ -356,3 +356,11 @@ public func rwBatchMove(batch:Array<(IWinMethod,Int32,Int32,Int32,Int32)>):Bool{
     }
     return wEndDeferWindowPos(hdwp)
 }
+
+/**
+* @brief 结束进程
+* @param exitCode 进程退出码
+*/
+public func rsEnd(exitCode:UInt32):Unit{
+    wExitProcess(exitCode)
+}

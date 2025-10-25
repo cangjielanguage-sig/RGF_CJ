@@ -683,49 +683,6 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
         }
         return unsafe { CPointer() }
     }
-    /*internal func createLayered(
-        winCtxt:WinContext,lpWindowName:String,
-		x:Int32, y:Int32, nWidth:Int32, nHeight:Int32,
-		hWndParent:HWND,
-		dwExStyle:DWORD,
-		dwStyle:DWORD,
-		bgMod:BackGroundMod, 
-		token:Context,
-        sdog:Substrate,
-        drawInterval:UInt32
-    ):HWND{
-        if(gfState == GFState.Initialized){
-            let winName:LPWSTR = unsafe{ ruStrToWStr(lpWindowName) }
-            // 若启动定时器定时渲染，则禁止系统渲染消息触发渲染
-            //if(drawInterval > 0){ unsafe{ rApiGfClassDisableWinRenderEvent(basePackage,true) } }
-            refreshInterval = drawInterval;
-            let tmp:HWND = unsafe { 
-                rApiGfClassCreateLayeredWin(
-                    basePackage,
-                    winCtxt.winClassCTxtPtr,
-                    winName,
-                    x,y,nWidth,nHeight,
-                    hWndParent,
-                    dwExStyle,
-                    dwStyle,
-                    match(bgMod){
-                        case BackGroundMod.CoverAutoDraw => 0
-                        case _ => 1
-                    },
-                    token.ctxtPtr,
-                    match(sdog){
-                        case Substrate.Direct2D => 0
-                        case _ => 1
-                    }
-                ); 
-            }
-            unsafe{ 
-                rApiReleaseWcharStr(winName)
-            }
-            return tmp
-        }
-        return unsafe { CPointer() }
-    }*/
     // 销毁窗口
     internal func destroy(){
         if(gfState == GFState.Created){
@@ -771,7 +728,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     *  @param substrate     底层技术 (推荐:Direct2D)
     *  @param layered       窗口是否半透明
     *  @param bgMod         背景模式 (是否在擦除事件中也进行渲染，建议否)
-    *  @param drawInterval  绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)
+    *  @param interval  绘制间隔 (控件填0, 游戏填写需要的间隔，单位毫秒)
     *  @return 窗口句柄
     */
     public func createWin(
