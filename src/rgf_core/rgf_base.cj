@@ -540,9 +540,9 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                                 obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
                             }
                             // 就绪后开始定时渲染
-                            if(obj.refreshInterval > Duration.Zero && obj.autoRefresh.isNone()){
+                            if(obj.refreshInterval >= Duration.Zero && obj.autoRefresh.isNone()){
                                 // 设备资源创建完成，则透明窗口预备开始定时刷新
-                                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> obj.draw() },style:CatchupStyle.Skip)
+                                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> if(obj.allowRendering.load()){ obj.draw() } },style:CatchupStyle.Skip)
                             }
                         }
                     },
@@ -568,14 +568,14 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                         let objOpt:Option<WinCore> = tmp.getObj()
                         if(objOpt.isSome()){
                             let obj:WinCore = objOpt.getOrThrow()
-                            // 表面不允许渲染
-                            obj.allowRendering.store(false);
                             // 释放前结束定时渲染
                             if(let Some(autoRefresh) <- obj.autoRefresh){
                                 // 设备资源销毁之前，则窗口及时停止定时刷新
                                 autoRefresh.cancel()
                                 obj.autoRefresh = None
                             }
+                            // 表面不允许渲染
+                            obj.allowRendering.store(false);
                             // 调用事件
                             if(let Some(v) <- obj.bindRendererDestroy?()){ }else{
                                 obj.rendererDestroy();
