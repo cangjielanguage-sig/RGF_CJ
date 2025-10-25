@@ -245,13 +245,13 @@ public open func rendererCreated(cSfc: Surface): Unit
 |---|---|---|
 |cSfc|Surface|渲染表面对象 (在后续事件中通过 surface 成员变量访问)|
 
-### func rendererDestroyed\(\)
+### func rendererDestroy\(\)
 ```cj
-public open func rendererDestroyed(): Unit
+public open func rendererDestroy(): Unit
 ```
 事件 - 窗口渲染表面将释放
 
-<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在渲染表面即将创建前，此时设备相关资源已经释放</p>
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件触发在渲染表面即将销毁前，此时设备相关资源已经释放</p>
 
 ### func toString\(\)
 ```cj
@@ -328,9 +328,9 @@ public mut prop bindRendererCreated: Option <(cSfc: Surface) -> Unit >
 ```
 绑定式事件 - 渲染表面已创建
 
-### prop bindRendererDestroyed: Option <\(\) \-> Unit >
+### prop bindRendererDestroy: Option <\(\) \-> Unit >
 ```cj
-public mut prop bindRendererDestroyed: Option <() -> Unit >
+public mut prop bindRendererDestroy: Option <() -> Unit >
 ```
 绑定式事件 - 窗口渲染表面将释放
 

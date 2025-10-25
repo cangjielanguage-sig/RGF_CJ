@@ -1,3 +1,9 @@
+# [2.9.0]
+
+## Feature
+
++ 调整 rendererDestroyed() -> rendererDestroy() 避免导致理解歧义
+
 # [2.8.4]
 
 ## Feature
