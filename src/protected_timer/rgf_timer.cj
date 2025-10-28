@@ -510,7 +510,7 @@ class TimerScheduler {
                 // 并且结束本 Timer
                 duration = None
             }
-            if (let Some(d) <- duration) {
+            if (let Some(d) <- duration && timer.isEnabled) {
                 timer.nextRound(d)
             }else{
                 timer.isEnabled = false
