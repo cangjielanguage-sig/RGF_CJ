@@ -109,7 +109,7 @@ public open class Menu <: IObjLink {
     */
     public func append(content:String,itemId:UInt32,enable!:MenuEnable=MenuEnable.Enabled,checked!:Bool=false,barBreak!:MenuBreak = MenuBreak.None,ownerDraw!:Bool = false){
         ruStrToCStr(content){str=>
-            wAppendMenu(hMenu,
+            wAppendMenuW(hMenu,
                 if(ownerDraw){0x00000100/*MF_OWNERDRAW*/}else{0x00000000 /*MF_STRING*/}|
                 match(enable){
                     case MenuEnable.Enabled => 0x00000000/*MF_ENABLED*/
@@ -139,7 +139,7 @@ public open class Menu <: IObjLink {
     */
     public func append(content:String,menu:Menu,enable!:MenuEnable=MenuEnable.Enabled,checked!:Bool=false,barBreak!:MenuBreak = MenuBreak.None,ownerDraw!:Bool = false){
         ruStrToCStr(content){str=>
-            wAppendMenu(hMenu,
+            wAppendMenuW(hMenu,
                 if(ownerDraw){0x00000100/*MF_OWNERDRAW*/}else{0x00000000 /*MF_STRING*/}|
                 0x00000010 /*MF_POPUP*/ |
                 match(enable){
@@ -388,7 +388,7 @@ public open class Menu <: IObjLink {
     public func insertItem(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
         return ruSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
             unsafe{ ptr.write(lpmi.toStruct()) }
-            let retv = wInsertMenuItem(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            let retv = wInsertMenuWItemW(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
             lpmi.postProcess(unsafe{ptr.read()}) // 释放缓存指针
             return retv
         }
@@ -402,7 +402,7 @@ public open class Menu <: IObjLink {
     public func getItemInfo(itemId:UInt32,useId!:Bool = true):Option<MenuItemInfo>{
         let retv:Box<Option<MenuItemInfo>> = Box(Option.None)
         ruSafeCStruct<MENUITEMINFOW,Unit>(1){ptr=>
-            if(wGetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)){
+            if(wGetMenuItemInfoW(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)){
                 retv.value = MenuItemInfo.toClass(unsafe{ ptr.read() })
             }
         }
@@ -418,7 +418,7 @@ public open class Menu <: IObjLink {
     public func setItemInfo(itemId:UInt32,lpmi:MenuItemInfo,useId!:Bool = true):Bool{
         return ruSafeCStruct<MENUITEMINFOW,Bool>(1){ptr=>
             unsafe{ ptr.write(lpmi.toStruct()) }
-            let retv = wSetMenuItemInfo(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
+            let retv = wSetMenuItemInfoW(hMenu,itemId,if(useId){0/*使用标识*/}else{1/*使用偏移量*/},ptr)
             lpmi.postProcess(unsafe{ptr.read()}) // 释放缓存指针
             return retv
         }

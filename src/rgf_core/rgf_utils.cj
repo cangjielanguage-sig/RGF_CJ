@@ -146,7 +146,7 @@ public func ruSafeCStruct<T,RT>(count:Int64,callback:(data:CPointer<T>)->RT) whe
  * @brief DefWindowProc 包装函数
  */
 public func rwDefWindowProc(hWnd:RgfHwnd , uMsg:UInt32, wParam:UInt64, lParam:Int64){
-    return wDefWindowProc(ruToHwnd(hWnd),uMsg,wParam,lParam)
+    return wDefWindowProcW(ruToHwnd(hWnd),uMsg,wParam,lParam)
 }
 /**
 *  @brief 从内存比特层面重解释数据值(类似C++的联合体类型)

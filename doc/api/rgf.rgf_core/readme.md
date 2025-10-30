@@ -301,22 +301,13 @@
 |  名称   | 描述  |
 |  ----  | ----  |
 |[rgfErrorArrLenOverflow](./变量与常量.md#const-rgferrorarrlenoverflow)|数组长度超出最大限额！|
-|[rgfErrorArrLenOverflow](./变量与常量.md#const-rgferrorarrlenoverflow)|数组长度超出最大限额！|
-|[rgfErrorCpluapluaObjNotExist](./变量与常量.md#const-rgferrorcpluapluaobjnotexist)|底层对象未初始化或已经释放！|
 |[rgfErrorCpluapluaObjNotExist](./变量与常量.md#const-rgferrorcpluapluaobjnotexist)|底层对象未初始化或已经释放！|
 |[rgfErrorMainUiThreadinited](./变量与常量.md#const-rgferrormainuithreadinited)|“RGF”的主UI线程已被初始化！|
-|[rgfErrorMainUiThreadinited](./变量与常量.md#const-rgferrormainuithreadinited)|“RGF”的主UI线程已被初始化！|
-|[rgfErrorWinUncreated](./变量与常量.md#const-rgferrorwinuncreated)|访问未创建的窗口类！|
 |[rgfErrorWinUncreated](./变量与常量.md#const-rgferrorwinuncreated)|访问未创建的窗口类！|
 |[rgfErrorWindowsApi](./变量与常量.md#const-rgferrorwindowsapi)|Windows Api 出现错误！错误码：|
-|[rgfErrorWindowsApi](./变量与常量.md#const-rgferrorwindowsapi)|Windows Api 出现错误！错误码：|
-|[rgfMessageNote](./变量与常量.md#const-rgfmessagenote)|这是一条'调试程序'消息，不影响'正式程序'执行！|
 |[rgfMessageNote](./变量与常量.md#const-rgfmessagenote)|这是一条'调试程序'消息，不影响'正式程序'执行！|
 |[rgfNegativeReinter](./变量与常量.md#const-rgfnegativereinter)|当前正在进行负值相关的数值重解释！|
-|[rgfNegativeReinter](./变量与常量.md#const-rgfnegativereinter)|当前正在进行负值相关的数值重解释！|
 |[rgfWarnValidRdObj](./变量与常量.md#const-rgfwarnvalidrdobj)|异步调用渲染时，请对类实例进行有效性验证！|
-|[rgfWarnValidRdObj](./变量与常量.md#const-rgfwarnvalidrdobj)|异步调用渲染时，请对类实例进行有效性验证！|
-|[rgfWarningNote](./变量与常量.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
 |[rgfWarningNote](./变量与常量.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
 
 ### 异常
