@@ -55,7 +55,7 @@ public open class Icon <: IObjLink {
         this.tp = tp
         this.handle = ruStrToCStr(iconPath) {wstr=>
             unsafe{
-                wLoadImage(
+                wLoadImageW(
                     CPointer<UNUSED>(),
                     wstr,
                     match(tp){
@@ -88,7 +88,7 @@ public open class Icon <: IObjLink {
         this.release()
         this.handle = ruStrToCStr(iconPath) {wstr=>
             unsafe{
-                wLoadImage(
+                wLoadImageW(
                     CPointer<UNUSED>(),
                     wstr,
                     match(tp){
@@ -122,9 +122,9 @@ public open class Icon <: IObjLink {
         }){
             let hwnd:HWND = HWND(ruUllToPtr(hWnd))
             // 设置大图标
-            wSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
+            wSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(1/*ICON_BIG*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
             // 设置小图标
-            wSendMessage(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
+            wSendMessageW(hwnd, 0x0080/*WM_SETICON*/, UInt64(0/*ICON_SMALL*/), ruUIntNativeSafeToInt64(handle.toUIntNative()));
             return true
         }
         return false

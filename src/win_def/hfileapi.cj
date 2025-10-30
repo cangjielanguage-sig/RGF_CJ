@@ -49,8 +49,8 @@ public const INVALID_FILE_ATTRIBUTES:UInt32 = 0xFFFFFFFF
 
 @CallingConv[STDCALL]
 foreign func SetFileAttributesW (lpFileName:LPCWSTR, dwFileAttributes:DWORD):WINBOOL;
-public func wSetFileAttributes (lpFileName:LPCWSTR, dwFileAttributes:DWORD):Bool{ unsafe{ SetFileAttributesW(lpFileName, dwFileAttributes) } != 0 }
+public func wSetFileAttributesW (lpFileName:LPCWSTR, dwFileAttributes:DWORD):Bool{ unsafe{ SetFileAttributesW(lpFileName, dwFileAttributes) } != 0 }
 
 @CallingConv[STDCALL]
 foreign func  GetFileAttributesW ( lpFileName:LPCWSTR):DWORD ;
-public func wGetFileAttributes (lpFileName:LPCWSTR):DWORD{ unsafe{ GetFileAttributesW(lpFileName) } }
+public func wGetFileAttributesW (lpFileName:LPCWSTR):DWORD{ unsafe{ GetFileAttributesW(lpFileName) } }
