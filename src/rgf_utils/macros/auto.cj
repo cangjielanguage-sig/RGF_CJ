@@ -31,7 +31,7 @@ const MACRO_PARAM_MOD_SAFE:String = "SAFE"
 *  本宏 @AutoEq[] 会自动为类实现 Hashable & Equatable<T> 接口
 *  @brief 为类自动实现 Hashable & Equatable<T> 接口
 *  @param mod 可以取值：fast（快速模式，默认）、safe（安全模式）
-*  @attention 当前宏依赖于 std.collection.ArrayList、rgf.rgf_utils.IAutoEqSafe，请确保引入
+*  @attention 当前宏依赖于 std.sync.AtomicInt64、std.collection.concurrent.ConcurrentLinkedQueue、rgf.rgf_utils.IAutoEqSafe、rgf.rgf_utils.IAutoEqFast，请确保引入
 */
 public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
     try {
@@ -67,16 +67,16 @@ public macro AutoEq(attr: Tokens,input: Tokens): Tokens {
             if(mod){
                 // 快速模式
                 classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = Int64.Min)))
-                classDecl.body.decls.add(VarDecl(quote(private static var _globalCode:Int64 = Int64.Min)))
+                classDecl.body.decls.add(VarDecl(quote(private static var _globalCode:AtomicInt64 = AtomicInt64(Int64.Min))))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
-                classDecl.body.decls.add(PropDecl(quote(public static mut prop globalCode:Int64{ get(){_globalCode} set(v){_globalCode=v} })))
+                classDecl.body.decls.add(PropDecl(quote(public static prop globalCode:AtomicInt64{ get(){_globalCode} })))
                 
             }else{
                 // 安全模式
                 classDecl.body.decls.add(VarDecl(quote(private var _hashCodeVal:Int64 = Int64.Min)))
-                classDecl.body.decls.add(VarDecl(quote(private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>()))))
+                classDecl.body.decls.add(VarDecl(quote(private static var _hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>) = (AtomicInt64(Int64.Min),ConcurrentLinkedQueue<Int64>()))))
                 classDecl.body.decls.add(PropDecl(quote(public mut prop hashCodeVal:Int64{ get(){_hashCodeVal} set(v){_hashCodeVal=v} })))
-                classDecl.body.decls.add(PropDecl(quote(public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){ get(){_hashCodeMgr} set(v){_hashCodeMgr=v} })))
+                classDecl.body.decls.add(PropDecl(quote(public static prop hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>){ get(){_hashCodeMgr} })))
                 
             }
             return classDecl.toTokens()

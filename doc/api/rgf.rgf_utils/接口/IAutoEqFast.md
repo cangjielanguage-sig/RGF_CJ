@@ -62,9 +62,9 @@ func hashCode(): Int64
 
 - 若请求时窗口未创建，则抛出异常 
 
-### prop globalCode: Int64
+### prop globalCode: AtomicInt64
 ```cj
-static mut prop globalCode: Int64
+static prop globalCode: AtomicInt64
 ```
 全局静态依赖
 

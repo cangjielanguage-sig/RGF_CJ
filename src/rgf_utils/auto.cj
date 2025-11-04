@@ -21,7 +21,8 @@
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
 package rgf.rgf_utils
-import std.collection.ArrayList
+import std.sync.AtomicInt64
+import std.collection.concurrent.ConcurrentLinkedQueue
 
 /**
 * @brief 自动化相等判断接口（安全的自动化机制）
@@ -31,9 +32,9 @@ private var _hashCodeVal:Int64 = Int64.Min
 public mut prop hashCodeVal:Int64{
     get(){_hashCodeVal} set(v){_hashCodeVal=v}
 }
-private static var _hashCodeMgr:(Int64,ArrayList<Int64>) = (Int64.Min,ArrayList<Int64>())
-public static mut prop hashCodeMgr:(Int64,ArrayList<Int64>){
-    get(){_hashCodeMgr} set(v){_hashCodeMgr=v}
+private static var _hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>) = (AtomicInt64(Int64.Min),ConcurrentLinkedQueue<Int64>())
+public static prop hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>){
+    get(){_hashCodeMgr}
 }
 */
 public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
@@ -44,7 +45,7 @@ public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
     /**
     *  @brief 全局静态依赖
     */
-    static mut prop hashCodeMgr:(Int64,ArrayList<Int64>)
+    static prop hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>)
     /**
     *  @brief 回收唯一码（每个实例只执行一次）
     */
@@ -59,12 +60,10 @@ public interface IAutoEqSafe<T> <: Hashable & Equatable<T> where T <: Hashable {
     @OverflowThrowing
     func hashCode(): Int64{ 
         if(hashCodeVal == Int64.Min){
-            if(hashCodeMgr[1].size == 0){
-                hashCodeVal = hashCodeMgr[0] + 1
-                hashCodeMgr = (hashCodeMgr[0] + 1,hashCodeMgr[1])
+            if(let Some(v) <- hashCodeMgr[1].remove()){
+                hashCodeVal = v
             }else{
-                hashCodeVal = hashCodeMgr[1][0]
-                hashCodeMgr[1].remove(at:0)
+                hashCodeVal = hashCodeMgr[0].fetchAdd(1) + 1
             }
             hashCodeVal
         }else{
@@ -97,9 +96,9 @@ private var _hashCodeVal:Int64 = Int64.Min
 public mut prop hashCodeVal:Int64{
     get(){_hashCodeVal} set(v){_hashCodeVal=v}
 }
-private static var _globalCode:Int64 = Int64.Min
-public static mut prop globalCode:Int64{
-    get(){_globalCode} set(v){_globalCode=v}
+private static var _globalCode:Int64 = AtomicInt64(Int64.Min)
+public static prop globalCode:AtomicInt64{
+    get(){_globalCode}
 }
 */
 public interface IAutoEqFast<T> <: Hashable & Equatable<T> where T <: Hashable {
@@ -110,7 +109,7 @@ public interface IAutoEqFast<T> <: Hashable & Equatable<T> where T <: Hashable {
     /**
     *  @brief 全局静态依赖
     */
-    static mut prop globalCode:Int64
+    static prop globalCode:AtomicInt64
     /**
     *  @brief 唯一哈希值
     *  @return 唯一值
@@ -119,8 +118,7 @@ public interface IAutoEqFast<T> <: Hashable & Equatable<T> where T <: Hashable {
     @OverflowThrowing
     func hashCode(): Int64{
         if(hashCodeVal == Int64.Min){
-            globalCode ++
-            hashCodeVal = globalCode
+            hashCodeVal = globalCode.fetchAdd(1) + 1
             hashCodeVal
         }else{
             hashCodeVal

@@ -68,9 +68,9 @@ func recycleCode(): Unit
 ```
 回收唯一码（每个实例只执行一次）
 
-### prop hashCodeMgr:\(Int64, ArrayList < Int64 >\)
+### prop hashCodeMgr:\(AtomicInt64, ConcurrentLinkedQueue < Int64 >\)
 ```cj
-static mut prop hashCodeMgr:(Int64, ArrayList < Int64 >)
+static prop hashCodeMgr:(AtomicInt64, ConcurrentLinkedQueue < Int64 >)
 ```
 全局静态依赖
 
