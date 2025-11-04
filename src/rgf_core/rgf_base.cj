@@ -385,6 +385,19 @@ public interface IBindRenderEvent <: IBindRenderEventCore{
     mut prop bindRendererDestroy:Option<()->Unit>
 }
 /**
+*  以下为绑定式窗口事件的函数类型
+*/
+type BindEventBeforeCreate = ()->Unit
+type BindEventRendererCreated = (sfc:Surface)->Unit
+type BindEventCreateDeviceResources = ()->Bool
+type BindEventOnPaint = (rect:Rect)->Unit
+type BindEventDestroyDeviceResources = ()->Bool
+type BindEventRendererDestroy = ()->Unit
+type BindEventBeforeDestroy = ()->Unit
+type BindEventDestroyed = ()->Unit
+type BindEventCreated = (hwnd:RgfHwnd,x:Int32, y:Int32, wdth:Int32, height:Int32)->Unit
+type BindEventWndProc = (hwnd:RgfHwnd, msg:UInt32, wParam:UInt64, lParam:Int64)->Int64
+/**
 *  @brief RGF窗口核心
 */
 public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderEvent & IBindRenderEvent{
@@ -403,20 +416,20 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     // 0 表示不刷新，>0 自动按照间隔刷新
     private    var refreshInterval:Duration = Duration.Zero;
     // 自动刷新时钟在窗口创建完成时启动，渲染表面销毁前停止
-    private    var autoRefresh:Option<RTimer> = Option<RTimer>.None
+    private    var autoRefresh:Option<RTimer> = None
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
-    private    var callbackBeforeCreate:Option<()->Unit> = Option<()->Unit>.None
-    private    var callbackRendererCreated:Option<(cSfc:Surface)->Unit> = Option<(cSfc:Surface)->Unit>.None
-    private    var callbackCreateDeviceResources:Option<()->Bool> = Option<()->Bool>.None
-    private    var callbackOnPaint:Option<(wRect:Rect)->Unit> = Option<(wRect:Rect)->Unit>.None
-    private    var callbackDestroyDeviceResources:Option<()->Bool> = Option<()->Bool>.None
-    private    var callbackRendererDestroy:Option<()->Unit> = Option<()->Unit>.None
-    private    var callbackBeforeDestroy:Option<()->Unit> = Option<()->Unit>.None
+    private    var callbackBeforeCreate:?BindEventBeforeCreate = None
+    private    var callbackRendererCreated:?BindEventRendererCreated = None
+    private    var callbackCreateDeviceResources:?BindEventCreateDeviceResources = None
+    private    var callbackOnPaint:?BindEventOnPaint = None
+    private    var callbackDestroyDeviceResources:?BindEventDestroyDeviceResources = None
+    private    var callbackRendererDestroy:?BindEventRendererDestroy = None
+    private    var callbackBeforeDestroy:?BindEventBeforeDestroy = None
     // 安全释放内容（本部分在窗口销毁后调用，适合用于释放C++内部类或者其它需要确保释放的资源）
     // 本方法被执行时，C++底层对象已经被释放
-    private    var callbackDestroyed:Option<()->Unit> = Option<()->Unit>.None
-    private    var callbackCreated:Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit> = Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit>.None
-    private    var callbackWndProc:Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->Int64> = Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->Int64>.None
+    private    var callbackDestroyed:?BindEventDestroyed = None
+    private    var callbackCreated:?BindEventCreated = None
+    private    var callbackWndProc:?BindEventWndProc = None
 
     /**
     *  @brief 初始化类
@@ -840,25 +853,25 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     // ---- 以下为lambda事件回调注册
 
     /** @brief 绑定式事件 - 创建之前 */
-    public mut prop bindBeforeCreate:Option<()->Unit>{ get(){ callbackBeforeCreate }set(v){ callbackBeforeCreate = v } }
+    public mut prop bindBeforeCreate:?()->Unit{ get(){ callbackBeforeCreate }set(v){ callbackBeforeCreate = v } }
     /** @brief 绑定式事件 - 渲染表面已创建 */
-    public mut prop bindRendererCreated:Option<(cSfc:Surface)->Unit>{ get(){ callbackRendererCreated }set(v){ callbackRendererCreated = v } }
+    public mut prop bindRendererCreated:?(sfc:Surface)->Unit{ get(){ callbackRendererCreated }set(v){ callbackRendererCreated = v } }
     /** @brief 绑定式事件 - 创建设备相关/渲染相关资源 */
-    public mut prop bindCreateDeviceResources:Option<()->Bool>{ get(){ callbackCreateDeviceResources }set(v){ callbackCreateDeviceResources = v } }
+    public mut prop bindCreateDeviceResources:?()->Bool{ get(){ callbackCreateDeviceResources }set(v){ callbackCreateDeviceResources = v } }
     /** @brief 绑定式事件 - 绘制 */
-    public mut prop bindOnPaint:Option<(wRect:Rect)->Unit>{ get(){ callbackOnPaint }set(v){ callbackOnPaint = v } }
+    public mut prop bindOnPaint:?(rect:Rect)->Unit{ get(){ callbackOnPaint }set(v){ callbackOnPaint = v } }
     /** @brief 绑定式事件 - 销毁设备相关/渲染相关资源 */
-    public mut prop bindDestroyDeviceResources:Option<()->Bool>{ get(){ callbackDestroyDeviceResources }set(v){ callbackDestroyDeviceResources = v } }
+    public mut prop bindDestroyDeviceResources:?()->Bool{ get(){ callbackDestroyDeviceResources }set(v){ callbackDestroyDeviceResources = v } }
     /** @brief 绑定式事件 - 窗口渲染表面将释放 */
-    public mut prop bindRendererDestroy:Option<()->Unit>{ get(){ callbackRendererDestroy }set(v){ callbackRendererDestroy = v } }
+    public mut prop bindRendererDestroy:?()->Unit{ get(){ callbackRendererDestroy }set(v){ callbackRendererDestroy = v } }
     /** @brief 绑定式事件 - 窗口销毁前 */
-    public mut prop bindBeforeDestroy:Option<()->Unit>{ get(){ callbackBeforeDestroy }set(v){ callbackBeforeDestroy = v } }
+    public mut prop bindBeforeDestroy:?()->Unit{ get(){ callbackBeforeDestroy }set(v){ callbackBeforeDestroy = v } }
     /** @brief 绑定式事件 - 窗口已销毁 */
-    public mut prop bindDestroyed:Option<()->Unit>{ get(){ callbackDestroyed }set(v){ callbackDestroyed = v } }
+    public mut prop bindDestroyed:?()->Unit{ get(){ callbackDestroyed }set(v){ callbackDestroyed = v } }
     /** @brief 绑定式事件 - 窗口已创建 */
-    public mut prop bindCreated:Option<(hwnd:RgfHwnd,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32)->Unit>{ get(){ callbackCreated }set(v){ callbackCreated = v } }
+    public mut prop bindCreated:?(hwnd:RgfHwnd,x:Int32, y:Int32, width:Int32, height:Int32)->Unit{ get(){ callbackCreated }set(v){ callbackCreated = v } }
     /** @brief 绑定式事件 - 窗口主过程函数 */
-    public mut prop bindWndProc:Option<(hwnd:RgfHwnd, uMsg:UInt32, wParam:UInt64, lParam:Int64)->Int64>{ get(){ callbackWndProc }set(v){ callbackWndProc = v } }
+    public mut prop bindWndProc:?(hwnd:RgfHwnd, msg:UInt32, wParam:UInt64, lParam:Int64)->Int64{ get(){ callbackWndProc }set(v){ callbackWndProc = v } }
 
     /**
     *  @brief 调用渲染

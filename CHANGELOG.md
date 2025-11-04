@@ -1,3 +1,10 @@
+# [2.9.6]
+
+## Feature
+
++ 改进 IAutoEqSafe、IAutoEqFast 为线程安全的
++ 优化部分代码的阅读体验
+
 # [2.9.5]
 
 ## Feature
