@@ -1,3 +1,9 @@
+# [2.9.7]
+
+## Bugfix
+
++ **DLL 解决 AudioManager.unloadAudio() 卸载未知成员时导致的崩溃问题**
+
 # [2.9.6]
 
 ## Feature
