@@ -21,6 +21,7 @@ target/
 build/
 ### 私有空间 ###
 private/
+samples/
 
 ### Git ###
 .git/
