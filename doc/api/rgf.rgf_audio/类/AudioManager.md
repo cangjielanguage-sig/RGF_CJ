@@ -123,6 +123,12 @@ public static func stop(clipName: String): Unit
 |---|---|---|
 |clipName|String|名称|
 
+### func unloadAll\(\)
+```cj
+public static func unloadAll(): Unit
+```
+卸载所有音频文件
+
 ### func unloadAudio\(String\)
 ```cj
 public static func unloadAudio(clipName: String): Unit
