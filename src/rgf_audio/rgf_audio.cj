@@ -141,6 +141,12 @@ public class AudioManager{
         unsafe{ rApiAudioStopAll() }
     }
     /**
+    * @brief 卸载所有音频文件
+    */
+    public static func unloadAll ():Unit{
+        unsafe{ rApiAudioUnloadAll() }
+    }
+    /**
     * @brief 更新状态
     */
     public static func update ():Unit{

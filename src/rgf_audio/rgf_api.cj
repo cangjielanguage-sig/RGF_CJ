@@ -47,4 +47,6 @@ foreign func rApiAudioSetMasterVolume (volume:Float32):Unit;
 @CallingConv[STDCALL]
 foreign func rApiAudioStopAll ():Unit;
 @CallingConv[STDCALL]
+foreign func rApiAudioUnloadAll ():Unit;
+@CallingConv[STDCALL]
 foreign func rApiAudioUpdate ():Unit;

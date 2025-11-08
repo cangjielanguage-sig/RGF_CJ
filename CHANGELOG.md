@@ -1,3 +1,10 @@
+# [2.9.8]
+
+## Feature
+
++ **DLL 新增 rApiAudioUnloadAll() 接口**
++ rgf_audio 子包的 AudioManager 类新增 unloadAll() 成员方法
+
 # [2.9.7]
 
 ## Bugfix
