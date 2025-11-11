@@ -437,6 +437,10 @@ class TimerScheduler {
     private let cancelCount = AtomicInt64(0)
 
     func add(timer: RTimer) {
+        if (!timer.isEnabled) {
+            timer.complete?()
+            return
+        }
         if (MonoTime.now() > timer.endTime) {
             execute(timer)
             return
@@ -501,16 +505,15 @@ class TimerScheduler {
 
     private func execute(timer: RTimer) {
         spawn {
-            var duration: ?Duration
-            try {
-                duration = timer.task()
+            let duration = try {
+                timer.task()
             } catch(e:Exception) {
                 // 遇到异常就打印异常内容
-                e.printStackTrace()
+                // e.printStackTrace()
                 // 并且结束本 Timer
-                duration = None
+                Option<Duration>.None
             }
-            if (let Some(d) <- duration && timer.isEnabled) {
+            if (let Some(d) <- duration) {
                 timer.nextRound(d)
             }else{
                 timer.isEnabled = false
