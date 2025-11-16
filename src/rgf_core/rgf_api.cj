@@ -298,6 +298,8 @@ foreign func rApiDctClassCreateBitmapFromFile (dctClass:RgfDct, uri:LPWSTR):RgfB
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateBitmapFromMemory (dctClass:RgfDct, pMemBmp:RgfMemBitmap):RgfBitmap;
 @CallingConv[STDCALL]
+foreign func rApiDctClassRefreshBitmap (dctClass:RgfDct, bmpPtr:RgfBitmap, pData:CPointer<BYTE>, pitch:UINT32, Width:UINT32, Height:UINT32):Bool;
+@CallingConv[STDCALL]
 foreign func rApiDctClassCreateBitmapBrush (dctClass:RgfDct, img:RgfImage):RgfBitmapBrh;
 @CallingConv[STDCALL]
 foreign func rApiDctClassCreateBitmapBrushLay (dctClass:RgfDct, img:RgfImage):RgfBitmapBrh;

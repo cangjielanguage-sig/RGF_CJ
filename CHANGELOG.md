@@ -1,3 +1,17 @@
+# [2.10.0]
+
+## Feature
+
++ **DLL 新增 rApiDctClassRefreshBitmap() 函数**
++ **DLL librgfmf.dll 库文件，专门提供便携的摄像头访问接口**
++ 新增 HLT/camera 相机使用测试项目
++ 新增 rgf.rgf_camera 子包，本包必须搭配 librgfmf.dll 库使用
++ surface 新增 refreshBitmap() 函数，可通过内存指针快速刷新位图图像
+
+## Remove
+
++ 在RGF库下不再直接提供 libs/*.dll 等文件，需开发者自行下载合适版本并链接
+
 # [2.9.9]
 
 ## Feature

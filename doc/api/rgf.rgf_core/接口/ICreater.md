@@ -815,6 +815,32 @@ func createTextLayout(ref: TextLayout, string: String, format: TextFormat, maxSi
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func refreshBitmap\(Bitmap,CPointer<UInt8>,UInt32,UInt32,UInt32\)
+```cj
+func refreshBitmap(ref: Bitmap, data: CPointer < UInt8 >, pitch: UInt32, width: UInt32, height: UInt32): Bool
+```
+刷新位图(从内存数据源)
+
+<p style="background:oklch(74% .16 232.661);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💡 </span>引用式创建(本方式创建会自动释放原对象，修改对象指向)</p>
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|ref|Bitmap|对象引用|
+|data|CPointer<UInt8>|数据源指针|
+|pitch|UInt32||
+|width|UInt32|宽度|
+|height|UInt32|高度|
+
+返回: 
+
+- 返回是否创建成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func resetLayerSize\(Layer,Int32,Int32,Bool\)
 ```cj
 func resetLayerSize(layer: Layer, width: Int32, height: Int32, copyBitmap!: Bool): Bool

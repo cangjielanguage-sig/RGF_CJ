@@ -39,3 +39,11 @@ output/
 
 ### 仓颉LSP ###
 log.txt
+### 仓颉异常转储文件 ### 
+*.dmp 
+### 库文件 ### 
+libs/**/*.a
+libs/**/*.so
+libs/**/*.lib
+libs/**/*.exp
+libs/**/*.dll

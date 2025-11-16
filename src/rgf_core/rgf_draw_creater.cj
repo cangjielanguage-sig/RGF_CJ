@@ -247,8 +247,18 @@ public interface ICreater{
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
     func createBitmap (ref:Bitmap,pMemBmp:MemBitmap):ICreater
-    
-    
+
+    /**
+    *  @brief 刷新位图(从内存数据源)
+    *  @param ref       对象引用
+    *  @param data      数据源指针
+    *  @param width     宽度
+    *  @param height    高度
+    *  @return 返回是否创建成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
+    */
+    func refreshBitmap(ref:Bitmap,data:CPointer<UInt8>, pitch:UInt32, width:UInt32, height:UInt32):Bool
     
     /**
     *  @brief 创建路径

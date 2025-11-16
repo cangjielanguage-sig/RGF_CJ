@@ -1,0 +1,20 @@
+[dependencies]
+  [dependencies.rgf]
+    path = "../../../"
+
+[package]
+  cjc-version = "0.57.3"
+  compile-option = "-Woff unused  -g -O0 --diagnostic-format=noColor"
+  description = "RGF GUI Test"
+  link-option = ""
+  name = "rgfTest"
+  output-type = "executable"
+  override-compile-option = "--cfg \"RGF_LANG=zh-cn\""
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+  [package.package-configuration]
+
+[target]
+  [target.x86_64-w64-mingw32]
+    link-option = "-L ../../../libs -l:libRgf.dll -l:librgfmf.dll -l user32"
