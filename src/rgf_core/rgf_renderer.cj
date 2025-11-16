@@ -1060,6 +1060,16 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
         ref.objPtr = unsafe{ rApiDctClassCreateBitmapFromMemory(objPtr,pMemBmp.objPtr) }
         return this
     }
+    // 刷新位图
+    public func refreshBitmap(ref:Bitmap,data:CPointer<UInt8>, pitch:UInt32, width:UInt32, height:UInt32):Bool{
+        if(!isValid() || !ref.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        let retv:Bool = unsafe{ rApiDctClassRefreshBitmap(objPtr,ref.objPtr,data,pitch,width,height) }
+        if(!retv){
+            // 如果刷新位图失败，就释放位图对象
+            ref.release()
+        }
+        return retv
+    }
     // 创建路径
     public func createPath():Path{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
