@@ -1443,7 +1443,9 @@ public func wMessageBoxExW(hWnd:HWND, lpText:LPCWSTR, lpCaption:LPCWSTR, uType:U
 
 @CallingConv[STDCALL]
 foreign func InvalidateRect(hWnd:HWND,lpRect:CPointer<RECT>, bErase:WINBOOL):WINBOOL;
-public func wInvalidateRect(hWnd:HWND,lpRect:CPointer<RECT>, bErase:Bool):Bool{ unsafe{ InvalidateRect(hWnd,lpRect,if(bErase){1}else{0}) } != 0 }
+public func wInvalidateRect(hWnd:HWND,rect:RECT, bErase:Bool):Bool{ 
+    var tmp = rect;unsafe{ InvalidateRect(hWnd,inout tmp,if(bErase){1}else{0}) } != 0 
+}
 
 public func wGetLParamX/*GET_X_LPARAM*/(l:Int64):Int32{
     if((l & 0x8000) != 0){

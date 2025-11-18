@@ -1,3 +1,11 @@
+# [2.10.2]
+
+## Feature
+
++ 为窗口类 WinCore 新增 drawAsyn() 函数，以便于其它系统线程异步调用渲染
++ 调整 test/HLT/camera 案例，增强尺寸兼容性
++ 简化 wInvalidateRect() 传参
+
 # [2.10.1]
 
 ## Feature

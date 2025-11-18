@@ -140,7 +140,7 @@
 |[wInitiateSystemShutdownW(LPWSTR,LPWSTR,DWORD,Bool,Bool)](./函数.md#func-winitiatesystemshutdownwlpwstrlpwstrdwordboolbool)||
 |[wInsertMenuWItemW(HMENU,UINT,Int32,LPCMENUITEMINFOW)](./函数.md#func-winsertmenuwitemwhmenuuintint32lpcmenuiteminfow)||
 |[wInsertMenuW(HMENU,UINT,UINT,UINT_PTR,LPWSTR)](./函数.md#func-winsertmenuwhmenuuintuintuint_ptrlpwstr)||
-|[wInvalidateRect(HWND,CPointer<RECT>,Bool)](./函数.md#func-winvalidaterecthwndcpointerrectbool)||
+|[wInvalidateRect(HWND,RECT,Bool)](./函数.md#func-winvalidaterecthwndrectbool)||
 |[wIsChild(HWND,HWND)](./函数.md#func-wischildhwndhwnd)||
 |[wIsClipboardFormatAvailable(UINT)](./函数.md#func-wisclipboardformatavailableuint)||
 |[wIsDialogMessageW(HWND,LPMSG)](./函数.md#func-wisdialogmessagewhwndlpmsg)||

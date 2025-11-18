@@ -30,7 +30,7 @@ func TestCall(): Int64 {
             if(fmts.size > 0 && camera.select(0,fmts[0].size)){ // 以默认的色彩格式选中第一个设备（默认格式RGF使用无需进行转换）
                 while(!ruFinished()){
                     if(let Some(frame) <- camera.frameLock()){ // 获取帧的数据
-                        mainWin.updateFrame(frame,fmts[0].size.width,fmts[0].size.height) // 在这里刷新位图图像
+                        mainWin.updateFrame(frame,fmts[0].size) // 在这里刷新位图图像
                         camera.frameUnLock(); // 解锁当前帧
                     }
                     sleep(Duration.millisecond * 30) // 帧率 30fps

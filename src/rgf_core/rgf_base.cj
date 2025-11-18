@@ -906,12 +906,30 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
             if(wRect.isNone()){
                 unsafe { rApiGfClassCallPaint (basePackage,surface.getRectInner()); }
             }else{
-                let tmp:Rect = wRect.getOrThrow()
-                unsafe { rApiGfClassCallPaint (basePackage,RECT(tmp.left,tmp.top,tmp.right,tmp.bottom)); }
+                unsafe { rApiGfClassCallPaint (basePackage,wRect.getOrThrow().toStruct()); }
             }
             return true
         }
         return false
+    }
+    /**
+    *  @brief 调用渲染（异步）
+    *  @param wRect     需要重绘的矩形 (留空表示全量重绘)
+    *  @return 是否成功调用
+    *  @note 本函数适合在其它系统线程触发UI线程窗口重绘时使用
+    */
+    public func drawAsyn(wRect!:Option<Rect> = Option.None):Bool{
+        let rect = if(wRect.isNone()){
+            surface.getRectInner()
+        }else{
+            wRect.getOrThrow().toStruct()
+        }
+        let hwnd = unsafe { rApiGfClassGetHWND (basePackage) }
+        if(wInvalidateRect(hwnd, rect, true) && wUpdateWindow(hwnd)){
+            return true;
+        }else{
+            return false;
+        }
     }
     /**
     *  @brief 窗口句柄
