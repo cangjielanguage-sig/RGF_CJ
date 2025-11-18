@@ -3,11 +3,16 @@ import rgf.rgf_core.*
 import rgf.rgf_camera.*
 
 public open class CameraWin <: WinBase{
-    let bmp:Bitmap = Bitmap()
+    let _bmp:Bitmap = Bitmap()
+    var _size:?CameraSize = None
     // 摄像头所在的线程会不断通过此函数刷新位图内部的数据
-    func updateFrame(frame:FrameData,w:UInt32,h:UInt32){
-        if(isRenderingAllowed()){
-            surface.refreshBitmap(bmp/*有效的位图对象*/,frame.data/*帧数据*/,w * 4/*帧行字节数 BGRA 所以 * 4*/,w,h)
+    func updateFrame(frame:FrameData,size:CameraSize){
+        if(_size.isNone()){ 
+            _size = size;
+            drawAsyn();
+        }
+        if(isRenderingAllowed() && _bmp.isValid()){
+            surface.refreshBitmap(_bmp/*有效的位图对象*/,frame.data/*帧数据*/,size.width * 4/*帧行字节数 BGRA 所以 * 4*/,size.width,size.height)
             draw()
         }
     }
@@ -19,20 +24,18 @@ public open class CameraWin <: WinBase{
         show(true)
     }
 
-    public open func createDeviceResources():Bool{ 
-        surface.createBitmap(bmp,640,480)
-        return true; 
-    }
-
     // 绘制窗口
     public override open func onPaint(wRect:Rect):Unit{
-        if(bmp.isValid()){
-            surface.drawBitmap(bmp.getRect(),bmp)
+        if(_bmp.isValid()){
+            surface.drawBitmap(_bmp.getRect(),_bmp)
+        }else if(let Some(size) <- _size){
+            println("DRAW")
+            surface.createBitmap(_bmp,Int32(size.width),Int32(size.height))
         }
     }
     // 销毁设备/渲染相关资源
     public override open func destroyDeviceResources():Bool{
-        bmp.release()
+        _bmp.release()
         return true
     }
 }

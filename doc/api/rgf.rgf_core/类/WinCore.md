@@ -139,6 +139,24 @@ public open func destroyed(): Unit
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本事件为窗口生命周期的终结，此时窗口已被释放</p>
 
+### func drawAsyn\(Option<Rect>\)
+```cj
+public func drawAsyn(wRect!: Option < Rect >= Option.None): Bool
+```
+调用渲染（异步）
+
+<p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>本函数适合在其它系统线程触发UI线程窗口重绘时使用</p>
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|wRect|Option<Rect>|需要重绘的矩形 (留空表示全量重绘)|
+
+返回: 
+
+- 是否成功调用
+
 ### func draw\(Option<Rect>\)
 ```cj
 @When[debug]
