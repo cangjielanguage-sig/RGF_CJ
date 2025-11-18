@@ -7988,75 +7988,75 @@ public interface IBindEvent {
     //WM_TABLET_FIRST 和 WM_TABLET_LAST 同上
 
     // @brief 窗口创建
-    mut prop bindCreate:Option<(EvCreate)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindCreate:Option<(EvCreate)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口非客户区创建
-    mut prop bindNCCreate:Option<(EvCreate)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindNCCreate:Option<(EvCreate)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口销毁
-    mut prop bindDestroy:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDestroy:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口非客户区销毁
-    mut prop bindNCDestroy:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNCDestroy:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口移动
-    mut prop bindMove:Option<(EvMove)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMove:Option<(EvMove)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口尺寸调整
-    mut prop bindSize:Option<(EvSize)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSize:Option<(EvSize)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口激活
-    mut prop bindActivate:Option<(EvActivate)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindActivate:Option<(EvActivate)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口获得焦点
-    mut prop bindSetFocus:Option<(EvSetFocus)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSetFocus:Option<(EvSetFocus)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口失去焦点
-    mut prop bindKillFocus:Option<(EvKillFocus)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindKillFocus:Option<(EvKillFocus)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口启用或禁用
-    mut prop bindEnable:Option<(EvEnable)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindEnable:Option<(EvEnable)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口是否可重绘
-    mut prop bindSetRedraw:Option<(EvSetRedraw)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSetRedraw:Option<(EvSetRedraw)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口设置文本
-    mut prop bindSetText:Option<(EvSetText)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindSetText:Option<(EvSetText)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 获取窗口指定长度字符串
-    mut prop bindGetText:Option<(EvGetText)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindGetText:Option<(EvGetText)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 获取字符串长度
-    mut prop bindGetTextlength:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindGetTextlength:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 获取字符串长度
-    mut prop bindCloss:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindCloss:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户选择结束会话或应用程序调用某个系统关闭函数时触发
-    mut prop bindQueryEndSession:Option<(EvQueryEndSession)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindQueryEndSession:Option<(EvQueryEndSession)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户请求将窗口还原到其以前的大小和位置时，发送到图标
-    mut prop bindQueryOpen:Option<(EvCore)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindQueryOpen:Option<(EvCore)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统处理onQueryEndSession的结果后，会将onEndSession发送到应用程序。 onEndSession消息通知应用程序会话是否已结束
-    mut prop bindEndSession:Option<(EvEndSession)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindEndSession:Option<(EvEndSession)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统配色更改
-    mut prop bindSysColorChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSysColorChange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口显示或隐藏
-    mut prop bindShowWindow:Option<(EvShow)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindShowWindow:Option<(EvShow)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统在参数设置更改时触发
-    mut prop bindSettingChange:Option<(EvSettingChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSettingChange:Option<(EvSettingChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在用户更改设备模式设置时触发
-    mut prop bindDevModeChange:Option<(EvDevModeChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDevModeChange:Option<(EvDevModeChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 激活应用状态更改
-    mut prop bindActivateApp:Option<(EvActivateApp)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindActivateApp:Option<(EvActivateApp)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统字体资源更改
-    mut prop bindFontChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindFontChange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统时间被更改
-    mut prop bindTimeChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindTimeChange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 取消某些模式，例如鼠标捕获。或当显示对话框或消息框时触发
-    mut prop bindCancelMode:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindCancelMode:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 未捕获鼠标输入并且鼠标光标在窗口内移动
-    mut prop bindSetCursor:Option<(EvSetCursor)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSetCursor:Option<(EvSetCursor)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 鼠标激活窗口
-    mut prop bindMouseActivate:Option<(EvMouseActivate)->EmMouseActivate>{ get(){ None }set(v){  } }
+    mut prop bindMouseActivate:Option<(EvMouseActivate)->EmMouseActivate>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 如果窗口是多文档接口 (MDI) 子窗口，则当用户单击窗口的标题栏或者当激活、移动窗口或调整其大小时触发
-    mut prop bindChildActivate:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindChildActivate:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 由基于计算机的训练 (CBT) 应用程序发送触发
-    mut prop bindQueueSync:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindQueueSync:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当窗口的大小或位置即将更改时，发送到窗口。 应用程序可以使用此消息来替代窗口的默认最大大小和位置，或者其默认的最小或最大跟踪大小
-    mut prop bindGetMinMaxInfo:Option<(EvGetMinMaxInfo)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindGetMinMaxInfo:Option<(EvGetMinMaxInfo)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 发送到对话框过程，以将键盘焦点设置为对话框中的其他控件
-    mut prop bindNextDlgCtl:Option<(EvNextDlgCtl)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNextDlgCtl:Option<(EvNextDlgCtl)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当按钮、组合框、列表框或菜单的可视方面发生更改时，发送到所有者绘制的按钮、组合框、列表框或菜单的父窗口
-    mut prop bindDrawItem:Option<(EvDrawItem)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindDrawItem:Option<(EvDrawItem)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知系统所有者绘制的控件或菜单项的尺寸。 这允许系统正确处理用户与控件的交互
-    mut prop bindMeasureItem:Option<(EvMeasureItem)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindMeasureItem:Option<(EvMeasureItem)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 框架调用此成员函数来告知所有者绘制列表框或组合框的所有者该列表框或组合框已销毁，或者项已经被销毁
-    mut prop bindDeleteItem:Option<(EvDeleteItem)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindDeleteItem:Option<(EvDeleteItem)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
      * @brief 列表框发送给其所有者，以响应 KeyDown 事件
      * @note
@@ -8064,11 +8064,11 @@ public interface IBindEvent {
      * 返回值 -1 表示列表框应执行默认操作来响应击键。
      * 不小于 0 的返回值指定列表框中项目的索引，且表示列表框应当为针对指定项目的击键执行默认操作
     */
-    mut prop bindVKeyToItem:Option<(EvVKeyToItem)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindVKeyToItem:Option<(EvVKeyToItem)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 设置控件在绘制文本时要使用的字体
-    mut prop bindSetFont:Option<(EvSetFont)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSetFont:Option<(EvSetFont)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 获取控件在绘制文本时要使用的字体
-    mut prop bindGetFont:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindGetFont:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
      * @brief 发送到窗口以将热键与窗口相关联。 当用户按下热键时，系统将激活窗口
      * @note
@@ -8077,7 +8077,7 @@ public interface IBindEvent {
      * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
      * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
     */
-    mut prop bindSetHotKey:Option<(EvSetHotKey)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindSetHotKey:Option<(EvSetHotKey)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
      * @brief 发送确定与窗口关联的热键
      * @note
@@ -8086,7 +8086,7 @@ public interface IBindEvent {
      * 返回值 1 函数成功，并且没有其他窗口具有相同的热键。
      * 返回值 2 函数成功，但另一个窗口已具有相同的热键。
     */
-    mut prop bindGetHotKey:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindGetHotKey:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
      * @brief 发送到最小化 (图标) 窗口。 该窗口即将由用户拖动，但没有为其类定义图标。 
      * @note
@@ -8095,43 +8095,43 @@ public interface IBindEvent {
      * 该光标或图标必须与显示驱动程序的分辨率兼容。 
      * 如果应用程序返回 NULL，则系统将显示默认游标
     */ 
-    mut prop bindQueryDragIcon:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindQueryDragIcon:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 新项在已排序的所有者绘制子组合框或列表框中的相对位置计算方法
-    mut prop bindCompareItem:Option<(EvCompareItem)->EmCompare>{ get(){ None }set(v){  } }
+    mut prop bindCompareItem:Option<(EvCompareItem)->EmCompare>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 请求获取对象
-    mut prop bindGetObject:Option<(EvGetObject)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindGetObject:Option<(EvGetObject)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统内存不足，当系统在 30 到 60 秒间隔内检测到超过 12.5% 的系统时间用于压缩内存时触发
-    mut prop bindCompacting:Option<(EvCompacting)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindCompacting:Option<(EvCompacting)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 即将更改大小、位置或 Z 顺序时触发
-    mut prop bindWindowPosChanging:Option<(EvWindowPosChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindWindowPosChanging:Option<(EvWindowPosChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 更改大小、位置或 Z 顺序时触发
-    mut prop bindWindowPosChanged:Option<(EvWindowPosChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindWindowPosChanged:Option<(EvWindowPosChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 将数据从一个应用程序复制到另一个应用程序
-    mut prop bindCopyData:Option<(EvCopyData)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindCopyData:Option<(EvCopyData)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 消息通知，当事件发生或控件需要一些信息时，由公共控件发送到其父窗口
-    mut prop bindNotify:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindNotify:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户选择新的输入语言时触发
-    mut prop bindInputLangChangeRequest:Option<(EvInputLangChangeRequest)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindInputLangChangeRequest:Option<(EvInputLangChangeRequest)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 更改应用程序的输入语言后触发
-    mut prop bindInputLangChange:Option<(EvInputLangChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindInputLangChange:Option<(EvInputLangChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户单击可创作型按钮时触发
-    mut prop bindTCard:Option<(EvTCard)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindTCard:Option<(EvTCard)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 用户按下 F1 打开帮助
-    mut prop bindHelp:Option<(EvHelp)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindHelp:Option<(EvHelp)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 确定窗口是否接受 OnNotify 中的 ANSI 或 Unicode 结构
-    mut prop bindNotifyFormat:Option<(EvNotifyFormat)->EmNotifyRtv>{ get(){ None }set(v){  } }
+    mut prop bindNotifyFormat:Option<(EvNotifyFormat)->EmNotifyRtv>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知窗口用户希望显示上下文菜单。 用户可能单击了鼠标右键 (在窗口中右键单击) ，按下了 Shift+F10 或按下了应用程序键， (上下文菜单键) 某些键盘上可用
-    mut prop bindContextMenu:Option<(EvContextMenu)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindContextMenu:Option<(EvContextMenu)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 将更改窗口的一个或多个样式时触发
-    mut prop bindStyleChanging:Option<(EvStyleChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindStyleChanging:Option<(EvStyleChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口的一个或多个样式已更改时触发
-    mut prop bindStyleChanged:Option<(EvStyleChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindStyleChanged:Option<(EvStyleChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统显示分辨率更改
-    mut prop bindDisplayChange:Option<(EvDisplayChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDisplayChange:Option<(EvDisplayChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 获取图标
-    mut prop bindGetIcon:Option<(EvGetIcon)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindGetIcon:Option<(EvGetIcon)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 设置新图标
-    mut prop bindSetIcon:Option<(EvSetIcon)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindSetIcon:Option<(EvSetIcon)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /** 
     * @brief 在必须计算窗口工作区的大小和位置时触发
     * @note
@@ -8146,13 +8146,13 @@ public interface IBindEvent {
     * WVR_VALIDRECTS 0x0400 此值指示从WM_NCCALCSIZE返回时，由NCCALCSIZE_PARAMS结构的rgrc[1] 和 rgrc[2] 成员指定的矩形分别包含有效的目标矩形和源区域矩形。 系统将合并这些矩形，以计算要保留的窗口面积。 系统会复制源矩形内窗口图像的任何部分，并将图像剪辑到目标矩形。 这两个矩形都采用父相对坐标或屏幕相对坐标。 此标志不能与任何其他标志组合使用。
     * 此返回值允许应用程序实现更详细的工作区保留策略，例如居中或保留工作区的子集。
     */
-    mut prop bindCalcSize:Option<(EvCalcSize)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindCalcSize:Option<(EvCalcSize)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区命中测试
-    mut prop bindNcHitTest:Option<(EvNcHitTest)->EmHitTest>{ get(){ None }set(v){  } }
+    mut prop bindNcHitTest:Option<(EvNcHitTest)->EmHitTest>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 绘制非客户区
-    mut prop bindNcPaint:Option<(EvNcPaint)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcPaint:Option<(EvNcPaint)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区激活
-    mut prop bindNcActivate:Option<(EvNcActivate)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindNcActivate:Option<(EvNcActivate)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
         
     */
@@ -8171,106 +8171,106 @@ public interface IBindEvent {
     * DLGC_WANTMESSAGE 0x0004 所有键盘输入 (应用程序将此消息在 MSG 结构中传递给控件) 。
     * DLGC_WANTTAB 0x0002
     */
-    mut prop bindGetDlgCode:Option<(EvGetDlgCode)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindGetDlgCode:Option<(EvGetDlgCode)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 用于同步绘制，同时避免链接独立的 GUI 线程
-    mut prop bindSyncPaint:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindSyncPaint:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区光标移动
-    mut prop bindNcMouseMove:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcMouseMove:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区按下鼠标左键
-    mut prop bindNcLButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcLButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区释放鼠标左键
-    mut prop bindNcLButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcLButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区双击鼠标左键
-    mut prop bindNcLButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcLButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区按下鼠标右键
-    mut prop bindNcRButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcRButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区释放鼠标右键
-    mut prop bindNcRButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcRButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区双击鼠标右键
-    mut prop bindNcRButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcRButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区按下鼠标中键
-    mut prop bindNcMButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcMButtonDown:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区释放鼠标中键
-    mut prop bindNcMButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcMButtonUp:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区双击鼠标中键
-    mut prop bindNcMButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcMButtonDblClk:Option<(EvNcMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区按下鼠标X键
-    mut prop bindNcXButtonDown:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcXButtonDown:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区释放鼠标X键
-    mut prop bindNcXButtonUp:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcXButtonUp:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 非客户区双击鼠标X键
-    mut prop bindNcXButtonDblClk:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcXButtonDblClk:Option<(EvNcXMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 注册接收原始输入的窗口会触发此方法
-    mut prop bindInputDeviceChange:Option<(EvInputDeviceChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindInputDeviceChange:Option<(EvInputDeviceChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口正在获取原始输入
-    mut prop bindInput:Option<(EvInput)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindInput:Option<(EvInput)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 键按下
-    mut prop bindKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 键释放
-    mut prop bindKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 字符输入
-    mut prop bindChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindChar:Option<(EvChar)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
      * @brief 死键字符输入 
      * @note （死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
      */
-    mut prop bindDeadChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDeadChar:Option<(EvChar)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统键按下（当用户释放按住 Alt 键时按下的键）
-    mut prop bindSysKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSysKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统键释放（当用户释放按住 Alt 键时按下的键）
-    mut prop bindSysKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSysKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统字符输入
-    mut prop bindSysChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSysChar:Option<(EvChar)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统死键字符输入（死键是与其他字符组合形成复合字符的键，例如变音符号（双点）字符。 例如：Ö 字符由死键、变音符号和 O 键组成）
-    mut prop bindSysDeadChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSysDeadChar:Option<(EvChar)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief Unicode字符输入 UTF-32
-    mut prop bindUniChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindUniChar:Option<(EvChar)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在输入法生成组合字符串之前立即触发
-    mut prop bindImeStartComposition:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeStartComposition:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在输入法生成组合字符串之后触发
-    mut prop bindImeEndComposition:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeEndComposition:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当输入法因击键而更改组合状态时触发
-    mut prop bindImeComposition:Option<(EvImeComposition)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeComposition:Option<(EvImeComposition)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 初始化对话框触发
-    mut prop bindInitDialog:Option<(EvInitDialog)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindInitDialog:Option<(EvInitDialog)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 命令触发
-    mut prop bindCommand:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindCommand:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 系统命令触发
-    mut prop bindSysCommand:Option<(EvSysCommand)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindSysCommand:Option<(EvSysCommand)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 时钟事件
-    mut prop bindTimer:Option<(EvTimer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindTimer:Option<(EvTimer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 水平滚动条事件
-    mut prop bindHScroll:Option<(EvScroll)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindHScroll:Option<(EvScroll)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 垂直滚动条事件
-    mut prop bindVScroll:Option<(EvScroll)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindVScroll:Option<(EvScroll)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当菜单即将变为活动状态时发送
-    mut prop bindInitMenu:Option<(EvInitMenu)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindInitMenu:Option<(EvInitMenu)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 弹出菜单即将变为获得状态
-    mut prop bindInitMenuPopup:Option<(EvInitMenuPopup)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindInitMenuPopup:Option<(EvInitMenuPopup)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 选择菜单
-    mut prop bindMenuSelect:Option<(EvMenuSelect)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMenuSelect:Option<(EvMenuSelect)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 手势触发
-    mut prop bindGesture:Option<(EvGesture)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindGesture:Option<(EvGesture)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 本消息可设置手势配置
-    mut prop bindGestureNotify:Option<(EvGestureNotify)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindGestureNotify:Option<(EvGestureNotify)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户按下不与当前菜单中任何预定义助记键匹配的菜单助记键字符时触发
-    mut prop bindMenuChar:Option<(EvMenuChar)->EmMenuCharRet>{ get(){ None }set(v){  } }
+    mut prop bindMenuChar:Option<(EvMenuChar)->EmMenuCharRet>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 对话框或消息框进入空闲状态
-    mut prop bindEnterIdle:Option<(EvEnterIdle)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindEnterIdle:Option<(EvEnterIdle)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 菜单上释放鼠标右键
-    mut prop bindMenuRButtonUp:Option<(EvMenuIdx)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMenuRButtonUp:Option<(EvMenuIdx)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户拖动菜单项时触发
-    mut prop bindMenuDrag:Option<(EvMenuIdx)->EmMenuDragRet>{ get(){ None }set(v){  } }
+    mut prop bindMenuDrag:Option<(EvMenuIdx)->EmMenuDragRet>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当鼠标光标进入菜单项或从项的中心移动到项的顶部或底部时触发
-    mut prop bindMenuGetObject:Option<(EvMenuGetObject)->EmMenuGetObjectRet>{ get(){ None }set(v){  } }
+    mut prop bindMenuGetObject:Option<(EvMenuGetObject)->EmMenuGetObjectRet>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在下拉菜单或子菜单已销毁时触发
-    mut prop bindUnInitMenuPopup:Option<(EvUnInitMenuPopup)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindUnInitMenuPopup:Option<(EvUnInitMenuPopup)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户从菜单进行选择时触发
-    mut prop bindMenuCommand:Option<(EvMenuIdx)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMenuCommand:Option<(EvMenuIdx)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在应更改用户界面 (UI) 状态时触发
-    mut prop bindChangeUIState:Option<(EvUIState)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindChangeUIState:Option<(EvUIState)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 调用以更改指定窗口及其所有子窗口的用户界面 (UI) 状态
-    mut prop bindUpdateUIState:Option<(EvUIState)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindUpdateUIState:Option<(EvUIState)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     /**
     * @brief 调用以检索窗口的用户界面 (UI) 状态
     * @note
@@ -8279,237 +8279,237 @@ public interface IBindEvent {
     * UISF_HIDEACCEL 0x2 键盘加速键已隐藏。
     * UISF_HIDEFOCUS 0x1 焦点指示器已隐藏。
     */
-    mut prop bindQueryUIState:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindQueryUIState:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制消息框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorMsgBox:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorMsgBox:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制编辑框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorEdit:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorEdit:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制列表框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorListBox:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorListBox:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制按钮之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorBtn:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorBtn:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制对话框之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorDlg:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorDlg:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制滚动条之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorScrollBar:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorScrollBar:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统绘制静态控件之前发送到父窗口，用于修改色彩，返回画刷句柄
-    mut prop bindCtlColorStatic:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindCtlColorStatic:Option<(EvCtlColor)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区光标移动
-    mut prop bindMouseMove:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMouseMove:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区按下鼠标左键
-    mut prop bindLButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindLButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区释放鼠标左键
-    mut prop bindLButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindLButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区双击鼠标左键
-    mut prop bindLButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindLButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区按下鼠标右键
-    mut prop bindRButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindRButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区释放鼠标右键
-    mut prop bindRButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindRButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区双击鼠标右键
-    mut prop bindRButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindRButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区按下鼠标中键
-    mut prop bindMButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMButtonDown:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区释放鼠标中键
-    mut prop bindMButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMButtonUp:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区双击鼠标中键
-    mut prop bindMButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMButtonDblClk:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当鼠标滚轮倾斜或旋转时触发
-    mut prop bindMouseWheel:Option<(EvMouseWheel)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMouseWheel:Option<(EvMouseWheel)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区按下鼠标X键
-    mut prop bindXButtonDown:Option<(EvXMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindXButtonDown:Option<(EvXMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区释放鼠标X键
-    mut prop bindXButtonUp:Option<(EvXMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindXButtonUp:Option<(EvXMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 客户区双击鼠标X键
-    mut prop bindXButtonDblClk:Option<(EvXMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindXButtonDblClk:Option<(EvXMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当鼠标水平滚轮倾斜或旋转时触发
-    mut prop bindMouseHWheel:Option<(EvMouseWheel)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMouseHWheel:Option<(EvMouseWheel)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当创建或销毁父级的子窗口时，或者在光标位于子窗口上的情况下当用户单击鼠标按钮时触发
-    mut prop bindParentNotify:Option<(EvParentNotify)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindParentNotify:Option<(EvParentNotify)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 进入菜单模式循环后触发
-    mut prop bindEnterMenuLoop:Option<(EvMenuLoop)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindEnterMenuLoop:Option<(EvMenuLoop)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 退出菜单模式循环后触发
-    mut prop bindExitMenuLoop:Option<(EvMenuLoop)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindExitMenuLoop:Option<(EvMenuLoop)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 使用向右键或向左键在菜单栏和系统菜单之间切换时触发
-    mut prop bindNextMenu:Option<(EvNextMenu)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNextMenu:Option<(EvNextMenu)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口正在调整尺寸中
-    mut prop bindSizing:Option<(EvSizing)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSizing:Option<(EvSizing)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 丢失鼠标捕获时触发
-    mut prop bindCaptureChanged:Option<(EvCaptureChanged)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindCaptureChanged:Option<(EvCaptureChanged)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口正在移动中
-    mut prop bindMoving:Option<(EvMoving)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMoving:Option<(EvMoving)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知应用程序发生了某个电源管理事件
-    mut prop bindPowerBroadcast:Option<(EvPowerBroadcast)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPowerBroadcast:Option<(EvPowerBroadcast)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知应用程序设备或计算机的硬件配置发生更改
-    mut prop bindDeviceChange:Option<(EvDeviceChange)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindDeviceChange:Option<(EvDeviceChange)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI窗口创建
-    mut prop bindMDICreate:Option<(EvMDICreate)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindMDICreate:Option<(EvMDICreate)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI窗口销毁
-    mut prop bindMDIDestroy:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMDIDestroy:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI窗口激活
-    mut prop bindMDIActivate:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMDIActivate:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI窗口恢复
-    mut prop bindMDIRestore:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMDIRestore:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI激活下一个或上一个子窗口
-    mut prop bindMDINext:Option<(EvMDINext)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMDINext:Option<(EvMDINext)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI客户端窗口最大化 MDI 子窗口
-    mut prop bindMDIMaximize:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMDIMaximize:Option<(EvMDIHwnd)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI 子窗口平铺
-    mut prop bindMDITile:Option<(EvMDIDistributed)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindMDITile:Option<(EvMDIDistributed)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI 子窗口层叠
-    mut prop bindMDICascade:Option<(EvMDIDistributed)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindMDICascade:Option<(EvMDIDistributed)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI 客户端窗口排列所有最小化的 MDI 子窗口
-    mut prop bindMDIIconArrange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMDIIconArrange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 检索活动 MDI 子窗口的句柄
-    mut prop bindMDIGetActive:Option<(EvCore)->RgfHwnd>{ get(){ None }set(v){  } }
+    mut prop bindMDIGetActive:Option<(EvCore)->RgfHwnd>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief MDI 客户端窗口来替换 MDI 框架窗口的整个菜单或框架窗口的窗口菜单
-    mut prop bindMDISetMenu:Option<(EvMDISetMenu)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindMDISetMenu:Option<(EvMDISetMenu)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 进入窗口移动或缩放周期
-    mut prop bindEnterSizeMove:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindEnterSizeMove:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 退出窗口移动或缩放周期
-    mut prop bindExitSizeMove:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindExitSizeMove:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户在一个已将自身注册为所放置文件的接收方的窗口上释放鼠标左键时触发
-    mut prop bindDropFiles:Option<(EvDropFiles)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDropFiles:Option<(EvDropFiles)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 刷新MDI框架窗口菜单
-    mut prop bindMDIRefreshMenu:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){  } }
+    mut prop bindMDIRefreshMenu:Option<(EvCore)->CPointer<Unit>>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当附加了数字化器的监视器的设置发生更改时触发
-    mut prop bindPointerDeviceChange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerDeviceChange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在输入数字化器的监视器的范围内检测到指针设备时触发
-    mut prop bindPointerDeviceInRange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerDeviceInRange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当设备离开输入数字化器的监视器的范围时时触发
-    mut prop bindPointerDeviceOutOfRange:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerDeviceOutOfRange:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 触屏事件
-    mut prop bindTouch:Option<(EvTouch)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindTouch:Option<(EvTouch)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当指针在窗口的非客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的非客户端区域上方时触发
-    mut prop bindNcPointerUpdate:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcPointerUpdate:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当指针在窗口的非工作区上触摸时触发
-    mut prop bindNcPointerDown:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcPointerDown:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在窗口的非客户端区域上进行触摸的指针断开触摸时触发
-    mut prop bindNcPointerUp:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcPointerUp:Option<(EvNcPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当指针在窗口的客户端区域上产生接触，或悬停的未捕获到的触点移动到窗口的客户端区域上方时触发
-    mut prop bindPointerUpdate:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerUpdate:Option<(EvPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当指针在窗口的工作区上触摸时触发
-    mut prop bindPointerDown:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerDown:Option<(EvPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在窗口的客户端区域上进行触摸的指针断开触摸时触发
-    mut prop bindPointerUp:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerUp:Option<(EvPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当触摸点指针进入时触发
-    mut prop bindPointerEnter:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerEnter:Option<(EvPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当触摸点指针离开时触发
-    mut prop bindPointerLeave:Option<(EvPointer)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerLeave:Option<(EvPointer)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当触摸点指针激活窗口时触发
-    mut prop bindPointerActivate:Option<(EvPointerActivate)->EmPointerActivate>{ get(){ None }set(v){  } }
+    mut prop bindPointerActivate:Option<(EvPointerActivate)->EmPointerActivate>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当触摸点指针被窗口捕获时触发
-    mut prop bindPointerCaptureChanged:Option<(EvPointerCaptureChanged)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerCaptureChanged:Option<(EvPointerCaptureChanged)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 向下发送到触摸的窗口，以确定最有可能的触摸目标
-    mut prop bindTouchHitTesting:Option<(EvTouchHitTesting)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindTouchHitTesting:Option<(EvTouchHitTesting)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 旋转滚轮时，使用前台键盘焦点发布到窗口
-    mut prop bindPointerWheel:Option<(EvPointerWheel)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerWheel:Option<(EvPointerWheel)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在水平滚轮旋转时，使用前台键盘焦点发布到窗口
-    mut prop bindPointerHWheel:Option<(EvPointerWheel)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerHWheel:Option<(EvPointerWheel)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 首次检测到指针输入时发送到窗口
-    mut prop bindPointerHitTest:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerHitTest:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在正在进行的指针输入时发送，对于现有指针 ID，跨为跨进程链接配置的内容从一个进程转换到另一个进程。此消息将发送到当前未接收指针输入的进程
-    mut prop bindPointerRoutedTo:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerRoutedTo:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当指针输入从一个进程转换到另一个进程之间跨为跨进程链接配置的内容时触发
-    mut prop bindPointerRoutedAway:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerRoutedAway:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在当前进程上收到 PointerUp 消息时，发送到所有进程
-    mut prop bindPointerRoutedReleased:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPointerRoutedReleased:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 激活窗口时发送到输入法应用程序
-    mut prop bindImeSetContext:Option<(EvImeSetContext)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindImeSetContext:Option<(EvImeSetContext)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知其输入法窗口变动的消息
-    mut prop bindImeNotify:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindImeNotify:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 指示 IME 窗口执行请求的命令
-    mut prop bindImeControl:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindImeControl:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当 IME 窗口找不到用于扩展合成窗口区域的空间时触发
-    mut prop bindImeCompositionFull:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeCompositionFull:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当操作系统即将更改当前 IME 时触发
-    mut prop bindImeSelect:Option<(EvImeSelect)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeSelect:Option<(EvImeSelect)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief IME 字符输入
-    mut prop bindImeChar:Option<(EvChar)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeChar:Option<(EvChar)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 提供 IME 命令和请求信息
-    mut prop bindImeRequest:Option<(EvCore)->Int64>{ get(){ None }set(v){  } }
+    mut prop bindImeRequest:Option<(EvCore)->Int64>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief IME 键按下
-    mut prop bindImeKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeKeyDown:Option<(EvKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief IME 键释放
-    mut prop bindImeKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindImeKeyUp:Option<(EvKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当光标将鼠标悬停在窗口的工作区上时触发
-    mut prop bindMouseHover:Option<(EvMouse)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMouseHover:Option<(EvMouse)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当光标离开指定注册的窗口工作区上时触发
-    mut prop bindMouseLeave:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindMouseLeave:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当光标将鼠标悬停在窗口的非工作区上时触发
-    mut prop bindNcMouseHover:Option<(EvNcMouseHit)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcMouseHover:Option<(EvNcMouseHit)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当光标离开指定注册的窗口非工作区上时触发
-    mut prop bindNcMouseLeave:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindNcMouseLeave:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知应用程序会话状态的更改
-    mut prop bindWtsSessionChange:Option<(EvWtsSessionChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindWtsSessionChange:Option<(EvWtsSessionChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief DPI 已更改
-    mut prop bindDpiChanged:Option<(EvDpiChanged)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDpiChanged:Option<(EvDpiChanged)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief DPI 已更改前所有子组件触发
-    mut prop bindDpiChangedBeforeParent:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDpiChangedBeforeParent:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief DPI 已更改后所有子组件触发
-    mut prop bindDpiChangedAfterParent:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDpiChangedAfterParent:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 操作系统告知窗口的大小将调整为默认值以外的其他尺寸
-    mut prop bindGetDpiScaledSize:Option<(EvGetDpiScaledSize)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindGetDpiScaledSize:Option<(EvGetDpiScaledSize)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 剪切到剪贴板
-    mut prop bindCut:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindCut:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 复制到剪贴板
-    mut prop bindCopy:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindCopy:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 从剪贴板粘贴
-    mut prop bindPaste:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPaste:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 清除当前选择
-    mut prop bindClear:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindClear:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 撤销编辑控件的上一次操作
-    mut prop bindUnDo:Option<(EvCore)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindUnDo:Option<(EvCore)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 呈现剪贴板触发
-    mut prop bindRenderFormat:Option<(EvRenderFormat)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindRenderFormat:Option<(EvRenderFormat)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 如果剪贴板所有者延迟了呈现一种或多种剪贴板格式，在销毁剪贴板之前将其发送给剪贴板所有者
-    mut prop bindRenderAllFormats:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindRenderAllFormats:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当对 EmptyClipboard 函数的调用清空剪贴板时，发送给剪贴板所有者
-    mut prop bindDestroyClipboard:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDestroyClipboard:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当剪贴板的内容发生更改时，发送到剪贴板查看器链中的第一个窗口
-    mut prop bindDrawClipboard:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDrawClipboard:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当剪贴板包含 OwnerDisplay 格式的数据并且剪贴板查看器的工作区需要重新绘制时触发
-    mut prop bindPaintClipboard:Option<(EvPaintClipboard)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPaintClipboard:Option<(EvPaintClipboard)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 剪贴板查看器垂直滚动条事件
-    mut prop bindVScrollClipboard:Option<(EvScrollClipboard)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindVScrollClipboard:Option<(EvScrollClipboard)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 剪贴板查看器尺寸更改
-    mut prop bindSizeClipboard:Option<(EvSizeClipboard)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindSizeClipboard:Option<(EvSizeClipboard)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 剪贴板查看器窗口发送给剪贴板所有者
-    mut prop bindAskCbFormatName:Option<(EvAskCbFormatName)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindAskCbFormatName:Option<(EvAskCbFormatName)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 从链中删除窗口时，发送到剪贴板查看器链中的第一个窗口
-    mut prop bindChangeCbChain:Option<(EvChangeCbChain)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindChangeCbChain:Option<(EvChangeCbChain)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 剪贴板查看器水平滚动条事件
-    mut prop bindHScrollClipboard:Option<(EvScrollClipboard)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindHScrollClipboard:Option<(EvScrollClipboard)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 窗口即将接收键盘焦点，使窗口有机会在接收焦点时实现其逻辑调色板
-    mut prop bindQueryNewPalette:Option<(EvCore)->Bool>{ get(){ None }set(v){  } }
+    mut prop bindQueryNewPalette:Option<(EvCore)->Bool>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知应用程序应用程序将实现其逻辑调色板
-    mut prop bindPalletteIsChanging:Option<(EvPallette)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPalletteIsChanging:Option<(EvPallette)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在具有键盘焦点的窗口实现其逻辑调色板后，触发到所有顶级窗口和重叠窗口
-    mut prop bindPalletteChanged:Option<(EvPallette)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPalletteChanged:Option<(EvPallette)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当用户按下注册的热键时触发
-    mut prop bindHotKey:Option<(EvHotKey)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindHotKey:Option<(EvHotKey)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 请求它在指定的设备上下文（最常见的是打印机设备上下文）中绘制自身
-    mut prop bindPrint:Option<(EvPrint)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPrint:Option<(EvPrint)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 请求它在指定的设备上下文中绘制其工作区，最常见的是在打印机设备上下文中
-    mut prop bindPrintClient:Option<(EvPrint)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindPrintClient:Option<(EvPrint)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知窗口用户生成应用程序命令事件
-    mut prop bindAppCommand:Option<(EvAppCommand)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindAppCommand:Option<(EvAppCommand)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 在系统主题更改事件后触发
-    mut prop bindThemeChanged:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindThemeChanged:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 剪贴板的内容发生更改时触发
-    mut prop bindClipboardUpdate:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindClipboardUpdate:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 桌面窗口管理器 (DWM) 组合已启用或禁用时触发
-    mut prop bindDwmCompositionChanged:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDwmCompositionChanged:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 桌面窗口管理器 (DWM) 组合已启用或禁用时触发（在非工作区呈现策略更改时发送）
-    mut prop bindDwmNcRenderingChanged:Option<(EvDwmNcRenderingChanged)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDwmNcRenderingChanged:Option<(EvDwmNcRenderingChanged)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 通知所有顶级窗口着色颜色已更改
-    mut prop bindDwmColorizationColorChanged:Option<(EvDwmColorizationColorChanged)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDwmColorizationColorChanged:Option<(EvDwmColorizationColorChanged)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 当桌面窗口管理器 (DWM) 组合窗口最大化时发送
-    mut prop bindDwmWindowMaximizedChange:Option<(EvDwmWindowMaximizedChange)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDwmWindowMaximizedChange:Option<(EvDwmWindowMaximizedChange)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 指示窗口提供一个静态位图，用作该窗口的缩略图表示形式
-    mut prop bindDwmSendIconicThumbnail:Option<(EvDwmSendIconicThumbnail)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDwmSendIconicThumbnail:Option<(EvDwmSendIconicThumbnail)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 指示窗口提供静态位图，用作 实时预览 (也称为该窗口的 速览预览)
-    mut prop bindDwmSendIconicLivePreviewBitmap:Option<(EvCore)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindDwmSendIconicLivePreviewBitmap:Option<(EvCore)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
     // @brief 发送请求扩展标题栏信息
-    mut prop bindGetTitleBarInfoEx:Option<(EvGetTitleBarInfoEx)->Unit>{ get(){ None }set(v){  } }
+    mut prop bindGetTitleBarInfoEx:Option<(EvGetTitleBarInfoEx)->Unit>{ get(){ None }set(v){ throw NoneValueException(rgfFunctionWillIgnored) } }
 }

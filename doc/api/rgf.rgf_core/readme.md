@@ -305,6 +305,7 @@
 |[rgfErrorMainUiThreadinited](./变量与常量.md#const-rgferrormainuithreadinited)|“RGF”的主UI线程已被初始化！|
 |[rgfErrorWinUncreated](./变量与常量.md#const-rgferrorwinuncreated)|访问未创建的窗口类！|
 |[rgfErrorWindowsApi](./变量与常量.md#const-rgferrorwindowsapi)|Windows Api 出现错误！错误码：|
+|[rgfFunctionWillIgnored](./变量与常量.md#const-rgffunctionwillignored)|当前控件并未实现此绑定式事件！传入的事件函数将被忽略！|
 |[rgfMessageNote](./变量与常量.md#const-rgfmessagenote)|这是一条'调试程序'消息，不影响'正式程序'执行！|
 |[rgfNegativeReinter](./变量与常量.md#const-rgfnegativereinter)|当前正在进行负值相关的数值重解释！|
 |[rgfWarnValidRdObj](./变量与常量.md#const-rgfwarnvalidrdobj)|异步调用渲染时，请对类实例进行有效性验证！|

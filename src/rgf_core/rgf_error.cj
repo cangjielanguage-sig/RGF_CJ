@@ -58,6 +58,14 @@ public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows API encountered an e
 @When[RGF_LANG == "zh-cn"]
 public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows Api 出现错误！错误码: "
 
+//The current control does not implement this binding event! The incoming event function will be ignored!
+//当前控件并未实现此绑定式事件！传入的事件函数将被忽略！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfFunctionWillIgnored:String = "\n The current class does not implement this binding event! The incoming event function will be ignored!"
+//当前控件并未实现此绑定式事件！传入的事件函数将被忽略！
+@When[RGF_LANG == "zh-cn"]
+public const rgfFunctionWillIgnored:String = "\n 当前类并未实现此绑定式事件！传入的事件函数将被忽略！"
+
 //这是一条'调试程序'告警消息，不影响'正式程序'执行！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
 public const rgfWarningNote:String = "\n[RGF]>> (This is a 'debug exe' warning message and does not affect 'release exe' execution!)"
