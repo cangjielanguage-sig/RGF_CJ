@@ -138,7 +138,7 @@ cjpm build
 
     ```cangjie
     // 1.引入RGF库
-    import rgf.rgf_ui.*
+    import rgf.rgf_core.*
     // 2.进入主方法
     rsMain(
         {=>
