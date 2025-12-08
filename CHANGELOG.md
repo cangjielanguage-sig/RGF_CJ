@@ -1,3 +1,10 @@
+# [2.11.0]
+
+## Feature
+
++ 优化命名参数名称，将 `pStrokeStyle` -> `strokeStyle`
++ 优化部分参数命名
+
 # [2.10.2]
 
 ## Feature

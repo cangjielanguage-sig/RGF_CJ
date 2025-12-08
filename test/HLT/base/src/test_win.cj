@@ -151,10 +151,10 @@ public open class rwTest <: WinBase{
 
         //println(ruTween(0.7,0.0,1.0,Tween.OutQuad))
         surface.clear(1.0,1.0,1.0,0.5)
-        surface.drawLine(10.0,10.0,210.0,10.0,brush,pStrokeStyle:strokeStyle)
+        surface.drawLine(10.0,10.0,210.0,10.0,brush,strokeStyle:strokeStyle)
         surface.drawLine(10.0,20.0,210.0,20.0,brush)
         surface.drawRectangle(10.0,30.0,210.0,20.0,brush)
-        surface.drawEllipse(10.0,60.0,210.0,20.0,brush,pStrokeStyle:strokeStyle)
+        surface.drawEllipse(10.0,60.0,210.0,20.0,brush,strokeStyle:strokeStyle)
         surface.drawRoundedRectangle(10.0,90.0,210.0,20.0,10.0,10.0,brush)
         surface.fillRectangle(10.0,120.0,210.0,20.0,brush)
         surface.fillEllipse(10.0,150.0,210.0,20.0,imgBrush)
