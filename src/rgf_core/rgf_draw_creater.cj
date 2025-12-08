@@ -234,19 +234,19 @@ public interface ICreater{
     
     /**
     *  @brief 创建位图(从内存位图)
-    *  @param pMemBmp   内存位图
+    *  @param memBmp   内存位图
     *  @return 返回对象
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func createBitmap (pMemBmp:MemBitmap):Bitmap
+    func createBitmap (memBmp:MemBitmap):Bitmap
     /**
     *  @brief 创建位图(从内存位图)
     *  @param ref       对象引用
-    *  @param pMemBmp   内存位图
+    *  @param memBmp   内存位图
     *  @exception 若请求时底层对象未创建，则抛出异常
     *  @attention 引用式创建(本方式创建会自动释放原对象，修改对象指向)
     */
-    func createBitmap (ref:Bitmap,pMemBmp:MemBitmap):ICreater
+    func createBitmap (ref:Bitmap,memBmp:MemBitmap):ICreater
 
     /**
     *  @brief 刷新位图(从内存数据源)
