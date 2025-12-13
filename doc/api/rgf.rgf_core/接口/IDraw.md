@@ -218,7 +218,7 @@ func drawBitmap(rectDestSrc: Rect, bitmap: Bitmap, alpha!: Float32): Bool
 
 ### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32\)
 ```cj
-func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, bitmap: Bitmap, alpha!: Float32): Bool
+func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, heightDestSrc: Float32, bitmap: Bitmap, alpha!: Float32): Bool
 ```
 绘制位图
 
@@ -229,7 +229,7 @@ func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, Hei
 |xDestSrc|Float32|目标源左边|
 |yDestSrc|Float32|目标源顶边|
 |widthDestSrc|Float32|目标源宽度|
-|HeightDestSrc|Float32|目标源高度|
+|heightDestSrc|Float32||
 |bitmap|Bitmap|位图|
 |alpha|Float32|0.0~1.0 透明度|
 
@@ -262,7 +262,7 @@ func drawClip < T >(rect: IRect < T >, callback:() -> Unit): Bool
 
 ### func drawEllipseRadius\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制椭圆
 
@@ -274,8 +274,8 @@ func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 |y|Float32|顶边|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -287,7 +287,7 @@ func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 
 ### func drawEllipseRadius\(FPoint,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制椭圆
 
@@ -298,8 +298,8 @@ func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 |point|FPoint|浮点坐标点|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -311,7 +311,7 @@ func drawEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 
 ### func drawEllipseRadius\(Point,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制椭圆
 
@@ -322,8 +322,8 @@ func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 |point|Point|坐标点|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -335,7 +335,7 @@ func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 
 ### func drawEllipse\(FRect,Brush,Option<StrokeStyle>\)
 ```cj
-func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawEllipse(rect: FRect, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制椭圆
 
@@ -344,8 +344,8 @@ func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle
 |名称|类型|描述|
 |---|---|---|
 |rect|FRect|浮点矩形|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -357,7 +357,7 @@ func drawEllipse(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle
 
 ### func drawEllipse\(Rect,Brush,Option<StrokeStyle>\)
 ```cj
-func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawEllipse(rect: Rect, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制椭圆
 
@@ -366,8 +366,8 @@ func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle 
 |名称|类型|描述|
 |---|---|---|
 |rect|Rect|矩形|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -379,7 +379,7 @@ func drawEllipse(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle 
 
 ### func drawEllipse\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制椭圆
 
@@ -391,8 +391,8 @@ func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 |y|Float32|顶边|
 |width|Float32|宽度|
 |height|Float32|高度|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -404,7 +404,7 @@ func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 
 ### func drawLine\(Point,Point,Brush,Option<StrokeStyle>\)
 ```cj
-func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawLine(pos1: Point, pos2: Point, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制直线
 
@@ -414,8 +414,8 @@ func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < S
 |---|---|---|
 |pos1|Point|坐标1|
 |pos2|Point|坐标2|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -427,7 +427,7 @@ func drawLine(pos1: Point, pos2: Point, pBrush: Brush, pStrokeStyle!: Option < S
 
 ### func drawLine\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制直线
 
@@ -439,8 +439,8 @@ func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush,
 |y1|Float32|坐标y|
 |x2|Float32|坐标x|
 |y2|Float32|坐标y|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -452,7 +452,7 @@ func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, pBrush: Brush,
 
 ### func drawLine\(FPoint,FPoint,Brush,Option<StrokeStyle>\)
 ```cj
-func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawLine(pos1: FPoint, pos2: FPoint, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制直线
 
@@ -462,8 +462,8 @@ func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option <
 |---|---|---|
 |pos1|FPoint|浮点坐标1|
 |pos2|FPoint|浮点坐标2|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -475,7 +475,7 @@ func drawLine(pos1: FPoint, pos2: FPoint, pBrush: Brush, pStrokeStyle!: Option <
 
 ### func drawPath\(Path,Brush,Option<StrokeStyle>\)
 ```cj
-func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawPath(path: Path, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制路径
 
@@ -484,8 +484,8 @@ func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >):
 |名称|类型|描述|
 |---|---|---|
 |path|Path|路径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -497,7 +497,7 @@ func drawPath(path: Path, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >):
 
 ### func drawRectangle\(FRect,Brush,Option<StrokeStyle>\)
 ```cj
-func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawRectangle(rect: FRect, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制矩形
 
@@ -506,8 +506,8 @@ func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeSty
 |名称|类型|描述|
 |---|---|---|
 |rect|FRect|浮点矩形|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -519,7 +519,7 @@ func drawRectangle(rect: FRect, pBrush: Brush, pStrokeStyle!: Option < StrokeSty
 
 ### func drawRectangle\(Rect,Brush,Option<StrokeStyle>\)
 ```cj
-func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawRectangle(rect: Rect, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制矩形
 
@@ -528,8 +528,8 @@ func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyl
 |名称|类型|描述|
 |---|---|---|
 |rect|Rect|矩形|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -541,7 +541,7 @@ func drawRectangle(rect: Rect, pBrush: Brush, pStrokeStyle!: Option < StrokeStyl
 
 ### func drawRectangle\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制矩形
 
@@ -553,8 +553,8 @@ func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 |y|Float32|顶边|
 |width|Float32|宽度|
 |height|Float32|高度|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -566,7 +566,7 @@ func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 
 ### func drawRoundedRectangle\(FRect,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制圆角矩形
 
@@ -577,8 +577,8 @@ func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 |rect|FRect|浮点矩形|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -590,7 +590,7 @@ func drawRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 
 ### func drawRoundedRectangle\(Rect,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制圆角矩形
 
@@ -601,8 +601,8 @@ func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 |rect|Rect|矩形|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -614,7 +614,7 @@ func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 
 ### func drawRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
-func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush, pStrokeStyle!: Option < StrokeStyle >): Bool
+func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >): Bool
 ```
 绘制圆角矩形
 
@@ -628,8 +628,8 @@ func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float3
 |height|Float32|高度|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
-|pStrokeStyle|Option<StrokeStyle>|样式|
+|brush|Brush|画刷|
+|strokeStyle|Option<StrokeStyle>|样式|
 
 返回: 
 
@@ -641,7 +641,7 @@ func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float3
 
 ### func drawTexts\(TextCore,Brush,TextLayout,Float32,Float32\)
 ```cj
-func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: Float32, originY!: Float32): Bool
+func drawTexts(pTcore: TextCore, brush: Brush, dwTxtLy: TextLayout, originX!: Float32, originY!: Float32): Bool
 ```
 绘制文本
 
@@ -650,8 +650,8 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: 
 |名称|类型|描述|
 |---|---|---|
 |pTcore|TextCore|文本核心|
-|pBrush|Brush|画刷|
-|pDwTxtLy|TextLayout|文本布局|
+|brush|Brush|画刷|
+|dwTxtLy|TextLayout|文本布局|
 |originX|Float32|横向偏移|
 |originY|Float32|纵向偏移|
 
@@ -665,7 +665,7 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, originX!: 
 
 ### func drawTexts\(TextCore,Brush,TextLayout,FPoint\)
 ```cj
-func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: FPoint): Bool
+func drawTexts(pTcore: TextCore, brush: Brush, dwTxtLy: TextLayout, origin: FPoint): Bool
 ```
 绘制文本
 
@@ -674,8 +674,8 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: FP
 |名称|类型|描述|
 |---|---|---|
 |pTcore|TextCore|文本核心|
-|pBrush|Brush|画刷|
-|pDwTxtLy|TextLayout|文本布局|
+|brush|Brush|画刷|
+|dwTxtLy|TextLayout|文本布局|
 |origin|FPoint|横纵浮点偏移量|
 
 返回: 
@@ -688,7 +688,7 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: FP
 
 ### func drawTexts\(TextCore,Brush,TextLayout,Point\)
 ```cj
-func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: Point): Bool
+func drawTexts(pTcore: TextCore, brush: Brush, dwTxtLy: TextLayout, origin: Point): Bool
 ```
 绘制文本
 
@@ -697,8 +697,8 @@ func drawTexts(pTcore: TextCore, pBrush: Brush, pDwTxtLy: TextLayout, origin: Po
 |名称|类型|描述|
 |---|---|---|
 |pTcore|TextCore|文本核心|
-|pBrush|Brush|画刷|
-|pDwTxtLy|TextLayout|文本布局|
+|brush|Brush|画刷|
+|dwTxtLy|TextLayout|文本布局|
 |origin|Point|横纵偏移量|
 
 返回: 
@@ -749,7 +749,7 @@ func endDraw(): Bool
 
 ### func fillEllipseRadius\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
-func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
+func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 填充椭圆
 
@@ -761,7 +761,7 @@ func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 |y|Float32|顶边|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -773,7 +773,7 @@ func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float3
 
 ### func fillEllipseRadius\(FPoint,Float32,Float32,Brush\)
 ```cj
-func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
+func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 填充椭圆
 
@@ -784,7 +784,7 @@ func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 |point|FPoint|浮点坐标点|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -796,7 +796,7 @@ func fillEllipseRadius(point: FPoint, xRadius: Float32, yRadius: Float32, pBrush
 
 ### func fillEllipseRadius\(Point,Float32,Float32,Brush\)
 ```cj
-func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
+func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 填充椭圆
 
@@ -807,7 +807,7 @@ func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 |point|Point|坐标点|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -819,7 +819,7 @@ func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: Float32, pBrush:
 
 ### func fillEllipse\(FRect,Brush\)
 ```cj
-func fillEllipse(rect: FRect, pBrush: Brush): Bool
+func fillEllipse(rect: FRect, brush: Brush): Bool
 ```
 填充椭圆
 
@@ -828,7 +828,7 @@ func fillEllipse(rect: FRect, pBrush: Brush): Bool
 |名称|类型|描述|
 |---|---|---|
 |rect|FRect|浮点矩形|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -840,7 +840,7 @@ func fillEllipse(rect: FRect, pBrush: Brush): Bool
 
 ### func fillEllipse\(Rect,Brush\)
 ```cj
-func fillEllipse(rect: Rect, pBrush: Brush): Bool
+func fillEllipse(rect: Rect, brush: Brush): Bool
 ```
 填充椭圆
 
@@ -849,7 +849,7 @@ func fillEllipse(rect: Rect, pBrush: Brush): Bool
 |名称|类型|描述|
 |---|---|---|
 |rect|Rect|矩形|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -861,7 +861,7 @@ func fillEllipse(rect: Rect, pBrush: Brush): Bool
 
 ### func fillEllipse\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
-func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush): Bool
+func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool
 ```
 填充椭圆
 
@@ -873,7 +873,7 @@ func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, pBrush
 |y|Float32|顶边|
 |width|Float32|宽度|
 |height|Float32|高度|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1029,7 +1029,7 @@ func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32
 
 ### func fillPath\(Path,Brush\)
 ```cj
-func fillPath(path: Path, pBrush: Brush): Bool
+func fillPath(path: Path, brush: Brush): Bool
 ```
 填充路径
 
@@ -1038,7 +1038,7 @@ func fillPath(path: Path, pBrush: Brush): Bool
 |名称|类型|描述|
 |---|---|---|
 |path|Path|路径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1050,7 +1050,7 @@ func fillPath(path: Path, pBrush: Brush): Bool
 
 ### func fillRectangle\(FRect,Brush\)
 ```cj
-func fillRectangle(rect: FRect, pBrush: Brush): Bool
+func fillRectangle(rect: FRect, brush: Brush): Bool
 ```
 填充矩形
 
@@ -1059,7 +1059,7 @@ func fillRectangle(rect: FRect, pBrush: Brush): Bool
 |名称|类型|描述|
 |---|---|---|
 |rect|FRect|浮点矩形|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1071,7 +1071,7 @@ func fillRectangle(rect: FRect, pBrush: Brush): Bool
 
 ### func fillRectangle\(Rect,Brush\)
 ```cj
-func fillRectangle(rect: Rect, pBrush: Brush): Bool
+func fillRectangle(rect: Rect, brush: Brush): Bool
 ```
 填充矩形
 
@@ -1080,7 +1080,7 @@ func fillRectangle(rect: Rect, pBrush: Brush): Bool
 |名称|类型|描述|
 |---|---|---|
 |rect|Rect|矩形|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1092,7 +1092,7 @@ func fillRectangle(rect: Rect, pBrush: Brush): Bool
 
 ### func fillRectangle\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
-func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBrush: Brush): Bool
+func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool
 ```
 填充矩形
 
@@ -1104,7 +1104,7 @@ func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 |y|Float32|顶边|
 |width|Float32|宽度|
 |height|Float32|高度|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1116,7 +1116,7 @@ func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, pBru
 
 ### func fillRoundedRectangle\(FRect,Float32,Float32,Brush\)
 ```cj
-func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
+func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 填充圆角矩形
 
@@ -1127,7 +1127,7 @@ func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 |rect|FRect|浮点矩形|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1139,7 +1139,7 @@ func fillRoundedRectangle(rect: FRect, xRadius: Float32, yRadius: Float32, pBrus
 
 ### func fillRoundedRectangle\(Rect,Float32,Float32,Brush\)
 ```cj
-func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
+func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 填充圆角矩形
 
@@ -1150,7 +1150,7 @@ func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 |rect|Rect|矩形|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1162,7 +1162,7 @@ func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius: Float32, pBrush
 
 ### func fillRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush\)
 ```cj
-func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, pBrush: Brush): Bool
+func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 填充圆角矩形
 
@@ -1176,7 +1176,7 @@ func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float3
 |height|Float32|高度|
 |xRadius|Float32|横向半径|
 |yRadius|Float32|纵向半径|
-|pBrush|Brush|画刷|
+|brush|Brush|画刷|
 
 返回: 
 
@@ -1232,7 +1232,7 @@ func haveClip(): Bool
 
 ### func pushLayer\(FRect,Layer,FRect,Float32\)
 ```cj
-func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32): Bool
+func pushLayer(destRect: FRect, layer: Layer, srcRect: FRect, alpha!: Float32): Bool
 ```
 绘制图层
 
@@ -1241,7 +1241,7 @@ func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32):
 |名称|类型|描述|
 |---|---|---|
 |destRect|FRect|目标浮点矩形|
-|pLayer|Layer|图层|
+|layer|Layer|图层|
 |srcRect|FRect|源浮点矩形|
 |alpha|Float32|0.0~1.0 透明度|
 
@@ -1255,7 +1255,7 @@ func pushLayer(destRect: FRect, pLayer: Layer, srcRect: FRect, alpha!: Float32):
 
 ### func pushLayer\(Rect,Layer,Rect,Float32\)
 ```cj
-func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32): Bool
+func pushLayer(destRect: Rect, layer: Layer, srcRect: Rect, alpha!: Float32): Bool
 ```
 绘制图层
 
@@ -1264,7 +1264,7 @@ func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32): B
 |名称|类型|描述|
 |---|---|---|
 |destRect|Rect|目标矩形|
-|pLayer|Layer|图层|
+|layer|Layer|图层|
 |srcRect|Rect|源矩形|
 |alpha|Float32|0.0~1.0 透明度|
 
@@ -1278,7 +1278,7 @@ func pushLayer(destRect: Rect, pLayer: Layer, srcRect: Rect, alpha!: Float32): B
 
 ### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32,Float32,Float32,Float32,Float32\)
 ```cj
-func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, pLayer: Layer, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32): Bool
+func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, layer: Layer, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32): Bool
 ```
 绘制图层
 
@@ -1290,7 +1290,7 @@ func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: F
 |destY|Float32|目标顶边|
 |destWidth|Float32|目标宽度|
 |destHeight|Float32|目标高度|
-|pLayer|Layer|图层|
+|layer|Layer|图层|
 |srcX|Float32|源左边|
 |srcY|Float32|源顶边|
 |srcWidth|Float32|源宽度|
@@ -1307,7 +1307,7 @@ func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: F
 
 ### func pushLayer\(FRect,Layer,Float32\)
 ```cj
-func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32): Bool
+func pushLayer(rectDestSrc: FRect, layer: Layer, alpha!: Float32): Bool
 ```
 绘制图层
 
@@ -1316,7 +1316,7 @@ func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32): Bool
 |名称|类型|描述|
 |---|---|---|
 |rectDestSrc|FRect|目标源浮点矩形|
-|pLayer|Layer|图层|
+|layer|Layer|图层|
 |alpha|Float32|0.0~1.0 透明度|
 
 返回: 
@@ -1329,7 +1329,7 @@ func pushLayer(rectDestSrc: FRect, pLayer: Layer, alpha!: Float32): Bool
 
 ### func pushLayer\(Rect,Layer,Float32\)
 ```cj
-func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32): Bool
+func pushLayer(rectDestSrc: Rect, layer: Layer, alpha!: Float32): Bool
 ```
 绘制图层
 
@@ -1338,7 +1338,7 @@ func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32): Bool
 |名称|类型|描述|
 |---|---|---|
 |rectDestSrc|Rect|目标源矩形|
-|pLayer|Layer|图层|
+|layer|Layer|图层|
 |alpha|Float32|0.0~1.0 透明度|
 
 返回: 
@@ -1351,7 +1351,7 @@ func pushLayer(rectDestSrc: Rect, pLayer: Layer, alpha!: Float32): Bool
 
 ### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32\)
 ```cj
-func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, pLayer: Layer, alpha!: Float32): Bool
+func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, HeightDestSrc: Float32, layer: Layer, alpha!: Float32): Bool
 ```
 绘制图层
 
@@ -1363,7 +1363,7 @@ func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSrc: Float32, Heig
 |yDestSrc|Float32|目标源顶边|
 |widthDestSrc|Float32|目标源宽度|
 |HeightDestSrc|Float32|目标源高度|
-|pLayer|Layer|图层|
+|layer|Layer|图层|
 |alpha|Float32|0.0~1.0 透明度|
 
 返回: 

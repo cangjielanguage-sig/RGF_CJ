@@ -81,132 +81,132 @@ public interface IDraw{
     *  @param y1            坐标y
     *  @param x2            坐标x
     *  @param y2            坐标y
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawLine (x1:Float32, y1:Float32, x2:Float32, y2:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawLine (x1:Float32, y1:Float32, x2:Float32, y2:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制直线
     *  @param pos1          浮点坐标1
     *  @param pos2          浮点坐标2
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawLine (pos1:FPoint, pos2:FPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawLine (pos1:FPoint, pos2:FPoint, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制直线
     *  @param pos1          坐标1
     *  @param pos2          坐标2
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawLine (pos1:Point, pos2:Point, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawLine (pos1:Point, pos2:Point, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     
     
     
     /**
     *  @brief 绘制矩形
     *  @param rect          浮点矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawRectangle (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawRectangle (rect:FRect, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制矩形
     *  @param rect          矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawRectangle (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawRectangle (rect:Rect, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制矩形
     *  @param x             左边
     *  @param y             顶边
     *  @param width         宽度
     *  @param height        高度
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawRectangle (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawRectangle (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     
     
     
     /**
     *  @brief 绘制椭圆
     *  @param rect          浮点矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawEllipse (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawEllipse (rect:FRect, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制椭圆
     *  @param rect          矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawEllipse (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawEllipse (rect:Rect, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制椭圆
     *  @param x             左边
     *  @param y             顶边
     *  @param width         宽度
     *  @param height        高度
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawEllipse (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawEllipse (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制椭圆
     *  @param x             左边
     *  @param y             顶边
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制椭圆
     *  @param point         浮点坐标点
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制椭圆
     *  @param point         坐标点
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     
     
     /**
@@ -214,23 +214,23 @@ public interface IDraw{
     *  @param rect          浮点矩形
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制圆角矩形
     *  @param rect          矩形
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     /**
     *  @brief 绘制圆角矩形
     *  @param x             左边
@@ -239,124 +239,124 @@ public interface IDraw{
     *  @param height        高度
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
     
     
     
     /**
     *  @brief 绘制路径
     *  @param path          路径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawPath (path:Path, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle>):Bool;
+    func drawPath (path:Path, brush:Brush, strokeStyle!:Option<StrokeStyle>):Bool;
 
 
 
     /**
     *  @brief 填充矩形
     *  @param rect          浮点矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillRectangle (rect:FRect, pBrush:Brush):Bool;
+    func fillRectangle (rect:FRect, brush:Brush):Bool;
     /**
     *  @brief 填充矩形
     *  @param rect          矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillRectangle (rect:Rect, pBrush:Brush):Bool;
+    func fillRectangle (rect:Rect, brush:Brush):Bool;
     /**
     *  @brief 填充矩形
     *  @param x             左边
     *  @param y             顶边
     *  @param width         宽度
     *  @param height        高度
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillRectangle (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush):Bool;
+    func fillRectangle (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush):Bool;
     
     
     
     /**
     *  @brief 填充椭圆
     *  @param rect          浮点矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillEllipse (rect:FRect, pBrush:Brush):Bool;
+    func fillEllipse (rect:FRect, brush:Brush):Bool;
     /**
     *  @brief 填充椭圆
     *  @param rect          矩形
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillEllipse (rect:Rect, pBrush:Brush):Bool;
+    func fillEllipse (rect:Rect, brush:Brush):Bool;
     /**
     *  @brief 填充椭圆
     *  @param x             左边
     *  @param y             顶边
     *  @param width         宽度
     *  @param height        高度
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillEllipse (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush):Bool;
+    func fillEllipse (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush):Bool;
     /**
     *  @brief 填充椭圆
     *  @param x             左边
     *  @param y             顶边
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    func fillEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     /**
     *  @brief 填充椭圆
     *  @param point         浮点坐标点
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    func fillEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     /**
     *  @brief 填充椭圆
     *  @param point         坐标点
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    func fillEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     
     
     /**
@@ -364,23 +364,23 @@ public interface IDraw{
     *  @param rect          浮点矩形
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    func fillRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     /**
     *  @brief 填充圆角矩形
     *  @param rect          矩形
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    func fillRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     /**
     *  @brief 填充圆角矩形
     *  @param x             左边
@@ -389,54 +389,54 @@ public interface IDraw{
     *  @param height        高度
     *  @param xRadius       横向半径
     *  @param yRadius       纵向半径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool;
+    func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     
     
     
     /**
     *  @brief 填充路径
     *  @param path          路径
-    *  @param pBrush        画刷
-    *  @param pStrokeStyle  样式
+    *  @param brush        画刷
+    *  @param strokeStyle  样式
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func fillPath (path:Path, pBrush:Brush):Bool;
+    func fillPath (path:Path, brush:Brush):Bool;
     
     
 
     /**
     *  @brief 绘制图层
     *  @param destRect  目标浮点矩形
-    *  @param pLayer    图层
+    *  @param layer    图层
     *  @param srcRect   源浮点矩形
     *  @param alpha     0.0~1.0 透明度
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func pushLayer (destRect:FRect, pLayer:Layer, srcRect:FRect, alpha!:Float32):Bool;
+    func pushLayer (destRect:FRect, layer:Layer, srcRect:FRect, alpha!:Float32):Bool;
     /**
     *  @brief 绘制图层
     *  @param destRect  目标矩形
-    *  @param pLayer    图层
+    *  @param layer    图层
     *  @param srcRect   源矩形
     *  @param alpha     0.0~1.0 透明度
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func pushLayer (destRect:Rect, pLayer:Layer, srcRect:Rect, alpha!:Float32):Bool;
+    func pushLayer (destRect:Rect, layer:Layer, srcRect:Rect, alpha!:Float32):Bool;
     /**
     *  @brief 绘制图层
     *  @param destX         目标左边
     *  @param destY         目标顶边
     *  @param destWidth     目标宽度
     *  @param destHeight    目标高度
-    *  @param pLayer        图层
+    *  @param layer        图层
     *  @param srcX          源左边
     *  @param srcY          源顶边
     *  @param srcWidth      源宽度
@@ -445,37 +445,37 @@ public interface IDraw{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func pushLayer (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, pLayer:Layer, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32, alpha!:Float32):Bool;
+    func pushLayer (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, layer:Layer, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32, alpha!:Float32):Bool;
     /**
     *  @brief 绘制图层
     *  @param rectDestSrc   目标源浮点矩形
-    *  @param pLayer        图层
+    *  @param layer        图层
     *  @param alpha         0.0~1.0 透明度
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func pushLayer (rectDestSrc:FRect, pLayer:Layer, alpha!:Float32):Bool;
+    func pushLayer (rectDestSrc:FRect, layer:Layer, alpha!:Float32):Bool;
     /**
     *  @brief 绘制图层
     *  @param rectDestSrc   目标源矩形
-    *  @param pLayer        图层
+    *  @param layer        图层
     *  @param alpha         0.0~1.0 透明度
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func pushLayer (rectDestSrc:Rect, pLayer:Layer, alpha!:Float32):Bool;
+    func pushLayer (rectDestSrc:Rect, layer:Layer, alpha!:Float32):Bool;
     /**
     *  @brief 绘制图层
     *  @param xDestSrc          目标源左边
     *  @param yDestSrc          目标源顶边
     *  @param widthDestSrc      目标源宽度
     *  @param HeightDestSrc     目标源高度
-    *  @param pLayer            图层
+    *  @param layer            图层
     *  @param alpha             0.0~1.0 透明度
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func pushLayer (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, HeightDestSrc:Float32, pLayer:Layer, alpha!:Float32):Bool;
+    func pushLayer (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, HeightDestSrc:Float32, layer:Layer, alpha!:Float32):Bool;
     
     
     
@@ -613,41 +613,41 @@ public interface IDraw{
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawBitmap (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, HeightDestSrc:Float32, bitmap:Bitmap, alpha!:Float32):Bool;
+    func drawBitmap (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, heightDestSrc:Float32, bitmap:Bitmap, alpha!:Float32):Bool;
 
     
     
     /**
     *  @brief 绘制文本
     *  @param pTcore    文本核心
-    *  @param pBrush    画刷
-    *  @param pDwTxtLy  文本布局
+    *  @param brush    画刷
+    *  @param dwTxtLy  文本布局
     *  @param originX   横向偏移
     *  @param originY   纵向偏移
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,originX!:Float32,originY!:Float32):Bool;
+    func drawTexts(pTcore:TextCore,brush:Brush,dwTxtLy:TextLayout,originX!:Float32,originY!:Float32):Bool;
     /**
     *  @brief 绘制文本
     *  @param pTcore    文本核心
-    *  @param pBrush    画刷
-    *  @param pDwTxtLy  文本布局
+    *  @param brush    画刷
+    *  @param dwTxtLy  文本布局
     *  @param origin    横纵浮点偏移量
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:FPoint):Bool;
+    func drawTexts(pTcore:TextCore,brush:Brush,dwTxtLy:TextLayout,origin:FPoint):Bool;
     /**
     *  @brief 绘制文本
     *  @param pTcore    文本核心
-    *  @param pBrush    画刷
-    *  @param pDwTxtLy  文本布局
+    *  @param brush    画刷
+    *  @param dwTxtLy  文本布局
     *  @param origin    横纵偏移量
     *  @return 是否成功
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
-    func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:Point):Bool;
+    func drawTexts(pTcore:TextCore,brush:Brush,dwTxtLy:TextLayout,origin:Point):Bool;
     
     
     

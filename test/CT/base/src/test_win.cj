@@ -62,7 +62,7 @@ public open class rwTest <: WinBase{
 
         // 绘制并保存一个 3 * 3 矩形
         layer.draw(){=>
-            layer.drawRectangle(FRect(0.0,0.0,2.0,2.0),brh,pStrokeStyle:ss)
+            layer.drawRectangle(FRect(0.0,0.0,2.0,2.0),brh,strokeStyle:ss)
         }
         surface.saveImgToFile(Rect(0,0,3,3),layer,
         match(sub){
@@ -76,7 +76,7 @@ public open class rwTest <: WinBase{
         surface.createLayer(layer,5, 5)
         layer.setAntialias(Antialias.Unused)
         layer.draw(){=>
-            layer.drawLine(2.0,2.0,3.0,3.0,brh,pStrokeStyle:ss)
+            layer.drawLine(2.0,2.0,3.0,3.0,brh,strokeStyle:ss)
         }
         surface.saveImgToFile(Rect(0,0,5,5),layer,
         match(sub){

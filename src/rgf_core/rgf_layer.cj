@@ -85,207 +85,207 @@ public open class Layer <: Image & IDraw{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiDttClassClear(objPtr,rgba.r,rgba.g,rgba.b,rgba.a) }
     }
-    public override func drawLine (x1:Float32, y1:Float32, x2:Float32, y2:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        if(!isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawLine (x1:Float32, y1:Float32, x2:Float32, y2:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        if(!isValid() || !brush.isValid() || (strokeStyle.isSome() && !strokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawLine (objPtr,x1,y1,x2,y2,
-                pBrush.objPtr,
-                if(pStrokeStyle.isNone()){ RgfStrokeStyle() }else{ pStrokeStyle.getOrThrow().objPtr } 
+                brush.objPtr,
+                if(strokeStyle.isNone()){ RgfStrokeStyle() }else{ strokeStyle.getOrThrow().objPtr } 
             ) 
         }
     }
-    public override func drawLine (pos1:FPoint, pos2:FPoint, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawLine (pos1:FPoint, pos2:FPoint, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawLine(
             pos1.x,pos1.y,
             pos2.x,pos2.y,
-            pBrush,pStrokeStyle:pStrokeStyle
+            brush,strokeStyle:strokeStyle
         )
     }
-    public override func drawLine (pos1:Point, pos2:Point, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawLine (pos1:Point, pos2:Point, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawLine(
             Float32(pos1.x),Float32(pos1.y),
             Float32(pos2.x),Float32(pos2.y),
-            pBrush,pStrokeStyle:pStrokeStyle
+            brush,strokeStyle:strokeStyle
         )
     }
-    public override func drawRectangle (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        if(!isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawRectangle (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        if(!isValid() || !brush.isValid() || (strokeStyle.isSome() && !strokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawRectangle (objPtr,x,y,width,height,
-                pBrush.objPtr,
-                if(pStrokeStyle.isNone()){ RgfStrokeStyle() }else{ pStrokeStyle.getOrThrow().objPtr } 
+                brush.objPtr,
+                if(strokeStyle.isNone()){ RgfStrokeStyle() }else{ strokeStyle.getOrThrow().objPtr } 
             ) 
         }
     }
-    public override func drawRectangle (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawRectangle (rect:FRect, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
-            pBrush,
-            pStrokeStyle:pStrokeStyle
+            brush,
+            strokeStyle:strokeStyle
         )
     }
-    public override func drawRectangle (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawRectangle (rect:Rect, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
-            pBrush,
-            pStrokeStyle:pStrokeStyle
+            brush,
+            strokeStyle:strokeStyle
         )
     }
-    public override func drawEllipse (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        if(!isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawEllipse (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        if(!isValid() || !brush.isValid() || (strokeStyle.isSome() && !strokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawEllipseHW (objPtr,x,y,width,height,
-                pBrush.objPtr,
-                if(pStrokeStyle.isNone()){ RgfStrokeStyle() }else{ pStrokeStyle.getOrThrow().objPtr } 
+                brush.objPtr,
+                if(strokeStyle.isNone()){ RgfStrokeStyle() }else{ strokeStyle.getOrThrow().objPtr } 
             ) 
         }
     }
-    public override func drawEllipse (rect:FRect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawEllipse (rect:FRect, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipse(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
-            pBrush,
-            pStrokeStyle:pStrokeStyle
+            brush,
+            strokeStyle:strokeStyle
         )
     }
-    public override func drawEllipse (rect:Rect, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawEllipse (rect:Rect, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawEllipse(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
-            pBrush,
-            pStrokeStyle:pStrokeStyle
+            brush,
+            strokeStyle:strokeStyle
         )
     }
-    public override func drawEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        if(!isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        if(!isValid() || !brush.isValid() || (strokeStyle.isSome() && !strokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawEllipseR (objPtr,x,y,xRadius,yRadius,
-                pBrush.objPtr,
-                if(pStrokeStyle.isNone()){ RgfStrokeStyle() }else{ pStrokeStyle.getOrThrow().objPtr } 
+                brush.objPtr,
+                if(strokeStyle.isNone()){ RgfStrokeStyle() }else{ strokeStyle.getOrThrow().objPtr } 
             ) 
         }
     }
-    public override func drawEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        return drawEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
+    public override func drawEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        return drawEllipseRadius(point.x,point.y,xRadius,yRadius,brush,strokeStyle:strokeStyle)
     }
-    public override func drawEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        return drawEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush,pStrokeStyle:pStrokeStyle)
+    public override func drawEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        return drawEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,brush,strokeStyle:strokeStyle)
     }
-    public override func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        if(!isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        if(!isValid() || !brush.isValid() || (strokeStyle.isSome() && !strokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawRoundedRectangle (objPtr,x,y,width,height,xRadius,yRadius,
-                pBrush.objPtr,
-                if(pStrokeStyle.isNone()){ RgfStrokeStyle() }else{ pStrokeStyle.getOrThrow().objPtr } 
+                brush.objPtr,
+                if(strokeStyle.isNone()){ RgfStrokeStyle() }else{ strokeStyle.getOrThrow().objPtr } 
             ) 
         }
     }
-    public override func drawRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRoundedRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             xRadius,yRadius,
-            pBrush,
-            pStrokeStyle:pStrokeStyle
+            brush,
+            strokeStyle:strokeStyle
         )
     }
-    public override func drawRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+    public override func drawRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
         return drawRoundedRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             xRadius,yRadius,
-            pBrush,
-            pStrokeStyle:pStrokeStyle
+            brush,
+            strokeStyle:strokeStyle
         )
     }
-    public override func drawPath (path:Path, pBrush:Brush, pStrokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
-        if(!isValid() || !path.isValid() || !pBrush.isValid() || (pStrokeStyle.isSome() && !pStrokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawPath (path:Path, brush:Brush, strokeStyle!:Option<StrokeStyle> = Option<StrokeStyle>.None):Bool{
+        if(!isValid() || !path.isValid() || !brush.isValid() || (strokeStyle.isSome() && !strokeStyle.getOrThrow().isValid())){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawPath (objPtr,
                 path.objPtr,
-                pBrush.objPtr,
-                if(pStrokeStyle.isNone()){ RgfStrokeStyle() }else{ pStrokeStyle.getOrThrow().objPtr } 
+                brush.objPtr,
+                if(strokeStyle.isNone()){ RgfStrokeStyle() }else{ strokeStyle.getOrThrow().objPtr } 
             ) 
         }
     }
-    public override func fillRectangle (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush):Bool{
-        if(!isValid() || !pBrush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func fillRectangle (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush):Bool{
+        if(!isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassFillRectangle (objPtr,x,y,width,height,
-                pBrush.objPtr
+                brush.objPtr
             ) 
         }
     }
-    public override func fillRectangle (rect:FRect, pBrush:Brush):Bool{
+    public override func fillRectangle (rect:FRect, brush:Brush):Bool{
         return fillRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
-            pBrush
+            brush
         )
     }
-    public override func fillRectangle (rect:Rect, pBrush:Brush):Bool{
+    public override func fillRectangle (rect:Rect, brush:Brush):Bool{
         return fillRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
-            pBrush
+            brush
         )
     }
-    public override func fillEllipse (x:Float32, y:Float32, width:Float32, height:Float32, pBrush:Brush):Bool{
-        if(!isValid() || !pBrush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func fillEllipse (x:Float32, y:Float32, width:Float32, height:Float32, brush:Brush):Bool{
+        if(!isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassFillEllipseHW (objPtr,x,y,width,height,
-                pBrush.objPtr
+                brush.objPtr
             ) 
         }
     }
-    public override func fillEllipse (rect:FRect, pBrush:Brush):Bool{
+    public override func fillEllipse (rect:FRect, brush:Brush):Bool{
         return fillEllipse(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
-            pBrush
+            brush
         )
     }
-    public override func fillEllipse (rect:Rect, pBrush:Brush):Bool{
+    public override func fillEllipse (rect:Rect, brush:Brush):Bool{
         return fillEllipse(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
-            pBrush
+            brush
         )
     }
-    public override func fillEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
-        if(!isValid() || !pBrush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func fillEllipseRadius (x:Float32, y:Float32, xRadius:Float32, yRadius:Float32, brush:Brush):Bool{
+        if(!isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassFillEllipseR (objPtr,x,y,xRadius,yRadius,
-                pBrush.objPtr
+                brush.objPtr
             ) 
         }
     }
-    public override func fillEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
-        return fillEllipseRadius(point.x,point.y,xRadius,yRadius,pBrush)
+    public override func fillEllipseRadius (point:FPoint, xRadius:Float32, yRadius:Float32, brush:Brush):Bool{
+        return fillEllipseRadius(point.x,point.y,xRadius,yRadius,brush)
     }
-    public override func fillEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
-        return fillEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,pBrush)
+    public override func fillEllipseRadius (point:Point, xRadius:Float32, yRadius:Float32, brush:Brush):Bool{
+        return fillEllipseRadius(Float32(point.x),Float32(point.y),xRadius,yRadius,brush)
     }
-    public override func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
-        if(!isValid() || !pBrush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, brush:Brush):Bool{
+        if(!isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassFillRoundedRectangle (objPtr,x,y,width,height,xRadius,yRadius,
-                pBrush.objPtr
+                brush.objPtr
             ) 
         }
     }
-    public override func fillRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public override func fillRoundedRectangle (rect:FRect, xRadius:Float32, yRadius:Float32, brush:Brush):Bool{
         return fillRoundedRectangle(
             rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
             xRadius,yRadius,
-            pBrush
+            brush
         )
     }
-    public override func fillRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, pBrush:Brush):Bool{
+    public override func fillRoundedRectangle (rect:Rect, xRadius:Float32, yRadius:Float32, brush:Brush):Bool{
         return fillRoundedRectangle(
             Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
             xRadius,yRadius,
-            pBrush
+            brush
         )
     }
-    public override func fillPath (path:Path, pBrush:Brush):Bool{
-        if(!isValid() || !path.isValid() || !pBrush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func fillPath (path:Path, brush:Brush):Bool{
+        if(!isValid() || !path.isValid() || !brush.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassFillPath (objPtr,
                 path.objPtr,
-                pBrush.objPtr
+                brush.objPtr
             ) 
         }
     }
@@ -337,65 +337,65 @@ public open class Layer <: Image & IDraw{
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
         )
     }
-    public override func fillOpacityMask (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, HeightDestSrc:Float32, mask:Image, brush:Brush):Bool{
+    public override func fillOpacityMask (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, heightDestSrc:Float32, mask:Image, brush:Brush):Bool{
         fillOpacityMask(
-            xDestSrc,xDestSrc,widthDestSrc,HeightDestSrc,
+            xDestSrc,xDestSrc,widthDestSrc,heightDestSrc,
             mask,brush,
-            xDestSrc,xDestSrc,widthDestSrc,HeightDestSrc
+            xDestSrc,xDestSrc,widthDestSrc,heightDestSrc
         )
     }
-    public override func pushLayer (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, pLayer:Layer, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32, alpha!:Float32 = 1.0):Bool{
-        if(!isValid() || !pLayer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func pushLayer (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, layer:Layer, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32, alpha!:Float32 = 1.0):Bool{
+        if(!isValid() || !layer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         if(alpha >= 1.0){
             return unsafe{ 
                 rApiDttClassPushLayer (
-                    objPtr,destX,destY,destWidth,destHeight,pLayer.objPtr,srcX,srcY,srcWidth,srcHeight
+                    objPtr,destX,destY,destWidth,destHeight,layer.objPtr,srcX,srcY,srcWidth,srcHeight
                 ) 
             }
         }else{
             return unsafe{ 
                 rApiDttClassPushLayerA (
-                    objPtr,destX,destY,destWidth,destHeight,pLayer.objPtr,srcX,srcY,srcWidth,srcHeight,alpha
+                    objPtr,destX,destY,destWidth,destHeight,layer.objPtr,srcX,srcY,srcWidth,srcHeight,alpha
                 ) 
             }
         }
     }
-    public override func pushLayer (destRect:FRect, pLayer:Layer, srcRect:FRect, alpha!:Float32 = 1.0):Bool{
+    public override func pushLayer (destRect:FRect, layer:Layer, srcRect:FRect, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             destRect.left,destRect.top,destRect.right - destRect.left,destRect.bottom - destRect.top,
-            pLayer,
+            layer,
             srcRect.left,srcRect.top,srcRect.right - srcRect.left,srcRect.bottom - srcRect.top,
             alpha:alpha
         )
     }
-    public override func pushLayer (destRect:Rect, pLayer:Layer, srcRect:Rect, alpha!:Float32 = 1.0):Bool{
+    public override func pushLayer (destRect:Rect, layer:Layer, srcRect:Rect, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             Float32(destRect.left),Float32(destRect.top),Float32(destRect.right - destRect.left),Float32(destRect.bottom - destRect.top),
-            pLayer,
+            layer,
             Float32(srcRect.left),Float32(srcRect.top),Float32(srcRect.right - srcRect.left),Float32(srcRect.bottom - srcRect.top),
             alpha:alpha
         )
     }
-    public override func pushLayer (rectDestSrc:FRect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public override func pushLayer (rectDestSrc:FRect, layer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
-            pLayer,
+            layer,
             rectDestSrc.left,rectDestSrc.top,rectDestSrc.right - rectDestSrc.left,rectDestSrc.bottom - rectDestSrc.top,
             alpha:alpha
         )
     }
-    public override func pushLayer (rectDestSrc:Rect, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public override func pushLayer (rectDestSrc:Rect, layer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
-            pLayer,
+            layer,
             Float32(rectDestSrc.left),Float32(rectDestSrc.top),Float32(rectDestSrc.right - rectDestSrc.left),Float32(rectDestSrc.bottom - rectDestSrc.top),
             alpha:alpha
         )
     }
-    public override func pushLayer (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, HeightDestSrc:Float32, pLayer:Layer, alpha!:Float32 = 1.0):Bool{
+    public override func pushLayer (xDestSrc:Float32, yDestSrc:Float32, widthDestSrc:Float32, HeightDestSrc:Float32, layer:Layer, alpha!:Float32 = 1.0):Bool{
         pushLayer(
             xDestSrc,xDestSrc,widthDestSrc,HeightDestSrc,
-            pLayer,
+            layer,
             xDestSrc,xDestSrc,widthDestSrc,HeightDestSrc,
             alpha:alpha
         )
@@ -448,19 +448,19 @@ public open class Layer <: Image & IDraw{
             alpha:alpha
         )
     }
-    public override func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,originX!:Float32 = 0.0,originY!:Float32 = 0.0):Bool{
-        if(!isValid() || !pTcore.isValid() || !pBrush.isValid() || !pDwTxtLy.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+    public override func drawTexts(pTcore:TextCore,brush:Brush,dwTxtLy:TextLayout,originX!:Float32 = 0.0,originY!:Float32 = 0.0):Bool{
+        if(!isValid() || !pTcore.isValid() || !brush.isValid() || !dwTxtLy.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ 
             rApiDttClassDrawTexts (
-                objPtr,pTcore.objPtr,pBrush.objPtr,pDwTxtLy.objPtr,originX,originY
+                objPtr,pTcore.objPtr,brush.objPtr,dwTxtLy.objPtr,originX,originY
             ) 
         }
     }
-    public override func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:FPoint):Bool{
-        drawTexts(pTcore,pBrush,pDwTxtLy,originX:origin.x,originY:origin.y)
+    public override func drawTexts(pTcore:TextCore,brush:Brush,dwTxtLy:TextLayout,origin:FPoint):Bool{
+        drawTexts(pTcore,brush,dwTxtLy,originX:origin.x,originY:origin.y)
     }
-    public override func drawTexts(pTcore:TextCore,pBrush:Brush,pDwTxtLy:TextLayout,origin:Point):Bool{
-        drawTexts(pTcore,pBrush,pDwTxtLy,originX:Float32(origin.x),originY:Float32(origin.y))
+    public override func drawTexts(pTcore:TextCore,brush:Brush,dwTxtLy:TextLayout,origin:Point):Bool{
+        drawTexts(pTcore,brush,dwTxtLy,originX:Float32(origin.x),originY:Float32(origin.y))
     }
     public override func setTransform(transform:Matrix):Unit{
         if(!isValid() || !transform.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
