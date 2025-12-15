@@ -1,3 +1,9 @@
+# [2.11.3]
+
+## Feature
+
++ 为菜单加入 setItemBitmaps() 函数，允许指定菜单位图
+
 # [2.11.2]
 
 ## Feature

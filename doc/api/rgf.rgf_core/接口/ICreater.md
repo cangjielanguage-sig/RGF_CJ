@@ -165,7 +165,7 @@ func createBitmap(ref: Bitmap, uri: String): ICreater
 
 ### func createBitmap\(MemBitmap\)
 ```cj
-func createBitmap(pMemBmp: MemBitmap): Bitmap
+func createBitmap(memBmp: MemBitmap): Bitmap
 ```
 创建位图(从内存位图)
 
@@ -173,7 +173,7 @@ func createBitmap(pMemBmp: MemBitmap): Bitmap
 
 |名称|类型|描述|
 |---|---|---|
-|pMemBmp|MemBitmap|内存位图|
+|memBmp|MemBitmap|内存位图|
 
 返回: 
 
@@ -185,7 +185,7 @@ func createBitmap(pMemBmp: MemBitmap): Bitmap
 
 ### func createBitmap\(Bitmap,MemBitmap\)
 ```cj
-func createBitmap(ref: Bitmap, pMemBmp: MemBitmap): ICreater
+func createBitmap(ref: Bitmap, memBmp: MemBitmap): ICreater
 ```
 创建位图(从内存位图)
 
@@ -196,7 +196,7 @@ func createBitmap(ref: Bitmap, pMemBmp: MemBitmap): ICreater
 |名称|类型|描述|
 |---|---|---|
 |ref|Bitmap|对象引用|
-|pMemBmp|MemBitmap|内存位图|
+|memBmp|MemBitmap|内存位图|
 
 异常: 
 
