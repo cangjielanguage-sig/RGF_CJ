@@ -22,6 +22,7 @@
  */
 package rgf.rgf_menu
 import rgf.rgf_core.*
+import rgf.rgf_icon.*
 import rgf.win_def.*
 
 /**
@@ -556,9 +557,27 @@ public open class Menu <: IObjLink {
     }
 
     /**
-    // TODO 待增加的相关于 位图 的菜单操作方法
-    // SetMenuItemBitmaps
+    *  @brief 设置菜单项未选择和选择状态下的图像
+    *  @param itemId 菜单ID 或 偏移量
+    *  @param unchecked 未选中位图
+    *  @param checked 选中位图
+    *  @param useId 使用 ID 还是 偏移量
+    *  @return 返回偏移量位置
     */
+    public func setItemBitmaps(itemId:UInt32,unchecked:Icon,checked:Icon,useId!:Bool = true){
+        let tmpUnchecked = unchecked.get(0).getOrThrow()
+        let tmpChecked = checked.get(0).getOrThrow()
+        if(let Some(uck) <- (tmpUnchecked as HANDLE) && let Some(ck) <- (tmpChecked as HANDLE)){
+            return wSetMenuItemBitmaps(
+                hMenu,
+                itemId,
+                if(useId){0x00000000/*MF_BYCOMMAND*/}else{0x00000400/*MF_BYPOSITION*/},
+                HBITMAP(uck),HBITMAP(ck)
+            )
+        }
+        return false
+    }
+
     public func isValid():Bool{
         return hMenu.isNotNull()
     }

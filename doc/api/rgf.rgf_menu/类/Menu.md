@@ -276,8 +276,7 @@ public func insertItem(itemId: UInt32, lpmi: MenuItemInfo, useId!: Bool = true):
 ```cj
 public func isValid(): Bool
 ```
-TODO 待增加的相关于 位图 的菜单操作方法
-    // SetMenuItemBitmaps
+
 
 ### func itemFromPoint\(Option<HWND>,Point\)
 ```cj
@@ -387,6 +386,25 @@ public func setInfo(info: MenuInfo): Bool
 返回: 
 
 - 是否成功
+
+### func setItemBitmaps\(UInt32,Icon,Icon,Bool\)
+```cj
+public func setItemBitmaps(itemId: UInt32, unchecked: Icon, checked: Icon, useId!: Bool = true)
+```
+设置菜单项未选择和选择状态下的图像
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|itemId|UInt32|菜单ID 或 偏移量|
+|unchecked|Icon|未选中位图|
+|checked|Icon|选中位图|
+|useId|Bool|使用 ID 还是 偏移量|
+
+返回: 
+
+- 返回偏移量位置
 
 ### func setItemInfo\(UInt32,MenuItemInfo,Bool\)
 ```cj
