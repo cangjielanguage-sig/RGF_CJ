@@ -56,7 +56,7 @@ public open class Icon <: IObjLink {
         this.handle = ruStrToCStr(iconPath) {wstr=>
             unsafe{
                 wLoadImageW(
-                    CPointer<UNUSED>(),
+                    wGetModuleHandleW(CPointer<Int16>()),
                     wstr,
                     match(tp){
                         case Icon => 1/*IMAGE_ICON*/
@@ -89,7 +89,7 @@ public open class Icon <: IObjLink {
         this.handle = ruStrToCStr(iconPath) {wstr=>
             unsafe{
                 wLoadImageW(
-                    CPointer<UNUSED>(),
+                    wGetModuleHandleW(CPointer<Int16>()),
                     wstr,
                     match(tp){
                         case Icon => 1/*IMAGE_ICON*/
