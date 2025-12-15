@@ -10,6 +10,7 @@
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Computer_Graphics-8A2BE2" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/Apache_2.0_License-gold" style="display: inline-block;" />
+<a href="https://gitcode.com/Cangjie-SIG/RGF_CJ"><img alt="" src="https://atomgit.com/Cangjie-SIG/RGF_CJ/star/2025top.svg" style="display: inline-block;" /></a>
 </p>
 
 ## 介绍
