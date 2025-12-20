@@ -396,7 +396,37 @@ public interface IDraw{
     */
     func fillRoundedRectangle (x:Float32, y:Float32, width:Float32, height:Float32, xRadius:Float32, yRadius:Float32, brush:Brush):Bool;
     
-    
+
+    /**
+    *  @brief 填充径向渐变效果
+    *  @param rect          浮点矩形
+    *  @param center        中心色彩画刷
+    *  @param side          外侧色彩画刷
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func fillRadialGradient (rect:FRect,center:Brush ,side:Brush):Bool;
+    /**
+    *  @brief 填充径向渐变效果
+    *  @param rect          矩形
+    *  @param center        中心色彩画刷
+    *  @param side          外侧色彩画刷
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func fillRadialGradient (rect:Rect,center:Brush ,side:Brush):Bool;
+    /**
+    *  @brief 填充径向渐变效果
+    *  @param x             左边
+    *  @param y             顶边
+    *  @param width         宽度
+    *  @param height        高度
+    *  @param center        中心色彩画刷
+    *  @param side          外侧色彩画刷
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    func fillRadialGradient (x:Float32, y:Float32, width:Float32, height:Float32,center:Brush ,side:Brush):Bool;
     
     /**
     *  @brief 填充路径
