@@ -506,3 +506,15 @@ foreign func rApiMemBmpClassTraversePixels (memBmp:RgfMemBitmap,x:UINT, y:UINT, 
     callback:CFunc<(r:CPointer<UInt8>,g:CPointer<UInt8>,b:CPointer<UInt8>,a:CPointer<UInt8>,other:UINT_PTR) -> Unit>,
     lockMod:UInt8,other:UINT_PTR
 ):Bool;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassGetDpiX (memBmp:RgfMemBitmap):Float32;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassGetDpiY (memBmp:RgfMemBitmap):Float32;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassGetWidth (memBmp:RgfMemBitmap):Float32;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassGetHeight (memBmp:RgfMemBitmap):Float32;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassLock (memBmp:RgfMemBitmap,x:UINT, y:UINT, width:UINT , height:UINT,lockMod:UInt8,Cbuffer:CPointer<CPointer<BYTE>>,stride:CPointer<UINT>):Bool;
+@CallingConv[STDCALL]
+foreign func rApiMemBmpClassUnlock (memBmp:RgfMemBitmap):Unit;

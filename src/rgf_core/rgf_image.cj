@@ -22,11 +22,8 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-/**
-*  @brief 图像父类
-*  @note 设备相关资源
-*/
-public abstract class Image <: SfcSubObjBase{
+
+internal abstract class ImageInner <: SfcSubObjBase{
     internal init(oType:SfcSubObjType){
         super(CPointer<Unit>(),oType)
     }
@@ -81,4 +78,16 @@ public abstract class Image <: SfcSubObjBase{
     *  @exception 若请求时底层对象未创建，则抛出异常
     */
     public open func getDpiY ():Float32
+}
+/**
+*  @brief 图像父类
+*  @note 设备相关资源
+*/
+public abstract class Image <: ImageInner {
+    internal init(oType:SfcSubObjType){
+        super(CPointer<Unit>(),oType)
+    }
+    internal init(oPtr:CPointer<Unit>,oType:SfcSubObjType){
+        super(oPtr,oType)
+    }
 }
