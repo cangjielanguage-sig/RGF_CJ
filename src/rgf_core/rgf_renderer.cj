@@ -327,6 +327,24 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ /*public open*/ class SurfaceC
             xDestSrc,xDestSrc,widthDestSrc,HeightDestSrc
         )
     }
+    public func fillRadialGradient (x:Float32, y:Float32, width:Float32, height:Float32,center:Brush ,side:Brush):Bool{
+        if(!isValid() || !center.isValid() || !side.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ 
+            rApiDttClassFillRadialGradient (objPtr,x,y,width,height,center.objPtr,side.objPtr) 
+        }
+    }
+    public func fillRadialGradient (rect:FRect,center:Brush ,side:Brush):Bool{
+        return fillRadialGradient(
+            rect.left,rect.top,rect.right - rect.left,rect.bottom - rect.top,
+            center,side
+        )
+    }
+    public func fillRadialGradient (rect:Rect,center:Brush ,side:Brush):Bool{
+        return fillRadialGradient(
+            Float32(rect.left),Float32(rect.top),Float32(rect.right - rect.left),Float32(rect.bottom - rect.top),
+            center,side
+        )
+    }
     public func pushLayer (destX:Float32, destY:Float32, destWidth:Float32, destHeight:Float32, layer:Layer, srcX:Float32, srcY:Float32, srcWidth:Float32, srcHeight:Float32, alpha!:Float32 = 1.0):Bool{
         if(!isValid() || !layer.isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         if(alpha >= 1.0){
