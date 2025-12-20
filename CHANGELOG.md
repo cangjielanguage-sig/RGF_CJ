@@ -1,3 +1,10 @@
+# [2.12.0]
+
+## Feature
+
++ **DLL libRgf.dll 加入rApiDttClassFillRadialGradient()接口**
++ 向surface、Layer、BindSurface加入径向绘制方法
+
 # [2.11.3]
 
 ## Feature
