@@ -1,3 +1,10 @@
+# [2.13.0]
+
+## Feature
+
++ **DLL libRgf.dll 增强MemBitmap，加入大量辅助方法，且允许操作图像内存**
++ 向MemBitma加如下方法：lock、unlock、getWidth、getHeight、getDpiX、getDpiY
+
 # [2.12.0]
 
 ## Feature

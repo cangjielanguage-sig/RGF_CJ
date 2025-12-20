@@ -27,7 +27,7 @@ import std.collection.{HashMap,ArrayList}
 *  @brief 内存位图
 *  @note 设备无关资源
 */
-public open class MemBitmap <: SfcSubObjBase{
+public open class MemBitmap <: ImageInner{
     private static let callBackArr:HashMap<UInt64,(color:Box<Color>) -> Unit> = HashMap()
     private static let cacheIdx:ArrayList<UInt64> = ArrayList()
     private static func addElement(e:(color:Box<Color>) -> Unit){
@@ -171,5 +171,98 @@ public open class MemBitmap <: SfcSubObjBase{
     */
     public func traversePixels(rect:FRect,lockMod:ImgLock,callback:(color:Box<Color>) -> Unit):Bool{
         return traversePixels(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),lockMod,callback)
+    }
+
+    public func getWidth ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiMemBmpClassGetWidth(objPtr) }
+    }
+    public func getHeight ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiMemBmpClassGetHeight(objPtr) }
+    }
+    public func getDpiX ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiMemBmpClassGetDpiX(objPtr) }
+    }
+    public func getDpiY ():Float32{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiMemBmpClassGetDpiY(objPtr) }
+    }
+    /**
+    *  @brief 锁定内存区域
+    *  @param x             左边
+    *  @param y             顶边
+    *  @param width         宽度
+    *  @param height        高度
+    *  @param lockMod       访问模式
+    *  @param cbuffer       返回数据缓冲区指针
+    *  @param stride        返回扫描线的字节宽度
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 此函数应该与 unlock() 函数配合使用。在 lock-unlock 之间可以通过仓颉用户态多线程向指针中写入或读取值。
+    */
+    public func lock (x:UInt32, y:UInt32, width:UInt32 , height:UInt32,lockMod:ImgLock,cbuffer:Box<CPointer<UInt8>>,stride:Box<UINT>):Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        var tmpCbuffer = cbuffer.value;
+        var tmpStride = stride.value;
+        let retv = unsafe{ rApiMemBmpClassLock(
+            objPtr,
+            x, y, width, height, 
+            ImgLock.e2Num(lockMod),
+            inout tmpCbuffer,
+            inout tmpStride
+        ) }
+        cbuffer.value = tmpCbuffer
+        stride.value = tmpStride
+        return retv;
+
+    }
+    /**
+    *  @brief 锁定内存区域
+    *  @param rect          矩形
+    *  @param lockMod       访问模式
+    *  @param cbuffer       返回数据缓冲区指针
+    *  @param stride        返回扫描线的字节宽度
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 此函数应该与 unlock() 函数配合使用。在 lock-unlock 之间可以通过仓颉用户态多线程向指针中写入或读取值。
+    */
+    public func lock (rect:Rect,lockMod:ImgLock,cbuffer:Box<CPointer<UInt8>>,stride:Box<UINT>):Bool{
+        return lock(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),lockMod,cbuffer,stride)
+    }
+    /**
+    *  @brief 锁定内存区域
+    *  @param rect          浮点矩形
+    *  @param lockMod       访问模式
+    *  @param cbuffer       返回数据缓冲区指针
+    *  @param stride        返回扫描线的字节宽度
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 此函数应该与 unlock() 函数配合使用。在 lock-unlock 之间可以通过仓颉用户态多线程向指针中写入或读取值。
+    */
+    public func lock (rect:FRect,lockMod:ImgLock,cbuffer:Box<CPointer<UInt8>>,stride:Box<UINT>):Bool{
+        return lock(UInt32(rect.left),UInt32(rect.top),UInt32(rect.right - rect.left),UInt32(rect.bottom - rect.top),lockMod,cbuffer,stride)
+    }
+    /**
+    *  @brief 锁定整张图片的内存区域
+    *  @param lockMod       访问模式
+    *  @param cbuffer       返回数据缓冲区指针
+    *  @param stride        返回扫描线的字节宽度
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    *  @attention 此函数应该与 unlock() 函数配合使用。在 lock-unlock 之间可以通过仓颉用户态多线程向指针中写入或读取值。
+    */
+    public func lock (lockMod:ImgLock,cbuffer:Box<CPointer<UInt8>>,stride:Box<UINT>):Bool{
+        return lock( getRect(),lockMod,cbuffer,stride )
+    }
+    /**
+    *  @brief 解锁内存区域
+    *  @exception 若请求时底层对象未创建，则抛出异常；
+    *  @attention 此函数应该与 lock() 函数配合使用。在 lock-unlock 之间可以通过仓颉用户态多线程向指针中写入或读取值。
+    */
+    public func unlock ():Unit{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiMemBmpClassUnlock(objPtr) }
     }
 }
