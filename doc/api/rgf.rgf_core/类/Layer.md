@@ -642,6 +642,51 @@ public override func fillPath(path: Path, brush: Brush): Bool
 |path|Path||
 |brush|Brush||
 
+### func fillRadialGradient\(Float32,Float32,Float32,Float32,Color,Color\)
+```cj
+public override func fillRadialGradient(x: Float32, y: Float32, width: Float32, height: Float32, center: Color, side: Color): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+|center|Color||
+|side|Color||
+
+### func fillRadialGradient\(FRect,Color,Color\)
+```cj
+public override func fillRadialGradient(rect: FRect, center: Color, side: Color): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|FRect||
+|center|Color||
+|side|Color||
+
+### func fillRadialGradient\(Rect,Color,Color\)
+```cj
+public override func fillRadialGradient(rect: Rect, center: Color, side: Color): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|Rect||
+|center|Color||
+|side|Color||
+
 ### func fillRectangle\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
 public override func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool

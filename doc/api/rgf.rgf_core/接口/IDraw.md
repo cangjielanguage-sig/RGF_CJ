@@ -1048,6 +1048,75 @@ func fillPath(path: Path, brush: Brush): Bool
 
 - 若请求时底层对象未创建，则抛出异常 
 
+### func fillRadialGradient\(FRect,Color,Color\)
+```cj
+func fillRadialGradient(rect: FRect, center: Color, side: Color): Bool
+```
+填充径向渐变效果
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|FRect|浮点矩形|
+|center|Color|中心色彩画刷|
+|side|Color|外侧色彩画刷|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func fillRadialGradient\(Rect,Color,Color\)
+```cj
+func fillRadialGradient(rect: Rect, center: Color, side: Color): Bool
+```
+填充径向渐变效果
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|rect|Rect|矩形|
+|center|Color|中心色彩画刷|
+|side|Color|外侧色彩画刷|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
+### func fillRadialGradient\(Float32,Float32,Float32,Float32,Color,Color\)
+```cj
+func fillRadialGradient(x: Float32, y: Float32, width: Float32, height: Float32, center: Color, side: Color): Bool
+```
+填充径向渐变效果
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32|左边|
+|y|Float32|顶边|
+|width|Float32|宽度|
+|height|Float32|高度|
+|center|Color|中心色彩画刷|
+|side|Color|外侧色彩画刷|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func fillRectangle\(FRect,Brush\)
 ```cj
 func fillRectangle(rect: FRect, brush: Brush): Bool

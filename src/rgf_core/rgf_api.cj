@@ -366,7 +366,7 @@ foreign func rApiDttClassFillOpacityMaskLay (dttClass:RgfDtt,targetX:Float32, ta
 @CallingConv[STDCALL]
 foreign func rApiDttClassFillOpacityMaskBmp (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, mask:RgfBitmap, brush:RgfBrh, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32):Bool;
 @CallingConv[STDCALL]
-foreign func rApiDttClassFillRadialGradient (dttClass:RgfDtt,x:Float32, y:Float32, width:Float32, height:Float32,pBrushCenter:RgfSolidColorBrh ,pBrushSide:RgfSolidColorBrh):Bool;
+foreign func rApiDttClassFillRadialGradient (dttClass:RgfDtt,x:Float32, y:Float32, width:Float32, height:Float32, center:ColorF, side:ColorF):Bool;
 @CallingConv[STDCALL]
 foreign func rApiDttClassDrawBitmap (dttClass:RgfDtt,targetX:Float32, targetY:Float32, targetW:Float32, targetH:Float32, bmp:RgfBitmap, sourceX:Float32, sourceY:Float32, sourceW:Float32, sourceH:Float32, alpha:Float32):Bool;
 @CallingConv[STDCALL]
