@@ -1,3 +1,11 @@
+# [2.13.1]
+
+## Feature
+
++ **DLL libRgf.dll 修订rApiDttClassFillRadialGradient()传参，避免使用画刷**
++ 调整 surface、layer 的径向绘制方法
++ 更新最新的API文档
+
 # [2.13.0]
 
 ## Feature
