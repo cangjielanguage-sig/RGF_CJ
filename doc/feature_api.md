@@ -10,6 +10,8 @@
 6. [工具](./api/rgf.rgf_utils/readme.md)
 7. [Win32_常用](./api/rgf.win_def/readme.md)
 8. [Win32_输入法](./api/rgf.win_imm/readme.md)
+9. [音频](./api/rgf.rgf_audio/readme.md)
+10. [摄像头](./api/rgf.rgf_camera/readme.md)
 
 
 ## RGF 核心API
