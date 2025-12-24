@@ -53,7 +53,6 @@ public open class MemBitmap <: ImageInner{
             rApiMemBmpClassCreate()
         },SfcSubObjType.MemBitmap)
     }
-
     /**
     *  @brief 从文件加载位图
     *  @param uri   文件路径
@@ -66,6 +65,16 @@ public open class MemBitmap <: ImageInner{
         unsafe{
             rApiReleaseWcharStr(uriPtr)
         }
+    }
+    /**
+    *  @brief 根据尺寸创建内存位图
+    *  @param width         宽度
+    *  @param height        高度
+    */
+    public init(width:UInt32, height:UInt32){
+        super(CPointer<Unit>(),SfcSubObjType.MemBitmap)
+        objPtr = unsafe{ rApiMemBmpClassCreate() }
+        unsafe{ rApiMemBmpClassCreateBitmap(objPtr,width,height) }
     }
     /**
     *  @brief 从文件加载位图
@@ -90,6 +99,17 @@ public open class MemBitmap <: ImageInner{
     public func loadFromScreen ():Bool{
         if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
         return unsafe{ rApiMemBmpClassLoadFromScreen(objPtr) }
+    }
+    /**
+    *  @brief 根据尺寸创建内存位图
+    *  @param width         宽度
+    *  @param height        高度
+    *  @return 是否成功
+    *  @exception 若请求时底层对象未创建，则抛出异常
+    */
+    public func createBitmap (width:UInt32, height:UInt32):Bool{
+        if(!isValid()){ throw Exception(rgfErrorCpluapluaObjNotExist) }
+        return unsafe{ rApiMemBmpClassCreateBitmap(objPtr,width,height) }
     }
     /**
     *  @brief 将内存位图保存到文件中
