@@ -162,67 +162,67 @@ public let REG_SECURE_CONNECTION:UInt32 = 1
 //
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCloseKey(hKey:HKEY):LONG;
 public func wRegCloseKey(hKey:HKEY):LONG{ unsafe{ RegCloseKey(hKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOverridePredefKey(hKey:HKEY,hNewHKey:HKEY):LONG;
 public func wRegOverridePredefKey(hKey:HKEY,hNewHKey:HKEY):LONG{ unsafe{ RegOverridePredefKey(hKey,hNewHKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenUserClassesRoot(hToken:HANDLE,dwOptions:DWORD,samDesired:REGSAM,phkResult:PHKEY):LONG;
 public func wRegOpenUserClassesRoot(hToken:HANDLE,dwOptions:DWORD,samDesired:REGSAM,phkResult:PHKEY):LONG{ unsafe{ RegOpenUserClassesRoot(hToken,dwOptions,samDesired,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenCurrentUser(samDesired:REGSAM,phkResult:PHKEY):LONG;
 public func wRegOpenCurrentUser(samDesired:REGSAM,phkResult:PHKEY):LONG{ unsafe{ RegOpenCurrentUser(samDesired,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDisablePredefinedCache():LONG;
 public func wRegDisablePredefinedCache():LONG{ unsafe{ RegDisablePredefinedCache() } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDisablePredefinedCacheEx():LONG;
 public func wRegDisablePredefinedCacheEx():LONG{ unsafe{ RegDisablePredefinedCacheEx() } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegConnectRegistryA(lpMachineName:LPCSTR,hKey:HKEY,phkResult:PHKEY):LONG;
 public func wRegConnectRegistryA(lpMachineName:LPCSTR,hKey:HKEY,phkResult:PHKEY):LONG{ unsafe{ RegConnectRegistryA(lpMachineName,hKey,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegConnectRegistryW(lpMachineName:LPCWSTR,hKey:HKEY,phkResult:PHKEY):LONG;
 public func wRegConnectRegistryW(lpMachineName:LPCWSTR,hKey:HKEY,phkResult:PHKEY):LONG{ unsafe{ RegConnectRegistryW(lpMachineName,hKey,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegConnectRegistryExA(lpMachineName:LPCSTR,hKey:HKEY,Flags:ULONG,phkResult:PHKEY):LONG;
 public func wRegConnectRegistryExA(lpMachineName:LPCSTR,hKey:HKEY,Flags:ULONG,phkResult:PHKEY):LONG{ unsafe{ RegConnectRegistryExA(lpMachineName,hKey,Flags,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegConnectRegistryExW(lpMachineName:LPCWSTR,hKey:HKEY,Flags:ULONG,phkResult:PHKEY):LONG;
 public func wRegConnectRegistryExW(lpMachineName:LPCWSTR,hKey:HKEY,Flags:ULONG,phkResult:PHKEY):LONG{ unsafe{ RegConnectRegistryExW(lpMachineName,hKey,Flags,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCreateKeyA(hKey:HKEY,lpSubKey:LPCSTR,phkResult:PHKEY):LONG;
 public func wRegCreateKeyA(hKey:HKEY,lpSubKey:LPCSTR,phkResult:PHKEY):LONG{ unsafe{ RegCreateKeyA(hKey,lpSubKey,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCreateKeyW(hKey:HKEY,lpSubKey:LPCWSTR,phkResult:PHKEY):LONG;
 public func wRegCreateKeyW(hKey:HKEY,lpSubKey:LPCWSTR,phkResult:PHKEY):LONG{ unsafe{ RegCreateKeyW(hKey,lpSubKey,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCreateKeyExA(hKey:HKEY,lpSubKey:LPCSTR,Reserved:DWORD,lpClass:LPSTR,dwOptions:DWORD,samDesired:REGSAM,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,phkResult:PHKEY,lpdwDisposition:LPDWORD):LONG;
 public func wRegCreateKeyExA(hKey:HKEY,lpSubKey:LPCSTR,Reserved:DWORD,lpClass:LPSTR,dwOptions:DWORD,samDesired:REGSAM,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,phkResult:PHKEY,lpdwDisposition:LPDWORD):LONG{ unsafe{ RegCreateKeyExA(hKey,lpSubKey,Reserved,lpClass,dwOptions,samDesired,lpSecurityAttributes,phkResult,lpdwDisposition) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCreateKeyExW(hKey:HKEY,lpSubKey:LPCWSTR,Reserved:DWORD,lpClass:LPWSTR,dwOptions:DWORD,samDesired:REGSAM,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,phkResult:PHKEY,lpdwDisposition:LPDWORD):LONG;
 public func wRegCreateKeyExW(hKey:HKEY,lpSubKey:LPCWSTR,Reserved:DWORD,lpClass:LPWSTR,dwOptions:DWORD,samDesired:REGSAM,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,phkResult:PHKEY,lpdwDisposition:LPDWORD):LONG{ unsafe{ RegCreateKeyExW(hKey,lpSubKey,Reserved,lpClass,dwOptions,samDesired,lpSecurityAttributes,phkResult,lpdwDisposition) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyA(hKey:HKEY,lpSubKey:LPCSTR):LONG;
 public func wRegDeleteKeyA(hKey:HKEY,lpSubKey:LPCSTR):LONG{ unsafe{ RegDeleteKeyA(hKey,lpSubKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyW(hKey:HKEY,lpSubKey:LPCWSTR):LONG;
 public func wRegDeleteKeyW(hKey:HKEY,lpSubKey:LPCWSTR):LONG{ unsafe{ RegDeleteKeyW(hKey,lpSubKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyExA(hKey:HKEY,lpSubKey:LPCSTR,samDesired:REGSAM,Reserved:DWORD):LONG;
 public func wRegDeleteKeyExA(hKey:HKEY,lpSubKey:LPCSTR,samDesired:REGSAM,Reserved:DWORD):LONG{ unsafe{ RegDeleteKeyExA(hKey,lpSubKey,samDesired,Reserved) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyExW(hKey:HKEY,lpSubKey:LPCWSTR,samDesired:REGSAM,Reserved:DWORD):LONG;
 public func wRegDeleteKeyExW(hKey:HKEY,lpSubKey:LPCWSTR,samDesired:REGSAM,Reserved:DWORD):LONG{ unsafe{ RegDeleteKeyExW(hKey,lpSubKey,samDesired,Reserved) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDisableReflectionKey(hBase:HKEY):LONG;
 public func wRegDisableReflectionKey(hBase:HKEY):LONG{ unsafe{ RegDisableReflectionKey(hBase) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnableReflectionKey(hBase:HKEY):LONG;
 public func wRegEnableReflectionKey(hBase:HKEY):LONG{ unsafe{ RegEnableReflectionKey(hBase) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryReflectionKey(hBase:HKEY, bIsReflectionDisabled:CPointer<WINBOOL>):LONG;
 public func wRegQueryReflectionKey(hBase:HKEY, bIsReflectionDisabled:Box<Bool>):LONG{ unsafe{ 
     var tmp:WINBOOL = if(bIsReflectionDisabled.value){1}else{0}
@@ -230,136 +230,136 @@ public func wRegQueryReflectionKey(hBase:HKEY, bIsReflectionDisabled:Box<Bool>):
     bIsReflectionDisabled.value = tmp != 0
     return retv
 } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteValueA(hKey:HKEY,lpValueName:LPCSTR):LONG;
 public func wRegDeleteValueA(hKey:HKEY,lpValueName:LPCSTR):LONG{ unsafe{ RegDeleteValueA(hKey,lpValueName) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteValueW(hKey:HKEY,lpValueName:LPCWSTR):LONG;
 public func wRegDeleteValueW(hKey:HKEY,lpValueName:LPCWSTR):LONG{ unsafe{ RegDeleteValueW(hKey,lpValueName) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnumKeyA(hKey:HKEY,dwIndex:DWORD,lpName:LPSTR,cchName:DWORD):LONG;
 public func wRegEnumKeyA(hKey:HKEY,dwIndex:DWORD,lpName:LPSTR,cchName:DWORD):LONG{ unsafe{ RegEnumKeyA(hKey,dwIndex,lpName,cchName) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnumKeyW(hKey:HKEY,dwIndex:DWORD,lpName:LPWSTR,cchName:DWORD):LONG;
 public func wRegEnumKeyW(hKey:HKEY,dwIndex:DWORD,lpName:LPWSTR,cchName:DWORD):LONG{ unsafe{ RegEnumKeyW(hKey,dwIndex,lpName,cchName) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnumKeyExA(hKey:HKEY,dwIndex:DWORD,lpName:LPSTR,lpcchName:LPDWORD,lpReserved:LPDWORD,lpClass:LPSTR,lpcchClass:LPDWORD,lpftLastWriteTime:PFILETIME):LONG;
 public func wRegEnumKeyExA(hKey:HKEY,dwIndex:DWORD,lpName:LPSTR,lpcchName:LPDWORD,lpReserved:LPDWORD,lpClass:LPSTR,lpcchClass:LPDWORD,lpftLastWriteTime:PFILETIME):LONG{ unsafe{ RegEnumKeyExA(hKey,dwIndex,lpName,lpcchName,lpReserved,lpClass,lpcchClass,lpftLastWriteTime) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnumKeyExW(hKey:HKEY,dwIndex:DWORD,lpName:LPWSTR,lpcchName:LPDWORD,lpReserved:LPDWORD,lpClass:LPWSTR,lpcchClass:LPDWORD,lpftLastWriteTime:PFILETIME):LONG;
 public func wRegEnumKeyExW(hKey:HKEY,dwIndex:DWORD,lpName:LPWSTR,lpcchName:LPDWORD,lpReserved:LPDWORD,lpClass:LPWSTR,lpcchClass:LPDWORD,lpftLastWriteTime:PFILETIME):LONG{ unsafe{ RegEnumKeyExW(hKey,dwIndex,lpName,lpcchName,lpReserved,lpClass,lpcchClass,lpftLastWriteTime) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnumValueA(hKey:HKEY,dwIndex:DWORD,lpValueName:LPSTR,lpcchValueName:LPDWORD,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG;
 public func wRegEnumValueA(hKey:HKEY,dwIndex:DWORD,lpValueName:LPSTR,lpcchValueName:LPDWORD,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG{ unsafe{ RegEnumValueA(hKey,dwIndex,lpValueName,lpcchValueName,lpReserved,lpType,lpData,lpcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegEnumValueW(hKey:HKEY,dwIndex:DWORD,lpValueName:LPWSTR,lpcchValueName:LPDWORD,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG;
 public func wRegEnumValueW(hKey:HKEY,dwIndex:DWORD,lpValueName:LPWSTR,lpcchValueName:LPDWORD,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG{ unsafe{ RegEnumValueW(hKey,dwIndex,lpValueName,lpcchValueName,lpReserved,lpType,lpData,lpcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegFlushKey(hKey:HKEY):LONG;
 public func wRegFlushKey(hKey:HKEY):LONG{ unsafe{ RegFlushKey(hKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegGetKeySecurity(hKey:HKEY,SecurityInformation:SECURITY_INFORMATION,pSecurityDescriptor:PSECURITY_DESCRIPTOR,lpcbSecurityDescriptor:LPDWORD):LONG;
 public func wRegGetKeySecurity(hKey:HKEY,SecurityInformation:SECURITY_INFORMATION,pSecurityDescriptor:PSECURITY_DESCRIPTOR,lpcbSecurityDescriptor:LPDWORD):LONG{ unsafe{ RegGetKeySecurity(hKey,SecurityInformation,pSecurityDescriptor,lpcbSecurityDescriptor) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegLoadKeyA(hKey:HKEY,lpSubKey:LPCSTR,lpFile:LPCSTR):LONG;
 public func wRegLoadKeyA(hKey:HKEY,lpSubKey:LPCSTR,lpFile:LPCSTR):LONG{ unsafe{ RegLoadKeyA(hKey,lpSubKey,lpFile) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegLoadKeyW(hKey:HKEY,lpSubKey:LPCWSTR,lpFile:LPCWSTR):LONG;
 public func wRegLoadKeyW(hKey:HKEY,lpSubKey:LPCWSTR,lpFile:LPCWSTR):LONG{ unsafe{ RegLoadKeyW(hKey,lpSubKey,lpFile) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegNotifyChangeKeyValue(hKey:HKEY,bWatchSubtree:WINBOOL,dwNotifyFilter:DWORD,hEvent:HANDLE,fAsynchronous:WINBOOL):LONG;
 public func wRegNotifyChangeKeyValue(hKey:HKEY,bWatchSubtree:Bool,dwNotifyFilter:DWORD,hEvent:HANDLE,fAsynchronous:Bool):LONG{ unsafe{ RegNotifyChangeKeyValue(hKey,if(bWatchSubtree){1}else{0},dwNotifyFilter,hEvent,if(fAsynchronous){1}else{0}) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenKeyA(hKey:HKEY,lpSubKey:LPCSTR,phkResult:PHKEY):LONG;
 public func wRegOpenKeyA(hKey:HKEY,lpSubKey:LPCSTR,phkResult:PHKEY):LONG{ unsafe{ RegOpenKeyA(hKey,lpSubKey,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenKeyW(hKey:HKEY,lpSubKey:LPCWSTR,phkResult:PHKEY):LONG;
 public func wRegOpenKeyW(hKey:HKEY,lpSubKey:LPCWSTR,phkResult:PHKEY):LONG{ unsafe{ RegOpenKeyW(hKey,lpSubKey,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenKeyExA(hKey:HKEY,lpSubKey:LPCSTR,ulOptions:DWORD,samDesired:REGSAM,phkResult:PHKEY):LONG;
 public func wRegOpenKeyExA(hKey:HKEY,lpSubKey:LPCSTR,ulOptions:DWORD,samDesired:REGSAM,phkResult:PHKEY):LONG{ unsafe{ RegOpenKeyExA(hKey,lpSubKey,ulOptions,samDesired,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenKeyExW(hKey:HKEY,lpSubKey:LPCWSTR,ulOptions:DWORD,samDesired:REGSAM,phkResult:PHKEY):LONG;
 public func wRegOpenKeyExW(hKey:HKEY,lpSubKey:LPCWSTR,ulOptions:DWORD,samDesired:REGSAM,phkResult:PHKEY):LONG{ unsafe{ RegOpenKeyExW(hKey,lpSubKey,ulOptions,samDesired,phkResult) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryInfoKeyA(hKey:HKEY,lpClass:LPSTR,lpcchClass:LPDWORD,lpReserved:LPDWORD,lpcSubKeys:LPDWORD,lpcbMaxSubKeyLen:LPDWORD,lpcbMaxClassLen:LPDWORD,lpcValues:LPDWORD,lpcbMaxValueNameLen:LPDWORD,lpcbMaxValueLen:LPDWORD,lpcbSecurityDescriptor:LPDWORD,lpftLastWriteTime:PFILETIME):LONG;
 public func wRegQueryInfoKeyA(hKey:HKEY,lpClass:LPSTR,lpcchClass:LPDWORD,lpReserved:LPDWORD,lpcSubKeys:LPDWORD,lpcbMaxSubKeyLen:LPDWORD,lpcbMaxClassLen:LPDWORD,lpcValues:LPDWORD,lpcbMaxValueNameLen:LPDWORD,lpcbMaxValueLen:LPDWORD,lpcbSecurityDescriptor:LPDWORD,lpftLastWriteTime:PFILETIME):LONG{ unsafe{ RegQueryInfoKeyA(hKey,lpClass,lpcchClass,lpReserved,lpcSubKeys,lpcbMaxSubKeyLen,lpcbMaxClassLen,lpcValues,lpcbMaxValueNameLen,lpcbMaxValueLen,lpcbSecurityDescriptor,lpftLastWriteTime) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryInfoKeyW(hKey:HKEY,lpClass:LPWSTR,lpcchClass:LPDWORD,lpReserved:LPDWORD,lpcSubKeys:LPDWORD,lpcbMaxSubKeyLen:LPDWORD,lpcbMaxClassLen:LPDWORD,lpcValues:LPDWORD,lpcbMaxValueNameLen:LPDWORD,lpcbMaxValueLen:LPDWORD,lpcbSecurityDescriptor:LPDWORD,lpftLastWriteTime:PFILETIME):LONG;
 public func wRegQueryInfoKeyW(hKey:HKEY,lpClass:LPWSTR,lpcchClass:LPDWORD,lpReserved:LPDWORD,lpcSubKeys:LPDWORD,lpcbMaxSubKeyLen:LPDWORD,lpcbMaxClassLen:LPDWORD,lpcValues:LPDWORD,lpcbMaxValueNameLen:LPDWORD,lpcbMaxValueLen:LPDWORD,lpcbSecurityDescriptor:LPDWORD,lpftLastWriteTime:PFILETIME):LONG{ unsafe{ RegQueryInfoKeyW(hKey,lpClass,lpcchClass,lpReserved,lpcSubKeys,lpcbMaxSubKeyLen,lpcbMaxClassLen,lpcValues,lpcbMaxValueNameLen,lpcbMaxValueLen,lpcbSecurityDescriptor,lpftLastWriteTime) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryValueA(hKey:HKEY,lpSubKey:LPCSTR,lpData:LPSTR,lpcbData:PLONG):LONG;
 public func wRegQueryValueA(hKey:HKEY,lpSubKey:LPCSTR,lpData:LPSTR,lpcbData:PLONG):LONG{ unsafe{ RegQueryValueA(hKey,lpSubKey,lpData,lpcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryValueW(hKey:HKEY,lpSubKey:LPCWSTR,lpData:LPWSTR,lpcbData:PLONG):LONG;
 public func wRegQueryValueW(hKey:HKEY,lpSubKey:LPCWSTR,lpData:LPWSTR,lpcbData:PLONG):LONG{ unsafe{ RegQueryValueW(hKey,lpSubKey,lpData,lpcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryMultipleValuesA(hKey:HKEY,val_list:PVALENTA,num_vals:DWORD,lpValueBuf:LPSTR,ldwTotsize:LPDWORD):LONG;
 public func wRegQueryMultipleValuesA(hKey:HKEY,val_list:PVALENTA,num_vals:DWORD,lpValueBuf:LPSTR,ldwTotsize:LPDWORD):LONG{ unsafe{ RegQueryMultipleValuesA(hKey,val_list,num_vals,lpValueBuf,ldwTotsize) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryMultipleValuesW(hKey:HKEY,val_list:PVALENTW,num_vals:DWORD,lpValueBuf:LPWSTR,ldwTotsize:LPDWORD):LONG;
 public func wRegQueryMultipleValuesW(hKey:HKEY,val_list:PVALENTW,num_vals:DWORD,lpValueBuf:LPWSTR,ldwTotsize:LPDWORD):LONG{ unsafe{ RegQueryMultipleValuesW(hKey,val_list,num_vals,lpValueBuf,ldwTotsize) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryValueExA(hKey:HKEY,lpValueName:LPCSTR,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG;
 public func wRegQueryValueExA(hKey:HKEY,lpValueName:LPCSTR,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG{ unsafe{ RegQueryValueExA(hKey,lpValueName,lpReserved,lpType,lpData,lpcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegQueryValueExW(hKey:HKEY,lpValueName:LPCWSTR,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG;
 public func wRegQueryValueExW(hKey:HKEY,lpValueName:LPCWSTR,lpReserved:LPDWORD,lpType:LPDWORD,lpData:LPBYTE,lpcbData:LPDWORD):LONG{ unsafe{ RegQueryValueExW(hKey,lpValueName,lpReserved,lpType,lpData,lpcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegReplaceKeyA(hKey:HKEY,lpSubKey:LPCSTR,lpNewFile:LPCSTR,lpOldFile:LPCSTR):LONG;
 public func wRegReplaceKeyA(hKey:HKEY,lpSubKey:LPCSTR,lpNewFile:LPCSTR,lpOldFile:LPCSTR):LONG{ unsafe{ RegReplaceKeyA(hKey,lpSubKey,lpNewFile,lpOldFile) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegReplaceKeyW(hKey:HKEY,lpSubKey:LPCWSTR,lpNewFile:LPCWSTR,lpOldFile:LPCWSTR):LONG;
 public func wRegReplaceKeyW(hKey:HKEY,lpSubKey:LPCWSTR,lpNewFile:LPCWSTR,lpOldFile:LPCWSTR):LONG{ unsafe{ RegReplaceKeyW(hKey,lpSubKey,lpNewFile,lpOldFile) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegRestoreKeyA(hKey:HKEY,lpFile:LPCSTR,dwFlags:DWORD):LONG;
 public func wRegRestoreKeyA(hKey:HKEY,lpFile:LPCSTR,dwFlags:DWORD):LONG{ unsafe{ RegRestoreKeyA(hKey,lpFile,dwFlags) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegRestoreKeyW(hKey:HKEY,lpFile:LPCWSTR,dwFlags:DWORD):LONG;
 public func wRegRestoreKeyW(hKey:HKEY,lpFile:LPCWSTR,dwFlags:DWORD):LONG{ unsafe{ RegRestoreKeyW(hKey,lpFile,dwFlags) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSaveKeyA(hKey:HKEY,lpFile:LPCSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES):LONG;
 public func wRegSaveKeyA(hKey:HKEY,lpFile:LPCSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES):LONG{ unsafe{ RegSaveKeyA(hKey,lpFile,lpSecurityAttributes) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSaveKeyW(hKey:HKEY,lpFile:LPCWSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES):LONG;
 public func wRegSaveKeyW(hKey:HKEY,lpFile:LPCWSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES):LONG{ unsafe{ RegSaveKeyW(hKey,lpFile,lpSecurityAttributes) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetKeySecurity(hKey:HKEY,SecurityInformation:SECURITY_INFORMATION,pSecurityDescriptor:PSECURITY_DESCRIPTOR):LONG;
 public func wRegSetKeySecurity(hKey:HKEY,SecurityInformation:SECURITY_INFORMATION,pSecurityDescriptor:PSECURITY_DESCRIPTOR):LONG{ unsafe{ RegSetKeySecurity(hKey,SecurityInformation,pSecurityDescriptor) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetValueA(hKey:HKEY,lpSubKey:LPCSTR,dwType:DWORD,lpData:LPCSTR,cbData:DWORD):LONG;
 public func wRegSetValueA(hKey:HKEY,lpSubKey:LPCSTR,dwType:DWORD,lpData:LPCSTR,cbData:DWORD):LONG{ unsafe{ RegSetValueA(hKey,lpSubKey,dwType,lpData,cbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetValueW(hKey:HKEY,lpSubKey:LPCWSTR,dwType:DWORD,lpData:LPCWSTR,cbData:DWORD):LONG;
 public func wRegSetValueW(hKey:HKEY,lpSubKey:LPCWSTR,dwType:DWORD,lpData:LPCWSTR,cbData:DWORD):LONG{ unsafe{ RegSetValueW(hKey,lpSubKey,dwType,lpData,cbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetValueExA(hKey:HKEY,lpValueName:LPCSTR,Reserved:DWORD,dwType:DWORD,lpData:CPointer<BYTE>,cbData:DWORD):LONG;
 public func wRegSetValueExA(hKey:HKEY,lpValueName:LPCSTR,Reserved:DWORD,dwType:DWORD,lpData:CPointer<BYTE>,cbData:DWORD):LONG{ unsafe{ RegSetValueExA(hKey,lpValueName,Reserved,dwType,lpData,cbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetValueExW(hKey:HKEY,lpValueName:LPCWSTR,Reserved:DWORD,dwType:DWORD,lpData:CPointer<BYTE>,cbData:DWORD):LONG;
 public func wRegSetValueExW(hKey:HKEY,lpValueName:LPCWSTR,Reserved:DWORD,dwType:DWORD,lpData:CPointer<BYTE>,cbData:DWORD):LONG{ unsafe{ RegSetValueExW(hKey,lpValueName,Reserved,dwType,lpData,cbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegUnLoadKeyA(hKey:HKEY,lpSubKey:LPCSTR):LONG;
 public func wRegUnLoadKeyA(hKey:HKEY,lpSubKey:LPCSTR):LONG{ unsafe{ RegUnLoadKeyA(hKey,lpSubKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegUnLoadKeyW(hKey:HKEY,lpSubKey:LPCWSTR):LONG;
 public func wRegUnLoadKeyW(hKey:HKEY,lpSubKey:LPCWSTR):LONG{ unsafe{ RegUnLoadKeyW(hKey,lpSubKey) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegGetValueA(hkey:HKEY,lpSubKey:LPCSTR,lpValue:LPCSTR,dwFlags:DWORD,pdwType:LPDWORD,pvData:PVOID,pcbData:LPDWORD):LONG;
 public func wRegGetValueA(hkey:HKEY,lpSubKey:LPCSTR,lpValue:LPCSTR,dwFlags:DWORD,pdwType:LPDWORD,pvData:PVOID,pcbData:LPDWORD):LONG{ unsafe{ RegGetValueA(hkey,lpSubKey,lpValue,dwFlags,pdwType,pvData,pcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegGetValueW(hkey:HKEY,lpSubKey:LPCWSTR,lpValue:LPCWSTR,dwFlags:DWORD,pdwType:LPDWORD,pvData:PVOID,pcbData:LPDWORD):LONG;
 public func wRegGetValueW(hkey:HKEY,lpSubKey:LPCWSTR,lpValue:LPCWSTR,dwFlags:DWORD,pdwType:LPDWORD,pvData:PVOID,pcbData:LPDWORD):LONG{ unsafe{ RegGetValueW(hkey,lpSubKey,lpValue,dwFlags,pdwType,pvData,pcbData) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func InitiateSystemShutdownA(lpMachineName:LPSTR,lpMessage:LPSTR,dwTimeout:DWORD,bForceAppsClosed:WINBOOL,bRebootAfterShutdown:WINBOOL):WINBOOL;
 public func wInitiateSystemShutdownA(lpMachineName:LPSTR,lpMessage:LPSTR,dwTimeout:DWORD,bForceAppsClosed:Bool,bRebootAfterShutdown:Bool):Bool{ unsafe{ InitiateSystemShutdownA(lpMachineName,lpMessage,dwTimeout,if(bForceAppsClosed){1}else{0},if(bRebootAfterShutdown){1}else{0}) } != 0 }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func InitiateSystemShutdownW(lpMachineName:LPWSTR,lpMessage:LPWSTR,dwTimeout:DWORD,bForceAppsClosed:WINBOOL,bRebootAfterShutdown:WINBOOL):WINBOOL;
 public func wInitiateSystemShutdownW(lpMachineName:LPWSTR,lpMessage:LPWSTR,dwTimeout:DWORD,bForceAppsClosed:Bool,bRebootAfterShutdown:Bool):Bool{ unsafe{ InitiateSystemShutdownW(lpMachineName,lpMessage,dwTimeout,if(bForceAppsClosed){1}else{0},if(bRebootAfterShutdown){1}else{0}) } != 0 }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func AbortSystemShutdownA(lpMachineName:LPSTR):WINBOOL;
 public func wAbortSystemShutdownA(lpMachineName:LPSTR):Bool{ unsafe{ AbortSystemShutdownA(lpMachineName) } != 0 }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func AbortSystemShutdownW(lpMachineName:LPWSTR):WINBOOL;
 public func wAbortSystemShutdownW(lpMachineName:LPWSTR):Bool{ unsafe{ AbortSystemShutdownW(lpMachineName) } != 0 }
 
@@ -449,26 +449,26 @@ public const REASON_PLANNED_FLAG:UInt32 = SHTDN_REASON_FLAG_PLANNED
 
 public const MAX_SHUTDOWN_TIMEOUT:UInt32 = (10*365*24*60*60)
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func InitiateSystemShutdownExA(lpMachineName:LPSTR,lpMessage:LPSTR,dwTimeout:DWORD,bForceAppsClosed:WINBOOL,bRebootAfterShutdown:WINBOOL,dwReason:DWORD):WINBOOL;
 public func wInitiateSystemShutdownExA(lpMachineName:LPSTR,lpMessage:LPSTR,dwTimeout:DWORD,bForceAppsClosed:Bool,bRebootAfterShutdown:Bool,dwReason:DWORD):Bool{ unsafe{ InitiateSystemShutdownExA(lpMachineName,lpMessage,dwTimeout,if(bForceAppsClosed){1}else{0},if(bRebootAfterShutdown){1}else{0},dwReason) } != 0 }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func InitiateSystemShutdownExW(lpMachineName:LPWSTR,lpMessage:LPWSTR,dwTimeout:DWORD,bForceAppsClosed:WINBOOL,bRebootAfterShutdown:WINBOOL,dwReason:DWORD):WINBOOL;
 public func wInitiateSystemShutdownExW(lpMachineName:LPWSTR,lpMessage:LPWSTR,dwTimeout:DWORD,bForceAppsClosed:Bool,bRebootAfterShutdown:Bool,dwReason:DWORD):Bool{ unsafe{ InitiateSystemShutdownExW(lpMachineName,lpMessage,dwTimeout,if(bForceAppsClosed){1}else{0},if(bRebootAfterShutdown){1}else{0},dwReason) } != 0 }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSaveKeyExA(hKey:HKEY,lpFile:LPCSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,Flags:DWORD):LONG;
 public func wRegSaveKeyExA(hKey:HKEY,lpFile:LPCSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,Flags:DWORD):LONG{ unsafe{ RegSaveKeyExA(hKey,lpFile,lpSecurityAttributes,Flags) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSaveKeyExW(hKey:HKEY,lpFile:LPCWSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,Flags:DWORD):LONG;
 public func wRegSaveKeyExW(hKey:HKEY,lpFile:LPCWSTR,lpSecurityAttributes:LPSECURITY_ATTRIBUTES,Flags:DWORD):LONG{ unsafe{ RegSaveKeyExW(hKey,lpFile,lpSecurityAttributes,Flags) } }
 /*
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func Wow64Win32ApiEntry (dwFuncNumber:DWORD,dwFlag:DWORD,dwRes:DWORD):LONG;
 public func wWow64Win32ApiEntry (dwFuncNumber:DWORD,dwFlag:DWORD,dwRes:DWORD):LONG{ unsafe{ Wow64Win32ApiEntry(dwFuncNumber,dwFlag,dwRes) } }
 */
 
 // 此成员要求 NTDDI_VERSION >= 0x0600
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCopyTreeA(
     hKeySrc:HKEY,
     lpSubKey:LPCSTR,
@@ -484,7 +484,7 @@ public func wRegCopyTreeA(
     hKeyDest
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCopyTreeW(
     hKeySrc:HKEY,
     lpSubKey:LPCWSTR,
@@ -500,7 +500,7 @@ public func wRegCopyTreeW(
     hKeyDest
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCreateKeyTransactedA(
     hKey:HKEY,
     lpSubKey:LPCSTR,
@@ -540,7 +540,7 @@ public func wRegCreateKeyTransactedA(
     pExtendedParemeter
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegCreateKeyTransactedW(
     hKey:HKEY,
     lpSubKey:LPCWSTR,
@@ -580,7 +580,7 @@ public func wRegCreateKeyTransactedW(
     pExtendedParemeter
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyTransactedA(
     hKey:HKEY,
     lpSubKey:LPCSTR,
@@ -605,7 +605,7 @@ public func wRegDeleteKeyTransactedA(
     pExtendedParameter
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyTransactedW(
     hKey:HKEY,
     lpSubKey:LPCWSTR,
@@ -630,7 +630,7 @@ public func wRegDeleteKeyTransactedW(
     pExtendedParameter
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyValueA(
     hKey:HKEY,
     lpSubKey:LPCSTR,
@@ -646,7 +646,7 @@ public func wRegDeleteKeyValueA(
     lpValueName
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteKeyValueW(
     hKey:HKEY,
     lpSubKey:LPCWSTR,
@@ -662,7 +662,7 @@ public func wRegDeleteKeyValueW(
     lpValueName
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteTreeA(
     hKey:HKEY,
     lpSubKey:LPCSTR
@@ -675,7 +675,7 @@ public func wRegDeleteTreeA(
     lpSubKey
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegDeleteTreeW(
     hKey:HKEY,
     lpSubKey:LPCWSTR
@@ -688,7 +688,7 @@ public func wRegDeleteTreeW(
     lpSubKey
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegLoadAppKeyA(
     lpFile:LPCSTR,
     phkResult:PHKEY,
@@ -710,7 +710,7 @@ public func wRegLoadAppKeyA(
     Reserved
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegLoadAppKeyW(
     lpFile:LPCWSTR,
     phkResult:PHKEY,
@@ -733,15 +733,15 @@ public func wRegLoadAppKeyW(
 ) } }
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegLoadMUIStringA(hKey:HKEY, pszValue:LPCSTR, pszOutBuf:LPSTR, cbOutBuf:DWORD, pcbData:LPDWORD, Flags:DWORD, pszDirectory:LPCSTR):LONG;
 public func wRegLoadMUIStringA(hKey:HKEY, pszValue:LPCSTR, pszOutBuf:LPSTR, cbOutBuf:DWORD, pcbData:LPDWORD, Flags:DWORD, pszDirectory:LPCSTR):LONG{ unsafe{ RegLoadMUIStringA(hKey, pszValue, pszOutBuf, cbOutBuf, pcbData, Flags, pszDirectory) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegLoadMUIStringW(hKey:HKEY, pszValue:LPCWSTR, pszOutBuf:LPWSTR, cbOutBuf:DWORD, pcbData:LPDWORD, Flags:DWORD, pszDirectory:LPCWSTR):LONG;
 public func wRegLoadMUIStringW(hKey:HKEY, pszValue:LPCWSTR, pszOutBuf:LPWSTR, cbOutBuf:DWORD, pcbData:LPDWORD, Flags:DWORD, pszDirectory:LPCWSTR):LONG{ unsafe{ RegLoadMUIStringW(hKey, pszValue, pszOutBuf, cbOutBuf, pcbData, Flags, pszDirectory) } }
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenKeyTransactedA(
     hKey:HKEY,
     lpSubKey:LPCSTR,
@@ -769,7 +769,7 @@ public func wRegOpenKeyTransactedA(
     pExtendedParameter
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegOpenKeyTransactedW(
     hKey:HKEY,
     lpSubKey:LPCWSTR,
@@ -797,7 +797,7 @@ public func wRegOpenKeyTransactedW(
     pExtendedParameter
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegRenameKey(
     hKey:HKEY,
     lpSubKeyName:LPCWSTR,
@@ -814,7 +814,7 @@ public func wRegRenameKey(
 ) } }
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetKeyValueA(
     hKey:HKEY,
     lpSubKey:LPCSTR,
@@ -839,7 +839,7 @@ public func wRegSetKeyValueA(
     cbData
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func RegSetKeyValueW(
     hKey:HKEY,
     lpSubKey:LPCWSTR,
@@ -879,7 +879,7 @@ public const SHUTDOWN_SOFT_REBOOT:UInt32 = 0x00000800
 public const SHUTDOWN_MOBILE_UI:UInt32 = 0x00001000
 public const SHUTDOWN_ARSO:UInt32 = 0x00002000
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func InitiateShutdownA(
     lpMachineName:LPSTR,
     lpMessage:LPSTR,
@@ -901,7 +901,7 @@ public func wInitiateShutdownA(
     dwReason
 ) } }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func InitiateShutdownW(
     lpMachineName:LPWSTR,
     lpMessage:LPWSTR,
@@ -924,7 +924,7 @@ public func wInitiateShutdownW(
 ) } }
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func CheckForHiberboot(
     pHiberboot:PBOOLEAN,
     bClearFlag:BOOLEAN

@@ -22,6 +22,6 @@
  */
 package rgf.win_def
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func GetConsoleWindow ():HWND
 public func wGetConsoleWindow():HWND{ unsafe { GetConsoleWindow() } }

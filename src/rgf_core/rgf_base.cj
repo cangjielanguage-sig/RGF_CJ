@@ -1522,7 +1522,7 @@ internal func rsDestroyFunc():Unit{
 }
 
 @C
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
     let mode = RunMode.num2e(lparam.toUIntNative())
     // 获取程序模块句柄

@@ -47,10 +47,10 @@ public const FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS:UInt32 = 0x00400000
 
 public const INVALID_FILE_ATTRIBUTES:UInt32 = 0xFFFFFFFF
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func SetFileAttributesW (lpFileName:LPCWSTR, dwFileAttributes:DWORD):WINBOOL;
 public func wSetFileAttributesW (lpFileName:LPCWSTR, dwFileAttributes:DWORD):Bool{ unsafe{ SetFileAttributesW(lpFileName, dwFileAttributes) } != 0 }
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func  GetFileAttributesW ( lpFileName:LPCWSTR):DWORD ;
 public func wGetFileAttributesW (lpFileName:LPCWSTR):DWORD{ unsafe{ GetFileAttributesW(lpFileName) } }

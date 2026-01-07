@@ -36,7 +36,8 @@ output/
 *.gcda
 ### 仓颉宏相关 ###
 *.macrocall
-
+### 仓颉中心仓相关 ###
+cangjie-repo.toml
 ### 仓颉LSP ###
 log.txt
 ### 仓颉异常转储文件 ### 

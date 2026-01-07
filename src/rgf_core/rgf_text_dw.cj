@@ -977,120 +977,120 @@ public class RangeTextSize{
 }
 // ------------------------------------------------------------------------------------------------------------------------------------ RGF-DW库 (IDWriteTextLayout) 文本布局对象
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetInlineObject(textLayoutClass:Layout,object:InlineObj,startPosition:UInt32,length:UInt32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetMetrics(textLayoutClass:Layout,metrics:CPointer<TextMetrics_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutDetermineMinWidth(textLayoutClass:Layout,minWidth:CPointer<Float32>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetClusterMetrics(textLayoutClass:Layout,clusterMetrics:CPointer<ClusterMetrics_>,maxClusterCount:UInt32,actualClusterCount:CPointer<UInt32>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetLineMetrics(textLayoutClass:Layout,lineMetrics:CPointer<LineMetrics_>,maxLineCount:UInt32,actualLineCount:CPointer<UInt32>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetMaxWidth(textLayoutClass:Layout):Float32
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetMaxHeight(textLayoutClass:Layout):Float32
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetMaxWidth(textLayoutClass:Layout,maxWidth:Float32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetMaxHeight(textLayoutClass:Layout,maxHeight:Float32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetOverhangMetrics(textLayoutClass:Layout,overhangs:CPointer<OverhangMetrics_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetStrikethrough(textLayoutClass:Layout,currentPosition:UInt32,hasStrikethrough:CPointer<Bool>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetUnderline(textLayoutClass:Layout,currentPosition:UInt32,hasUnderline:CPointer<Bool>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutHitTestPoint(textLayoutClass:Layout,pointX:Float32,pointY:Float32,isTrailingHit:CPointer<Bool>,isInside:CPointer<Bool>,hitTestMetrics:CPointer<HitTestMetrics_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutHitTestTextPosition(textLayoutClass:Layout,textPosition:UInt32,isTrailingHit:Bool,pointX:CPointer<Float32>,pointY:CPointer<Float32>,hitTestMetrics:CPointer<HitTestMetrics_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutHitTestTextRange(textLayoutClass:Layout,textPosition:UInt32,textLength:UInt32,originX:Float32,originY:Float32,hitTestMetrics:CPointer<HitTestMetrics_>,maxHitTestMetricsCount:UInt32,actualHitTestMetricsCount:CPointer<UInt32>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetStrikethrough(textLayoutClass:Layout,hasStrikethrough:Bool,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetUnderline(textLayoutClass:Layout,hasUnderline:Bool,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetFontFamilyName(textLayoutClass:Layout,currentPosition:UInt32,fontFamilyName:CPointer<WCHAR>,nameSize:UInt32,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetFontFamilyNameLength(textLayoutClass:Layout,currentPosition:UInt32,nameLength:CPointer<UInt32>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetFontSize(textLayoutClass:Layout,currentPosition:UInt32,fontSize:CPointer<Float32>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetFontStretch(textLayoutClass:Layout,currentPosition:UInt32,fontStretch:CPointer<UInt8>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetFontStyle(textLayoutClass:Layout,currentPosition:UInt32,fontStyle:CPointer<UInt8>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetFontWeight(textLayoutClass:Layout,currentPosition:UInt32,fontWeight:CPointer<UInt16>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetInlineObject(textLayoutClass:Layout,currentPosition:UInt32,inlineObject:CPointer<InlineObj>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetLocaleName(textLayoutClass:Layout,currentPosition:UInt32,localeName:CPointer<WCHAR>,nameSize:UInt32,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutGetLocaleNameLength(textLayoutClass:Layout,currentPosition:UInt32,nameLength:CPointer<UInt32>,textRange:CPointer<TextRange_>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetFontFamilyName(textLayoutClass:Layout,fontFamilyName:CPointer<WCHAR>,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetFontSize(textLayoutClass:Layout,fontSize:Float32,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetFontStretch(textLayoutClass:Layout,fontStretch:UInt8,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetFontStyle(textLayoutClass:Layout,fontStyle:UInt8,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetFontWeight(textLayoutClass:Layout,fontWeight:UInt16,textRange:TextRange_):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtLayoutSetLocaleName(textLayoutClass:Layout,localeName:CPointer<WCHAR>,textRange:TextRange_):Bool
 
 // ------------------------------------------------------------------------------------------------------------------------------------ RGF-DW库 (IDWriteTextFormat) 文本版式对象
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFlowDirection(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFontFamilyName(textFormatClass:Format,fontFamilyName:CPointer<WCHAR>,nameSize:UInt32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFontFamilyNameLength(textFormatClass:Format):UInt32
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFontSize(textFormatClass:Format):Float32
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFontStretch(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFontStyle(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetFontWeight(textFormatClass:Format):UInt16
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetIncrementalTabStop(textFormatClass:Format):Float32
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetLineSpacing(textFormatClass:Format,lineSpacingMethod:CPointer<UInt8>,lineSpacing:CPointer<Float32>,baseline:CPointer<Float32>):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetLocaleName(textFormatClass:Format,localeName:CPointer<WCHAR>,nameSize:UInt32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetLocaleNameLength(textFormatClass:Format):UInt32
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetParagraphAlignment(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetReadingDirection(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetTextAlignment(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetWordWrapping(textFormatClass:Format):UInt8
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetFlowDirection(textFormatClass:Format,flowDirection:UInt8):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetIncrementalTabStop(textFormatClass:Format,incrementalTabStop:Float32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetLineSpacing(textFormatClass:Format,lineSpacingMethod:UInt8,lineSpacing:Float32,baseline:Float32):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetParagraphAlignment(textFormatClass:Format,paragraphAlignment:UInt8):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetReadingDirection(textFormatClass:Format,readingDirection:UInt8):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetTextAlignment(textFormatClass:Format,textAlignment:UInt8):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetWordWrapping(textFormatClass:Format,wordWrapping:UInt8):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatSetTrimming(textFormatClass:Format,trimmingOptions:CPointer<Trimming_>,trimmingSign:InlineObj):Bool
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTxtFormatGetTrimming(textFormatClass:Format,trimmingOptions:CPointer<Trimming_>,trimmingSign:CPointer<InlineObj>):Bool
 
 

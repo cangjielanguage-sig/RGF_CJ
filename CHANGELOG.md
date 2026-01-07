@@ -1,3 +1,17 @@
+# [2.14.0]
+
+## Feature
+
++ **DLL 全量从 __stdcall 改为 __cdecl**
++ 所有调用约定从 __stdcall 改为 __cdecl
+
+# [2.13.2]
+
+## Feature
+
++ **DLL libRgf.dll 新增rApiMemBmpClassCreateBitmap()函数，通过尺寸创建内存位图**
++ MemBitmap 类新增 createBitmap() 函数
+
 # [2.13.1]
 
 ## Feature
