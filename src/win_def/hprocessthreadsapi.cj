@@ -41,32 +41,32 @@ public type SIZE_T = ULONG_PTR
 public type PTHREAD_START_ROUTINE = CFunc<(lpThreadParameter:LPVOID) -> DWORD>
 public type LPTHREAD_START_ROUTINE = PTHREAD_START_ROUTINE
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func CreateThread (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func _beginthreadex (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE
 public func wCreateThread (lpThreadAttributes:LPSECURITY_ATTRIBUTES, dwStackSize:SIZE_T, lpStartAddress:LPTHREAD_START_ROUTINE, lpParameter:LPVOID , dwCreationFlags:DWORD , lpThreadId:LPDWORD ):HANDLE { unsafe { CreateThread(lpThreadAttributes,dwStackSize,lpStartAddress,lpParameter,dwCreationFlags,lpThreadId) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func TerminateThread(hThread:HANDLE,dwExitCode:DWORD):BOOL;
 public func wTerminateThread(hThread:HANDLE,dwExitCode:DWORD):Bool{ unsafe{ TerminateThread(hThread,dwExitCode) } != 0 }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func ExitThread(dwExitCode:DWORD):VOID;
 public func wExitThread(dwExitCode:DWORD):Unit{ unsafe{ ExitThread(dwExitCode) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func ExitProcess(uExitCode:UINT):VOID;
 public func wExitProcess(uExitCode:UINT):Unit{ unsafe{ ExitProcess(uExitCode) } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func GetCurrentProcess ():HANDLE;
 public func wGetCurrentProcess ():HANDLE{ unsafe{ GetCurrentProcess() } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func GetCurrentProcessId ():DWORD;
 public func wGetCurrentProcessId ():DWORD{ unsafe{ GetCurrentProcessId() } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func GetCurrentThread ():HANDLE;
 public func wGetCurrentThread ():HANDLE{ unsafe{ GetCurrentThread() } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func GetCurrentThreadId ():DWORD;
 public func wGetCurrentThreadId ():DWORD{ unsafe{ GetCurrentThreadId() } }
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func SwitchToThread ():WINBOOL;
 public func wSwitchToThread ():Bool{ unsafe{ GetCurrentThreadId() } != 0 }

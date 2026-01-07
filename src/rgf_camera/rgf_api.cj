@@ -59,29 +59,29 @@ public struct CameraFormat {
     public let fps:Float64 = 0.0;
 };
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassCreate ():PackageClass;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassRelease (mfClass:PackageClass):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassInitialize (mfClass:PackageClass):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassShutdown (mfClass:PackageClass):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassLoadDevices (mfClass:PackageClass):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassUnloadDevices (mfClass:PackageClass):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassDeviceCount (mfClass:PackageClass):UINT32;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassGetDeviceName (mfClass:PackageClass, idx:UINT32):LPWSTR;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassGetDeviceFormats (mfClass:PackageClass, idx:UINT32, outCount:CPointer<SIZE_T>):RgfCameraFormat;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassSelect (mfClass:PackageClass, idx:UINT32, subtype:GUID, size:CameraSize):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassUnselect (mfClass:PackageClass):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassFrameLock (mfClass:PackageClass,ppbBuffer:CPointer<CPointer<BYTE>>, pcbMaxLength:CPointer<DWORD>,  pcbCurrentLength:CPointer<DWORD>):Bool;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiMfClassFrameUnLock (mfClass:PackageClass):Bool;

@@ -22,7 +22,7 @@
  */
 package rgf.rgf_utils
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiTween (percentage:Float32, StartValue:Float32, TargetValue:Float32, CurveType:UInt8):Float32;
 
 /**

@@ -23,6 +23,6 @@
 package rgf.win_def
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func CloseHandle (hObject:HANDLE):WINBOOL;
 public func wCloseHandle (hObject:HANDLE):Bool { unsafe { CloseHandle(hObject) != 0 } }

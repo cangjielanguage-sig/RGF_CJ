@@ -24,29 +24,29 @@ package rgf.rgf_audio
 import rgf.win_def.*
 
 
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioInitialize ():BOOL;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioShutdown ():Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioLoadAudio (filename:LPCWSTR, clipName:LPCWSTR):BOOL;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioUnloadAudio (clipName:LPCWSTR):Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioPlay (clipName:LPCWSTR,  volume:Float32,  loop:BOOL):BOOL;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioStop (clipName:LPCWSTR):Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioPause (clipName:LPCWSTR):Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioResume (clipName:LPCWSTR):Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioSetVolume (clipName:LPCWSTR,  volume:Float32):Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioSetMasterVolume (volume:Float32):Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioStopAll ():Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioUnloadAll ():Unit;
-@CallingConv[STDCALL]
+@CallingConv[CDECL]//@CallingConv[STDCALL]
 foreign func rApiAudioUpdate ():Unit;
