@@ -1,171 +1,166 @@
 <div align="center">
-<img alt="" src="./doc/assets/Logo_D_64.png" style="display: inline-block;"/>
-<h1>RGF_CJ</h1>
+  <img alt="" src="https://24dim.com/_astro/0000.j2x77xnA_Z2oveuC.webp" style="display: inline-block;" />
+  <h1>RGF_CJ</h1>
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.14.0-red" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.1.0-yellow" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/domain-Computer_Graphics-8A2BE2" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/Apache_2.0_License-gold" style="display: inline-block;" />
-<a href="https://gitcode.com/Cangjie-SIG/RGF_CJ"><img alt="" src="https://atomgit.com/Cangjie-SIG/RGF_CJ/star/2025top.svg" style="display: inline-block;" /></a>
+  <img alt="" src="https://img.shields.io/badge/version-2.14.0-red" style="display: inline-block;" />
+  <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5～1.1.0-yellow" style="display: inline-block;" />
+  <img alt="" src="https://img.shields.io/badge/cjcov-50%25-blue" style="display: inline-block;" />
+  <img alt="" src="https://img.shields.io/badge/state-Incubating-green" style="display: inline-block;" />
+  <img alt="" src="https://img.shields.io/badge/domain-Computer_Graphics-8A2BE2" style="display: inline-block;" />
+  <img alt="" src="https://img.shields.io/badge/Apache_2.0_License-gold" style="display: inline-block;" />
+  <a href="https://gitcode.com/Cangjie-SIG/RGF_CJ"><img alt="" src="https://atomgit.com/Cangjie-SIG/RGF_CJ/star/2025top.svg" style="display: inline-block;" /></a>
 </p>
 
-## 介绍
+## Introduction
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF是Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架（兼应用开发框架）。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力以及常用的桌面应用开发工具，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。在Windows开发方面，RGF在子包内也提供开箱即用的Windows API，确保熟悉Win32的开发者快速上手。此外，RGF还提供一些常用功能的封装（如XAudio2、MF），以辅助开发者实现音频、摄像头等扩展功能的管理。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF is a general-purpose rendering framework (also serving as an application development framework) for Windows, built upon technologies such as Direct3D, Direct2D, DXGI, DirectWrite, WIC, GDI, and GDI+. The Cangjie edition of RGF (hereinafter referred to as "RGF") is a refined and encapsulated version derived from the original RGF (C/C++ edition). RGF provides developers with lightweight, secure, high-performance, and highly consistent 2D rendering capabilities along with common desktop application development tools. It also offers interfaces for integration with Direct3D to fulfill developers' needs for 3D rendering. For Windows development, RGF includes out-of-the-box Windows APIs within its sub-packages, enabling developers familiar with Win32 to get started quickly. Additionally, RGF encapsulates commonly used functionalities (e.g., XAudio2, Media Foundation) to assist developers in managing extended features such as audio and camera capture.
 
-### 教程与案例
+### Tutorials and Examples
 
-####  教程、资料
+#### Tutorials and Resources
 
-RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
+RGF Online API Documentation: [Link](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
 
-本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
+This project is actively maintained. Follow us on [Bilibili (UID: 3546853029185667)](https://space.bilibili.com/3546853029185667) for video tutorials and the latest updates!
 
-更多参考内容详见：[使用说明](#使用说明)
+For more reference materials, see: [Usage Instructions](#usage-instructions)
 
-### 项目特性
+### Project Features
 
-- 高度一致性的跨技术渲染结果
+- **Highly Consistent Cross-Technology Rendering Results**
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF支持用户按需选择底层技术实现，目前提供Direct2D和GDI/GDI+两种选择。当用户基于RGF框架完成开发后，可以无感切换到另一种底层技术实现中。RGF将会保障渲染结果的一致性。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF allows users to select underlying rendering technologies on demand—currently supporting both Direct2D and GDI/GDI+. Once development is completed using the RGF framework, users can seamlessly switch between these underlying implementations without code changes, while RGF guarantees consistent rendering output.
 
-- 渲染目标高度兼容
+- **High Compatibility with Rendering Targets**
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF支持各类窗口类型，包括但不限于：普通窗口、弹出式窗口、分层窗口（半透明）、异形窗口等。并且RGF支持基于绑定式渲染表面将内容渲染到非客户区（NC）或任意支持HDC的设备（例如：打印机）。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF supports various window types, including but not limited to: standard windows, popup windows, layered (semi-transparent) windows, and irregular-shaped windows. Moreover, RGF enables rendering content into non-client areas (NC) or any HDC-supported device (e.g., printers) via bound rendering surfaces.
 
-- 安全的使用机制
+- **Safe Usage Mechanism**
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF采用生命周期的设计理念，将相关对象的创建、使用、销毁规范管理，力保开发者不会造成内存泄漏等问题。RGF内置生命周期管理宏，可实现自动管理相关对象的释放。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF adopts a lifecycle-oriented design philosophy, enforcing standardized creation, usage, and destruction of related objects to prevent issues like memory leaks. Built-in lifecycle management macros automatically handle object deallocation.
 
-- 平台原生
+- **Native Platform Focus**
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF专注于Windows操作系统，无跨平台相关的冗余兼容代码和性能浪费。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF is dedicated exclusively to the Windows operating system, avoiding redundant cross-platform compatibility code and associated performance overhead.
 
-- 线程安全
+- **Thread Safety**
 
-&nbsp;&nbsp;&nbsp;&nbsp;RGF核心渲染流程由C++侧原子操作保护，确保在系统多线程以及仓颉用户态线程下始终安全渲染。此外，锁机制带有超时保护，当出现极端意外情况时自动释放锁，避免程序长时间卡死。
+&nbsp;&nbsp;&nbsp;&nbsp;RGF’s core rendering pipeline is protected by atomic operations on the C++ side, ensuring safe rendering under both system-level multithreading and Cangjie user-space threads. Additionally, its locking mechanism includes timeout protection to automatically release locks in extreme scenarios, preventing indefinite application hangs.
 
-## 项目架构
-
-<img alt="" src="./doc/assets/architecture.png" style="display: inline-block;" width=100%/>
-
-### 源码目录
+### Source Code Structure
 
 ```shell
  .
- ├┈.gitignore ----------------------------------# GIT 忽略描述
- ├┈CHANGELOG.md --------------------------------# 修改更新日志
+ ├┈.gitignore ----------------------------------# Git ignore rules
+ ├┈CHANGELOG.md --------------------------------# Changelog
  ├┈cjpm.lock
  ├┈cjpm.toml
- ├┈LICENSE -------------------------------------# 开源许可描述
- ├┈README.md -----------------------------------# 整体介绍
- ├┈*.bat|py ------------------------------------# 自动编译脚本
- ├─doc/ ----------------------------------------# 文档目录，包括设计文档，API接口文档等
- │  ├─api/ -------------------------------------# 项目 API 接口文档
- │  ├─assets/ ----------------------------------# 文档资源文件
- │  └─course/ ----------------------------------# 教程课程文档
- ├─libs/ ---------------------------------------# 相关库文件存放目录
+ ├┈LICENSE -------------------------------------# Open-source license
+ ├┈README.md -----------------------------------# General introduction
+ ├┈*.bat|py ------------------------------------# Automated build scripts
+ ├─doc/ ----------------------------------------# Documentation (design docs, API references, etc.)
+ │  ├─api/ -------------------------------------# API documentation
+ │  ├─assets/ ----------------------------------# Documentation assets
+ │  └─course/ ----------------------------------# Tutorial/course materials
+ ├─libs/ ---------------------------------------# Library files
  │  ├┈*.a
  │  ├┈*.lib
  │  └┈*.dll
- ├─res/ ----------------------------------------# 测试依赖相关资源目录
- ├─src/ ----------------------------------------# 源码目录
+ ├─res/ ----------------------------------------# Test-dependent resources
+ ├─src/ ----------------------------------------# Source code
  │  ├┈rgf.cj
- |  ├─protected_*/ -----------------------------# 内部辅助包
- │  ├─rgf_camera/ ------------------------------# 摄像头管理
- │  ├─rgf_audio/ -------------------------------# 音频管理
- │  ├─rgf_core/ --------------------------------# RGF库核心
- │  ├─rgf_cursor/ ------------------------------# 光标管理
- │  ├─rgf_icon/ --------------------------------# ICON图标管理
- │  ├─rgf_menu/ --------------------------------# 菜单管理
- │  ├─rgf_utils/ -------------------------------# RGF开发工具包
- │  ├─win_def/ ---------------------------------# Windows平台接口封装
- │  └─win_imm/ ---------------------------------# Windows平台输入法管理
- └─test/ ---------------------------------------# 测试相关源码
+ │  ├─protected_*/ -----------------------------# Internal helper packages
+ │  ├─rgf_camera/ ------------------------------# Camera management
+ │  ├─rgf_audio/ -------------------------------# Audio management
+ │  ├─rgf_core/ --------------------------------# Core RGF library
+ │  ├─rgf_cursor/ ------------------------------# Cursor management
+ │  ├─rgf_icon/ --------------------------------# Icon management
+ │  ├─rgf_menu/ --------------------------------# Menu management
+ │  ├─rgf_utils/ -------------------------------# RGF utility toolkit
+ │  ├─win_def/ ---------------------------------# Windows API wrappers
+ │  └─win_imm/ ---------------------------------# Windows IME management
+ └─test/ ---------------------------------------# Test source code
 ```
 
-### 接口说明
+### API Reference
 
-主要类和函数接口说明，详见 [API](./doc/feature_api.md)
+For detailed descriptions of main classes and function interfaces, see: [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
 
 
-## 使用说明
+## Usage Instructions
 
-使用方法详见 [课程教程](./doc/course/README.md)
+For detailed usage, refer to the [Course Tutorials](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/course/README.md).
 
-### 案例代码
+### Example Code
 
-GUI控件的实现可参考此仓库代码：[链接](https://gitcode.com/raozj/RGF_UI)
+For GUI control implementation examples, see this repository: [Link](https://gitcode.com/raozj/RGF_UI)
 
-课程代码与更多案例代码详见：[链接](https://gitcode.com/raozj/RGF_CJ_Example)
+Course code and additional examples are available here: [Link](https://gitcode.com/raozj/RGF_CJ_Example)
 
-其它RGF项目详见合集：[链接](https://ai.gitcode.com/collections/1972846660882321410)
+Other RGF-related projects can be found in this collection: [Link](https://ai.gitcode.com/collections/1972846660882321410)
 
-## 约束与限制
+## Constraints and Limitations
 
 <table>
-	<tr>
-		<th>Windows 7<br/>(仓颉暂不支持)</th>
-		<th>Windows 8<br/>(仓颉暂不支持)</th>
-		<th>Windows 10</th>
-		<th>Windows 11</th>
-	</tr>
-	<tr>
-		<th>√</th>
-		<th>√</th>
-		<th>√</th>
-		<th>√</th>
-	</tr>
- </tr>
+  <tr>
+    <th>Windows 7<br/>(Not yet supported by Cangjie)</th>
+    <th>Windows 8<br/>(Not yet supported by Cangjie)</th>
+    <th>Windows 10</th>
+    <th>Windows 11</th>
+  </tr>
+  <tr>
+    <th>√</th>
+    <th>√</th>
+    <th>√</th>
+    <th>√</th>
+  </tr>
 </table>
 
-- RGF不同库版本所兼容的运行环境略有差异，具体差异如下：
+- Different RGF library versions have slightly varying runtime environment requirements, as detailed below:
 
- 	- D3D兼容版(DX10)
+  - **D3D-Compatible Version (DX10)**
 
- 	>本版本最低支持<br/>
- 	>`Windows 7、带 SP2 的 Windows Vista 和适用于 Windows Vista 的平台更新 [桌面应用 |UWP 应用]` <br/>
- 	>并且后续支持与Direct3D互操作
- 
- 	- D3D兼容版(DX11)
+  > Minimum supported platforms:<br/>
+  > `Windows 7, Windows Vista SP2 with Platform Update for Windows Vista [Desktop Apps | UWP Apps]`<br/>
+  > Also supports interoperability with Direct3D.
 
- 	>本版本最低支持<br/>
- 	>`适用于 Windows 7 的Windows 8和平台更新 [桌面应用 |UWP 应用]` <br/>
- 	>并且后续支持与Direct3D互操作
- 
- 	- 非D3D兼容版(D2D 1.0)
+  - **D3D-Compatible Version (DX11)**
 
- 	>本版本最低支持<br/>
- 	>`Windows 7、带 SP2 的 Windows Vista 和适用于 Windows Vista 的平台更新 [桌面应用 |UWP 应用]` <br/>
+  > Minimum supported platforms:<br/>
+  > `Windows 8 and Platform Update for Windows 7 [Desktop Apps | UWP Apps]`<br/>
+  > Also supports interoperability with Direct3D.
 
- 	- 非D3D兼容版(D2D 1.1)
+  - **Non-D3D-Compatible Version (D2D 1.0)**
 
- 	>本版本最低支持<br/>
- 	>`适用于 Windows 7 的Windows 8和平台更新 [桌面应用 |UWP 应用]` <br/>
+  > Minimum supported platforms:<br/>
+  > `Windows 7, Windows Vista SP2 with Platform Update for Windows Vista [Desktop Apps | UWP Apps]`
 
- 	- 屏蔽版本(暂无实现计划)
+  - **Non-D3D-Compatible Version (D2D 1.1)**
 
- 	>本版本最低支持<br/>
- 	>`Windows XP、Windows 2000 Professional [仅限桌面应用]`<br/>
- 	>但本版本将会限制仅使用底层 GDI+ 技术，并且剔除 DirectWrite 的文本渲染能力
+  > Minimum supported platforms:<br/>
+  > `Windows 8 and Platform Update for Windows 7 [Desktop Apps | UWP Apps]`
 
-*(注' 以上各版本自身还区分启用并行加速和未启用并行加速、32位版本和64位版本)*
+  - **Fallback Version (No current implementation planned)**
+
+  > Minimum supported platforms:<br/>
+  > `Windows XP, Windows 2000 Professional [Desktop Apps only]`<br/>
+  > This version would be restricted to GDI+ only and exclude DirectWrite-based text rendering.
+
+(Note: Each version further differentiates between parallel-accelerated vs. non-accelerated builds, and 32-bit vs. 64-bit architectures.)
 
 ## 开源协议
 
-详见文件：[LICENSE](./LICENSE)
+See the [LICENSE](./LICENSE) file for details.
 
 ## 联系方式 ##
 
-![QQ群](https://24dim.com/other/qq%20group.png)
-<a href="https://24dim.com/other/qq%20group.png"><img alt="QQ群" src="https://24dim.com/other/qq%20group.png" style="display: inline-block;" /></a>
+![QQ](https://24dim.com/other/qq%20group.png)
+<a href="https://24dim.com/other/qq%20group.png"><img alt="QQ" src="https://24dim.com/other/qq%20group.png" style="display: inline-block;" /></a>
 
-'注：由于使用的是外链，部分平台可能无法在线预览，请下载文件后本地浏览，或者点击加载异常图标尝试跳转浏览。
+Note: Due to external linking, some platforms may not render the image inline. Please download the file for local viewing, or click the broken image icon to attempt direct access.
 
-## 参与贡献
+## Contributing
 
-欢迎大家提交PR、Issue，欢迎大家参与任何形式的贡献。
+We welcome pull requests, issue reports, and all forms of community contributions!
