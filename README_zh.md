@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.14.0-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.14.1-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.1.0-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -87,7 +87,6 @@ RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v
 ### 接口说明
 
 主要类和函数接口说明，详见 [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
-
 
 ## 使用说明
 
