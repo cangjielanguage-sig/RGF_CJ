@@ -100,6 +100,164 @@ internal struct GFBase {
             return gfClassFromHandlePermanent(rgfThisId)
         }
     }
+
+    // 调用封装:
+    func callWndProc(hwnd:HWND, uMsg:UInt32, wParam:WPARAM, lParam:LPARAM):Int64{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            if(uMsg == 0x0081/*WM_NCCREATE*/){
+                // 更新类状态为创建完成
+                obj.gfState = GFState.Created
+            }else if(uMsg == 0x000B /*WM_SETREDRAW*/){
+                // 响应事件设置的可否渲染状态
+                obj.allowRendering.store(wParam != 0);
+            }
+            // 注册的绑定式事件优先与类自身，满足扩展修订类的需求
+            var retv:LRESULT = 0
+            if(let Some(v) <- obj.bindWndProc?(hwnd.toUIntNative(), uMsg, wParam, lParam)){ retv = v }else{
+                retv = obj.wndProc(hwnd.toUIntNative(), uMsg, wParam, lParam);
+            }
+            // 内置窗口过程函数逻辑
+            if(uMsg == 0x0082/*WM_NCDESTROY*/){
+                if(obj.gfState == GFState.Created){
+                    obj.gfState = GFState.Initialized
+                }
+            }
+            return retv;
+        }
+        return wDefWindowProcW(hwnd,uMsg,wParam,lParam);
+    }
+    func callCreatedeviceResources():Bool{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            if(obj.allowRendering.load()/*渲染条件满足*/){
+                // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
+                var retv:Bool = true
+                if(let Some(v) <- obj.bindCreateDeviceResources?()){ retv = v }else{
+                    retv = obj.createDeviceResources();
+                }
+                return retv
+            }
+        }
+        return false;
+    }
+    func callDestroyDeviceResources():Bool{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            if(obj.allowRendering.load()/*渲染条件满足*/){
+                // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
+                var retv:Bool = true
+                if(let Some(v) <- obj.bindDestroyDeviceResources?()){ retv = v }else{
+                    retv = obj.destroyDeviceResources();
+                }
+                return retv
+            }
+        }
+        return false;
+    }
+    func callOnPaint(wRect:RECT):Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            if(obj.allowRendering.load()/*渲染条件满足*/){
+                let tmp:Rect = Rect(wRect.left,wRect.top,wRect.right,wRect.bottom)
+                if(let Some(v) <- obj.bindOnPaint?(tmp)){  }else{
+                    obj.onPaint(tmp);
+                }
+            }
+        }
+    }
+    func callCreated(hwnd:HWND,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32):Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            // 判断当前窗口是否为主窗口
+            if(rwIsMainWin(obj)){
+                mainWinHwnd = hwnd
+            }
+            if(let Some(v) <- obj.bindCreated?(hwnd.toUIntNative(),x,y,nWidth,nHeight)){ }else{
+                obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
+            }
+            // 就绪后开始定时渲染
+            if(obj.refreshInterval > Duration.Zero && obj.autoRefresh.isNone()){
+                // 设备资源创建完成，则透明窗口预备开始定时刷新
+                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> if(obj.allowRendering.load()){ obj.draw() } },style:CatchupStyle.Skip,complete:{=> obj.autoRefresh = None })
+            }
+        }
+    }
+    func callRendererCreated(cSfc:RgfSfc):Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            // 内部渲染表面就绪
+            obj.surface.objPtr = cSfc
+            // 调用事件
+            if(let Some(v) <- obj.bindRendererCreated?(obj.surface)){ }else{
+                obj.rendererCreated(obj.surface);
+            }
+            // 表面允许渲染
+            obj.allowRendering.store(true);
+        }
+    }
+    func callRendererDestroy():Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            // 释放前结束定时渲染
+            if(let Some(autoRefresh) <- obj.autoRefresh){
+                // 设备资源销毁之前，则窗口及时停止定时刷新
+                autoRefresh.cancel()
+                while(obj.autoRefresh.isSome()){
+                    sleep(Duration.Zero)
+                }
+            }
+            // 表面不允许渲染
+            obj.allowRendering.store(false);
+            // 调用事件
+            if(let Some(v) <- obj.bindRendererDestroy?()){ }else{
+                obj.rendererDestroy();
+            }
+            // 内部渲染表面清除
+            obj.surface.release()
+        }
+    }
+    func callBeforeCreate():Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            if(let Some(v) <- obj.bindBeforeCreate?()){ }else{
+                obj.beforeCreate();
+            }
+        }
+    }
+    func callBeforeDestroy():Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            if(let Some(v) <- obj.bindBeforeDestroy?()){ }else{
+                obj.beforeDestroy();
+            }
+        }
+    }
+    func callDeinitialization():Unit{
+        let objOpt:Option<WinCore> = this.getObj()
+        if(objOpt.isSome()){
+            let obj:WinCore = objOpt.getOrThrow()
+            // 此处自动释放主窗口标识
+            if(rwIsMainWin(obj) && haveMainWin){
+                haveMainWin = false;
+                mainWinHwnd = HWND();
+            }
+            // 此处自动释放C++类是安全的
+            obj.deinitialization()
+            if(let Some(v) <- obj.bindDestroyed?()){ }else{
+                obj.destroyed();
+            }
+        }
+    }
 }
 internal enum GFState {
     // 未初始化
@@ -412,11 +570,11 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     *  @brief 窗口渲染表面
     */
     public     let surface:Surface = Surface()
-    private    var allowRendering:AtomicBool = AtomicBool(false) // 是否允许渲染(类方法涉及到渲染事件时，应该通过此判断能否执行)
+    internal   var allowRendering:AtomicBool = AtomicBool(false) // 是否允许渲染(类方法涉及到渲染事件时，应该通过此判断能否执行)
     // 0 表示不刷新，>0 自动按照间隔刷新
-    private    var refreshInterval:Duration = Duration.Zero;
+    internal    var refreshInterval:Duration = Duration.Zero;
     // 自动刷新时钟在窗口创建完成时启动，渲染表面销毁前停止
-    private    var autoRefresh:Option<RTimer> = None
+    internal    var autoRefresh:Option<RTimer> = None
     // 回调函数，返回值最后一个 Bool 表示是否执行类本身的对应方法
     private    var callbackBeforeCreate:?BindEventBeforeCreate = None
     private    var callbackRendererCreated:?BindEventRendererCreated = None
@@ -456,33 +614,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                     // 窗口过程函数挂载
                     CPointer<Unit>(basePtr),
                     {cThis:CContext, hwnd:HWND, uMsg:UInt32, wParam:WPARAM, lParam:LPARAM=> 
-                        println(">>>> ${uMsg},${wParam},${lParam}")
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read()
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            if(uMsg == 0x0081/*WM_NCCREATE*/){
-                                // 更新类状态为创建完成
-                                obj.gfState = GFState.Created
-                            }else if(uMsg == 0x000B /*WM_SETREDRAW*/){
-                                // 响应事件设置的可否渲染状态
-                                obj.allowRendering.store(wParam != 0);
-                            }
-                            // 注册的绑定式事件优先与类自身，满足扩展修订类的需求
-                            var retv:LRESULT = 0
-                            if(let Some(v) <- obj.bindWndProc?(hwnd.toUIntNative(), uMsg, wParam, lParam)){ retv = v }else{
-                                retv = obj.wndProc(hwnd.toUIntNative(), uMsg, wParam, lParam);
-                            }
-                            // 内置窗口过程函数逻辑
-                            if(uMsg == 0x0082/*WM_NCDESTROY*/){
-                                if(obj.gfState == GFState.Created){
-                                    obj.gfState = GFState.Initialized
-                                }
-                            }
-                            return retv;
-                        }
-                        println("<<<< ${uMsg},${wParam},${lParam}")
-                        return wDefWindowProcW(hwnd,uMsg,wParam,lParam);
+                        return CPointer<GFBase>(cThis).read().callWndProc(hwnd,uMsg,wParam,lParam)
                     },
                     // 窗口创建完成函数挂载
                     {cThis:CContext, hwnd:HWND=>
@@ -495,151 +627,39 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                     },
                     // 设备创建函数挂载
                     {cThis:CContext=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            if(obj.allowRendering.load()/*渲染条件满足*/){
-                                // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
-                                var retv:Bool = true
-                                if(let Some(v) <- obj.bindCreateDeviceResources?()){ retv = v }else{
-                                    retv = obj.createDeviceResources();
-                                }
-                                return retv
-                            }
-                        }
-                        return false;
+                        return CPointer<GFBase>(cThis).read().callCreatedeviceResources()
                     },
                     // 设备销毁函数挂载
                     {cThis:CContext=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            if(obj.allowRendering.load()/*渲染条件满足*/){
-                                // 此处的顺序决定了设备相关资源的销毁顺序，应确保先创建的后销毁，后创建的先销毁
-                                var retv:Bool = true
-                                if(let Some(v) <- obj.bindDestroyDeviceResources?()){ retv = v }else{
-                                    retv = obj.destroyDeviceResources();
-                                }
-                                return retv
-                            }
-                        }
-                        return false;
+                        return CPointer<GFBase>(cThis).read().callDestroyDeviceResources()
                     },
                     // 窗口绘制函数挂载
                     {cThis:CContext,wRect:RECT=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            if(obj.allowRendering.load()/*渲染条件满足*/){
-                                let tmp:Rect = Rect(wRect.left,wRect.top,wRect.right,wRect.bottom)
-                                if(let Some(v) <- obj.bindOnPaint?(tmp)){  }else{
-                                    obj.onPaint(tmp);
-                                }
-                            }
-                        }
+                        return CPointer<GFBase>(cThis).read().callOnPaint(wRect)
                     },
                     // 窗口创建完成回调
                     {cThis:CContext,hwnd:HWND,x:Int32, y:Int32, nWidth:Int32, nHeight:Int32 =>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            // 判断当前窗口是否为主窗口
-                            if(rwIsMainWin(obj)){
-                                mainWinHwnd = hwnd
-                            }
-                            if(let Some(v) <- obj.bindCreated?(hwnd.toUIntNative(),x,y,nWidth,nHeight)){ }else{
-                                obj.created(hwnd.toUIntNative(),x,y,nWidth,nHeight)
-                            }
-                            // 就绪后开始定时渲染
-                            if(obj.refreshInterval > Duration.Zero && obj.autoRefresh.isNone()){
-                                // 设备资源创建完成，则透明窗口预备开始定时刷新
-                                obj.autoRefresh = RTimer.repeat(Duration.Zero,obj.refreshInterval,{=> if(obj.allowRendering.load()){ obj.draw() } },style:CatchupStyle.Skip,complete:{=> obj.autoRefresh = None })
-                            }
-                        }
+                        return CPointer<GFBase>(cThis).read().callCreated(hwnd,x,y,nWidth,nHeight)
                     },
                     // 渲染表面就绪
                     {cThis:CContext,cSfc:RgfSfc=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            // 内部渲染表面就绪
-                            obj.surface.objPtr = cSfc
-                            // 调用事件
-                            if(let Some(v) <- obj.bindRendererCreated?(obj.surface)){ }else{
-                                obj.rendererCreated(obj.surface);
-                            }
-                            // 表面允许渲染
-                            obj.allowRendering.store(true);
-                        }
+                        return CPointer<GFBase>(cThis).read().callRendererCreated(cSfc)
                     },
                     // 渲染表面释放
                     {cThis:CContext=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            // 释放前结束定时渲染
-                            if(let Some(autoRefresh) <- obj.autoRefresh){
-                                // 设备资源销毁之前，则窗口及时停止定时刷新
-                                autoRefresh.cancel()
-                                while(obj.autoRefresh.isSome()){
-                                    sleep(Duration.Zero)
-                                }
-                            }
-                            // 表面不允许渲染
-                            obj.allowRendering.store(false);
-                            // 调用事件
-                            if(let Some(v) <- obj.bindRendererDestroy?()){ }else{
-                                obj.rendererDestroy();
-                            }
-                            // 内部渲染表面清除
-                            obj.surface.release()
-                        }
+                        return CPointer<GFBase>(cThis).read().callRendererDestroy()
                     },
                     // 生命周期伊始
                     {cThis:CContext=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            if(let Some(v) <- obj.bindBeforeCreate?()){ }else{
-                                obj.beforeCreate();
-                            }
-                        }
+                        return CPointer<GFBase>(cThis).read().callBeforeCreate()
                     },
                     // 窗口销毁前
                     {cThis:CContext=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            if(let Some(v) <- obj.bindBeforeDestroy?()){ }else{
-                                obj.beforeDestroy();
-                            }
-                        }
+                        return CPointer<GFBase>(cThis).read().callBeforeDestroy()
                     },
                     // 窗口已销毁
                     {cThis:CContext=>
-                        let tmp:GFBase = CPointer<GFBase>(cThis).read();
-                        let objOpt:Option<WinCore> = tmp.getObj()
-                        if(objOpt.isSome()){
-                            let obj:WinCore = objOpt.getOrThrow()
-                            // 此处自动释放主窗口标识
-                            if(rwIsMainWin(obj) && haveMainWin){
-                                haveMainWin = false;
-                                mainWinHwnd = HWND();
-                            }
-                            // 此处自动释放C++类是安全的
-                            obj.deinitialization()
-                            if(let Some(v) <- obj.bindDestroyed?()){ }else{
-                                obj.destroyed();
-                            }
-                        }
+                        return CPointer<GFBase>(cThis).read().callDeinitialization()
                     },
                 )
             }
