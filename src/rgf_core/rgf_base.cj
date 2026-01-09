@@ -456,6 +456,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                     // 窗口过程函数挂载
                     CPointer<Unit>(basePtr),
                     {cThis:CContext, hwnd:HWND, uMsg:UInt32, wParam:WPARAM, lParam:LPARAM=> 
+                        println(">>>> ${uMsg},${wParam},${lParam}")
                         let tmp:GFBase = CPointer<GFBase>(cThis).read()
                         let objOpt:Option<WinCore> = tmp.getObj()
                         if(objOpt.isSome()){
@@ -480,6 +481,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
                             }
                             return retv;
                         }
+                        println("<<<< ${uMsg},${wParam},${lParam}")
                         return wDefWindowProcW(hwnd,uMsg,wParam,lParam);
                     },
                     // 窗口创建完成函数挂载

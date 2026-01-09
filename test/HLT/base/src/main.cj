@@ -34,7 +34,8 @@ func TestCall(): Int64 {
             /*mainWin.destroyWin();*/
             //4. 注销窗口类
             rwUnregister(winClass)
-        }
+        },
+        mode:RunMode.SysThreadAndWait
     )
     return 0
 }

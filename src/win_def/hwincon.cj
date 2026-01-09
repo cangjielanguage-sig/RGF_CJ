@@ -30,6 +30,6 @@ public const CP_SYMBOL:UInt32 = 42
 public const CP_UTF7:UInt32 = 65000
 public const CP_UTF8:UInt32 = 65001
 
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func SetConsoleOutputCP (wCodePageID:UINT):Bool;
 public func wSetConsoleOutputCP (wCodePageID:UINT):Bool{ unsafe { SetConsoleOutputCP(wCodePageID) } }
