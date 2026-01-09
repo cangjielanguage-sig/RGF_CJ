@@ -263,7 +263,7 @@ public func rwIsMainWin(rw:WinCore):Bool{
 *  @return 是否为主窗口
 */
 public func rwIsMainWin(hWnd:RgfHwnd):Bool{
-    return haveMainWin && hWnd == mainWinHwnd.toUIntNative()
+    return haveMainWin.load() && hWnd == mainWinHwnd.toUIntNative()
 }
 /**
 *  @brief 判断窗口是否为主窗口
