@@ -22,6 +22,6 @@
  */
 package rgf.win_def
 
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func GetLastError ():DWORD
 public func wGetLastError():UInt32{ unsafe { GetLastError() } }

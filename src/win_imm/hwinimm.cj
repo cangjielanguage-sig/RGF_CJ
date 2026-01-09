@@ -585,194 +585,194 @@ public type IMCENUMPROC = CFunc<(HIMC,LPARAM) -> WINBOOL>
 public type REGISTERWORDENUMPROCA = CFunc<(LPCSTR,DWORD,LPCSTR,LPVOID) -> INT>
 public type REGISTERWORDENUMPROCW = CFunc<(LPCWSTR,DWORD,LPCWSTR,LPVOID) -> INT>
 
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmInstallIMEA(lpszIMEFileName:LPCSTR ,lpszLayoutText:LPCSTR ):HKL;
 public func wImmInstallIMEA(lpszIMEFileName:LPCSTR ,lpszLayoutText:LPCSTR ):HKL{ unsafe{ ImmInstallIMEA(lpszIMEFileName,lpszLayoutText) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmInstallIMEW(lpszIMEFileName:LPCWSTR ,lpszLayoutText:LPCWSTR ):HKL;
 public func wImmInstallIMEW(lpszIMEFileName:LPCWSTR ,lpszLayoutText:LPCWSTR ):HKL{ unsafe{ ImmInstallIMEW(lpszIMEFileName,lpszLayoutText) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetDefaultIMEWnd(hwnd:HWND):HWND;
 public func wImmGetDefaultIMEWnd(hwnd:HWND):HWND{ unsafe{ ImmGetDefaultIMEWnd(hwnd) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetDescriptionA(hkl:HKL,str:LPSTR,uBufLen:UINT):UINT;
 public func wImmGetDescriptionA(hkl:HKL,str:LPSTR,uBufLen:UINT):UINT{ unsafe{ ImmGetDescriptionA(hkl,str,uBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetDescriptionW(hkl:HKL,str:LPWSTR,uBufLen:UINT ):UINT;
 public func wImmGetDescriptionW(hkl:HKL,str:LPWSTR,uBufLen:UINT ):UINT{ unsafe{ ImmGetDescriptionW(hkl,str,uBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetIMEFileNameA(hkl:HKL,str:LPSTR,uBufLen:UINT ):UINT;
 public func wImmGetIMEFileNameA(hkl:HKL,str:LPSTR,uBufLen:UINT ):UINT{ unsafe{ ImmGetIMEFileNameA(hkl,str,uBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetIMEFileNameW(hkl:HKL,str:LPWSTR,uBufLen:UINT ):UINT;
 public func wImmGetIMEFileNameW(hkl:HKL,str:LPWSTR,uBufLen:UINT ):UINT{ unsafe{ ImmGetIMEFileNameW(hkl,str,uBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetProperty(hkl:HKL,param:DWORD):DWORD;
 public func wImmGetProperty(hkl:HKL,param:DWORD):DWORD{ unsafe{ ImmGetProperty(hkl,param) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmIsIME(hkl:HKL):WINBOOL;
 public func wImmIsIME(hkl:HKL):Bool{ unsafe{ ImmIsIME(hkl) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSimulateHotKey(hwnd:HWND,param:DWORD):WINBOOL;
 public func wImmSimulateHotKey(hwnd:HWND,param:DWORD):Bool{ unsafe{ ImmSimulateHotKey(hwnd,param) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmCreateContext():HIMC;
 public func wImmCreateContext():HIMC{ unsafe{ ImmCreateContext() } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmDestroyContext(himc:HIMC):WINBOOL;
 public func wImmDestroyContext(himc:HIMC):Bool{ unsafe{ ImmDestroyContext(himc) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetContext(hwnd:HWND):HIMC;
 public func wImmGetContext(hwnd:HWND):HIMC{ unsafe{ ImmGetContext(hwnd) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmReleaseContext(hwnd:HWND,himc:HIMC):WINBOOL;
 public func wImmReleaseContext(hwnd:HWND,himc:HIMC):Bool{ unsafe{ ImmReleaseContext(hwnd,himc) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmAssociateContext(hwnd:HWND,himc:HIMC):HIMC;
 public func wImmAssociateContext(hwnd:HWND,himc:HIMC):HIMC{ unsafe{ ImmAssociateContext(hwnd,himc) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmAssociateContextEx(hwnd:HWND,himc:HIMC,param:DWORD):WINBOOL;
 public func wImmAssociateContextEx(hwnd:HWND,himc:HIMC,param:DWORD):Bool{ unsafe{ ImmAssociateContextEx(hwnd,himc,param) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCompositionStringA(himc:HIMC,param:DWORD,lpBuf:LPVOID,dwBufLen:DWORD):LONG;
 public func wImmGetCompositionStringA(himc:HIMC,param:DWORD,lpBuf:LPVOID,dwBufLen:DWORD):LONG{ unsafe{ ImmGetCompositionStringA(himc,param,lpBuf,dwBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCompositionStringW(himc:HIMC,param:DWORD,lpBuf:LPVOID,dwBufLen:DWORD):LONG;
 public func wImmGetCompositionStringW(himc:HIMC,param:DWORD,lpBuf:LPVOID,dwBufLen:DWORD):LONG{ unsafe{ ImmGetCompositionStringW(himc,param,lpBuf,dwBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetCompositionStringA(himc:HIMC,dwIndex:DWORD ,lpComp:LPVOID ,param:DWORD,lpRead:LPVOID ,dwReadLen:DWORD):WINBOOL;
 public func wImmSetCompositionStringA(himc:HIMC,dwIndex:DWORD ,lpComp:LPVOID ,param:DWORD,lpRead:LPVOID ,dwReadLen:DWORD):Bool{ unsafe{ ImmSetCompositionStringA(himc,dwIndex ,lpComp ,param,lpRead ,dwReadLen) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetCompositionStringW(himc:HIMC,dwIndex:DWORD ,lpComp:LPVOID ,param:DWORD,lpRead:LPVOID ,dwReadLen:DWORD):WINBOOL;
 public func wImmSetCompositionStringW(himc:HIMC,dwIndex:DWORD ,lpComp:LPVOID ,param:DWORD,lpRead:LPVOID ,dwReadLen:DWORD):Bool{ unsafe{ ImmSetCompositionStringW(himc,dwIndex ,lpComp ,param,lpRead ,dwReadLen) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCandidateListCountA(himc:HIMC,lpdwListCount:LPDWORD):DWORD;
 public func wImmGetCandidateListCountA(himc:HIMC,lpdwListCount:LPDWORD):DWORD{ unsafe{ ImmGetCandidateListCountA(himc,lpdwListCount) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCandidateListCountW(himc:HIMC,lpdwListCount:LPDWORD):DWORD;
 public func wImmGetCandidateListCountW(himc:HIMC,lpdwListCount:LPDWORD):DWORD{ unsafe{ ImmGetCandidateListCountW(himc,lpdwListCount) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCandidateListA(himc:HIMC,deIndex:DWORD,lpCandList:LPCANDIDATELIST,dwBufLen:DWORD):DWORD;
 public func wImmGetCandidateListA(himc:HIMC,deIndex:DWORD,lpCandList:LPCANDIDATELIST,dwBufLen:DWORD):DWORD{ unsafe{ ImmGetCandidateListA(himc,deIndex,lpCandList,dwBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCandidateListW(himc:HIMC,deIndex:DWORD,lpCandList:LPCANDIDATELIST,dwBufLen:DWORD):DWORD;
 public func wImmGetCandidateListW(himc:HIMC,deIndex:DWORD,lpCandList:LPCANDIDATELIST,dwBufLen:DWORD):DWORD{ unsafe{ ImmGetCandidateListW(himc,deIndex,lpCandList,dwBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetGuideLineA(himc:HIMC,dwIndex:DWORD,lpBuf:LPSTR,dwBufLen:DWORD):DWORD;
 public func wImmGetGuideLineA(himc:HIMC,dwIndex:DWORD,lpBuf:LPSTR,dwBufLen:DWORD):DWORD{ unsafe{ ImmGetGuideLineA(himc,dwIndex,lpBuf,dwBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetGuideLineW(himc:HIMC,dwIndex:DWORD,lpBuf:LPWSTR,dwBufLen:DWORD):DWORD;
 public func wImmGetGuideLineW(himc:HIMC,dwIndex:DWORD,lpBuf:LPWSTR,dwBufLen:DWORD):DWORD{ unsafe{ ImmGetGuideLineW(himc,dwIndex,lpBuf,dwBufLen) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetConversionStatus(himc:HIMC,lpfdwConversion:LPDWORD,lpfdwSentence:LPDWORD):WINBOOL;
 public func wImmGetConversionStatus(himc:HIMC,lpfdwConversion:LPDWORD,lpfdwSentence:LPDWORD):Bool{ unsafe{ ImmGetConversionStatus(himc,lpfdwConversion,lpfdwSentence) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetConversionStatus(himc:HIMC,param1:DWORD,param2:DWORD):WINBOOL;
 public func wImmSetConversionStatus(himc:HIMC,param1:DWORD,param2:DWORD):Bool{ unsafe{ ImmSetConversionStatus(himc,param1,param2) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetOpenStatus(himc:HIMC):WINBOOL;
 public func wImmGetOpenStatus(himc:HIMC):Bool{ unsafe{ ImmGetOpenStatus(himc) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetOpenStatus(himc:HIMC,param:WINBOOL):WINBOOL;
 public func wImmSetOpenStatus(himc:HIMC,param:Bool):Bool{ unsafe{ ImmSetOpenStatus(himc,if(param){1}else{0}) } != 0 }
 
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCompositionFontA(himc:HIMC,lplf:LPLOGFONTA):WINBOOL;
 public func wImmGetCompositionFontA(himc:HIMC,lplf:LPLOGFONTA):Bool{ unsafe{ ImmGetCompositionFontA(himc,lplf) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCompositionFontW(himc:HIMC,lplf:LPLOGFONTW):WINBOOL;
 public func wImmGetCompositionFontW(himc:HIMC,lplf:LPLOGFONTW):Bool{ unsafe{ ImmGetCompositionFontW(himc,lplf) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetCompositionFontA(himc:HIMC,lplf:LPLOGFONTA):WINBOOL;
 public func wImmSetCompositionFontA(himc:HIMC,lplf:LPLOGFONTA):Bool{ unsafe{ ImmSetCompositionFontA(himc,lplf) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetCompositionFontW(himc:HIMC,lplf:LPLOGFONTW):WINBOOL;
 public func wImmSetCompositionFontW(himc:HIMC,lplf:LPLOGFONTW):Bool{ unsafe{ ImmSetCompositionFontW(himc,lplf) } != 0 }
 
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmConfigureIMEA(hkl:HKL,hwnd:HWND,param1:DWORD,param2:LPVOID):WINBOOL;
 public func wImmConfigureIMEA(hkl:HKL,hwnd:HWND,param1:DWORD,param2:LPVOID):Bool{ unsafe{ ImmConfigureIMEA(hkl,hwnd,param1,param2) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmConfigureIMEW(hkl:HKL,hwnd:HWND,param1:DWORD,param2:LPVOID):WINBOOL;
 public func wImmConfigureIMEW(hkl:HKL,hwnd:HWND,param1:DWORD,param2:LPVOID):Bool{ unsafe{ ImmConfigureIMEW(hkl,hwnd,param1,param2) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmEscapeA(hkl:HKL,himc:HIMC,param1:UINT,param2:LPVOID):LRESULT;
 public func wImmEscapeA(hkl:HKL,himc:HIMC,param1:UINT,param2:LPVOID):LRESULT{ unsafe{ ImmEscapeA(hkl,himc,param1,param2) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmEscapeW(hkl:HKL,himc:HIMC,param1:UINT,param2:LPVOID):LRESULT;
 public func wImmEscapeW(hkl:HKL,himc:HIMC,param1:UINT,param2:LPVOID):LRESULT{ unsafe{ ImmEscapeW(hkl,himc,param1,param2) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetConversionListA(hkl:HKL,himc:HIMC,lpSrc:LPCSTR,lpDst:LPCANDIDATELIST,dwBufLen:DWORD,uFlag:UINT):DWORD;
 public func wImmGetConversionListA(hkl:HKL,himc:HIMC,lpSrc:LPCSTR,lpDst:LPCANDIDATELIST,dwBufLen:DWORD,uFlag:UINT):DWORD{ unsafe{ ImmGetConversionListA(hkl,himc,lpSrc,lpDst,dwBufLen,uFlag) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetConversionListW(hkl:HKL,himc:HIMC,lpSrc:LPCWSTR,lpDst:PCANDIDATELIST,dwBufLen:DWORD,uFlag:UINT):DWORD;
 public func wImmGetConversionListW(hkl:HKL,himc:HIMC,lpSrc:LPCWSTR,lpDst:PCANDIDATELIST,dwBufLen:DWORD,uFlag:UINT):DWORD{ unsafe{ ImmGetConversionListW(hkl,himc,lpSrc,lpDst,dwBufLen,uFlag) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmNotifyIME(himc:HIMC,dwAction:DWORD,dwIndex:DWORD,dwValue:DWORD):WINBOOL;
 public func wImmNotifyIME(himc:HIMC,dwAction:DWORD,dwIndex:DWORD,dwValue:DWORD):Bool{ unsafe{ ImmNotifyIME(himc,dwAction,dwIndex,dwValue) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetStatusWindowPos(himc:HIMC,lpptPos:LPPOINT):WINBOOL;
 public func wImmGetStatusWindowPos(himc:HIMC,lpptPos:LPPOINT):Bool{ unsafe{ ImmGetStatusWindowPos(himc,lpptPos) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetStatusWindowPos(himc:HIMC,lpptPos:LPPOINT):WINBOOL;
 public func wImmSetStatusWindowPos(himc:HIMC,lpptPos:LPPOINT):Bool{ unsafe{ ImmSetStatusWindowPos(himc,lpptPos) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCompositionWindow(himc:HIMC,lpCompForm:LPCOMPOSITIONFORM):WINBOOL;
 public func wImmGetCompositionWindow(himc:HIMC,lpCompForm:LPCOMPOSITIONFORM):Bool{ unsafe{ ImmGetCompositionWindow(himc,lpCompForm) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetCompositionWindow(himc:HIMC,lpCompForm:LPCOMPOSITIONFORM):WINBOOL;
 public func wImmSetCompositionWindow(himc:HIMC,lpCompForm:LPCOMPOSITIONFORM):Bool{ unsafe{ ImmSetCompositionWindow(himc,lpCompForm) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetCandidateWindow(himc:HIMC,param:DWORD,lpCandidate:LPCANDIDATEFORM):WINBOOL;
 public func wImmGetCandidateWindow(himc:HIMC,param:DWORD,lpCandidate:LPCANDIDATEFORM):Bool{ unsafe{ ImmGetCandidateWindow(himc,param,lpCandidate) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmSetCandidateWindow(himc:HIMC,lpCandidate:LPCANDIDATEFORM):WINBOOL;
 public func wImmSetCandidateWindow(himc:HIMC,lpCandidate:LPCANDIDATEFORM):Bool{ unsafe{ ImmSetCandidateWindow(himc,lpCandidate) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmIsUIMessageA(hwnd:HWND,msg:UINT,wParam:WPARAM,lParam:LPARAM):WINBOOL;
 public func wImmIsUIMessageA(hwnd:HWND,msg:UINT,wParam:WPARAM,lParam:LPARAM):Bool{ unsafe{ ImmIsUIMessageA(hwnd,msg,wParam,lParam) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmIsUIMessageW(hwnd:HWND,msg:UINT,wParam:WPARAM,lParam:LPARAM):WINBOOL;
 public func wImmIsUIMessageW(hwnd:HWND,msg:UINT,wParam:WPARAM,lParam:LPARAM):Bool{ unsafe{ ImmIsUIMessageW(hwnd,msg,wParam,lParam) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetVirtualKey(hwnd:HWND):UINT;
 public func wImmGetVirtualKey(hwnd:HWND):UINT{ unsafe{ ImmGetVirtualKey(hwnd) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmRegisterWordA(hkl:HKL,lpszReading:LPCSTR,param:DWORD,lpszRegister:LPCSTR):WINBOOL;
 public func wImmRegisterWordA(hkl:HKL,lpszReading:LPCSTR,param:DWORD,lpszRegister:LPCSTR):Bool{ unsafe{ ImmRegisterWordA(hkl,lpszReading,param,lpszRegister) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmRegisterWordW(hkl:HKL,lpszReading:LPCWSTR,param:DWORD,lpszRegister:LPCWSTR):WINBOOL;
 public func wImmRegisterWordW(hkl:HKL,lpszReading:LPCWSTR,param:DWORD,lpszRegister:LPCWSTR):Bool{ unsafe{ ImmRegisterWordW(hkl,lpszReading,param,lpszRegister) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmUnregisterWordA(hkl:HKL,lpszReading:LPCSTR,param:DWORD,lpszUnregister:LPCSTR):WINBOOL;
 public func wImmUnregisterWordA(hkl:HKL,lpszReading:LPCSTR,param:DWORD,lpszUnregister:LPCSTR):Bool{ unsafe{ ImmUnregisterWordA(hkl,lpszReading,param,lpszUnregister) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmUnregisterWordW(hkl:HKL,lpszReading:LPCWSTR,param:DWORD,lpszUnregister:LPCWSTR):WINBOOL;
 public func wImmUnregisterWordW(hkl:HKL,lpszReading:LPCWSTR,param:DWORD,lpszUnregister:LPCWSTR):Bool{ unsafe{ ImmUnregisterWordW(hkl,lpszReading,param,lpszUnregister) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetRegisterWordStyleA(hkl:HKL,nItem:UINT,lpStyleBuf:LPSTYLEBUFA):UINT;
 public func wImmGetRegisterWordStyleA(hkl:HKL,nItem:UINT,lpStyleBuf:LPSTYLEBUFA):UINT{ unsafe{ ImmGetRegisterWordStyleA(hkl,nItem,lpStyleBuf) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetRegisterWordStyleW(hkl:HKL,nItem:UINT,lpStyleBuf:LPSTYLEBUFW):UINT;
 public func wImmGetRegisterWordStyleW(hkl:HKL,nItem:UINT,lpStyleBuf:LPSTYLEBUFW):UINT{ unsafe{ ImmGetRegisterWordStyleW(hkl,nItem,lpStyleBuf) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmEnumRegisterWordA(hkl:HKL,param:REGISTERWORDENUMPROCA,lpszReading:LPCSTR,para1:DWORD,lpszRegister:LPCSTR,para2:LPVOID):UINT;
 public func wImmEnumRegisterWordA(hkl:HKL,param:REGISTERWORDENUMPROCA,lpszReading:LPCSTR,para1:DWORD,lpszRegister:LPCSTR,para2:LPVOID):UINT{ unsafe{ ImmEnumRegisterWordA(hkl,param,lpszReading,para1,lpszRegister,para2) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmEnumRegisterWordW(hkl:HKL,param:REGISTERWORDENUMPROCW,lpszReading:LPCWSTR,para1:DWORD,lpszRegister:LPCWSTR,para2:LPVOID):UINT;
 public func wImmEnumRegisterWordW(hkl:HKL,param:REGISTERWORDENUMPROCW,lpszReading:LPCWSTR,para1:DWORD,lpszRegister:LPCWSTR,para2:LPVOID):UINT{ unsafe{ ImmEnumRegisterWordW(hkl,param,lpszReading,para1,lpszRegister,para2) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmDisableIME(param:DWORD):WINBOOL;
 public func wImmDisableIME(param:DWORD):Bool{ unsafe{ ImmDisableIME(param) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmEnumInputContext(idThread:DWORD,lpfn:IMCENUMPROC,lParam:LPARAM):WINBOOL;
 public func wImmEnumInputContext(idThread:DWORD,lpfn:IMCENUMPROC,lParam:LPARAM):Bool{ unsafe{ ImmEnumInputContext(idThread,lpfn,lParam) } != 0 }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetImeMenuItemsA(himc:HIMC,param:DWORD,param1:DWORD,lpImeParentMenu:LPIMEMENUITEMINFOA,lpImeMenu:LPIMEMENUITEMINFOA,dwSize:DWORD):DWORD;
 public func wImmGetImeMenuItemsA(himc:HIMC,param:DWORD,param1:DWORD,lpImeParentMenu:LPIMEMENUITEMINFOA,lpImeMenu:LPIMEMENUITEMINFOA,dwSize:DWORD):DWORD{ unsafe{ ImmGetImeMenuItemsA(himc,param,param1,lpImeParentMenu,lpImeMenu,dwSize) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmGetImeMenuItemsW(himc:HIMC,param:DWORD,param1:DWORD,lpImeParentMenu:LPIMEMENUITEMINFOW,lpImeMenu:LPIMEMENUITEMINFOW,dwSize:DWORD):DWORD;
 public func wImmGetImeMenuItemsW(himc:HIMC,param:DWORD,param1:DWORD,lpImeParentMenu:LPIMEMENUITEMINFOW,lpImeMenu:LPIMEMENUITEMINFOW,dwSize:DWORD):DWORD{ unsafe{ ImmGetImeMenuItemsW(himc,param,param1,lpImeParentMenu,lpImeMenu,dwSize) } }
-@CallingConv[CDECL]//@CallingConv[STDCALL]
+//@CallingConv[STDCALL]
 foreign func ImmDisableTextFrameService(idThread:DWORD):WINBOOL;
 public func wImmDisableTextFrameService(idThread:DWORD):Bool{ unsafe{ ImmDisableTextFrameService(idThread) } != 0 }
