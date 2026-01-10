@@ -49,49 +49,11 @@ For more reference materials, see: [Usage Instructions](#usage-instructions)
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF’s core rendering pipeline is protected by atomic operations on the C++ side, ensuring safe rendering under both system-level multithreading and Cangjie user-space threads. Additionally, its locking mechanism includes timeout protection to automatically release locks in extreme scenarios, preventing indefinite application hangs.
 
-### Source Code Structure
-
-```shell
- .
- ├┈.gitignore ----------------------------------# Git ignore rules
- ├┈CHANGELOG.md --------------------------------# Changelog
- ├┈cjpm.lock
- ├┈cjpm.toml
- ├┈LICENSE -------------------------------------# Open-source license
- ├┈README.md -----------------------------------# General introduction
- ├┈*.bat|py ------------------------------------# Automated build scripts
- ├─doc/ ----------------------------------------# Documentation (design docs, API references, etc.)
- │  ├─api/ -------------------------------------# API documentation
- │  ├─assets/ ----------------------------------# Documentation assets
- │  └─course/ ----------------------------------# Tutorial/course materials
- ├─libs/ ---------------------------------------# Library files
- │  ├┈*.a
- │  ├┈*.lib
- │  └┈*.dll
- ├─res/ ----------------------------------------# Test-dependent resources
- ├─src/ ----------------------------------------# Source code
- │  ├┈rgf.cj
- │  ├─protected_*/ -----------------------------# Internal helper packages
- │  ├─rgf_camera/ ------------------------------# Camera management
- │  ├─rgf_audio/ -------------------------------# Audio management
- │  ├─rgf_core/ --------------------------------# Core RGF library
- │  ├─rgf_cursor/ ------------------------------# Cursor management
- │  ├─rgf_icon/ --------------------------------# Icon management
- │  ├─rgf_menu/ --------------------------------# Menu management
- │  ├─rgf_utils/ -------------------------------# RGF utility toolkit
- │  ├─win_def/ ---------------------------------# Windows API wrappers
- │  └─win_imm/ ---------------------------------# Windows IME management
- └─test/ ---------------------------------------# Test source code
-```
-
-### API Reference
-
-For detailed descriptions of main classes and function interfaces, see: [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
-
-
 ## Usage Instructions
 
 For detailed usage, refer to the [Course Tutorials](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/course/README.md).
+
+For detailed descriptions of main classes and function interfaces, see: [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
 
 ### Example Code
 
