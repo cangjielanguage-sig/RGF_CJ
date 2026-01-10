@@ -17,16 +17,6 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF是Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架（兼应用开发框架）。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力以及常用的桌面应用开发工具，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。在Windows开发方面，RGF在子包内也提供开箱即用的Windows API，确保熟悉Win32的开发者快速上手。此外，RGF还提供一些常用功能的封装（如XAudio2、MF），以辅助开发者实现音频、摄像头等扩展功能的管理。
 
-### 教程与案例
-
-####  教程、资料
-
-RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
-
-本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
-
-更多参考内容详见：[使用说明](#使用说明)
-
 ### 项目特性
 
 - 高度一致性的跨技术渲染结果
@@ -51,9 +41,12 @@ RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v
 
 ## 使用说明
 
+本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
+
 使用方法详见 [课程教程](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/course/README.md)
 
 主要类和函数接口说明，详见 [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
+( 在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/) )
 
 ### 案例代码
 

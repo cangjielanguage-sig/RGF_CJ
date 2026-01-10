@@ -17,16 +17,6 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF is a general-purpose rendering framework (also serving as an application development framework) for Windows, built upon technologies such as Direct3D, Direct2D, DXGI, DirectWrite, WIC, GDI, and GDI+. The Cangjie edition of RGF (hereinafter referred to as "RGF") is a refined and encapsulated version derived from the original RGF (C/C++ edition). RGF provides developers with lightweight, secure, high-performance, and highly consistent 2D rendering capabilities along with common desktop application development tools. It also offers interfaces for integration with Direct3D to fulfill developers' needs for 3D rendering. For Windows development, RGF includes out-of-the-box Windows APIs within its sub-packages, enabling developers familiar with Win32 to get started quickly. Additionally, RGF encapsulates commonly used functionalities (e.g., XAudio2, Media Foundation) to assist developers in managing extended features such as audio and camera capture.
 
-### Tutorials and Examples
-
-#### Tutorials and Resources
-
-RGF Online API Documentation: [Link](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
-
-This project is actively maintained. Follow us on [Bilibili (UID: 3546853029185667)](https://space.bilibili.com/3546853029185667) for video tutorials and the latest updates!
-
-For more reference materials, see: [Usage Instructions](#usage-instructions)
-
 ### Project Features
 
 - **Highly Consistent Cross-Technology Rendering Results**
@@ -51,9 +41,12 @@ For more reference materials, see: [Usage Instructions](#usage-instructions)
 
 ## Usage Instructions
 
+This project is actively maintained. Follow us on [Bilibili (UID: 3546853029185667)](https://space.bilibili.com/3546853029185667) for video tutorials and the latest updates!
+
 For detailed usage, refer to the [Course Tutorials](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/course/README.md).
 
 For detailed descriptions of main classes and function interfaces, see: [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
+( Online API Documentation: [Link](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/) )
 
 ### Example Code
 
