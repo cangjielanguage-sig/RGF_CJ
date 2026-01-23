@@ -4,7 +4,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/version-2.14.2-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/version-2.14.4-red" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.60.5~1.1.0-yellow" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-50+%25-blue" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-green" style="display: inline-block;" />
@@ -16,16 +16,6 @@
 ## 介绍
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF是Windows系统下基于Direct3D、Direct2D、DXGI、DirectWrite、WIC、GDI、GDIplus等技术开发的通用渲染框架（兼应用开发框架）。RGF仓颉版（后续简称"RGF"）基于RGF(C/C++版)封装优化而来。RGF为开发者提供轻量化、安全、高性能以及高度一致性的2D渲染能力以及常用的桌面应用开发工具，并且提供对接Direct3D的相关接口，以满足开发者对3D画面渲染的需求。在Windows开发方面，RGF在子包内也提供开箱即用的Windows API，确保熟悉Win32的开发者快速上手。此外，RGF还提供一些常用功能的封装（如XAudio2、MF），以辅助开发者实现音频、摄像头等扩展功能的管理。
-
-### 教程与案例
-
-####  教程、资料
-
-RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/)
-
-本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
-
-更多参考内容详见：[使用说明](#使用说明)
 
 ### 项目特性
 
@@ -49,48 +39,14 @@ RGF在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v
 
 &nbsp;&nbsp;&nbsp;&nbsp;RGF核心渲染流程由C++侧原子操作保护，确保在系统多线程以及仓颉用户态线程下始终安全渲染。此外，锁机制带有超时保护，当出现极端意外情况时自动释放锁，避免程序长时间卡死。
 
-### 源码目录
-
-```shell
- .
- ├┈.gitignore ----------------------------------# GIT 忽略描述
- ├┈CHANGELOG.md --------------------------------# 修改更新日志
- ├┈cjpm.lock
- ├┈cjpm.toml
- ├┈LICENSE -------------------------------------# 开源许可描述
- ├┈README.md -----------------------------------# 整体介绍
- ├┈*.bat|py ------------------------------------# 自动编译脚本
- ├─doc/ ----------------------------------------# 文档目录，包括设计文档，API接口文档等
- │  ├─api/ -------------------------------------# 项目 API 接口文档
- │  ├─assets/ ----------------------------------# 文档资源文件
- │  └─course/ ----------------------------------# 教程课程文档
- ├─libs/ ---------------------------------------# 相关库文件存放目录
- │  ├┈*.a
- │  ├┈*.lib
- │  └┈*.dll
- ├─res/ ----------------------------------------# 测试依赖相关资源目录
- ├─src/ ----------------------------------------# 源码目录
- │  ├┈rgf.cj
- |  ├─protected_*/ -----------------------------# 内部辅助包
- │  ├─rgf_camera/ ------------------------------# 摄像头管理
- │  ├─rgf_audio/ -------------------------------# 音频管理
- │  ├─rgf_core/ --------------------------------# RGF库核心
- │  ├─rgf_cursor/ ------------------------------# 光标管理
- │  ├─rgf_icon/ --------------------------------# ICON图标管理
- │  ├─rgf_menu/ --------------------------------# 菜单管理
- │  ├─rgf_utils/ -------------------------------# RGF开发工具包
- │  ├─win_def/ ---------------------------------# Windows平台接口封装
- │  └─win_imm/ ---------------------------------# Windows平台输入法管理
- └─test/ ---------------------------------------# 测试相关源码
-```
-
-### 接口说明
-
-主要类和函数接口说明，详见 [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
-
 ## 使用说明
 
+本项目长期维护，关注 [链接 Bilibili UID:3546853029185667](https://space.bilibili.com/3546853029185667)，观看视频教程与最新动态 !
+
 使用方法详见 [课程教程](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/course/README.md)
+
+主要类和函数接口说明，详见 [API](https://gitcode.com/Cangjie-SIG/RGF_CJ/blob/master/doc/feature_api.md)
+( 在线API文档[链接](https://24dim.com/zh_cn/authors/rzj/doc/rgf/article/v2_x/) )
 
 ### 案例代码
 

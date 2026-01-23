@@ -23,17 +23,17 @@
 package rgf.rgf_core
 import rgf.win_def.*
 import rgf.protected_timer.RTimer
-import std.collection.{HashMap}
+import std.collection.concurrent.ConcurrentHashMap
 import std.random.*
 import std.sync.*
 
 // 全局唯一主窗口依据
-var haveMainWin:Bool = false;
+var haveMainWin:AtomicBool = AtomicBool(false)
 var mainWinHwnd:HWND = HWND();
 // 以下为实现C类封装的映射机制
 let staticRand: Random = Random()
-let staticCacheMap:HashMap<UIntNative,WinCore> = HashMap()
-let staticMap:HashMap<UIntNative,WinCore> = HashMap()
+let staticCacheMap:ConcurrentHashMap<UIntNative,WinCore> = ConcurrentHashMap()
+let staticMap:ConcurrentHashMap<UIntNative,WinCore> = ConcurrentHashMap()
 func gfClassGetCacheHandle():UIntNative{
     var tmp:UIntNative = UIntNative(staticRand.nextUInt32())
     while(staticCacheMap.contains(tmp)){
@@ -247,8 +247,7 @@ internal struct GFBase {
         if(objOpt.isSome()){
             let obj:WinCore = objOpt.getOrThrow()
             // 此处自动释放主窗口标识
-            if(rwIsMainWin(obj) && haveMainWin){
-                haveMainWin = false;
+            if(rwIsMainWin(obj) && haveMainWin.compareAndSwap(true,false)){
                 mainWinHwnd = HWND();
             }
             // 此处自动释放C++类是安全的
@@ -780,11 +779,7 @@ public open class WinCore <: ToString & Hashable & Equatable<WinCore> & IRenderE
     ):RgfHwnd{
         if(context.isNone()){ return 0 }
         if(initialize()){
-            if(rwSetMainWin(this,!haveMainWin)){ 
-                if(!haveMainWin){
-                    haveMainWin = true
-                } 
-            }
+            rwSetMainWin(this,haveMainWin.compareAndSwap(false,true))
             return create(winCtxt,lpWindowName,x,y,nWidth,nHeight,HWND(ruUllToPtr(hWndParent)),dwExStyle,dwStyle,bgMod,substrate,layered,interval).toUIntNative()
         }
         return 0
@@ -1562,7 +1557,7 @@ internal func rsMainInner(lparam:CPointer<Unit>):UInt32{
     // --------------------------- 窗口相关资源创建{
     rgfCreateFunc()
     // --------------------------- }
-    while(haveMainWin){
+    while(haveMainWin.load()){
         let bRet = wGetMessageW(msg,HWND(),0,0)
         // 错误处理
         if(bRet < 0){ throw WinException(wGetLastError());break;/*形式跳出*/ }

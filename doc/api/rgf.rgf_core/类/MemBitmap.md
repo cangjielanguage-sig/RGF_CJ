@@ -7,6 +7,27 @@ public open class MemBitmap <: ImageInner
 
 <p style="background:oklch(98% 0 0);color:black;border-radius:.375rem;padding:8px;margin:8px;white-space:pre-wrap;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"><span style="text-shadow:2px 2px 4px rgba(0, 0, 0, 0.3);">💬 </span>设备无关资源</p>
 
+### func createBitmap\(UInt32,UInt32\)
+```cj
+public func createBitmap(width: UInt32, height: UInt32): Bool
+```
+根据尺寸创建内存位图
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|width|UInt32|宽度|
+|height|UInt32|高度|
+
+返回: 
+
+- 是否成功
+
+异常: 
+
+- 若请求时底层对象未创建，则抛出异常 
+
 ### func getDpiX\(\)
 ```cj
 public func getDpiX(): Float32
@@ -48,6 +69,19 @@ public init(uri: String)
 |名称|类型|描述|
 |---|---|---|
 |uri|String|文件路径|
+
+### func init\(UInt32,UInt32\)
+```cj
+public init(width: UInt32, height: UInt32)
+```
+根据尺寸创建内存位图
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|width|UInt32|宽度|
+|height|UInt32|高度|
 
 ### func loadFromFile\(String\)
 ```cj

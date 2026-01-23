@@ -2,6 +2,11 @@
 
 ## API列表
 
+### 函数
+|  名称   | 描述  |
+|  ----  | ----  |
+|[setOptimalIcon(String,String)](./函数.md#func-setoptimaliconstringstring)|为可执行程序设置最优的Icon图标|
+
 ### 类
 |  名称   | 描述  |
 |  ----  | ----  |
