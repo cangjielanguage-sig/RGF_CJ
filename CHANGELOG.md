@@ -1,3 +1,10 @@
+# [2.14.4]
+
+## Feature
+
++ 加入 setOptimalIcon 方法，辅助设置可执行程序图标
++ 公开部分 Win32 辅助方法
+
 # [2.14.3]
 
 ## Feature

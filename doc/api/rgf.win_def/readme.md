@@ -11,6 +11,17 @@
 |[LOWORD(UInt64)](./函数.md#func-loworduint64)||
 |[MAKELONG(UInt32,UInt32)](./函数.md#func-makelonguint32uint32)||
 |[MAKEWORD(UInt32,UInt32)](./函数.md#func-makeworduint32uint32)||
+|[uFixLenStrToUTF16Ptr(String)](./函数.md#func-ufixlenstrtoutf16ptrstring)||
+|[uNumToPtr(T)where T <: CTypeR <: CType](./函数.md#func-unumtoptrtwhere-t-ctyper-ctype)|将 T类型 转换为 指针 (目前仓颉仅64位运行时，T类型一般就是Int64等)|
+|[uStrToCStr(String,(CString)->T)](./函数.md#func-ustrtocstrstringcstring-t)|字符串编码转换与自动释放|
+|[uStrToCStr(String,(CPointer<WCHAR>)->T)](./函数.md#func-ustrtocstrstringcpointerwchar-t)||
+|[uStrToUTF16PtrAndLen(String)](./函数.md#func-ustrtoutf16ptrandlenstring)||
+|[uStrToUTF16Ptr(String)](./函数.md#func-ustrtoutf16ptrstring)||
+|[uStrToUTF16(String)](./函数.md#func-ustrtoutf16string)||
+|[uUTF16ToStrAndLen(CString)](./函数.md#func-uutf16tostrandlencstring)||
+|[uUTF16ToStr(CString)](./函数.md#func-uutf16tostrcstring)||
+|[uUTF16ToStr(CPointer<UInt8>)](./函数.md#func-uutf16tostrcpointeruint8)||
+|[uUTF16ToStr(CPointer<WCHAR>)](./函数.md#func-uutf16tostrcpointerwchar)||
 |[wAbortSystemShutdownA(LPSTR)](./函数.md#func-wabortsystemshutdownalpstr)||
 |[wAbortSystemShutdownW(LPWSTR)](./函数.md#func-wabortsystemshutdownwlpwstr)||
 |[wActivateKeyboardLayout(HKL,UINT)](./函数.md#func-wactivatekeyboardlayouthkluint)||
@@ -433,6 +444,7 @@
 |[LONG_PTR](./类型别名.md#type-long_ptr)||
 |[LPACCEL](./类型别名.md#type-lpaccel)||
 |[LPARAM](./类型别名.md#type-lparam)||
+|[LPBOOL](./类型别名.md#type-lpbool)||
 |[LPBYTE](./类型别名.md#type-lpbyte)||
 |[LPCMENUINFO](./类型别名.md#type-lpcmenuinfo)||
 |[LPCMENUITEMINFOW](./类型别名.md#type-lpcmenuiteminfow)||
