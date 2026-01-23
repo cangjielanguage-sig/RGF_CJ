@@ -19,6 +19,7 @@ __pycache__/
 ### 编译内容 ###
 target/
 build/
+build-script-cache/
 ### 私有空间 ###
 private/
 samples/
