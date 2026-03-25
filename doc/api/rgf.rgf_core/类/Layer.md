@@ -48,6 +48,7 @@ public override func clear(rgba: Color): Bool
 
 ### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32,Float32,Float32,Float32,Float32\)
 ```cj
+@When[! debug]
 public override func drawBitmap(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, bitmap: Bitmap, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32 = 1.0): Bool
 ```
 
@@ -142,8 +143,31 @@ public override func drawBitmap(xDestSrc: Float32, yDestSrc: Float32, widthDestS
 |bitmap|Bitmap||
 |alpha|Float32||
 
+### func drawBitmap\(Float32,Float32,Float32,Float32,Bitmap,Float32,Float32,Float32,Float32,Float32\)
+```cj
+@When[debug]
+public func drawBitmap(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, bitmap: Bitmap, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32 = 1.0): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|destX|Float32||
+|destY|Float32||
+|destWidth|Float32||
+|destHeight|Float32||
+|bitmap|Bitmap||
+|srcX|Float32||
+|srcY|Float32||
+|srcWidth|Float32||
+|srcHeight|Float32||
+|alpha|Float32||
+
 ### func drawEllipseRadius\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
+@When[! debug]
 public override func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
 
@@ -191,8 +215,27 @@ public override func drawEllipseRadius(point: Point, xRadius: Float32, yRadius: 
 |brush|Brush||
 |strokeStyle|Option<StrokeStyle>||
 
+### func drawEllipseRadius\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
+```cj
+@When[debug]
+public func drawEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|xRadius|Float32||
+|yRadius|Float32||
+|brush|Brush||
+|strokeStyle|Option<StrokeStyle>||
+
 ### func drawEllipse\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
+@When[! debug]
 public override func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
 
@@ -236,6 +279,24 @@ public override func drawEllipse(rect: Rect, brush: Brush, strokeStyle!: Option 
 |brush|Brush||
 |strokeStyle|Option<StrokeStyle>||
 
+### func drawEllipse\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
+```cj
+@When[debug]
+public func drawEllipse(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+|brush|Brush||
+|strokeStyle|Option<StrokeStyle>||
+
 ### func drawLine\(Point,Point,Brush,Option<StrokeStyle>\)
 ```cj
 public override func drawLine(pos1: Point, pos2: Point, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
@@ -253,6 +314,25 @@ public override func drawLine(pos1: Point, pos2: Point, brush: Brush, strokeStyl
 
 ### func drawLine\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
+@When[debug]
+public func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x1|Float32||
+|y1|Float32||
+|x2|Float32||
+|y2|Float32||
+|brush|Brush||
+|strokeStyle|Option<StrokeStyle>||
+
+### func drawLine\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
+```cj
+@When[! debug]
 public override func drawLine(x1: Float32, y1: Float32, x2: Float32, y2: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
 
@@ -285,7 +365,23 @@ public override func drawLine(pos1: FPoint, pos2: FPoint, brush: Brush, strokeSt
 
 ### func drawPath\(Path,Brush,Option<StrokeStyle>\)
 ```cj
+@When[! debug]
 public override func drawPath(path: Path, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|path|Path||
+|brush|Brush||
+|strokeStyle|Option<StrokeStyle>||
+
+### func drawPath\(Path,Brush,Option<StrokeStyle>\)
+```cj
+@When[debug]
+public func drawPath(path: Path, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
 
 
@@ -299,6 +395,7 @@ public override func drawPath(path: Path, brush: Brush, strokeStyle!: Option < S
 
 ### func drawRectangle\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
+@When[! debug]
 public override func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
 
@@ -342,8 +439,27 @@ public override func drawRectangle(rect: Rect, brush: Brush, strokeStyle!: Optio
 |brush|Brush||
 |strokeStyle|Option<StrokeStyle>||
 
+### func drawRectangle\(Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
+```cj
+@When[debug]
+public func drawRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+|brush|Brush||
+|strokeStyle|Option<StrokeStyle>||
+
 ### func drawRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
 ```cj
+@When[! debug]
 public override func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
 ```
 
@@ -393,8 +509,29 @@ public override func drawRoundedRectangle(rect: Rect, xRadius: Float32, yRadius:
 |brush|Brush||
 |strokeStyle|Option<StrokeStyle>||
 
+### func drawRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush,Option<StrokeStyle>\)
+```cj
+@When[debug]
+public func drawRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, brush: Brush, strokeStyle!: Option < StrokeStyle >= Option < StrokeStyle >.None): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+|xRadius|Float32||
+|yRadius|Float32||
+|brush|Brush||
+|strokeStyle|Option<StrokeStyle>||
+
 ### func drawTexts\(TextCore,Brush,TextLayout,Float32,Float32\)
 ```cj
+@When[! debug]
 public override func drawTexts(pTcore: TextCore, brush: Brush, dwTxtLy: TextLayout, originX!: Float32 = 0.0, originY!: Float32 = 0.0): Bool
 ```
 
@@ -439,6 +576,23 @@ public override func drawTexts(pTcore: TextCore, brush: Brush, dwTxtLy: TextLayo
 |dwTxtLy|TextLayout||
 |origin|Point||
 
+### func drawTexts\(TextCore,Brush,TextLayout,Float32,Float32\)
+```cj
+@When[debug]
+public func drawTexts(pTcore: TextCore, brush: Brush, dwTxtLy: TextLayout, originX!: Float32 = 0.0, originY!: Float32 = 0.0): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|pTcore|TextCore||
+|brush|Brush||
+|dwTxtLy|TextLayout||
+|originX|Float32||
+|originY|Float32||
+
 ### func endDraw\(\)
 ```cj
 public override func endDraw(): Bool
@@ -447,6 +601,7 @@ public override func endDraw(): Bool
 
 ### func fillEllipseRadius\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
+@When[! debug]
 public override func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 
@@ -491,8 +646,26 @@ public override func fillEllipseRadius(point: Point, xRadius: Float32, yRadius: 
 |yRadius|Float32||
 |brush|Brush||
 
+### func fillEllipseRadius\(Float32,Float32,Float32,Float32,Brush\)
+```cj
+@When[debug]
+public func fillEllipseRadius(x: Float32, y: Float32, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|xRadius|Float32||
+|yRadius|Float32||
+|brush|Brush||
+
 ### func fillEllipse\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
+@When[! debug]
 public override func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool
 ```
 
@@ -533,8 +706,26 @@ public override func fillEllipse(rect: Rect, brush: Brush): Bool
 |rect|Rect||
 |brush|Brush||
 
+### func fillEllipse\(Float32,Float32,Float32,Float32,Brush\)
+```cj
+@When[debug]
+public func fillEllipse(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+|brush|Brush||
+
 ### func fillOpacityMask\(Float32,Float32,Float32,Float32,Image,Brush,Float32,Float32,Float32,Float32\)
 ```cj
+@When[! debug]
 public override func fillOpacityMask(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, mask: Image, brush: Brush, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32): Bool
 ```
 
@@ -629,9 +820,46 @@ public override func fillOpacityMask(xDestSrc: Float32, yDestSrc: Float32, width
 |mask|Image||
 |brush|Brush||
 
+### func fillOpacityMask\(Float32,Float32,Float32,Float32,Image,Brush,Float32,Float32,Float32,Float32\)
+```cj
+@When[debug]
+public func fillOpacityMask(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, mask: Image, brush: Brush, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|destX|Float32||
+|destY|Float32||
+|destWidth|Float32||
+|destHeight|Float32||
+|mask|Image||
+|brush|Brush||
+|srcX|Float32||
+|srcY|Float32||
+|srcWidth|Float32||
+|srcHeight|Float32||
+
 ### func fillPath\(Path,Brush\)
 ```cj
+@When[! debug]
 public override func fillPath(path: Path, brush: Brush): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|path|Path||
+|brush|Brush||
+
+### func fillPath\(Path,Brush\)
+```cj
+@When[debug]
+public func fillPath(path: Path, brush: Brush): Bool
 ```
 
 
@@ -689,6 +917,7 @@ public override func fillRadialGradient(rect: Rect, center: Color, side: Color):
 
 ### func fillRectangle\(Float32,Float32,Float32,Float32,Brush\)
 ```cj
+@When[! debug]
 public override func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool
 ```
 
@@ -729,8 +958,26 @@ public override func fillRectangle(rect: Rect, brush: Brush): Bool
 |rect|Rect||
 |brush|Brush||
 
+### func fillRectangle\(Float32,Float32,Float32,Float32,Brush\)
+```cj
+@When[debug]
+public func fillRectangle(x: Float32, y: Float32, width: Float32, height: Float32, brush: Brush): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
+|brush|Brush||
+
 ### func fillRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush\)
 ```cj
+@When[! debug]
 public override func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
 ```
 
@@ -773,6 +1020,25 @@ public override func fillRoundedRectangle(rect: Rect, xRadius: Float32, yRadius:
 |名称|类型|描述|
 |---|---|---|
 |rect|Rect||
+|xRadius|Float32||
+|yRadius|Float32||
+|brush|Brush||
+
+### func fillRoundedRectangle\(Float32,Float32,Float32,Float32,Float32,Float32,Brush\)
+```cj
+@When[debug]
+public func fillRoundedRectangle(x: Float32, y: Float32, width: Float32, height: Float32, xRadius: Float32, yRadius: Float32, brush: Brush): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|x|Float32||
+|y|Float32||
+|width|Float32||
+|height|Float32||
 |xRadius|Float32||
 |yRadius|Float32||
 |brush|Brush||
@@ -833,6 +1099,7 @@ public init()
 
 ### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32,Float32,Float32,Float32,Float32\)
 ```cj
+@When[! debug]
 public override func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, layer: Layer, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32 = 1.0): Bool
 ```
 
@@ -925,6 +1192,28 @@ public override func pushLayer(xDestSrc: Float32, yDestSrc: Float32, widthDestSr
 |widthDestSrc|Float32||
 |HeightDestSrc|Float32||
 |layer|Layer||
+|alpha|Float32||
+
+### func pushLayer\(Float32,Float32,Float32,Float32,Layer,Float32,Float32,Float32,Float32,Float32\)
+```cj
+@When[debug]
+public func pushLayer(destX: Float32, destY: Float32, destWidth: Float32, destHeight: Float32, layer: Layer, srcX: Float32, srcY: Float32, srcWidth: Float32, srcHeight: Float32, alpha!: Float32 = 1.0): Bool
+```
+
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|destX|Float32||
+|destY|Float32||
+|destWidth|Float32||
+|destHeight|Float32||
+|layer|Layer||
+|srcX|Float32||
+|srcY|Float32||
+|srcWidth|Float32||
+|srcHeight|Float32||
 |alpha|Float32||
 
 ### func setAntialias\(Antialias\)

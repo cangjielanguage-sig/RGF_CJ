@@ -20,7 +20,7 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-protected package rgf.protected_timer
+protected package rgf.protected.timer
 import std.sync.*
 import std.time.MonoTime
 

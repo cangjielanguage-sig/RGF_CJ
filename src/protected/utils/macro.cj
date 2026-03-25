@@ -23,7 +23,7 @@
 /**
 * @file 本文件存储于宏强相关的辅助方法
 */
-protected package rgf.protected_utils
+protected package rgf.protected.utils
 import std.ast.*
 
 /**

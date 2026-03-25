@@ -23,7 +23,7 @@
 macro package rgf.rgf_core.macros
 import std.ast.*
 import std.collection.{ HashMap,ArrayList }
-import rgf.protected_utils.*
+import rgf.protected.utils.*
 
 const MACRO_PARAM_SKIP:String = "SKIP"
 const MACRO_PARAM_DRAWER:String = "DRAWER"

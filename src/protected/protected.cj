@@ -20,23 +20,4 @@
  * you may redistribute such product without providing attribution as would
  * otherwise be required by Sections 4(a), 4(b) and 4(d) of the License.
  */
-/**
-* @file 本文件存储对参数、宏属性的解算辅助方法
-*/
-protected package rgf.protected_utils
-import std.ast.*
-import std.collection.{ HashMap }
-
-
-
-// 将宏属性入参转为Map
-protected func attrToMap(attr: Tokens):HashMap<String, Token>{
-    let retv = HashMap<String, Token>()
-    let len = attr.size
-    for(i in 0..len){
-        if(attr[i].kind == TokenKind.IDENTIFIER && i+2 < len && attr[i+1].kind == TokenKind.ASSIGN){
-            retv.add(attr[i].value.toAsciiUpper(),attr[i+2])
-        }
-    }
-    return retv
-}
+protected package rgf.protected

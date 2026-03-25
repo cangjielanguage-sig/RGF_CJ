@@ -22,8 +22,9 @@
  */
 package rgf.rgf_core
 import rgf.win_def.*
-import rgf.protected_timer.RTimer
-import std.collection.concurrent.ConcurrentHashMap
+import rgf.protected.timer.RTimer
+import rgf.protected.auto.IAutoEqSafe
+import std.collection.concurrent.{ConcurrentHashMap,ConcurrentLinkedQueue}
 import std.random.*
 import std.sync.*
 
@@ -406,7 +407,7 @@ public interface IObjLink{
     */
     func set(vAny:Any,vType:Int32):Bool
 }
-sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLink & ToString{
+sealed abstract class SfcSubObjBaseLink <: IObjLink & ToString{
     internal var objPtr:CPointer<Unit>;
     internal var objType:SfcSubObjType;
     init(oPtr:CPointer<Unit>,oType:SfcSubObjType) {
@@ -480,6 +481,37 @@ sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: IObjLin
         builder.append(objType.toString());
         builder.append("\"}");
         return builder.toString()
+    }
+}
+sealed abstract class SfcSubObjBaseHash <: SfcSubObjBaseLink & IAutoEqSafe<SfcSubObjBaseHash>{
+    init(oPtr:CPointer<Unit>,oType:SfcSubObjType) {
+        super(oPtr,oType)
+    }
+    private var _hashCodeVal:Int64 = Int64.Min
+    public mut prop hashCodeVal:Int64{
+        get(){_hashCodeVal} set(v){_hashCodeVal=v}
+    }
+    private static var _hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>) = (AtomicInt64(Int64.Min),ConcurrentLinkedQueue<Int64>())
+    public static prop hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>){
+        get(){_hashCodeMgr}
+    }
+    
+    /**
+    *  @brief 对象释放
+    *  @return 是否释放成功
+    */
+    public override open func release():Bool{
+        if(super.release()){
+            this.recycleCode()
+            return true
+        }else{
+            return false
+        }
+    }
+}
+sealed /*仅包内继承*/ abstract /*抽象类*/ class SfcSubObjBase <: SfcSubObjBaseHash{
+    init(oPtr:CPointer<Unit>,oType:SfcSubObjType) {
+        super(oPtr,oType)
     }
 }
 // ---------------------------------------------------------------------------------------------------- WinCore(RGF库窗口核心)

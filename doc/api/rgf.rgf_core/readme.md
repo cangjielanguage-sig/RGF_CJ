@@ -193,6 +193,20 @@
 |[RangeName](./类/RangeName.md#class-rangename)|局部区域名称|
 |[RangeTextSize](./类/RangeTextSize.md#class-rangetextsize)|局部文本大小|
 |[Rect](./类/Rect.md#class-rect)|矩形值|
+|[SBindSurface](./类/SBindSurface.md#class-sbindsurface)|设备相关资源 - 自释放 - 绑定式表面|
+|[SBitmapBrush](./类/SBitmapBrush.md#class-sbitmapbrush)|设备相关资源 - 自释放 - 位图画刷|
+|[SBitmap](./类/SBitmap.md#class-sbitmap)|设备相关资源 - 自释放 - 位图|
+|[SLayer](./类/SLayer.md#class-slayer)|设备相关资源 - 自释放 - 图层|
+|[SLinearGradientBrush](./类/SLinearGradientBrush.md#class-slineargradientbrush)|设备相关资源 - 自释放 - 线性渐变画刷|
+|[SMatrix](./类/SMatrix.md#class-smatrix)|设备无关资源 - 自释放 - 矩阵|
+|[SMemBitmap](./类/SMemBitmap.md#class-smembitmap)|设备无关资源 - 自释放 - 内存位图|
+|[SPath](./类/SPath.md#class-spath)|设备相关资源 - 自释放 - 路径|
+|[SSolidColorBrush](./类/SSolidColorBrush.md#class-ssolidcolorbrush)|设备相关资源 - 自释放 - 纯色画刷|
+|[SStrokeStyle](./类/SStrokeStyle.md#class-sstrokestyle)|设备相关资源 - 自释放 - 笔划风格|
+|[STextCore](./类/STextCore.md#class-stextcore)|设备相关资源 - 自释放 - 文本内核|
+|[STextFormat](./类/STextFormat.md#class-stextformat)|设备相关资源 - 自释放 - 文本格式|
+|[STextInlineObj](./类/STextInlineObj.md#class-stextinlineobj)|设备相关资源 - 自释放 - 文本内联对象|
+|[STextLayout](./类/STextLayout.md#class-stextlayout)|设备相关资源 - 自释放 - 文本布局|
 |[Size](./类/Size.md#class-size)|尺寸值|
 |[SolidColorBrush](./类/SolidColorBrush.md#class-solidcolorbrush)|纯色画刷|
 |[StrokeStyle](./类/StrokeStyle.md#class-strokestyle)|笔划风格|
@@ -310,6 +324,7 @@
 |[rgfNegativeReinter](./变量与常量.md#const-rgfnegativereinter)|当前正在进行负值相关的数值重解释！|
 |[rgfWarnValidRdObj](./变量与常量.md#const-rgfwarnvalidrdobj)|异步调用渲染时，请对类实例进行有效性验证！|
 |[rgfWarningNote](./变量与常量.md#const-rgfwarningnote)|这是一条'调试程序'告警消息，不影响'正式程序'执行！|
+|[rgfWrongAttribution](./变量与常量.md#const-rgfwrongattribution)|当前控件并未实现此绑定式事件！传入的事件函数将被忽略！|
 
 ### 异常
 |  名称   | 描述  |

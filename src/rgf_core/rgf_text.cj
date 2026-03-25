@@ -28,6 +28,8 @@ import std.collection.{ArrayList}
 *  @note 设备相关资源
 */
 public open class TextCore <: SfcSubObjBase{
+    @When[debug]/* 创建者 */
+    internal var creatorHash:Int64 = 0;
     /**
     *  @brief 创建空文本内核实例
     */
@@ -43,6 +45,8 @@ public open class TextCore <: SfcSubObjBase{
 *  @note 设备相关资源
 */
 public open class TextInlineObj <: SfcSubObjBase{
+    @When[debug]/* 创建者 */
+    internal var creatorHash:Int64 = 0;
     /**
     *  @brief 创建空文本内联对象实例
     */
@@ -58,6 +62,8 @@ public open class TextInlineObj <: SfcSubObjBase{
 *  @note 设备相关资源
 */
 public open class TextFormat <: SfcSubObjBase{
+    @When[debug]/* 创建者 */
+    internal var creatorHash:Int64 = 0;
     internal var inlineObj:Option<TextInlineObj> = Option.None
     /**
     *  @brief 创建空文本格式实例

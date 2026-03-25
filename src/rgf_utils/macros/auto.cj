@@ -22,7 +22,7 @@
  */
 macro package rgf.rgf_utils.macros
 import std.ast.*
-import rgf.protected_utils.*
+import rgf.protected.utils.*
 
 const MACRO_PARAM_MOD:String = "MOD"
 const MACRO_PARAM_MOD_FAST:String = "FAST"
