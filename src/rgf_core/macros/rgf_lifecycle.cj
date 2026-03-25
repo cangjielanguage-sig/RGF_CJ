@@ -23,7 +23,7 @@
 macro package rgf.rgf_core.macros
 import std.ast.*
 import std.collection.{ ArrayList }
-import rgf.protected_utils.*
+import rgf.protected.utils.*
 
 const FLAG_SKIP:String = "Skip"
 

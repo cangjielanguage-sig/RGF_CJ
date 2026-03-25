@@ -26,6 +26,8 @@ package rgf.rgf_core
 *  @note 设备相关资源
 */
 public open class Brush <: SfcSubObjBase{
+    @When[debug]/* 创建者 */
+    internal var creatorHash:Int64 = 0;
     /**
     *  @brief 创建空画刷实例
     */

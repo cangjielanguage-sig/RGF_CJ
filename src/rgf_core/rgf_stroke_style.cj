@@ -26,6 +26,8 @@ package rgf.rgf_core
 *  @note 设备相关资源
 */
 public open class StrokeStyle <: SfcSubObjBase{
+    @When[debug]/* 创建者 */
+    internal var creatorHash:Int64 = 0;
     internal var dashesArray:CPointer<Float32>
     internal var dashesArraySize:Int64
     /**

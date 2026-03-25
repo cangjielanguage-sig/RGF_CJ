@@ -84,6 +84,8 @@ internal abstract class ImageInner <: SfcSubObjBase{
 *  @note 设备相关资源
 */
 public abstract class Image <: ImageInner {
+    @When[debug]/* 创建者 */
+    internal var creatorHash:Int64 = 0;
     internal init(oType:SfcSubObjType){
         super(CPointer<Unit>(),oType)
     }

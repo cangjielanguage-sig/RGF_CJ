@@ -25,38 +25,46 @@ package rgf.rgf_core
 // ---------------------------------------------------------------------------------------------------- Error Info
 //底层对象未初始化或已经释放！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfErrorCpluapluaObjNotExist:String = "\n[RGF]>> The underlying object is either not initialized or has already been released!"
+public const rgfErrorCpluapluaObjNotExist:String = "\n The underlying object is either not initialized or has already been released!"
 //底层对象未初始化或已经释放！
 @When[RGF_LANG == "zh-cn"]
-public const rgfErrorCpluapluaObjNotExist:String = "\n[RGF]>> 底层对象未初始化或已经释放！"
+public const rgfErrorCpluapluaObjNotExist:String = "\n 底层对象未初始化或已经释放！"
 
 //访问未创建的窗口类！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfErrorWinUncreated:String = "\n[RGF]>> Accessing uncreated window classes!"
+public const rgfErrorWinUncreated:String = "\n Accessing uncreated window classes!"
 //访问未创建的窗口类！
 @When[RGF_LANG == "zh-cn"]
-public const rgfErrorWinUncreated:String = "\n[RGF]>> 访问未创建的窗口类！"
+public const rgfErrorWinUncreated:String = "\n 访问未创建的窗口类！"
 
 //“RGF”的主UI线程已被初始化！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfErrorMainUiThreadinited:String = "\n[RGF]>> The main UI thread of 'RGF' has been initialized!"
+public const rgfErrorMainUiThreadinited:String = "\n The main UI thread of 'RGF' has been initialized!"
 //“RGF”的主UI线程已被初始化！
 @When[RGF_LANG == "zh-cn"]
-public const rgfErrorMainUiThreadinited:String = "\n[RGF]>> “RGF”的主UI线程已被初始化！"
+public const rgfErrorMainUiThreadinited:String = "\n “RGF”的主UI线程已被初始化！"
 
 //数组长度超出最大限额！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfErrorArrLenOverflow:String = "\n[RGF]>> Maximum limit for array length overflow!"
+public const rgfErrorArrLenOverflow:String = "\n Maximum limit for array length overflow!"
 //数组长度超出最大限额！
 @When[RGF_LANG == "zh-cn"]
-public const rgfErrorArrLenOverflow:String = "\n[RGF]>> 数组长度超出最大限额！"
+public const rgfErrorArrLenOverflow:String = "\n 数组长度超出最大限额！"
 
 //Windows Api 出现错误！错误码：
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows API encountered an error! Error code: "
+public const rgfErrorWindowsApi:String = "\n Windows API encountered an error! Error code: "
 //Windows Api 出现错误！错误码：
 @When[RGF_LANG == "zh-cn"]
-public const rgfErrorWindowsApi:String = "\n[RGF]>> Windows Api 出现错误！错误码: "
+public const rgfErrorWindowsApi:String = "\n Windows Api 出现错误！错误码: "
+
+//Wrong attribution relationship!
+//当前控件并未实现此绑定式事件！传入的事件函数将被忽略！
+@When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
+public const rgfWrongAttribution:String = "\n Wrong attribution relationship! (Please ensure that any device-dependent resources being used are created by the current user!)"
+//当前控件并未实现此绑定式事件！传入的事件函数将被忽略！
+@When[RGF_LANG == "zh-cn"]
+public const rgfWrongAttribution:String = "\n 错误的归属关系！（请确保被使用的设备相关资源，是由当前使用者创建的！）"
 
 //The current control does not implement this binding event! The incoming event function will be ignored!
 //当前控件并未实现此绑定式事件！传入的事件函数将被忽略！
@@ -68,17 +76,17 @@ public const rgfFunctionWillIgnored:String = "\n 当前类并未实现此绑定�
 
 //这是一条'调试程序'告警消息，不影响'正式程序'执行！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfWarningNote:String = "\n[RGF]>> (This is a 'debug exe' warning message and does not affect 'release exe' execution!)"
+public const rgfWarningNote:String = "\n (This is a 'debug exe' warning message and does not affect 'release exe' execution!)"
 //这是一条'调试程序'告警消息，不影响'正式程序'执行！
 @When[RGF_LANG == "zh-cn"]
-public const rgfWarningNote:String = "\n[RGF]>> (这是一条'调试程序'告警消息，不影响'正式程序'执行！)"
+public const rgfWarningNote:String = "\n (这是一条'调试程序'告警消息，不影响'正式程序'执行！)"
 
 //这是一条'调试程序'消息，不影响'正式程序'执行！
 @When[RGF_LANG == "en" || RGF_LANG != "zh-cn"]
-public const rgfMessageNote:String = "\n[RGF]>> (This is a 'debug exe' message and does not affect 'release exe' execution!)"
+public const rgfMessageNote:String = "\n (This is a 'debug exe' message and does not affect 'release exe' execution!)"
 //这是一条'调试程序'消息，不影响'正式程序'执行！
 @When[RGF_LANG == "zh-cn"]
-public const rgfMessageNote:String = "\n[RGF]>> (这是一条'调试程序'消息，不影响'正式程序'执行！)"
+public const rgfMessageNote:String = "\n (这是一条'调试程序'消息，不影响'正式程序'执行！)"
 
 
 //When rendering asynchronously, please ensure the class instance is validated!
