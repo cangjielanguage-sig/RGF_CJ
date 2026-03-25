@@ -29,6 +29,8 @@ public class SMemBitmap <: MemBitmap {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -39,6 +41,8 @@ public class SBitmap <: Bitmap {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -49,6 +53,8 @@ public class SBitmapBrush <: BitmapBrush {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -59,6 +65,8 @@ public class SLinearGradientBrush <: LinearGradientBrush {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -69,6 +77,8 @@ public class SSolidColorBrush <: SolidColorBrush {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -79,6 +89,8 @@ public class SLayer <: Layer {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -89,6 +101,8 @@ public class SMatrix <: Matrix {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -99,6 +113,8 @@ public class SPath <: Path {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -109,6 +125,8 @@ public class SBindSurface <: BindSurface {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -119,6 +137,8 @@ public class SStrokeStyle <: StrokeStyle {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -129,6 +149,8 @@ public class STextCore <: TextCore {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -139,6 +161,8 @@ public class STextInlineObj <: TextInlineObj {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -149,6 +173,8 @@ public class STextFormat <: TextFormat {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }
@@ -159,6 +185,8 @@ public class STextLayout <: TextLayout {
             // 释放对象
             unsafe { rApiSfcSubObjRelease(objPtr,SfcSubObjType.e2Num(objType)) }
             objPtr = CPointer<Unit>()
+            // 自动回收 HashCode
+            _hashCodeMgr[1].add(_hashCodeVal)
         } 
     }
 }

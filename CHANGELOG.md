@@ -1,3 +1,9 @@
+# [2.15.2]
+
+## Feature
+
++ 对 rgf_auto_class.cj 中自动释放的设备相关、无关类，加入对 HashCode 的自动回收复用；
+
 # [2.15.1]
 
 ## Feature
