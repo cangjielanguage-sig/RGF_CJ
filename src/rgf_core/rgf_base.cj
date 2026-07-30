@@ -487,11 +487,11 @@ sealed abstract class SfcSubObjBaseHash <: SfcSubObjBaseLink & IAutoEqSafe<SfcSu
     init(oPtr:CPointer<Unit>,oType:SfcSubObjType) {
         super(oPtr,oType)
     }
-    private var _hashCodeVal:Int64 = Int64.Min
+    internal var _hashCodeVal:Int64 = Int64.Min
     public mut prop hashCodeVal:Int64{
         get(){_hashCodeVal} set(v){_hashCodeVal=v}
     }
-    private static var _hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>) = (AtomicInt64(Int64.Min),ConcurrentLinkedQueue<Int64>())
+    internal static var _hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>) = (AtomicInt64(Int64.Min),ConcurrentLinkedQueue<Int64>())
     public static prop hashCodeMgr:(AtomicInt64,ConcurrentLinkedQueue<Int64>){
         get(){_hashCodeMgr}
     }
