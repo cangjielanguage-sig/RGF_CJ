@@ -1,7 +1,6 @@
 [dependencies]
   [dependencies.rgf]
     path = "../../../"
-    version = "1.0.1"
 
 [package]
   cjc-version = "0.57.3"

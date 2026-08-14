@@ -34,11 +34,11 @@
 |[ruWStrToStr(LPWSTR)](./函数.md#func-ruwstrtostrlpwstr)|将C宽字符串转换为Cangjie字符串(含编码转换)|
 |[ruWStrlen(LPWSTR)](./函数.md#func-ruwstrlenlpwstr)|获取C宽字符串长度|
 |[rwBatchMove(Array<(RgfHwnd,Int32,Int32,Int32,Int32)>)](./函数.md#func-rwbatchmovearrayrgfhwndint32int32int32int32)|批量移动窗口|
-|[rwBatchMove(Array<(WinCore,Int32,Int32,Int32,Int32)>)](./函数.md#func-rwbatchmovearraywincoreint32int32int32int32)|批量移动窗口|
+|[rwBatchMove(Array<(WinPure,Int32,Int32,Int32,Int32)>)](./函数.md#func-rwbatchmovearraywinpureint32int32int32int32)|批量移动窗口|
 |[rwBatchMove(Array<(IWinMethod,Int32,Int32,Int32,Int32)>)](./函数.md#func-rwbatchmovearrayiwinmethodint32int32int32int32)|批量移动窗口|
 |[rwDefWindowProc(RgfHwnd,UInt32,UInt64,Int64)](./函数.md#func-rwdefwindowprocrgfhwnduint32uint64int64)|DefWindowProc 包装函数|
 |[rwGetRgfClass(RgfHwnd)](./函数.md#func-rwgetrgfclassrgfhwnd)|通过句柄获取窗口类|
-|[rwIsMainWin(WinCore)](./函数.md#func-rwismainwinwincore)|判断窗口是否为主窗口|
+|[rwIsMainWin(WinPure)](./函数.md#func-rwismainwinwinpure)|判断窗口是否为主窗口|
 |[rwIsMainWin(RgfHwnd)](./函数.md#func-rwismainwinrgfhwnd)|判断窗口是否为主窗口|
 |[rwIsMainWin(IWinMethod)](./函数.md#func-rwismainwiniwinmethod)|判断窗口是否为主窗口|
 |[rwRegister(WinContext,String,UInt32,Int32)](./函数.md#func-rwregisterwincontextstringuint32int32)|RGF绘制库封装的窗口类注册方法|
@@ -221,7 +221,8 @@
 |[Trimming](./类/Trimming.md#class-trimming)|溢出布局框的文本的剪裁选项|
 |[WinBase](./类/WinBase.md#class-winbase)|基础窗口类|
 |[WinContext](./类/WinContext.md#class-wincontext)|窗口上下文|
-|[WinCore](./类/WinCore.md#class-wincore)|RGF窗口核心|
+|[WinCore](./类/WinCore.md#class-wincore)|RGF窗口核心（继承 WinPure，具备渲染能力）|
+|[WinPure](./类/WinPure.md#class-winpure)|RGF窗口核心|
 
 ### 接口
 |  名称   | 描述  |

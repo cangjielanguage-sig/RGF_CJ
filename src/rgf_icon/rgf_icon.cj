@@ -134,7 +134,7 @@ public open class Icon <: IObjLink {
     *  @param rw    窗口类
     *  @return 是否成功
     */
-    public func setWinIcon(win:WinCore):Bool{
+    public func setWinIcon(win:WinPure):Bool{
         setWinIcon(win.hWnd)
     }
     /**

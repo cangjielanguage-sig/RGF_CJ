@@ -197,9 +197,9 @@ public func getItemRect(hWnd: Option < RgfHwnd >, itemPos: UInt32): Option < Rec
 
 - 返回矩形
 
-### func getItemRect\(Option<WinCore>,UInt32\)
+### func getItemRect\(Option<WinPure>,UInt32\)
 ```cj
-public func getItemRect(win: Option < WinCore >, itemPos: UInt32): Option < Rect >
+public func getItemRect(win: Option < WinPure >, itemPos: UInt32): Option < Rect >
 ```
 获取菜单项矩形
 
@@ -207,7 +207,7 @@ public func getItemRect(win: Option < WinCore >, itemPos: UInt32): Option < Rect
 
 |名称|类型|描述|
 |---|---|---|
-|win|Option<WinCore>|窗口类|
+|win|Option<WinPure>|窗口类|
 |itemPos|UInt32|菜单项偏移量|
 
 返回: 
@@ -312,9 +312,9 @@ public func itemFromPoint(hWnd: Option < RgfHwnd >, screenPos: Point): Option < 
 
 - 返回偏移量位置
 
-### func itemFromPoint\(Option<WinCore>,Point\)
+### func itemFromPoint\(Option<WinPure>,Point\)
 ```cj
-public func itemFromPoint(win: Option < WinCore >, screenPos: Point): Option < Int32 >
+public func itemFromPoint(win: Option < WinPure >, screenPos: Point): Option < Int32 >
 ```
 获取点位菜单项
 
@@ -322,7 +322,7 @@ public func itemFromPoint(win: Option < WinCore >, screenPos: Point): Option < I
 
 |名称|类型|描述|
 |---|---|---|
-|win|Option<WinCore>|窗口类|
+|win|Option<WinPure>|窗口类|
 |screenPos|Point|点坐标|
 
 返回: 
@@ -485,9 +485,9 @@ public func trackPopup(x: INT, y: INT, hWnd: RgfHwnd, horizontal!: MenuAlignH = 
 
 - 是否成功
 
-### func trackPopup\(INT,INT,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
+### func trackPopup\(INT,INT,WinPure,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
-public func trackPopup(x: INT, y: INT, win: WinCore, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
+public func trackPopup(x: INT, y: INT, win: WinPure, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
 弹出菜单
 
@@ -497,7 +497,7 @@ public func trackPopup(x: INT, y: INT, win: WinCore, horizontal!: MenuAlignH = M
 |---|---|---|
 |x|INT|水平位置|
 |y|INT|垂直位置|
-|win|WinCore||
+|win|WinPure||
 |horizontal|MenuAlignH|菜单水平定位点|
 |vertical|MenuAlignV|菜单垂直定位点|
 |anmH|MenuAnimationH|菜单水平动画|
@@ -555,9 +555,9 @@ public func trackPopup(pos: Point, hWnd: RgfHwnd, horizontal!: MenuAlignH = Menu
 
 - 是否成功
 
-### func trackPopup\(Point,WinCore,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
+### func trackPopup\(Point,WinPure,MenuAlignH,MenuAlignV,MenuAnimationH,MenuAnimationV,MenuNotify,Bool\)
 ```cj
-public func trackPopup(pos: Point, win: WinCore, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
+public func trackPopup(pos: Point, win: WinPure, horizontal!: MenuAlignH = MenuAlignH.Left, vertical!: MenuAlignV = MenuAlignV.Top, anmH!: MenuAnimationH = MenuAnimationH.None, anmV!: MenuAnimationV = MenuAnimationV.None, notify!: MenuNotify = MenuNotify.None, rButton!: Bool = false)
 ```
 弹出菜单
 
@@ -566,7 +566,7 @@ public func trackPopup(pos: Point, win: WinCore, horizontal!: MenuAlignH = MenuA
 |名称|类型|描述|
 |---|---|---|
 |pos|Point|屏幕坐标系位置|
-|win|WinCore||
+|win|WinPure||
 |horizontal|MenuAlignH|菜单水平定位点|
 |vertical|MenuAlignV|菜单垂直定位点|
 |anmH|MenuAnimationH|菜单水平动画|
