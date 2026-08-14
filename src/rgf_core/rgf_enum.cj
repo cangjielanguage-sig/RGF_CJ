@@ -40,16 +40,20 @@ public enum Substrate{
     | Direct2D
     // 基于 GDI/GDIPlua 技术栈
     | GdiPlus
+    // 纯窗口：仅基础窗口，不具备任何渲染能力
+    | Pure
     internal const static func e2Num(tk:Substrate):UInt8{
         return match (tk) {
             case Direct2D => 0u8
             case GdiPlus => 1u8
+            case Pure => 2u8
         }
     }
     internal const static func num2e(num:UInt8):Substrate{
         return match (num) {
             case 0u8 => Direct2D
-            case _ => GdiPlus
+            case 1u8 => GdiPlus
+            case _ => Pure
         }
     }
     internal operator func ==(right:Substrate):Bool{

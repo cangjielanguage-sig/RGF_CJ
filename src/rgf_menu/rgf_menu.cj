@@ -280,7 +280,7 @@ public open class Menu <: IObjLink {
     *  @return 是否成功
     */
     public func trackPopup(
-        x:INT,y:INT,win:WinCore,
+        x:INT,y:INT,win:WinPure,
         horizontal!:MenuAlignH=MenuAlignH.Left,vertical!:MenuAlignV=MenuAlignV.Top,
         anmH!:MenuAnimationH=MenuAnimationH.None,anmV!:MenuAnimationV=MenuAnimationV.None,
         notify!:MenuNotify = MenuNotify.None,rButton!:Bool= false
@@ -340,7 +340,7 @@ public open class Menu <: IObjLink {
     *  @return 是否成功
     */
     public func trackPopup(
-        pos:Point,win:WinCore,
+        pos:Point,win:WinPure,
         horizontal!:MenuAlignH=MenuAlignH.Left,vertical!:MenuAlignV=MenuAlignV.Top,
         anmH!:MenuAnimationH=MenuAnimationH.None,anmV!:MenuAnimationV=MenuAnimationV.None,
         notify!:MenuNotify = MenuNotify.None,rButton!:Bool= false
@@ -492,7 +492,7 @@ public open class Menu <: IObjLink {
     *  @param itemPos 菜单项偏移量
     *  @return 返回矩形
     */
-    public func getItemRect(win:Option<WinCore>,itemPos:UInt32):Option<Rect>{
+    public func getItemRect(win:Option<WinPure>,itemPos:UInt32):Option<Rect>{
         let retv:Box<Option<Rect>> = Box(Option.None)
         ruSafeCStruct<RECT,Unit>(1){ptr=>
             if(wGetMenuItemRect(
@@ -544,7 +544,7 @@ public open class Menu <: IObjLink {
     *  @param screenPos 点坐标
     *  @return 返回偏移量位置
     */
-    public func itemFromPoint(win:Option<WinCore>,screenPos:Point):Option<Int32>{
+    public func itemFromPoint(win:Option<WinPure>,screenPos:Point):Option<Int32>{
         let retv = wMenuItemFromPoint(
             if(win.isNone()){HWND()}else{ruToHwnd(win.getOrThrow().hWnd)},
             hMenu,screenPos.toStruct()
@@ -668,7 +668,7 @@ public open class WinMenu <: Menu {
     *  @param win 窗口类
     *  @return 是否成功创建
     */
-    public func create(win:WinCore):Bool{
+    public func create(win:WinPure):Bool{
         if(this.isValid()){ return true }
         if(win.isCreated()){
             hWnd = ruToHwnd(win.hWnd)
@@ -726,7 +726,7 @@ public open class WinMenu <: Menu {
     *  @param revert 是否为还原
     *  @return 非还原态返回菜单操作类
     */
-    public static func getSystem(win:WinCore,revert:Bool):Option<Menu>{
+    public static func getSystem(win:WinPure,revert:Bool):Option<Menu>{
         if(win.isCreated()){
             let hWnd = ruToHwnd(win.hWnd)
             let menu = wGetSystemMenu(hWnd,revert)

@@ -118,9 +118,9 @@ public func setWinIcon(hWnd: RgfHwnd): Bool
 
 - 是否成功
 
-### func setWinIcon\(WinCore\)
+### func setWinIcon\(WinPure\)
 ```cj
-public func setWinIcon(win: WinCore): Bool
+public func setWinIcon(win: WinPure): Bool
 ```
 设置窗口图标
 
@@ -128,7 +128,7 @@ public func setWinIcon(win: WinCore): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|win|WinCore||
+|win|WinPure||
 
 返回: 
 

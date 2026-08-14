@@ -160,9 +160,9 @@ func hdcRelease(hdc: RgfHdc): Int32
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func isChild\(WinCore\)
+### func isChild\(RgfHwnd\)
 ```cj
-func isChild(parent: WinCore): Bool
+func isChild(parent: RgfHwnd): Bool
 ```
 判断当前窗口是否为指定窗口的子窗口
 
@@ -170,7 +170,27 @@ func isChild(parent: WinCore): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|parent|WinCore|父窗口核心类|
+|parent|RgfHwnd|父窗口句柄|
+
+返回: 
+
+- 是否为子窗口
+
+异常: 
+
+- 若请求时窗口或父窗口未创建，则抛出异常 
+
+### func isChild\(WinPure\)
+```cj
+func isChild(parent: WinPure): Bool
+```
+判断当前窗口是否为指定窗口的子窗口
+
+参数: 
+
+|名称|类型|描述|
+|---|---|---|
+|parent|WinPure|父窗口核心类|
 
 返回: 
 
@@ -191,26 +211,6 @@ func isChild(parent: IWinMethod): Bool
 |名称|类型|描述|
 |---|---|---|
 |parent|IWinMethod|父窗口接口|
-
-返回: 
-
-- 是否为子窗口
-
-异常: 
-
-- 若请求时窗口或父窗口未创建，则抛出异常 
-
-### func isChild\(RgfHwnd\)
-```cj
-func isChild(parent: RgfHwnd): Bool
-```
-判断当前窗口是否为指定窗口的子窗口
-
-参数: 
-
-|名称|类型|描述|
-|---|---|---|
-|parent|RgfHwnd|父窗口句柄|
 
 返回: 
 
@@ -446,9 +446,9 @@ func setFocus(): RgfHwnd
 
 - 若请求时窗口未创建，则抛出异常 
 
-### func setParent\(WinCore\)
+### func setParent\(WinPure\)
 ```cj
-func setParent(parent: WinCore): RgfHwnd
+func setParent(parent: WinPure): RgfHwnd
 ```
 为窗口设置新父窗口
 
@@ -456,7 +456,7 @@ func setParent(parent: WinCore): RgfHwnd
 
 |名称|类型|描述|
 |---|---|---|
-|parent|WinCore|父窗口类|
+|parent|WinPure|父窗口类|
 
 返回: 
 

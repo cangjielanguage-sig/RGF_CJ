@@ -1,3 +1,15 @@
+# [2.16.0]
+
+## Feature
+
++ **新增 WinPure 纯净窗口类（无渲染能力）**：抽取无渲染父类 `WinPure`，仅具备基础窗口能力（窗口生命周期事件、消息处理、窗口方法等），类上不存在 `surface`、`draw()` 等渲染成员与渲染事件；
++ `WinPure` 同样实现 `IRenderEvent & IBindRenderEvent` 接口（空实现，不操作渲染表面），保持与渲染窗口在接口层面一致，`WinCore` 继承 `WinPure` 并覆写渲染事件；
++ `Substrate` 枚举新增 `Pure` 取值，`createWin()` 传 `Substrate.Pure` 时创建纯净窗口（C++ 侧不创建任何渲染表面，渲染回调可为空）；
++ `GFBase` 映射机制适配纯净窗口，渲染相关回调调用加类型防护，纯窗口自动跳过渲染逻辑；
++ 调整 `rgf_utils.cj`、`rgf_icon.cj`、`rgf_menu.cj` 等窗口参数类型为 `WinPure`，纯净窗口同样可使用窗口辅助方法；
++ **新增 test/CT/pure 纯净窗口测试项目**，演示 `WinPure` 创建无渲染窗口
++ WinBase 内置绑定 IBindEvent 接口（默认支持开发者覆写消息事件处理）
+
 # [2.15.2]
 
 ## Feature

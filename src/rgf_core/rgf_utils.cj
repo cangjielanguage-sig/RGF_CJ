@@ -117,7 +117,7 @@ protected func ruInt64SafeToUIntNative(i64:Int64):UIntNative{
     return UIntNative(i64)
 }
 // 设置窗口为主窗口(主窗口退出则跳出消息循环)(私有方法，被封装)
-protected func rwSetMainWin(rw:WinCore,isMainWin:Bool):Bool{
+protected func rwSetMainWin(rw:WinPure,isMainWin:Bool):Bool{
     if(rw.gfState >= GFState.Initialized){
         unsafe { rApiGfClassSetMainWin(rw.basePackage,isMainWin); }
         return true
@@ -182,7 +182,7 @@ public func ruToHdc(rgfHdc:RgfHdc):HDC{
 *  @param rgfHwnd  Rgf窗口句柄
 *  @return 对应句柄的窗口类
 */
-public func rwGetRgfClass(rgfHwnd:RgfHwnd):Option<WinCore>{
+public func rwGetRgfClass(rgfHwnd:RgfHwnd):Option<WinPure>{
     gfClassFromHandlePermanent(rgfHwnd)
 }
 /**
@@ -251,7 +251,7 @@ public func rsGetMonitorFromPoint(pos:FPoint):Rect{
 *  @param rw  窗口类
 *  @return 是否为主窗口
 */
-public func rwIsMainWin(rw:WinCore):Bool{
+public func rwIsMainWin(rw:WinPure):Bool{
     if(rw.gfState >= GFState.Initialized){
         return unsafe { rApiGfClassGetMainWin(rw.basePackage); }
     }
@@ -333,7 +333,7 @@ public func rwBatchMove(batch:Array<(RgfHwnd,Int32,Int32,Int32,Int32)>):Bool{
 * @param batch 移动对象信息数组 [0]:窗口类;[1]X坐标;[2]Y坐标;[3]宽度;[4]高度
 * @return 返回是否成功
 */
-public func rwBatchMove(batch:Array<(WinCore,Int32,Int32,Int32,Int32)>):Bool{
+public func rwBatchMove(batch:Array<(WinPure,Int32,Int32,Int32,Int32)>):Bool{
     var hdwp = wBeginDeferWindowPos(Int32(batch.size))
     if(hdwp.isNull()){ return false }
     for(e in batch){

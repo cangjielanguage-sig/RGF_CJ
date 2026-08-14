@@ -25,7 +25,7 @@ public open class rwTest <: WinBase{
         sub = substrate
         // 创建窗口
         return super.createWin(
-            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwStyle,dwExStyle:dwExStyle,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw,drawInterval:10
+            winCtxt,lpWindowName,x,y,nWidth,nHeight,parent,dwStyle,dwExStyle:dwExStyle,substrate:substrate,layered:layered,bgMod:BackGroundMod.CoverNotDraw/*,interval:10*/
         ) 
     }
 
@@ -68,6 +68,7 @@ public open class rwTest <: WinBase{
         match(sub){
             case Substrate.Direct2D => "./d2d.png"
             case Substrate.GdiPlus => "./gdi.png"
+            case Substrate.Pure => ""
         }
         ,ImgFormat.Png)
 
@@ -82,6 +83,7 @@ public open class rwTest <: WinBase{
         match(sub){
             case Substrate.Direct2D => "./d2d_l.png"
             case Substrate.GdiPlus => "./gdi_l.png"
+            case Substrate.Pure => ""
         }
         ,ImgFormat.Png)
         
@@ -94,6 +96,7 @@ public open class rwTest <: WinBase{
         match(sub){
             case Substrate.Direct2D => "./d2d_l_push.png"
             case Substrate.GdiPlus => "./gdi_l_push.png"
+            case Substrate.Pure => ""
         }
         ,ImgFormat.Png)
         
@@ -109,8 +112,8 @@ public open class rwTest <: WinBase{
         return true
     }
     // 窗口渲染表面将释放
-    public override open func rendererDestroyed():Unit{
-        println("rendererDestroyed")
+    public override open func rendererDestroy():Unit{
+        println("rendererDestroy")
     }
     // 窗口销毁之前
     public override open func beforeDestroy():Unit{

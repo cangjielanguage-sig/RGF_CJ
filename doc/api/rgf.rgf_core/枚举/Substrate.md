@@ -17,3 +17,9 @@ GdiPlus
 ```
 基于 GDI/GDIPlua 技术栈
 
+### Pure
+```cj
+Pure
+```
+纯窗口：仅基础窗口，不具备任何渲染能力
+

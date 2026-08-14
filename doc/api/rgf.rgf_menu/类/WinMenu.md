@@ -47,9 +47,9 @@ public func create(hwnd: HWND): Bool
 
 - 是否成功创建
 
-### func create\(WinCore\)
+### func create\(WinPure\)
 ```cj
-public func create(win: WinCore): Bool
+public func create(win: WinPure): Bool
 ```
 创建窗口菜单
 
@@ -57,7 +57,7 @@ public func create(win: WinCore): Bool
 
 |名称|类型|描述|
 |---|---|---|
-|win|WinCore|窗口类|
+|win|WinPure|窗口类|
 
 返回: 
 
@@ -125,9 +125,9 @@ public static func getSystem(hWnd: HWND, revert: Bool): Option < Menu >
 
 - 非还原态返回菜单操作类
 
-### func getSystem\(WinCore,Bool\)
+### func getSystem\(WinPure,Bool\)
 ```cj
-public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
+public static func getSystem(win: WinPure, revert: Bool): Option < Menu >
 ```
 获取窗口系统菜单
 
@@ -135,7 +135,7 @@ public static func getSystem(win: WinCore, revert: Bool): Option < Menu >
 
 |名称|类型|描述|
 |---|---|---|
-|win|WinCore|窗口类|
+|win|WinPure|窗口类|
 |revert|Bool|是否为还原|
 
 返回: 

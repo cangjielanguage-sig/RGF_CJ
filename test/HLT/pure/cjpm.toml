@@ -1,0 +1,20 @@
+[dependencies]
+  [dependencies.rgf]
+    path = "../../../"
+
+[package]
+  cjc-version = "0.60.5"
+  compile-option = "-Woff unused  -g -O0"
+  description = "RGF Pure Window Test"
+  link-option = ""
+  name = "rgfPureTest"
+  output-type = "executable"
+  override-compile-option = "--cfg \"RGF_LANG=zh-cn\""
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+  [package.package-configuration]
+
+[target]
+  [target.x86_64-w64-mingw32]
+    link-option = "-L ../../../libs -l:libRgf.dll -l user32"
