@@ -24,6 +24,18 @@ package rgf.rgf_core
 import rgf.win_def.*
 import std.collection.{HashMap,ArrayList}
 /**
+*  @brief 将 0.0 ~ 1.0 的色彩分量转换为 0 ~ 255 的字节值
+*  @param v             色彩分量
+*  @return 字节值
+*  @note 1.2.1 编译器中，直接在 CFunc lambda 内调用泛型 min/max 会触发 ICE，故此处独立成函数
+*/
+private func colorChannelToByte(v:Float32):UInt8{
+    let tmp:Float32 = v * 255.0
+    if(tmp <= 0.0){ return 0 }
+    if(tmp >= 255.0){ return 255 }
+    return UInt8(tmp)
+}
+/**
 *  @brief 内存位图
 *  @note 设备无关资源
 */
@@ -155,10 +167,10 @@ public open class MemBitmap <: ImageInner{
                     fun(boxTmp)
                     colorTmp = boxTmp.value
                     unsafe{ 
-                        r.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.r * 255.0))) ) 
-                        g.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.g * 255.0))) )
-                        b.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.b * 255.0))) )
-                        a.write( UInt8(min<Float32>(255.0,max<Float32>(0.0,colorTmp.a * 255.0))) )
+                        r.write( colorChannelToByte(colorTmp.r) ) 
+                        g.write( colorChannelToByte(colorTmp.g) )
+                        b.write( colorChannelToByte(colorTmp.b) )
+                        a.write( colorChannelToByte(colorTmp.a) )
                     }
                 }
             },
