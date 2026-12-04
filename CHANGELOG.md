@@ -1,3 +1,9 @@
+# [2.16.1]
+
+## Fix
+
++ 将 traversePixels 中的泛型函数改为普通函数，以规避 CFunc Lambda 内调用仓颉泛型导致的 `Internal Compiler Error: null pointer`
+
 # [2.16.0]
 
 ## Feature
